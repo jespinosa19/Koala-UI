@@ -106,6 +106,12 @@ project like any other; read its source there.
   The others are `neutral`, `secondary`, `outline`, `ghost`, `destructive`, `destructiveGhost`
   and `link`. Sizes: `sm` 32px, `md` 36px (the default), `lg` 40px, and `xl` 44px for marketing
   calls to action. Buttons are text-first: add an icon only when it clarifies the action.
+- **Back links are buttons.** "All products", "Back to blog", "Settings" above a detail page is
+  a ghost `Button` (`variant="ghost" size="sm" asChild` around the `Link`) with a leading
+  `ArrowLeft` from `koala-icons` as a child, plus a negative start margin so the label lines up
+  with the content edge (`-ms-2.5`, the padding of `sm` with an icon). Never plain text with a
+  typed `←`, `&larr;` or `<` in front: that has no hit area, no hover fill and no focus ring. A
+  real trail of two or more levels is [Breadcrumb](references/breadcrumb.md).
 - **Icons** are Koala Icons (`koala-icons`), safe in Server and Client Components alike; one
   outline weight, and `weight="fill"` is for selected and status glyphs only.
 - **Interactive elements** get `cursor-pointer`, a visible `focus-visible` state, and a hit area
