@@ -55,7 +55,7 @@ export function Example() {
 
 ## Variants
 
-Five semantic variants. Each keeps a neutral surface (`border-border` on `bg-background`) and only recolors the leading icon from a single semantic token (`--success`, `--warning`, etc.), so the status reads at a glance and re-themes across all four Koala themes automatically.
+Five semantic variants. Each keeps a neutral surface (`border-border` on `bg-background`) and only recolors the leading icon from a single semantic token (`--success`, `--warning`, etc.), so the status reads at a glance and re-themes across all three Koala themes automatically.
 
 ```tsx
 <Alert variant="default">
@@ -129,7 +129,7 @@ Five semantic variants. Each keeps a neutral surface (`border-border` on `bg-bac
 
 {/* Custom icon */}
 <Alert variant="warning">
-  <AlertIcon><Rocket weight="fill" /></AlertIcon>
+  <AlertIcon><Rocket /></AlertIcon>
   <AlertContent>
     <AlertTitle>Custom icon</AlertTitle>
   </AlertContent>

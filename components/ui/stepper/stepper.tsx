@@ -26,7 +26,7 @@ export const stepperVariants = tv({
       "relative z-10 inline-flex size-[var(--step-size)] shrink-0 items-center justify-center rounded-full",
       "border-2 border-border bg-background font-medium text-muted-foreground",
       "transition duration-fast ease-out",
-      "group-focus-visible/trigger:outline-2 group-focus-visible/trigger:outline-offset-2 group-focus-visible/trigger:outline-brand",
+      "group-focus-visible/trigger:outline-2 group-focus-visible/trigger:outline-offset-2 group-focus-visible/trigger:outline-focus",
       "group-data-[state=active]/step:border-primary group-data-[state=active]/step:text-primary group-data-[state=active]/step:ring-4 group-data-[state=active]/step:ring-primary/10",
       "group-data-[state=completed]/step:border-primary group-data-[state=completed]/step:bg-primary group-data-[state=completed]/step:text-primary-foreground",
       "group-data-[disabled]/step:opacity-50",
@@ -130,7 +130,7 @@ export const stepperVariants = tv({
     },
   ],
   defaultVariants: {
-    variant: "outline",
+    variant: "bars",
     orientation: "horizontal",
     density: "comfortable",
   },
@@ -171,7 +171,9 @@ export function Stepper({
   onValueChange,
   ...props
 }: StepperProps) {
-  const slots = stepperVariants({ variant, orientation, density: useDensity(density) })
+  // Bars is the default, but it is horizontal only: a vertical stepper falls back to circles.
+  const resolvedVariant = variant ?? (orientation === "vertical" ? "outline" : "bars")
+  const slots = stepperVariants({ variant: resolvedVariant, orientation, density: useDensity(density) })
 
   const [internalStep, setInternalStep] = React.useState(defaultValue)
   const isControlled = value !== undefined

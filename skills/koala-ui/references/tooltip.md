@@ -165,7 +165,7 @@ The graph variant grows as far as a preview card: a picture, a mark, a title wit
         <TooltipValue>New</TooltipValue>
       </TooltipHeader>
       <TooltipSeparator />
-      <TooltipSection tone="brand">
+      <TooltipSection tone="neutral">
         <TooltipStat label="Pages" value="12" />
         <TooltipStat label="Sections" value="48" />
       </TooltipSection>
@@ -259,26 +259,28 @@ Wrap a set of tooltips in `TooltipGroup` to share a single bubble that *glides* 
 import { Tooltip, TooltipGroup } from "@/components/ui/tooltip"
 
 <TooltipGroup>
-  <Tooltip content="Edit" placement="top">
-    <Button variant="ghost" iconOnly aria-label="Edit">
-      <PencilSimple />
-    </Button>
-  </Tooltip>
-  <Tooltip content="Copy" placement="top">
-    <Button variant="ghost" iconOnly aria-label="Copy">
-      <Copy />
-    </Button>
-  </Tooltip>
-  <Tooltip content="Save" placement="top">
-    <Button variant="ghost" iconOnly aria-label="Save">
-      <FloppyDisk />
-    </Button>
-  </Tooltip>
-  <Tooltip content="Delete" placement="top">
-    <Button variant="ghost" iconOnly aria-label="Delete">
-      <Trash />
-    </Button>
-  </Tooltip>
+  <ButtonGroup attached={false}>
+    <Tooltip content="Edit" placement="top">
+      <Button variant="ghost" iconOnly aria-label="Edit">
+        <PencilSimple />
+      </Button>
+    </Tooltip>
+    <Tooltip content="Copy" placement="top">
+      <Button variant="ghost" iconOnly aria-label="Copy">
+        <Copy />
+      </Button>
+    </Tooltip>
+    <Tooltip content="Save" placement="top">
+      <Button variant="ghost" iconOnly aria-label="Save">
+        <FloppyDisk />
+      </Button>
+    </Tooltip>
+    <Tooltip content="Delete" placement="top">
+      <Button variant="ghost" iconOnly aria-label="Delete">
+        <Trash />
+      </Button>
+    </Tooltip>
+  </ButtonGroup>
 </TooltipGroup>
 ```
 
@@ -370,7 +372,7 @@ Focus opens a tooltip only when it is keyboard focus. A dialog or drawer opened 
               <button
                 type="button"
                 aria-label="Endpoint URL help"
-                className="rounded text-muted-foreground transition-colors duration-fast ease-out hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand"
+                className="rounded text-muted-foreground transition-colors duration-fast ease-out hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
               >
                 <Info className="size-3.5" />
               </button>
@@ -391,7 +393,7 @@ Focus opens a tooltip only when it is keyboard focus. A dialog or drawer opened 
               <button
                 type="button"
                 aria-label="Secret help"
-                className="rounded text-muted-foreground transition-colors duration-fast ease-out hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand"
+                className="rounded text-muted-foreground transition-colors duration-fast ease-out hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
               >
                 <Lock className="size-3.5" />
               </button>
@@ -419,36 +421,38 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. On the in
 
 ```tsx
 <TooltipGroup>
-  <Tooltip
-    placement="bottom"
-    content={
-      <>New file <Kbd size="sm" className="ml-1">⌘N</Kbd></>
-    }
-  >
-    <Button variant="ghost" iconOnly aria-label="New file">
-      <FilePlus />
-    </Button>
-  </Tooltip>
-  <Tooltip
-    placement="bottom"
-    content={
-      <>Search <Kbd size="sm" className="ml-1">⌘K</Kbd></>
-    }
-  >
-    <Button variant="ghost" iconOnly aria-label="Search">
-      <MagnifyingGlass />
-    </Button>
-  </Tooltip>
-  <Tooltip
-    placement="bottom"
-    content={
-      <>Settings <Kbd size="sm" className="ml-1">⌘,</Kbd></>
-    }
-  >
-    <Button variant="ghost" iconOnly aria-label="Settings">
-      <GearSix />
-    </Button>
-  </Tooltip>
+  <ButtonGroup attached={false}>
+    <Tooltip
+      placement="bottom"
+      content={
+        <>New file <Kbd size="sm" className="ml-1">⌘N</Kbd></>
+      }
+    >
+      <Button variant="ghost" iconOnly aria-label="New file">
+        <FilePlus />
+      </Button>
+    </Tooltip>
+    <Tooltip
+      placement="bottom"
+      content={
+        <>Search <Kbd size="sm" className="ml-1">⌘K</Kbd></>
+      }
+    >
+      <Button variant="ghost" iconOnly aria-label="Search">
+        <MagnifyingGlass />
+      </Button>
+    </Tooltip>
+    <Tooltip
+      placement="bottom"
+      content={
+        <>Settings <Kbd size="sm" className="ml-1">⌘,</Kbd></>
+      }
+    >
+      <Button variant="ghost" iconOnly aria-label="Settings">
+        <GearSix />
+      </Button>
+    </Tooltip>
+  </ButtonGroup>
 </TooltipGroup>
 ```
 
@@ -487,9 +491,11 @@ Inside a `TooltipGroup` the shared bubble uses the `singleton` transition varian
 ```tsx
 // Hover slowly between the buttons to see the glide
 <TooltipGroup>
-  <Tooltip content="Edit"><Button …><PencilSimple /></Button></Tooltip>
-  <Tooltip content="Copy"><Button …><Copy /></Button></Tooltip>
-  <Tooltip content="Save"><Button …><FloppyDisk /></Button></Tooltip>
+  <ButtonGroup attached={false}>
+    <Tooltip content="Edit"><Button …><PencilSimple /></Button></Tooltip>
+    <Tooltip content="Copy"><Button …><Copy /></Button></Tooltip>
+    <Tooltip content="Save"><Button …><FloppyDisk /></Button></Tooltip>
+  </ButtonGroup>
 </TooltipGroup>
 ```
 
@@ -540,6 +546,25 @@ Hover-intent is separate from animation speed and is controlled by the `delay` p
 </TooltipGroup>
 ```
 
+## On touch screens
+
+Touch has no hover, and a tap on a button already runs it, so a tooltip never opens from a touch unless you ask: a tap does one thing. An icon-only button still has its name, because the tooltip only repeats its `aria-label`. Keep anything a touch user also needs out of a tooltip: help behind an info icon belongs in a [Toggletip](https://www.koalaui.com/docs/components/toggletip.md), which opens on a tap, and an instruction belongs on screen.
+
+Pass `touch` where the tap does nothing else, like a bar in a chart or a control that is locked, or `touch="hold"` to show the label only while a finger is held down. The check runs on each input, so a tablet with a trackpad still gets hover tooltips.
+
+```tsx title="touch.tsx"
+// Default: hover and keyboard focus only. A tap just runs the button.
+<Button iconOnly aria-label="Archive"><Archive /></Button>
+
+// A tap that does nothing else may open it.
+<Tooltip touch content="Locked by an admin">
+  <span tabIndex={0}><Lock /></span>
+</Tooltip>
+
+// Or only while a finger is held down.
+<Tooltip touch="hold" content="Bold"><ToolbarButton aria-label="Bold"><TextB /></ToolbarButton></Tooltip>
+```
+
 ## API reference
 
 ### Tooltip
@@ -560,6 +585,7 @@ A hint on hover and keyboard focus, built on Tippy.js in headless mode (the docu
 | open | boolean | - | Controlled visibility. Setting it switches the trigger events off and keeps this tooltip out of a group; with `anchor` it defaults to `true`. |
 | anchor | { x: number; y: number; width?: number; height?: number } | - | Hangs the bubble on a point or box in viewport coordinates instead of `children` (a map pin, a chart point). Moving it re-positions the open bubble. |
 | disabled | boolean | false | Keeps the tooltip from showing, inside a group too. |
+| touch | boolean \| "hold" | false | Whether a touch opens it. Off by default, so a tap that runs an action leaves nothing behind. `true` opens on tap, for a trigger whose tap does nothing else (a chart datum, a locked control); `"hold"` opens on a long press and closes on release. Decided per input, so a tablet with a trackpad still gets hover. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -581,6 +607,7 @@ Shares one bubble across the `Tooltip`s inside it, so it glides from trigger to 
 | delay | number \| [number, number] | [150, 200] | Hover intent shared by the group. The 200ms close is the grace period that lets the pointer reach the next trigger. |
 | offset | [number, number] | [0, 6] | `[skidding, distance]` from each trigger in px. |
 | disabled | boolean | false | Keeps the shared bubble from showing. |
+| touch | boolean \| "hold" | false | Whether a touch opens the group's tooltips. A child's own `touch` wins. Charts and heatmaps pass `true`: tapping a bar inspects it. |
 | className | string | - | Classes merged onto the shared bubble. |
 
 ### TooltipHeader
@@ -628,6 +655,10 @@ One breakdown row: a label, an optional percent and a `TooltipValue` pill. Forwa
 
 ## FAQ
 
+### Why doesn't a tooltip open when I tap on a phone?
+
+On purpose. A tap on a button runs it; opening a bubble too would do two things at once, and the bubble would stay until you tapped elsewhere. The button keeps its accessible name through `aria-label`. For help a touch user needs, use a Toggletip; for a trigger whose tap does nothing else, pass `touch`.
+
 ### Why is Tooltip the one component not built on Radix?
 
 Tooltip uses Tippy.js in headless mode for positioning, hover-intent, and a11y, because its placement and singleton glide behavior go beyond what the Radix primitive offers. Koala still owns the bubble markup, styled with our tokens, so this is a documented exception to the Radix-first rule.
@@ -673,6 +704,6 @@ No. Tippy appends the bubble to `document.body`, so it renders above the dialog 
 `npx koalaui-cli@latest add tooltip` writes `components/ui/tooltip/`. Import from `@/components/ui/tooltip`:
 
 - Components and helpers: `Tooltip`, `TooltipGroup`, `TooltipHeader`, `TooltipHeaderText`, `TooltipTitle`, `TooltipDescription`, `TooltipValue`, `TooltipSeparator`, `TooltipSection`, `TooltipStat`, `tooltipVariants`, `tooltipGraphVariants`
-- Types: `TooltipAnchor`, `TooltipProps`, `TooltipGroupProps`, `TooltipTone`, `TooltipSectionProps`, `TooltipStatProps`
+- Types: `TooltipAnchor`, `TooltipProps`, `TooltipTouch`, `TooltipGroupProps`, `TooltipTone`, `TooltipSectionProps`, `TooltipStatProps`
 - Koala lib helpers it uses: `tv`
 - npm packages: `tippy.js`

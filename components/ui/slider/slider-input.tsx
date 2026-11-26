@@ -20,7 +20,7 @@ export const sliderInputVariants = tv({
       "cursor-ew-resize has-[input:focus]:cursor-text",
       "transition-[background-color,box-shadow] duration-fast ease-out",
       "hover:bg-foreground/8",
-      "focus-within:bg-foreground/8 focus-within:outline focus-within:outline-brand focus-within:-outline-offset-1 focus-within:brand-ring",
+      "focus-within:bg-foreground/8 focus-within:outline focus-within:outline-focus focus-within:-outline-offset-1 focus-within:focus-ring",
       "autofill-tint",
     ],
     input: [
@@ -96,7 +96,7 @@ export const sliderInputVariants = tv({
         fill: "w-[calc(var(--slider-input-thumb)/2_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))]",
         thumb: "cursor-pointer",
         pill: [
-          "group-focus-visible/thumb:ring-2 group-focus-visible/thumb:ring-brand",
+          "group-focus-visible/thumb:ring-2 group-focus-visible/thumb:ring-focus",
           "group-focus-visible/thumb:ring-offset-1 group-focus-visible/thumb:ring-offset-background",
         ],
       },
@@ -104,10 +104,10 @@ export const sliderInputVariants = tv({
         track: "cursor-ew-resize",
         rail: [
           "h-full",
-          "group-has-[:focus-visible]/track:outline group-has-[:focus-visible]/track:outline-brand",
-          "group-has-[:focus-visible]/track:-outline-offset-1 group-has-[:focus-visible]/track:brand-ring",
+          "group-has-[:focus-visible]/track:outline group-has-[:focus-visible]/track:outline-focus",
+          "group-has-[:focus-visible]/track:-outline-offset-1 group-has-[:focus-visible]/track:focus-ring",
         ],
-        fill: "w-[calc(var(--slider-input-thumb)_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))] rounded-md shadow-xs",
+        fill: "w-[calc(var(--slider-input-thumb)_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))] rounded-md",
         ticks:
           "[mask-image:linear-gradient(to_right,transparent_calc(var(--slider-input-label-end,0px)+var(--spacing)*1),black_calc(var(--slider-input-label-end,0px)+var(--spacing)*6),black_calc(var(--slider-input-value-start,100%)-var(--spacing)*6),transparent_calc(var(--slider-input-value-start,100%)-var(--spacing)*1))]",
         thumb: "cursor-[inherit]",

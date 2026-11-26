@@ -1,19 +1,28 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 
-export const THEMES = ["light", "cream", "dark", "moonlight"] as const;
+export const THEMES = ["light", "dark", "moonlight"] as const;
 export type Theme = (typeof THEMES)[number];
 
 export type ThemeSetting = Theme | "system";
 
+// Routes that always render in one theme, whatever the visitor picked: the home is dark-only
+// (owner, 2026-11-18). Forced through next-themes so it lands on <html> before paint and every
+// portaled menu, color-scheme and dark: utility follows; the footer picker hides itself there.
+const FORCED_THEMES: Record<string, Theme> = { "/": "dark" };
+
 export function ThemeProvider({
   children,
+  forcedTheme,
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
+  const pathname = usePathname();
   return (
     <NextThemesProvider
+      forcedTheme={FORCED_THEMES[pathname ?? ""] ?? forcedTheme}
       attribute="class"
       defaultTheme="system"
       enableSystem
@@ -39,7 +48,12 @@ function toRgb(color: string) {
 }
 
 function ThemeColorSync() {
-  const { resolvedTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme, forcedTheme } = useTheme();
+
+  // A visitor who picked the retired cream theme lands on light instead of an unknown class.
+  React.useEffect(() => {
+    if (theme && theme !== "system" && !(THEMES as readonly string[]).includes(theme)) setTheme("light");
+  }, [theme, setTheme]);
 
   React.useEffect(() => {
     if (!resolvedTheme) return;
@@ -54,7 +68,7 @@ function ThemeColorSync() {
       meta.content = color;
     });
     return () => cancelAnimationFrame(frame);
-  }, [resolvedTheme]);
+  }, [resolvedTheme, forcedTheme]);
 
   return null;
 }

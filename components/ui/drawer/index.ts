@@ -16,6 +16,8 @@ export {
   drawerVariants,
   type DrawerSide,
   type DrawerContentProps,
+  type DrawerCloseProps,
+  type DrawerConfirmClose,
   type DrawerNavProps,
   type DrawerViewProps,
   type DrawerNavTriggerProps,

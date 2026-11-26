@@ -20,7 +20,7 @@ export const badgeVariants = tv({
     "[&>svg]:shrink-0 [&>svg]:pointer-events-none",
     "[&>[data-slot=badge-avatar]:first-child]:-ms-1 [&>[data-slot=flag]:first-child]:-ms-0.5",
     "[&:is(a[href],button)]:cursor-pointer [&:is(a[href],button)]:outline-none",
-    "[&:is(a[href],button)]:focus-visible:ring-2 [&:is(a[href],button)]:focus-visible:ring-brand [&:is(a[href],button)]:focus-visible:ring-offset-2 [&:is(a[href],button)]:focus-visible:ring-offset-[var(--surface,var(--background))]",
+    "[&:is(a[href],button)]:focus-visible:ring-2 [&:is(a[href],button)]:focus-visible:ring-focus [&:is(a[href],button)]:focus-visible:ring-offset-2 [&:is(a[href],button)]:focus-visible:ring-offset-[var(--surface,var(--background))]",
     "[&:is(a[href],button)>svg:last-child]:transition-transform [&:is(a[href],button)>svg:last-child]:duration-fast [&:is(a[href],button)>svg:last-child]:ease-out",
     "[&:is(a[href],button):hover>svg:last-child]:translate-x-0.5",
   ],
@@ -88,7 +88,7 @@ export const badgeVariants = tv({
     { appearance: ["soft", "surface"], variant: "warning", class: "bg-(--badge-tone)/18 dark:bg-(--badge-tone)/15" },
     { appearance: "surface", variant: HUED, class: "border-(--badge-ink)/22 dark:border-(--badge-tone)/25" },
     { appearance: "surface", variant: "default", class: "border-border text-foreground" },
-    { appearance: "solid", variant: HUED, class: "bg-(--badge-solid) text-white dark:text-neutral-950" },
+    { appearance: "solid", variant: HUED, class: "bg-(--badge-solid) text-solid-foreground" },
     { appearance: "solid", variant: "warning", class: "text-neutral-950" },
     { appearance: "solid", variant: ["default", "outline"], class: "border-transparent bg-foreground text-background" },
     {
@@ -110,7 +110,7 @@ export const badgeVariants = tv({
     { dot: true, size: "lg", class: "ps-2" },
     { appearance: ["soft", "surface"], variant: HUED, class: "[&:is(a[href],button)]:hover:bg-(--badge-tone)/22" },
     { appearance: "solid", variant: HUED, class: "[&:is(a[href],button)]:hover:bg-(--badge-solid)/88" },
-    { appearance: "soft", variant: "default", class: "[&:is(a[href],button)]:hover:bg-foreground/10" },
+    { appearance: "soft", variant: "default", class: "[&:is(a[href],button)]:hover:inset-ring-16 [&:is(a[href],button)]:hover:inset-ring-foreground/8" },
     { appearance: "modern", class: "[&:is(a[href],button)]:hover:bg-muted" },
     { dot: true, class: "[&:is(a[href],button)]:hover:bg-muted" },
   ],
@@ -199,7 +199,7 @@ export function Badge({
             "relative -me-0.5 grid size-3.5 shrink-0 cursor-pointer place-items-center rounded-full",
             "text-current/60 transition-colors duration-fast ease-out",
             "hover:bg-current/15 hover:text-current",
-            "outline-none focus-visible:ring-2 focus-visible:ring-brand",
+            "outline-none focus-visible:ring-2 focus-visible:ring-focus",
             "before:absolute before:-inset-1 before:content-[''] pointer-coarse:before:-inset-3",
             "[&>svg]:size-3 [&>svg]:pointer-events-none",
           )}
@@ -239,7 +239,7 @@ export function BadgeAvatar({ className, alt = "", ...props }: BadgeAvatarProps)
     <img
       data-slot="badge-avatar"
       alt={alt}
-      className={cn("shrink-0 rounded-[calc(var(--badge-corner)-2px)] object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10", className)}
+      className={cn("shrink-0 rounded-[calc(var(--badge-corner)-2px)] object-cover outline outline-1 -outline-offset-1 outline-media-edge", className)}
       {...props}
     />
   )

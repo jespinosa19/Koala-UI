@@ -296,7 +296,7 @@ Pass `hasError` to `TextareaRoot` to flip the border and focus ring to the destr
 
 ### Why does the text grow to 16px on a phone?
 
-On a touch screen, every size switches from 14px to 16px text, because iOS zooms the page into any focused field under 16px. The rule keys on the pointer, not the width, so a desktop keeps 14px at any size. A browser-autofilled value gets the same 6% brand tint as Input, with the text held at the theme's foreground.
+On a touch screen, every size switches from 14px to 16px text, because iOS zooms the page into any focused field under 16px. The rule keys on the pointer, not the width, so a desktop keeps 14px at any size. A browser-autofilled value gets the same 6% ink wash as Input, with the text held at the theme's foreground.
 
 ## Exports and dependencies
 

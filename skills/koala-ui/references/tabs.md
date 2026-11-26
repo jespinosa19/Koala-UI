@@ -178,7 +178,7 @@ import { Code, Eye } from "koala-icons"
 
 ## Selected icon
 
-`TabsTriggerIcon` lets the glyph mark the selection: the tab's own icon at rest, a filled check once it is the chosen one. Both stay mounted and cross-fade (opacity, scale and blur) on the trigger's state, so a quick switch back reverses mid-way instead of restarting. The check is the label's ink, not brand. Pass `activeIcon` for another mark. It suits a filter rail, where the selected chip says what the grid below is showing.
+`TabsTriggerIcon` lets the glyph mark the selection: the tab's own icon at rest, a filled check once it is the chosen one. Both stay mounted and cross-fade (opacity, scale and blur) on the trigger's state, so a quick switch back reverses mid-way instead of restarting. The check is the label's ink, not brand. Pass `activeIcon` for another mark. Use it where each tab opens its own view. To narrow one list or grid by category, reach for [Chip Group](https://www.koalaui.com/docs/components/chip-group.md), which has the same icon to check.
 
 ```tsx
 import { House, PencilSimple as PencilSimpleLine, Money } from "koala-icons"
@@ -340,7 +340,7 @@ A glyph that marks the selection: the tab's icon at rest, cross-fading to a chec
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | icon* | React.ReactNode | - | The tab's own glyph, shown while it is not selected. |
-| activeIcon | React.ReactNode | <CheckCircle weight="fill" /> | The glyph once the tab is selected. |
+| activeIcon | React.ReactNode | <CheckCircle /> | The glyph once the tab is selected. |
 
 ### TabsTriggerLabel
 
@@ -374,7 +374,7 @@ A row of links that looks like a `TabsList`, for navigation between pages: a `<n
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | "line" \| "folder" \| "pill" \| "segmented" \| "chip" | "line" | The same looks as `Tabs`; `line` is the one for page navigation. |
+| variant | "line" \| "folder" \| "pill" \| "segmented" \| "chip" | "folder" | The same looks as `Tabs`; `folder` is the one for page navigation. |
 | density | "comfortable" \| "compact" | "compact" | As on `Tabs`. Falls back to the nearest `DensityProvider`. |
 
 | Data attribute | Description |

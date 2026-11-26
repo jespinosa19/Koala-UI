@@ -25,14 +25,14 @@ export const tabsVariants = tv({
       "h-7 px-2.5 text-sm",
       "font-medium tracking-tight text-muted-foreground hover:text-foreground",
       "transition-colors duration-fast ease-out",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
       "disabled:pointer-events-none disabled:opacity-50",
       "data-[state=active]:text-foreground",
       hitY,
       "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     ],
     content: [
-      "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-1",
       "duration-base ease-out",
     ],
@@ -55,15 +55,15 @@ export const tabsVariants = tv({
   variants: {
     variant: {
       pill: {
-        list: "gap-1 bg-muted dark:bg-foreground/6",
+        list: "gap-1 bg-track",
         indicator: [
-          "bg-background dark:bg-foreground/10 shadow-sm ring-1 ring-border",
+          "bg-thumb shadow-sm ring-1 ring-border",
           "[[data-orientation=vertical]_&]:bg-muted dark:[[data-orientation=vertical]_&]:bg-foreground/8",
           "[[data-orientation=vertical]_&]:shadow-none [[data-orientation=vertical]_&]:ring-0",
         ],
       },
       segmented: {
-        list: "inline-grid grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0 bg-muted dark:bg-foreground/6 data-[orientation=vertical]:grid-flow-row",
+        list: "inline-grid grid-flow-col auto-cols-auto gap-0 bg-track data-[orientation=vertical]:grid-flow-row",
         trigger: [
           "px-3",
           "after:absolute after:inset-y-1.5 after:left-0 after:w-px after:bg-border after:content-['']",
@@ -71,7 +71,7 @@ export const tabsVariants = tv({
           "data-[state=active]:after:opacity-0 [[data-state=active]+&]:after:opacity-0",
           "[[data-slot=tabs-indicator]+&]:after:hidden data-[orientation=vertical]:after:hidden",
         ],
-        indicator: "bg-background dark:bg-foreground/10 shadow-sm ring-1 ring-border",
+        indicator: "bg-thumb shadow-sm ring-1 ring-border",
       },
       folder: {
         list: "gap-1 border-b border-border pb-2.5",
@@ -83,7 +83,7 @@ export const tabsVariants = tv({
         indicator: "rounded-full bg-primary",
       },
       chip: {
-        list: "gap-2 py-1",
+        list: "-mx-0.5 gap-2 px-0.5 py-1",
         trigger: [
           "h-9 rounded-pill border border-border px-3 text-base text-foreground shadow-xs has-[>svg]:pl-2.5 has-[>[data-slot=tabs-trigger-icon]]:pl-2.5",
           "bg-[var(--surface,var(--background))]",
@@ -102,8 +102,7 @@ export const tabsVariants = tv({
         trigger: [
           "gap-0 rounded-sm after:hidden",
           "transition-[background-color,box-shadow,color] duration-base ease-out",
-          "data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:ring-1 data-[state=active]:ring-border",
-          "dark:data-[state=active]:bg-foreground/10",
+          "data-[state=active]:bg-thumb data-[state=active]:shadow-sm data-[state=active]:ring-1 data-[state=active]:ring-border",
         ],
         list: "inline-flex",
         indicator: "hidden",
@@ -144,7 +143,7 @@ export const tabsVariants = tv({
     {
       variant: "pill",
       className: {
-        list: "data-[orientation=vertical]:gap-0.5 data-[orientation=vertical]:rounded-none data-[orientation=vertical]:bg-transparent data-[orientation=vertical]:p-0 dark:data-[orientation=vertical]:bg-transparent",
+        list: "data-[orientation=vertical]:gap-0.5 data-[orientation=vertical]:rounded-none data-[orientation=vertical]:bg-transparent data-[orientation=vertical]:p-0",
         trigger: "data-[orientation=vertical]:h-auto data-[orientation=vertical]:min-h-control-sm data-[orientation=vertical]:rounded-md data-[orientation=vertical]:px-2.5 data-[orientation=vertical]:py-1.5",
         indicator: "[[data-orientation=vertical]_&]:rounded-md",
       },
@@ -292,7 +291,7 @@ export interface TabNavProps
     Pick<VariantProps<typeof tabsVariants>, "variant" | "density"> {}
 
 export function TabNav({ className, variant, density, ref, children, ...props }: TabNavProps) {
-  const resolved = variant ?? "line"
+  const resolved = variant ?? "folder"
   const slots = tabsVariants({ variant: resolved, density: useDensity(density) })
   const listRef = React.useRef<HTMLElement | null>(null)
   const indicator = useActiveIndicator(listRef, resolved)
@@ -361,7 +360,7 @@ export interface TabsTriggerIconProps extends Omit<React.ComponentProps<"span">,
 
 export function TabsTriggerIcon({
   icon,
-  activeIcon = <CheckCircle weight="fill" />,
+  activeIcon = <CheckCircle />,
   className,
   ...props
 }: TabsTriggerIconProps) {
@@ -389,10 +388,42 @@ export function TabsTriggerLabel({ className, children, ...props }: React.Compon
   )
 }
 
-export function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+
+function useHoldsFocusable<T extends HTMLElement>() {
+  const [node, setNode] = React.useState<T | null>(null)
+  const [holds, setHolds] = React.useState(false)
+  React.useLayoutEffect(() => {
+    if (!node) return
+    const check = () => setHolds(node.querySelector(FOCUSABLE) !== null)
+    check()
+    const observer = new MutationObserver(check)
+    observer.observe(node, { subtree: true, childList: true, attributes: true, attributeFilter: ["tabindex", "disabled", "href"] })
+    return () => observer.disconnect()
+  }, [node])
+  return [setNode, holds] as const
+}
+
+export function TabsContent({ className, ref, tabIndex, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   const { slots } = useTabsContext("TabsContent")
+  const [setNode, holdsFocusable] = useHoldsFocusable<HTMLDivElement>()
+  const setRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      setNode(node)
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [setNode, ref],
+  )
   return (
-    <TabsPrimitive.Content data-slot="tabs-content" className={slots.content({ className })} {...props} />
+    <TabsPrimitive.Content
+      ref={setRef}
+      data-slot="tabs-content"
+      tabIndex={tabIndex ?? (holdsFocusable ? -1 : 0)}
+      className={slots.content({ className })}
+      {...props}
+    />
   )
 }
 

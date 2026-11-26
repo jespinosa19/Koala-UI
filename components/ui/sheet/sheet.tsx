@@ -40,7 +40,7 @@ export const sheetVariants = tv({
       "relative mx-auto h-1.5 w-12 shrink-0 cursor-grab touch-none rounded-full bg-border select-none active:cursor-grabbing",
       "transition-colors duration-fast ease-out hover:bg-muted-foreground/40",
       "before:absolute before:-inset-x-6 before:-inset-y-[17px] before:content-['']",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-popover",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-popover",
     ],
     header: "flex shrink-0 flex-col",
     body: "min-h-0 flex-1 overflow-y-auto overscroll-contain",

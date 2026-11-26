@@ -14,5 +14,6 @@ export {
   useDialogStack,
   type DialogContentProps,
   type DialogFooterProps,
+  type DialogHeaderProps,
   type DialogStepperProps,
 } from "./dialog"

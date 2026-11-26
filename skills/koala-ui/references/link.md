@@ -138,7 +138,7 @@ Set asChild and pass a single next/link child. The Link renders its styles onto 
 
 ### Does it re-theme?
 
-Yes. The rest color is text-foreground (or text-muted-foreground, or inherited under prose) and the hover is a foreground shade, all semantic tokens, so it reads correctly in light, dark, cream, and moonlight. It does not follow the accent, which is for buttons and focus rings only. prose hovers to --link, the text color, so the underline marks the link rather than a hue.
+Yes. The rest color is text-foreground (or text-muted-foreground, or inherited under prose) and the hover is a foreground shade, all semantic tokens, so it reads correctly in light, dark, and moonlight. It does not follow the accent, which is for primary buttons only. prose hovers to --link, the text color, so the underline marks the link rather than a hue.
 
 ## Exports and dependencies
 

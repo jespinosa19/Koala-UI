@@ -2,7 +2,7 @@
 
 # Stepper
 
-A progress indicator for sequential flows: onboarding, checkout and multi-step dialogs. Each step derives its state from a single active value, and the connecting line fills as you advance.
+A progress indicator for sequential flows: onboarding, checkout and multi-step dialogs. Each step derives its state from a single active value, and each bar fills as you advance.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -16,7 +16,6 @@ const [step, setStep] = React.useState(1)
         <StepperIndicator />
         <StepperTitle>{title}</StepperTitle>
       </StepperTrigger>
-      {i < 2 && <StepperSeparator />}
     </StepperItem>
   ))}
 </Stepper>
@@ -52,7 +51,6 @@ import {
   StepperTrigger,
   StepperIndicator,
   StepperTitle,
-  StepperSeparator,
 } from "@/components/ui/stepper"
 
 export function Example() {
@@ -64,7 +62,6 @@ export function Example() {
           <StepperIndicator />
           <StepperTitle>Account</StepperTitle>
         </StepperTrigger>
-        <StepperSeparator />
       </StepperItem>
       <StepperItem step={2}>
         <StepperTrigger>
@@ -110,7 +107,7 @@ import {
 
 ## Orientation
 
-Orientation is set on the root. `horizontal` lays steps in a row with a flexible connector; `vertical` stacks them with the connector running down the indicator column.
+Orientation is set on the root. `horizontal` lays the steps in a row of bars; `vertical` stacks them as numbered circles with the connector running down the indicator column.
 
 ```tsx
 <Stepper defaultValue={2}>
@@ -119,14 +116,12 @@ Orientation is set on the root. `horizontal` lays steps in a row with a flexible
       <StepperIndicator />
       <StepperTitle>Cart</StepperTitle>
     </StepperTrigger>
-    <StepperSeparator />
   </StepperItem>
   <StepperItem step={2}>
     <StepperTrigger>
       <StepperIndicator />
       <StepperTitle>Shipping</StepperTitle>
     </StepperTrigger>
-    <StepperSeparator />
   </StepperItem>
   <StepperItem step={3}>
     <StepperTrigger>
@@ -141,31 +136,23 @@ Orientation is set on the root. `horizontal` lays steps in a row with a flexible
 </Stepper>
 ```
 
-## Bars
+## Circles
 
-`variant="bars"` draws each step as a progress bar with its label underneath, the way a long run reports its phases. Done and current steps fill in ink, the current label is the brightest, and the next bar fills on the same curve as the panels. No separators are needed. It sits well above a dialog title.
+Bars are the default. For a numbered rail, set `variant="outline"` (a ringed circle with a halo on the current step) or `variant="solid"` (flat fills), and add a `StepperSeparator` to every item but the last so the line fills as you advance.
 
 ```tsx
-<Stepper variant="bars" defaultValue={2} className="w-full max-w-md">
+<Stepper variant="outline" defaultValue={2}>
   <StepperItem step={1}>
     <StepperTrigger>
       <StepperIndicator />
       <StepperTitle>Details</StepperTitle>
     </StepperTrigger>
+    <StepperSeparator />
   </StepperItem>
-  <StepperItem step={2}>
-    <StepperTrigger>
-      <StepperIndicator />
-      <StepperTitle>Members</StepperTitle>
-    </StepperTrigger>
-  </StepperItem>
-  <StepperItem step={3}>
-    <StepperTrigger>
-      <StepperIndicator />
-      <StepperTitle>Review</StepperTitle>
-    </StepperTrigger>
-  </StepperItem>
+  {/* …more items… */}
 </Stepper>
+
+<Stepper variant="solid" defaultValue={2}>…</Stepper>
 ```
 
 ## With descriptions
@@ -199,7 +186,7 @@ Density retunes the indicator size, connector geometry, and text, without touchi
 
 ## Loading & disabled
 
-Set `loading` on the active step to swap its number for a spinner while it validates or submits. Mark unreachable steps `disabled` to block selection and mute them.
+Set `loading` on the active step while it validates or submits: its bar pulses (on circles the number turns into a spinner). Mark unreachable steps `disabled` to block selection and mute them.
 
 ```tsx
 <Stepper defaultValue={2}>
@@ -211,14 +198,12 @@ Set `loading` on the active step to swap its number for a spinner while it valid
 
 ## In a dialog
 
-The headline use case. Reach for `DialogStepper` (from `@/components/ui/dialog`). It places the stepper full-bleed with a divider beneath and inherits the dialog's density. Put the step bodies in `StepperPanels` with the same `value`: the dialog grows or shrinks to each step and the body slides in from the side you moved. Cancel turns into Back after the first step, the last step names its action, and a final panel confirms the result before the dialog closes.
+The headline use case. Reach for `DialogStepper` (from `@/components/ui/dialog`). Place it first, above the title: the bars name each screen, so the bodies need no heading of their own, and it inherits the dialog's density. Put the step bodies in `StepperPanels` with the same `value`: the dialog grows or shrinks to each step and the body slides in from the side you moved. Cancel turns into Back after the first step, the last step names its action, and a final panel confirms the result before the dialog closes.
 
 ```tsx
 const [step, setStep] = React.useState(1)
 
-<DialogContent size="lg" density="compact">
-  <DialogHeader>…</DialogHeader>
-
+<DialogContent size="md" density="compact">
   <DialogStepper value={step} onValueChange={setStep}>
     {WIZARD.map((title, i) => (
       <StepperItem key={title} step={i + 1} disabled={i + 1 > step}>
@@ -226,10 +211,11 @@ const [step, setStep] = React.useState(1)
           <StepperIndicator />
           <StepperTitle>{title}</StepperTitle>
         </StepperTrigger>
-        {i < WIZARD.length - 1 && <StepperSeparator />}
       </StepperItem>
     ))}
   </DialogStepper>
+
+  <DialogHeader>…</DialogHeader>
 
   <form className="contents" onSubmit={next}>
     <StepperPanels value={step}>
@@ -260,7 +246,7 @@ The root: holds the active step and renders a `<div role="group">`. Forwards all
 | value | number | - | The active step (1-based), controlled. Pair with `onValueChange`. |
 | defaultValue | number | 1 | The initial active step (1-based), uncontrolled. |
 | onValueChange | (step: number) => void | - | Fires when a `StepperTrigger` selects its step. |
-| variant | "outline" \| "solid" \| "bars" | "outline" | `outline` is a ringed circle with a halo on the active step; `solid` fills every state flat; `bars` draws each step as a progress bar over its label, horizontal only. |
+| variant | "outline" \| "solid" \| "bars" | "bars" | `bars` draws each step as a progress bar over its label, horizontal only (a vertical stepper falls back to `outline`); `outline` is a ringed circle with a halo on the active step; `solid` fills every state flat. |
 | orientation | "horizontal" \| "vertical" | "horizontal" | A row with the label under each circle, or a column with the label beside it. |
 | density | "comfortable" \| "compact" | - | Indicator size (28 or 24px) and text tier. Inherits the nearest `DensityProvider` when omitted. |
 
@@ -348,13 +334,13 @@ Set `loading` on the active step to swap its number for a spinner while it valid
 
 Only for navigable steppers. `StepperTrigger` is the clickable region that selects its step. For a pure read-only progress indicator, omit it and place `StepperIndicator` and `StepperTitle` directly in the item.
 
-### What is the difference between the outline and solid variant?
+### Which variant should I use?
 
-`outline` (the default) is a quiet ringed circle with a soft ink halo on the active step. `solid` fills every state with a flat tone for the bolder Calendly-style rail used in larger multi-step wizards.
+`bars` (the default) draws each step as a progress bar over its label and needs no separators; it suits dialogs and short flows. `outline` is a ringed circle with a soft ink halo on the active step, and `solid` fills every state flat; both use `StepperSeparator` and are the ones for a vertical stepper, which falls back to `outline` when no variant is set.
 
 ### How do I put a stepper in a dialog?
 
-Reach for `DialogStepper` from `@/components/ui/dialog`. It places the stepper full-bleed with a divider beneath and inherits the dialog's density, so you only drive its `value` from the dialog's own step state. Wrap the step bodies in `StepperPanels` with the same `value` so the dialog's height follows each step instead of jumping.
+Reach for `DialogStepper` from `@/components/ui/dialog` and place it first, above the title. It draws bars by default and inherits the dialog's density, so you only drive its `value` from the dialog's own step state. Wrap the step bodies in `StepperPanels` with the same `value` so the dialog's height follows each step instead of jumping.
 
 ### Why do my fields come back empty when I go Back?
 

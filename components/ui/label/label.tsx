@@ -2,28 +2,23 @@
 
 import * as React from "react"
 
-import { Info } from "koala-icons"
-
 import { tv } from "@/lib/tv"
 import { useFieldContext } from "@/lib/field-context"
 import { useFieldGroupContext } from "@/lib/field-group-context"
-import { Tooltip } from "@/components/ui/tooltip"
+import { Toggletip } from "@/components/ui/toggletip"
 
 const labelVariants = tv({
   slots: {
     root: "flex items-center gap-1 text-sm font-normal text-muted-foreground select-none transition-opacity duration-fast ease-out",
     requiredMark: "text-destructive",
-    // Inline with the text, a notch smaller than it, and only as loud as the label until hovered.
-    info: [
-      "inline-flex shrink-0 cursor-help text-muted-foreground/70",
-      "transition-colors duration-fast ease-out hover:text-foreground",
-      "[&_svg]:size-3.5",
-    ],
+    // The info button: a notch smaller than the text, only as loud as the label until hovered.
+    // Its look comes from Toggletip; it dims with a disabled label from outside the <label>.
+    info: "",
     hint: "text-xs text-pretty text-muted-foreground transition-colors duration-fast ease-out",
   },
   variants: {
     disabled: {
-      true: { root: "opacity-50" },
+      true: { root: "opacity-50", info: "opacity-50" },
     },
     hasError: {
       true: { hint: "text-destructive" },
@@ -35,20 +30,20 @@ export interface LabelProps extends React.ComponentPropsWithoutRef<"label"> {
   required?: boolean
   disabled?: boolean
   /**
-   * Help that would otherwise sit in a hint under the control: shown in a tooltip on an info icon
-   * after the label, and still read to screen readers as the control's description.
+   * Help that would otherwise sit in a hint under the control: behind an info button after the
+   * label (hover shows it, a click or a tap pins it), and still read as the control's description.
    */
   info?: React.ReactNode
 }
 
-/** The info icon after a label's text. Decorative: the text reaches assistive tech through `LabelInfoText`. */
-function LabelInfoIcon({ info }: { info: React.ReactNode }) {
+/**
+ * The info button after a label's text: hover shows the help, a click or a tap pins it. It sits
+ * outside the `<label>` (a button inside one would join its name and steal its click); the same text
+ * still describes the control through `LabelInfoText`.
+ */
+function LabelInfoIcon({ info, disabled }: { info: React.ReactNode; disabled?: boolean }) {
   return (
-    <Tooltip content={info}>
-      <span data-slot="label-info" aria-hidden="true" className={labelVariants().info()}>
-        <Info weight="bold" />
-      </span>
-    </Tooltip>
+    <Toggletip content={info} size="sm" triggerClassName={labelVariants({ disabled }).info()} />
   )
 }
 
@@ -88,8 +83,7 @@ function Label({
   React.useEffect(() => field?.registerLabel?.(), [field])
   const hasInfo = info != null && info !== false
 
-  return (
-    <>
+  const label = (
     <label
       data-slot="label"
       id={id ?? field?.labelId}
@@ -106,9 +100,18 @@ function Label({
           <span className="sr-only">(required)</span>
         </>
       ) : null}
-      {hasInfo ? <LabelInfoIcon info={info} /> : null}
     </label>
-    {hasInfo ? <LabelInfoText owner={field}>{info}</LabelInfoText> : null}
+  )
+
+  if (!hasInfo) return label
+
+  return (
+    <>
+      <span data-slot="label-row" className="flex items-center gap-1">
+        {label}
+        <LabelInfoIcon info={info} disabled={resolvedDisabled} />
+      </span>
+      <LabelInfoText owner={field}>{info}</LabelInfoText>
     </>
   )
 }

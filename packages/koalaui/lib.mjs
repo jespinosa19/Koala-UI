@@ -9,7 +9,7 @@ import { dirname, isAbsolute, join, normalize as normalizePath, posix, sep } fro
 import { homedir } from "node:os"
 
 /** Sent to the API as X-Koalaui-Cli. test/cli/smoke.test.ts pins it to package.json. */
-export const VERSION = "0.10.0"
+export const VERSION = "0.11.0"
 // The public site. Every buyer-facing URL hangs off this one constant. 0.6.0 and earlier point
 // at koala-ui.vercel.app, which stays attached to the project, so old installs keep working.
 export const SITE = "https://www.koalaui.com"

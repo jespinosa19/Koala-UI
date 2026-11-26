@@ -79,9 +79,9 @@ Every knob here is a prop, because a Button is one element with nothing to compo
 
 ## On a filled band
 
-A button sitting on a color band or over a photo has the wrong ground: the brand fill of a primary action disappears into a brand band, and `accent` hovers resolve against the page, not the band. `tone` says which ground it is on, and every variant answers for itself.
+A button sitting on a dark band or over a photo has the wrong ground: the brand fill of a primary action loses its contrast there, and `accent` hovers resolve against the page, not the band. `tone` says which ground it is on, and every variant answers for itself.
 
-`onMedia` is a fixed white family, for a brand band, a photo, or a dark scrim. The lead action becomes a white chip and the second stays a white outline, which is how GOV.UK, Spectrum and Tailwind Plus handle a colored band. The chip's label is near-black ink, never the brand color: the band already carries the accent, and black on white clears AA on every accent. `onInverse` is its token-flipping twin, for a `bg-foreground` band: that band inverts with the theme, so the button inverts with it. Both also re-point the focus ring, which is otherwise an invisible brand halo on a brand fill - so reach for the prop rather than a `className`, which would fix the fill and leave the ring broken.
+`onMedia` is a fixed white family, for a photo or a dark scrim. The lead action becomes a white chip and the second stays a white outline, which is how GOV.UK, Spectrum and Tailwind Plus handle a dark band. The chip's label is near-black ink, and black on white clears AA. `onInverse` is its token-flipping twin, for a `bg-foreground` band: that band inverts with the theme, so the button inverts with it. Both also re-point the focus ring, which is otherwise a grey ring that fades into a dark fill, so reach for the prop rather than a `className`, which would fix the fill and leave the ring broken.
 
 ```tsx
 <Button tone="onMedia">Get started</Button>
@@ -124,12 +124,25 @@ Three control sizes on a 4px grid - `sm` (32px, the application default), `md` (
 <Button size="xl">Extra large</Button>
 ```
 
+### Icon-only follows the size
+
+The glyph is set by the size, with or without a label: 14px at `xs`, 16px at `sm`, 20px at `md`. A sidebar toggle and the bell beside it match, and a lone glyph that should read larger steps up to `md` instead of a one-off icon class.
+
+```tsx
+<Button size="sm" variant="ghost" iconOnly aria-label="Toggle sidebar">
+  <SidebarCollapse />
+</Button>
+<Button size="sm" variant="ghost" iconOnly aria-label="Notifications">
+  <Bell weight="bold" />
+</Button>
+```
+
 ### Extra small, for dense UI
 
 `xs` is 28px tall: a table row's actions, the close on a floating card, a toolbar packed into a panel. The label drops to `text-xs` and a glyph to 14px so both keep their proportion to the smaller box, and with `iconOnly` it is a 28 by 28 square. The visual shrinks, the target does not: an invisible pseudo-element keeps the hit area at 40px (44px on touch), the same extender `sm` uses. Like `xl` it is button-only; a field under a container that imposes it resolves it to `sm`. It works with every variant and tone, and on a ButtonGroup.
 
 ```tsx
-<div className="flex items-center gap-1">
+<div className="flex items-center gap-0.5">
   <Button size="xs" variant="ghost" iconOnly aria-label="Edit">
     <PencilSimple />
   </Button>
@@ -152,7 +165,7 @@ Three control sizes on a 4px grid - `sm` (32px, the application default), `md` (
 
 ## Application and marketing
 
-The default size follows the domain. Application UI (dashboards, settings, app screens) uses `sm` (32px) by default, level with a compact Input, and only `xs` and `sm` in product. Marketing keeps `md` (36px) and up for its CTAs. Section, Hero, Footer, Banner and Gallery declare the marketing domain for you; wrap any other landing in `DomainProvider domain="marketing"`. A Layout resets it to application, so an app screen shown inside a landing stays at `sm`.
+The default size follows the domain. Application UI (dashboards, settings, app screens) uses `sm` (32px) by default, level with a compact Input, and only `xs` and `sm` in product. Marketing keeps `md` (36px) and up for its CTAs. Section, Hero, Footer, Banner and Gallery declare the marketing domain for you; wrap any other landing in `DomainProvider domain="marketing"`. A Layout resets it to application, so an app screen shown inside a landing stays at `sm`. The domain only picks the size: the corner comes from the concept and is the same on both.
 
 ```tsx
 <Button>Save changes</Button>
@@ -323,7 +336,7 @@ A single `<button>` (or its child with `asChild`). Forwards all native `<button>
 | size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | "sm" \| "md" | 28, 32, 36, 40 or 44px tall (xs is the dense-UI tier: row actions, a floating card's close). Unset, it follows `density`, then the container's tier, then the domain: `sm` in application UI, `md` under a marketing `DomainProvider`. |
 | density | "comfortable" \| "compact" | - | Picks the default `size` only (compact is `sm`, comfortable is `md`). A Button ignores an ambient `DensityProvider`. |
 | iconOnly | boolean | false | A square that tracks the size, auto-wrapped in a Tooltip from `aria-label`. Warns in development without an accessible name. |
-| tone | "default" \| "onMedia" \| "onInverse" | "default" | Re-points fills and focus ring for a brand band or photo (`onMedia`, fixed white) or a `bg-foreground` band (`onInverse`). |
+| tone | "default" \| "onMedia" \| "onInverse" | "default" | Re-points fills and focus ring for a photo or dark scrim (`onMedia`, fixed white) or a `bg-foreground` band (`onInverse`). |
 | loading | boolean | false | A centered spinner, `aria-busy` and disabled, with the label's width kept. Ignored with `asChild`. |
 | swapKey | React.Key | - | Identifies the label on screen; change it with the children and the label rolls (AnimatedLabel). Ignored with `asChild` or while loading. |
 | tooltip | React.ReactNode \| false | - | Tooltip content for an `iconOnly` button. Defaults to `aria-label`; `false` opts out. |
@@ -367,15 +380,15 @@ A primary Button with a separate trailing DropdownMenu trigger. Button appearanc
 
 ### Why is variant="destructive" a soft red tint instead of a solid red button?
 
-So the dangerous action is unmistakable without being the loudest thing on the screen. It paints the destructive hue at /10 behind the darker `-strong` label, the same tinted recipe as a destructive Badge or a negative Stat chip, so it reads as a dim maroon pill in the dark themes and a pale pink one on light. Both the rest and hover (/20) steps clear AA against the label in all four themes, and a `primary` CTA beside it still reads as the default choice. Use destructiveGhost for the chrome-less version, a remove-line trash in a list or cart, and a `className` if you genuinely need the solid fill.
+So the dangerous action is unmistakable without being the loudest thing on the screen. It paints the destructive hue at /10 behind the darker `-strong` label, the same tinted recipe as a destructive Badge or a negative Stat chip, so it reads as a dim maroon pill in the dark themes and a pale pink one on light. Both the rest and hover (/20) steps clear AA against the label in all three themes, and a `primary` CTA beside it still reads as the default choice. Use destructiveGhost for the chrome-less version, a remove-line trash in a list or cart, and a `className` if you genuinely need the solid fill.
 
 ### When should I use variant="link" instead of a plain anchor?
 
 Reach for variant="link" when a text action lives inline among other buttons and should share their focus ring and press behavior. For real navigation, pair it with asChild so the styles wrap an actual `<a>` or Next.js Link and the element stays a link.
 
-### Why is every button a pill, and what happens with the radius setting?
+### What decides a button's corner?
 
-The label reads as one object rather than text in a box, and a row of pills stays calm next to rounded cards. The shape comes from `rounded-pill`, which is derived from the global radius knob: it stays fully round at every preset from Small to Full and turns square only at None, so a system set to sharp gets sharp buttons too. An attached ButtonGroup squares the inner seams and keeps the round outer ends.
+The concept, never the surface. In the default Koala concept a labelled button takes the corner of its size (xs 10, sm 12, md 14, lg 16, xl 18), the same as the field beside it, on docs, product and marketing alike, so a CTA and a form button never disagree. Tactile machines it down to 6px and Terminal squares it. The corner scales with the global radius knob, so a system set to None gets square buttons. An attached ButtonGroup squares the inner seams.
 
 ### What does iconOnly do beyond hiding the label?
 
@@ -393,13 +406,13 @@ Radix Slot expects a single child, so a sibling spinner would break it. Under as
 
 It doesn't need to. In application UI an unsized Button is already sm (32px), level with a compact Input, so a DensityProvider has nothing to change; marketing surfaces (Section, Hero, Footer, Banner, Gallery or a DomainProvider domain="marketing") default to md (36px). Containers that impose a tier (InputGroup, a data-table toolbar, Form) still keep their buttons level with the fields beside them; use size="xs" for row actions in a dense table. A pseudo-element keeps the xs and sm hit targets at least 40px.
 
-### Why is the white chip's label black and not the brand color?
+### Why is the white chip's label black?
 
-The band around it already carries the accent, so a brand-colored label on the chip would only repeat it at a weaker contrast: a brand label on white is exactly as weak as white on the brand fill, 3.6:1 on the default orange. The label is near-black ink instead, which clears AA on white with room to spare in every theme and on every accent, hover included, while the band keeps the raw brand color. This is the pattern GOV.UK, Adobe Spectrum and Tailwind Plus follow: a white lead action on a colored band.
+Near-black ink clears AA on white with room to spare in every theme, hover included. A colored label would be weaker, and the accent belongs to primary buttons alone. This is the pattern GOV.UK, Adobe Spectrum and Tailwind Plus follow: a white lead action on a dark band.
 
 ### How do I put a button on a colored band or over a photo?
 
-Pass `tone`. `onMedia` is a fixed white family for a brand fill, a photo, or a dark scrim; `onInverse` is the token-flipping twin for a `bg-foreground` band, which itself inverts with the theme. Each variant answers for itself: the solid action becomes the light shape, the outline keeps its hairline in the band ink, the ghost keeps no chrome. Do not reach for a `className` here - it can fix the fill but leaves the focus ring an invisible brand halo on a brand band, which `tone` re-points for you.
+Pass `tone`. `onMedia` is a fixed white family for a photo or a dark scrim; `onInverse` is the token-flipping twin for a `bg-foreground` band, which itself inverts with the theme. Each variant answers for itself: the solid action becomes the light shape, the outline keeps its hairline in the band ink, the ghost keeps no chrome. Do not reach for a `className` here - it can fix the fill but leaves the grey focus ring lost on the dark band, which `tone` re-points for you.
 
 ### Does the button animate on press?
 

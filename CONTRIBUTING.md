@@ -53,7 +53,7 @@ A good report lets us see the bug in under a minute:
 - **What happened and what you expected.** One or two sentences each.
 - **The smallest code that shows it.** A component and the props you passed, or a link to a
   StackBlitz or CodeSandbox.
-- **Where.** Browser and OS, theme (light, cream, dark or moonlight), density, and the
+- **Where.** Browser and OS, theme (light, dark or moonlight), density, and the
   `koalaui-cli` version from your `koala.json`.
 - **A screenshot or a short recording** for anything visual or about motion.
 
@@ -99,7 +99,7 @@ node ../koala-ui/packages/koalaui/bin.mjs add dialog --registry ../koala-ui --ov
 ```
 
 Run it again after every edit, or edit the copy in `components/ui/` and port the change back once
-it works. Check your change in all four themes and both densities before you open the pull
+it works. Check your change in all three themes and both densities before you open the pull
 request; the theme provider that `init` installs switches them.
 
 ### Where things live
@@ -136,7 +136,7 @@ breaks one will be asked to change, so it saves time to read these first.
   Use the semantic color roles (`bg-background`, `text-muted-foreground`, `border-border`,
   `bg-brand`), the `radius-*` and `shadow-*` scales, and the motion utilities (`ease-out`,
   `duration-base`). JavaScript animation reads its values from `lib/motion.ts`.
-- **It has to work in all four themes.** If a color only looks right in one, it is the wrong
+- **It has to work in all three themes.** If a color only looks right in one, it is the wrong
   token.
 
 **Interaction**
@@ -165,7 +165,7 @@ Before you open it:
 
 - [ ] One change per pull request, with an issue linked if it changes an API.
 - [ ] Tried in a real app through the CLI, as in [Local setup](#local-setup).
-- [ ] Checked in light, cream, dark and moonlight, and in both densities.
+- [ ] Checked in light, dark and moonlight, and in both densities.
 - [ ] Checked with the keyboard alone.
 - [ ] No new dependency, unless the issue agreed on one.
 - [ ] Screenshots or a recording for anything visual.

@@ -72,7 +72,7 @@ Set `required` to append a destructive asterisk to the label. Set `hasError` on 
 
 ## Help behind an icon
 
-When the help is a nice-to-know rather than an instruction, and a form stacks enough fields that a line under each one doubles its height, pass it to `info` on the label instead of a `FieldHint`. It shows in a tooltip on an info icon, and screen readers still hear it as the control's description. Keep `FieldHint` for anything the person needs to read before typing, and for errors.
+When the help is a nice-to-know rather than an instruction, and a form stacks enough fields that a line under each one doubles its height, pass it to `info` on the label instead of a `FieldHint`. It sits behind an info button: hover shows it, a tap pins it, and screen readers still hear it as the control's description. Keep `FieldHint` for anything the person needs to read before typing, and for errors.
 
 ```tsx
 <Field>

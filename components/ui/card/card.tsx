@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 
 import { createContext } from "@/lib/create-context"
 import { useDensity } from "@/lib/density"
-import { tv, type VariantProps } from "@/lib/tv"
+import { inFlowFill, tv, type VariantProps } from "@/lib/tv"
 
 export const cardVariants = tv({
   slots: {
@@ -23,13 +23,13 @@ export const cardVariants = tv({
     media: [
       "relative mx-2 aspect-video overflow-hidden rounded-md bg-muted",
       "[&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover",
-      "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-black/10 dark:after:ring-white/10",
+      "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
     ],
   },
   variants: {
     variant: {
-      default: { root: "shadow-xs ring-1 ring-edge" },
-      outline: { root: "shadow-none ring-1 ring-edge" },
+      default: { root: ["shadow-xs ring-1 ring-edge", inFlowFill] },
+      outline: { root: ["shadow-none ring-1 ring-edge", inFlowFill] },
       elevated: { root: "bg-card shadow-lg ring-1 ring-edge [--surface:var(--card)]" },
     },
     density: {
@@ -55,7 +55,7 @@ export const cardVariants = tv({
         root: [
           "cursor-pointer text-left outline-none",
           "transition-[box-shadow] duration-fast ease-out motion-reduce:transition-none",
-          "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         ],
       },
       false: {},

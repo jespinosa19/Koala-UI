@@ -544,5 +544,5 @@ No, they are optional structured-content helpers for consistent typography. Popo
 
 - Components and helpers: `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverViewport`, `PopoverTitle`, `PopoverDescription`, `PopoverMedia`, `PopoverFooter`, `PopoverCloseButton`, `createPopoverHandle`, `popoverVariants`
 - Types: `PopoverProps`, `PopoverTriggerProps`, `PopoverContentProps`, `PopoverViewportProps`, `PopoverHandle`, `PopoverOpenChangeDetails`, `PopoverOpenChangeReason`
-- Koala lib helpers it uses: `density`, `tv`
+- Koala lib helpers it uses: `controllable`, `density`, `tv`
 - npm packages: `radix-ui`

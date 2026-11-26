@@ -11,7 +11,7 @@ Closes #
 ## Checklist
 
 - [ ] Tried in a real app through the CLI (`--registry ../koala-ui`), as in CONTRIBUTING.md
-- [ ] Checked in light, cream, dark and moonlight, and in both densities
+- [ ] Checked in light, dark and moonlight, and in both densities
 - [ ] Checked with the keyboard alone
 - [ ] Tokens only: no raw colors, durations or easings
 - [ ] No new dependency, unless the issue agreed on one

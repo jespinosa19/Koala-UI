@@ -1,6 +1,8 @@
 /* Koala UI tokens, installed by `koalaui init`. Import it right after
    `@import "tailwindcss";` in your global stylesheet. `koalaui update` keeps it current. */
 @import "tw-animate-css";
+/* Prebuilt demo bundles carry their own stylesheet; scanning them only adds stray utilities. */
+@source not "../public/demo";
 /* Saved design settings, written by the configurator at /lab/configurador (lib/design-config.ts).
    Imported before concepts so a concept still wins its ties. */
 
@@ -16,7 +18,7 @@
  *
  * A concept is DESIGNED, not configured. It ships one reading of the system and offers no knobs of
  * its own: `terminal` is mono, it is sharp, it has no containers, and none of those are switches.
- * The four tuning axes stay available underneath (a concept still works in all four themes, with
+ * The four tuning axes stay available underneath (a concept still works in all three themes, with
  * any accent), but what makes the concept the concept is not up for negotiation.
  *
  * Transport: `data-concept="<name>"`, written on <html> by ConceptProvider (the axis table lives in
@@ -54,7 +56,7 @@
  * type carries the hierarchy that the vanished boxes used to carry.
  *
  * It starts in dark (ConceptProvider applies that once) but is written against the roles, not
- * against one palette, so it holds up in all four themes.
+ * against one palette, so it holds up in all three themes.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 :root[data-concept="terminal"],
@@ -296,10 +298,10 @@
   --tactile-drop: oklch(0 0 0 / 0.35);
 }
 
-/* A light or cream scope inside a dark page (a preview, a pinned band) takes the light values back,
+/* A light scope inside a dark page (a preview, a pinned band) takes the light values back,
    or it inherits the dark fill and stroke from the root. */
-[data-concept="tactile"] :is(.dark, .moonlight) :is(.light, .cream),
-:root[data-concept="tactile"]:is(.dark, .moonlight) :is(.light, .cream) {
+[data-concept="tactile"] :is(.dark, .moonlight) .light,
+:root[data-concept="tactile"]:is(.dark, .moonlight) .light {
   --tactile-stroke: color-mix(in oklab, var(--foreground) 10%, transparent);
   --tactile-fill: 3%;
   --tactile-footer-fill: 0%;
@@ -310,8 +312,8 @@
    and the ring stays ink at every depth. */
 :root[data-concept="tactile"],
 [data-concept="tactile"],
-[data-concept="tactile"] :is(.light, .dark, .cream, .moonlight),
-:root[data-concept="tactile"]:is(.light, .dark, .cream, .moonlight) {
+[data-concept="tactile"] :is(.light, .dark, .moonlight),
+:root[data-concept="tactile"]:is(.light, .dark, .moonlight) {
   --shadow-xs: 0 0 #0000;
   --ring-brand: color-mix(in oklab, var(--foreground) 10%, transparent);
   --tactile-focus: color-mix(in oklab, var(--foreground) 35%, transparent);
@@ -553,6 +555,37 @@
   border-bottom-right-radius: calc(var(--radius-xl) - 1px);
 }
 
+/*
+ * A ghost key on the tray: its `bg-accent` is a step up from the sheet, which is where the tray
+ * already sits in the dark themes, so under the pointer it vanished. It fills from the tray's
+ * `--surface` instead, a field's step brighter, so it still reads as a key being touched.
+ * Overrules: `hover:bg-accent` on the ghost Button inside a dialog footer.
+ */
+:is(.dark, .moonlight)[data-concept="tactile"] [data-slot="dialog-footer"] [data-slot="button"][class~="hover:bg-accent"]:not([class~="shadow-xs"]):is(:hover, :active, [data-state="open"]),
+[data-concept="tactile"] :is(.dark, .moonlight) [data-slot="dialog-footer"] [data-slot="button"][class~="hover:bg-accent"]:not([class~="shadow-xs"]):is(:hover, :active, [data-state="open"]) {
+  background-color: color-mix(in oklab, var(--surface), var(--foreground) var(--tactile-fill));
+}
+
+/* ─── Tactile sizes ───────────────────────────────────────────────────────────
+ * Tactile keeps the house sizes: 16px base, the house control ladder and paddings. It changes
+ * the material (stroke, lift, machined corners, a white primary key), never the scale.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/* Machined corners on every button: 6px, not the soft corner of the house size ladder. The
+   concept owns the button's shape on every surface, marketing and application alike. */
+:root[data-concept="tactile"],
+[data-concept="tactile"] {
+  --button-radius: calc(var(--radius) * 0.75);
+}
+
+/* The primary key is white, in every theme: a white key with a black legend. Scoped on the button
+   itself so its fill, label, hover and focus ring all follow; links, rings and charts elsewhere
+   keep the accent. On a light ground the key's edge is the tactile stroke + lift it already wears. */
+[data-concept="tactile"] [data-slot="button"][class~="bg-brand"] {
+  --brand: oklch(1 0 0);
+  --brand-foreground: oklch(0.205 0 0);
+}
+
 /* Forced colors drop shadows, so keys, trays and thumbs fall back to real borders. */
 @media (forced-colors: active) {
   [data-concept="tactile"] :is([data-slot="button"][class~="shadow-xs"], [data-slot="switch"], [data-slot="slider-track"], [data-slot="tabs-list"]:not([data-orientation="vertical"]), [data-slot="toggle-group"][data-thumb]) {
@@ -569,15 +602,302 @@
     transition-duration: 0s;
   }
 }
+/* Scrollbar: the sixth axis (`data-scrollbar`, `data-scroll-lock`): macOS, Windows or hidden bars,
+   and what the page does under a modal. See the header of app/scrollbars.css. */
+/*
+ * ─── Scrollbar: Koala's sixth axis ───────────────────────────────────────────
+ *
+ * How every scroll container draws its bar, and what the page does under a modal.
+ *
+ *   data-scrollbar     native | mac | windows | hidden
+ *   data-scroll-lock   lock | free
+ *
+ * Both are written on <html> by ScrollbarProvider (components/scrollbar-provider.tsx) and the no-FOUC
+ * script in app/layout.tsx. On <html> they reach every portal; on any wrapper `data-scrollbar` scopes
+ * to that subtree (the docs specimens do this). No attribute = the shipped default: the browser's
+ * bar and Radix's lock, so an app that never opts in renders byte-for-byte as before.
+ *
+ * Built on the colour roles, never a palette: the bars follow all three themes and need no per-theme
+ * block. A concept reaches them too: the thumbs round with `--radius-pill`, so a concept that unpills
+ * it gets square thumbs for free.
+ *
+ * Three engine facts shape this file:
+ *
+ *   1. Since Chrome 121, setting a non-auto `scrollbar-width` or `scrollbar-color` on an element
+ *      switches OFF its `::-webkit-scrollbar` styles. The pseudo-elements are the only way to draw a
+ *      pill, a Fluent line or arrow buttons, so Chromium and Safari get those and the standard
+ *      properties are fenced into `@supports not selector(::-webkit-scrollbar)` (Firefox).
+ *   2. Scrollbar pseudo-elements don't transition. The macOS fade is therefore a show/hide driven by
+ *      `data-scrolling`, which the provider stamps on whatever just scrolled.
+ *   3. A scrollbar can't be an overlay on the web any more (`overflow: overlay` is gone), so the
+ *      macOS bar still takes an 11px gutter. Its track is transparent, so the gutter is just ground.
+ *
+ * Layering. The bar styles sit in `@layer components`: above preflight and this site's own
+ * hide-everything rule (both `base`), below utilities. That ordering is the point: a component that
+ * hides its own bar with `[scrollbar-width:none]` (TabStrip, Lightbox, InkTray...) keeps it hidden
+ * under every style. Each style is an `@scope`, so a scoped specimen inside a page with another style
+ * wins by proximity, not by source order.
+ */
+
+/*
+ * The ink of a bar, in steps. Each use reads `var(--scrollbar-thumb, <mix of --foreground>)`: the
+ * tokens are optional overrides, and the fallback is mixed on the element itself. Declaring the mixes
+ * once on :root would freeze them to the root's foreground, and a bar inside a scoped `.dark` panel
+ * would keep the light theme's ink.
+ *
+ *   --scrollbar-thumb         foreground 32%
+ *   --scrollbar-thumb-hover   foreground 48%
+ *   --scrollbar-thumb-active  foreground 60%
+ *   --scrollbar-track         foreground 5%
+ *   --scrollbar-arrow         foreground 55%
+ */
+
+@layer components {
+  /* ─── macOS: an overlay pill that only exists while you scroll ─────────────── */
+  @scope ([data-scrollbar="mac"]) {
+    :scope,
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :scope::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: block;
+      width: 11px;
+      height: 11px;
+      background: transparent;
+    }
+    :scope::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track,
+    :scope::-webkit-scrollbar-corner,
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    :scope::-webkit-scrollbar-button,
+    *::-webkit-scrollbar-button {
+      display: none;
+    }
+    /* At rest the thumb is there (so it can be grabbed) but invisible: 7px of pill inside 2px of
+       transparent border, the width AppKit draws. */
+    :scope::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+      min-width: 32px;
+      min-height: 32px;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      background-color: transparent;
+      background-clip: padding-box;
+    }
+    /* Shown while scrolling, and while the pointer is on it. Grabbing it widens it to 9px. */
+    :scope[data-scrolling]::-webkit-scrollbar-thumb,
+    [data-scrolling]::-webkit-scrollbar-thumb,
+    :scope::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scrollbar-thumb, color-mix(in oklab, var(--foreground) 32%, transparent));
+    }
+    :scope::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover,
+    :scope::-webkit-scrollbar-thumb:active,
+    *::-webkit-scrollbar-thumb:active {
+      border-width: 1px;
+      background-color: var(--scrollbar-thumb-hover, color-mix(in oklab, var(--foreground) 48%, transparent));
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      :scope,
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+        transition: scrollbar-color var(--duration-fast) var(--ease-out);
+      }
+      :scope[data-scrolling],
+      [data-scrolling],
+      :scope:not(:root):hover,
+      *:hover {
+        scrollbar-color: var(--scrollbar-thumb, color-mix(in oklab, var(--foreground) 32%, transparent)) transparent;
+      }
+    }
+  }
+
+  /* ─── Windows: the Fluent bar, a line that opens into thumb, track and arrows ─ */
+  @scope ([data-scrollbar="windows"]) {
+    :scope,
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :scope::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: block;
+      width: 15px;
+      height: 15px;
+      background: transparent;
+    }
+    :scope::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track,
+    :scope::-webkit-scrollbar-corner,
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    /* At rest: a 3px line centred in the 15px gutter (6px of transparent border either side). */
+    :scope::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+      min-width: 24px;
+      min-height: 24px;
+      border: 6px solid transparent;
+      border-radius: var(--radius-pill);
+      background-color: var(--scrollbar-thumb, color-mix(in oklab, var(--foreground) 32%, transparent));
+      background-clip: padding-box;
+    }
+    /* Pointer over the scroller: the line opens to a 7px thumb on a tinted track, arrows appear. */
+    :scope:hover::-webkit-scrollbar-thumb,
+    *:hover::-webkit-scrollbar-thumb {
+      border-width: 4px;
+    }
+    :scope:hover::-webkit-scrollbar-track,
+    *:hover::-webkit-scrollbar-track {
+      background-color: var(--scrollbar-track, color-mix(in oklab, var(--foreground) 5%, transparent));
+    }
+    :scope::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scrollbar-thumb-hover, color-mix(in oklab, var(--foreground) 48%, transparent));
+    }
+    :scope::-webkit-scrollbar-thumb:active,
+    *::-webkit-scrollbar-thumb:active {
+      background-color: var(--scrollbar-thumb-active, color-mix(in oklab, var(--foreground) 60%, transparent));
+    }
+
+    /* One arrow at each end. Each glyph is a filled triangle drawn with a conic wedge in
+       `currentColor`, so the arrows take the theme's ink and stay hidden until hover. */
+    :scope::-webkit-scrollbar-button,
+    *::-webkit-scrollbar-button {
+      display: block;
+      width: 15px;
+      height: 16px;
+      color: transparent;
+      background-color: transparent;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 7px 4px;
+    }
+    :scope::-webkit-scrollbar-button:horizontal,
+    *::-webkit-scrollbar-button:horizontal {
+      width: 16px;
+      height: 15px;
+      background-size: 4px 7px;
+    }
+    :scope::-webkit-scrollbar-button:start:increment,
+    *::-webkit-scrollbar-button:start:increment,
+    :scope::-webkit-scrollbar-button:end:decrement,
+    *::-webkit-scrollbar-button:end:decrement {
+      display: none;
+    }
+    :scope::-webkit-scrollbar-button:vertical:decrement,
+    *::-webkit-scrollbar-button:vertical:decrement {
+      background-image: conic-gradient(from 139deg at 50% 0, currentColor 82deg, transparent 0);
+    }
+    :scope::-webkit-scrollbar-button:vertical:increment,
+    *::-webkit-scrollbar-button:vertical:increment {
+      background-image: conic-gradient(from -41deg at 50% 100%, currentColor 82deg, transparent 0);
+    }
+    :scope::-webkit-scrollbar-button:horizontal:decrement,
+    *::-webkit-scrollbar-button:horizontal:decrement {
+      background-image: conic-gradient(from 49deg at 0 50%, currentColor 82deg, transparent 0);
+    }
+    :scope::-webkit-scrollbar-button:horizontal:increment,
+    *::-webkit-scrollbar-button:horizontal:increment {
+      background-image: conic-gradient(from 229deg at 100% 50%, currentColor 82deg, transparent 0);
+    }
+    :scope:hover::-webkit-scrollbar-button,
+    *:hover::-webkit-scrollbar-button {
+      color: var(--scrollbar-arrow, color-mix(in oklab, var(--foreground) 55%, transparent));
+    }
+    :scope::-webkit-scrollbar-button:hover,
+    *::-webkit-scrollbar-button:hover {
+      color: var(--foreground);
+      background-color: var(--scrollbar-track, color-mix(in oklab, var(--foreground) 5%, transparent));
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      :scope,
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb, color-mix(in oklab, var(--foreground) 32%, transparent)) transparent;
+      }
+      :scope:not(:root):hover,
+      *:hover {
+        scrollbar-color: var(--scrollbar-thumb-hover, color-mix(in oklab, var(--foreground) 48%, transparent)) var(--scrollbar-track, color-mix(in oklab, var(--foreground) 5%, transparent));
+      }
+    }
+  }
+
+  /* ─── Hidden: no bar anywhere; wheel, touch, drag and keyboard still scroll ── */
+  @scope ([data-scrollbar="hidden"]) {
+    :scope,
+    * {
+      scrollbar-width: none;
+    }
+    :scope::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* ─── Native: the browser's own bar, even on a page that hides bars by default ─ */
+  @scope ([data-scrollbar="native"]) {
+    :scope,
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+  }
+}
+
+/* ScrollArea draws its own (Radix) bar out of utilities, which outrank the layer above; `hidden` has
+   to reach it unlayered. The only rule here that touches a component's slot. */
+[data-scrollbar="hidden"] [data-slot="scroll-area-scrollbar"] {
+  display: none;
+}
+
+/*
+ * ─── Under a modal ────────────────────────────────────────────────────────────
+ *
+ * Radix locks the page by putting `data-scroll-locked` on <body>, setting it `overflow: hidden` and
+ * paying the vanished bar back as `margin-right`. That repayment is the sideways jump everyone has
+ * seen behind a dialog: fixed headers don't get it and slide under the gap.
+ *
+ * With a styled bar, the gutter is reserved instead (`scrollbar-gutter: stable` on the viewport), so
+ * nothing has to be repaid: the bar leaves, its strip stays, and neither the content nor a fixed
+ * header moves a pixel. The repayment is cancelled to match. These sit unlayered and outrank the
+ * injected `body[data-scroll-locked]` rule on specificity, `!important` against its `!important`.
+ */
+:root[data-scrollbar="mac"],
+:root[data-scrollbar="windows"] {
+  scrollbar-gutter: stable;
+}
+:root[data-scrollbar="mac"] body[data-scroll-locked],
+:root[data-scrollbar="windows"] body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
+/* `free`: the page keeps its bar and keeps scrolling under the dialog. This is the CSS half; the
+   provider stops react-remove-scroll's wheel and touch listeners for gestures over the page. */
+:root[data-scroll-lock="free"] body[data-scroll-locked] {
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  margin-right: 0 !important;
+}
 
 /* Moonlight is a dark context too, so `dark:` utilities apply under it as well. The nearest theme
-   class wins: an element inside a `.light` / `.cream` scope that itself sits inside a dark one (a
+   class wins: an element inside a `.light` scope that itself sits inside a dark one (a
    page pinned light while the visitor's theme is dark) is NOT a dark context, so `dark:` stays off
    there. Without the `:not()`, the pinned scope would repaint its tokens light but still fire every
    `dark:` utility inside it. An always-dark `.dark` band under a light `<html>` is unaffected.
    The inner `:not()` looks one level further, so a `.dark` band inside that light pin is dark
    again: the docked `Layout`'s rail, which pins itself `.dark`, previewed light on a dark site. */
-@custom-variant dark (&:is(.dark *, .moonlight *):not(:is(.dark, .moonlight) :is(.light, .cream) *:not(:is(.dark, .moonlight) :is(.light, .cream) :is(.dark, .moonlight) *)));
+@custom-variant dark (&:is(.dark *, .moonlight *):not(:is(.dark, .moonlight) .light *:not(:is(.dark, .moonlight) .light :is(.dark, .moonlight) *)));
 
 @theme inline {
   --color-background: var(--background);
@@ -586,7 +906,7 @@
   --color-card-foreground: var(--card-foreground);
   /* The app canvas: the dark frame of an app shell, the floor its rail and top band sit on and
      that shows as a gutter around the content sheet. The same near-black in every theme (see
-     `:root` below), so no other role can play it: the page ground is white in light and cream. */
+     `:root` below), so no other role can play it: the page ground is white in light. */
   --color-canvas: var(--canvas);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -643,6 +963,11 @@
   --color-chart-seq-5: var(--chart-seq-5);
   --color-chart-seq-6: var(--chart-seq-6);
   --color-chart-seq-7: var(--chart-seq-7);
+  --color-chart-tone-1: var(--chart-tone-1);
+  --color-chart-tone-2: var(--chart-tone-2);
+  --color-chart-tone-3: var(--chart-tone-3);
+  --color-chart-tone-4: var(--chart-tone-4);
+  --color-chart-tone-5: var(--chart-tone-5);
   --color-chart-div-1: var(--chart-div-1);
   --color-chart-div-2: var(--chart-div-2);
   --color-chart-div-3: var(--chart-div-3);
@@ -669,8 +994,18 @@
    * with shadow-xs. Lighter than --border on the light grounds, where the lift carries part of the
    * edge; equal to it on the dark ones, where a shadow does not read. See FOUNDATIONS.md. */
   --color-edge: var(--edge);
+  --color-media-edge: var(--media-edge);
+  --color-row-hover: var(--row-hover);
+  --color-row-selected: var(--row-selected);
+  --color-track: var(--track);
+  --color-thumb: var(--thumb);
+  --color-nav-hover: var(--nav-hover);
+  --color-well: var(--well);
+  --color-solid-foreground: var(--solid-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-focus: var(--focus);
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
@@ -678,15 +1013,6 @@
      the "you" turn reads the same friendly blue under every theme and carries white text at AA on
      any surface. Distinct from --link, which tracks the accent (see above). */
   --color-chat-sent: var(--chat-sent);
-  /* Phosphor: the lit inks of a device's display (HandheldDevice: its LCD, LEDs and lit keys). Light
-     sources, not text on a ground, so like --rating they are theme-agnostic: the device is a physical
-     object and glows the same under every theme. Green reads ready/ok, yellow attention, orange a
-     read error, red an alarm. */
-  --color-phosphor: var(--phosphor);
-  --color-phosphor-yellow: var(--phosphor-yellow);
-  --color-phosphor-orange: var(--phosphor-orange);
-  --color-phosphor-red: var(--phosphor-red);
-
   /* Syntax tokens: consumed by CodeSnippet's highlighter, themed per theme below. */
   --color-syntax-keyword: var(--syntax-keyword);
   --color-syntax-string: var(--syntax-string);
@@ -710,10 +1036,6 @@
      the previous value, so nothing changes until something sets the face. */
   --font-mono: var(--font-mono-face, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
   --font-heading: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
-  /* The face of a lit device display (HandheldDeviceScreen). A seam, like `--font-mono-face`: it reads
-     `--font-lcd` when the app sets one (the docs load Share Tech Mono into it through next/font) and
-     falls back to the mono stack, so a project that never sets it still reads as a terminal. */
-  --font-lcd: var(--font-lcd, var(--font-mono-face, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace));
 
   /* Marketing container escape hatch: one step past Tailwind's `7xl` (80rem/1280px), which IS the
      canonical marketing cap (SectionContainer width="wide"). 1440 is a *viewport* — the Figma
@@ -723,18 +1045,18 @@
      namespace, so it generates the `max-w-8xl` utility. */
   --container-8xl: 90rem; /* 1440px */
 
-  /* Quarter-step multipliers off a 1rem (16px) --radius land every step on the 4px grid:
-     sm 8 · md 12 · lg 16 · xl 20 · 2xl 24 · 3xl 28 · 4xl 32. */
-  /* `xs` is the one off-grid step: 5px, for boxes so small that `sm` (8px) would round them into
+  /* Quarter-step multipliers off a 0.75rem (12px) --radius, every step on the 3px grid:
+     sm 6 · md 9 · lg 12 · xl 15 · 2xl 18 · 3xl 21 · 4xl 24. */
+  /* `xs` is the one off-grid step: ~4px, for boxes so small that `sm` (6px) would round them into
      a circle. The 16px drag handles of ColorPicker are the case it exists for. */
-  --radius-xs: calc(var(--radius) * 0.3125); /* 5px */
-  --radius-sm: calc(var(--radius) * 0.5); /* 8px */
-  --radius-md: calc(var(--radius) * 0.75); /* 12px */
-  --radius-lg: var(--radius); /* 16px */
-  --radius-xl: calc(var(--radius) * 1.25); /* 20px */
-  --radius-2xl: calc(var(--radius) * 1.5); /* 24px */
-  --radius-3xl: calc(var(--radius) * 1.75); /* 28px */
-  --radius-4xl: calc(var(--radius) * 2); /* 32px */
+  --radius-xs: calc(var(--radius) * 0.3125); /* 3.75px */
+  --radius-sm: calc(var(--radius) * 0.5); /* 6px */
+  --radius-md: calc(var(--radius) * 0.75); /* 9px */
+  --radius-lg: var(--radius); /* 12px */
+  --radius-xl: calc(var(--radius) * 1.25); /* 15px */
+  --radius-2xl: calc(var(--radius) * 1.5); /* 18px */
+  --radius-3xl: calc(var(--radius) * 1.75); /* 21px */
+  --radius-4xl: calc(var(--radius) * 2); /* 24px */
   /* The pill: fully round at every preset of the knob, square only at `None` (0 x 1000 = 0). A
      plain `rounded-full` would ignore the knob and leave pill buttons in a sharp system. Buttons use it.
      The multiplier is a variable so a scope can unpill the system WITHOUT flattening the radius knob
@@ -764,8 +1086,6 @@
   --transition-duration-fast: var(--duration-fast);
   --transition-duration-base: var(--duration-base);
   --transition-duration-slow: var(--duration-slow);
-  /* A paper feed's travel (HandheldDevicePrinter): see --duration-feed below. */
-  --transition-duration-feed: var(--duration-feed);
 
   /*
    * Check-draw: the Checkbox indicator's stroked glyph draws itself on check. The path is
@@ -894,6 +1214,18 @@
   --animate-dash-flow: dash-flow var(--dash-flow-duration, 6s) linear infinite;
 
   /*
+   * Ring pulse: the soft grey halo (`focus-ring`, flush against the edge) played once as the "hit"
+   * of a press. It leaves the edge and keeps travelling outward to ~8px while it dissolves, like a
+   * wave off the control, so the click lands without leaving anything behind. Travel and fade are
+   * two animations so each is one unbroken curve: the spread decelerates once (ease-out) while the
+   * colour drains evenly (linear). Splitting the travel into keyframe segments makes it stall at
+   * every stop, because each segment eases to rest on its own. Played only through lib/pulse.tsx (usePulse, RingPulse, PressPulse) by every control that turns something on. Reduced
+   * motion shows the halo in place and only fades it (`ring-pulse-fade`).
+   */
+  --animate-ring-pulse: ring-pulse 560ms var(--ease-out) both, ring-pulse-dissolve 560ms linear both;
+  --animate-ring-pulse-fade: ring-pulse-fade 520ms var(--ease-out) both;
+
+  /*
    * Agent edge flow (AgentTree): a light runs the whole route from the parent to a working agent,
    * a streak of short dashes with a fading tail, then rests off the end; the head flashes as it
    * arrives (same cadence, so the two stay in step). Paired with motion-safe at the call site.
@@ -974,18 +1306,6 @@
    * stops. A container can retime it with `--dot-matrix-duration`.
    */
   --animate-dot-matrix: dot-matrix-spiral var(--dot-matrix-duration, 1.1s) linear calc(var(--dot-phase, 0) * var(--dot-matrix-duration, 1.1s)) infinite;
-
-  /*
-   * LCD faults: HandheldDeviceScreen's `fault`. `lcd-flicker` is a loose contact: the picture dips a
-   * few times every 1.5s and comes back. `lcd-glitch` is a broken panel: the picture jumps, skews
-   * and drops out on a hard 0.3s cadence (`steps(1)`: no in-betweens, every stop is a frame of its
-   * own) while its color swims on a slower 0.8s one; `lcd-tear` runs torn bands over it. Ambient
-   * loops with bespoke cadences, like shimmer, so they live here in the token layer and never in a
-   * component. The screen drops all three under reduced motion and holds the bands still.
-   */
-  --animate-lcd-flicker: lcd-flicker 1.5s linear infinite;
-  --animate-lcd-glitch: lcd-glitch 0.3s steps(1) infinite, lcd-glitch-hue 0.8s linear infinite;
-  --animate-lcd-tear: lcd-tear 0.5s steps(1) infinite;
 
   /*
    * Progress timer: a timed Progress (`duration`) runs its own fill over time. The fill is the
@@ -1129,6 +1449,24 @@
   --animate-cursor-drift: cursor-drift var(--cursor-duration, 16s) var(--ease-sine) var(--cursor-delay, 0s) infinite;
   --animate-cursor-click: cursor-click var(--cursor-duration, 16s) var(--ease-out) var(--cursor-delay, 0s) infinite;
   --animate-cursor-ping: cursor-ping var(--cursor-duration, 16s) var(--ease-out) var(--cursor-delay, 0s) infinite;
+
+  /*
+   * Agent mascot: the idle life of an AgentMascot. Each loop has its own period so the parts never
+   * fall into step: the body breathes, the eyes blink now and then, the ears twitch once every few
+   * seconds, round birds and penguins sway, the bird hops, the sleeping z's float up and the sparks
+   * of a wink or a headset glint. Ambient, multi-second cadences past the `--duration-*` scale, so
+   * they live here. Compositor-only (transform / opacity). The part drops them under reduced motion.
+   */
+  --animate-mascot-breathe: mascot-breathe 3.8s var(--ease-sine) infinite;
+  --animate-mascot-blink: mascot-blink 4.6s linear infinite;
+  --animate-mascot-ear-l: mascot-ear-l 5.2s var(--ease-sine) infinite;
+  --animate-mascot-ear-r: mascot-ear-r 5.2s var(--ease-sine) infinite;
+  --animate-mascot-sway: mascot-sway 4.4s var(--ease-sine) infinite;
+  --animate-mascot-sway-slow: mascot-sway 7s var(--ease-sine) infinite;
+  --animate-mascot-hop: mascot-hop 3.2s var(--ease-sine) infinite;
+  --animate-mascot-float: mascot-float 2.8s var(--ease-out) infinite;
+  --animate-mascot-float-late: mascot-float 2.8s var(--ease-out) 0.9s infinite;
+  --animate-mascot-glint: mascot-glint 1.8s var(--ease-sine) infinite;
 }
 
 /*
@@ -1155,137 +1493,6 @@
 
 :root {
   --hairline: 1px;
-}
-
-/* The LCD faults (see --animate-lcd-*). Discrete stops: the flicker dips and recovers within a
-   percent, the glitch is played with steps(1), so every stop below is a frame of its own. */
-@keyframes lcd-flicker {
-  0% {
-    opacity: 1;
-  }
-  15% {
-    opacity: 0.4;
-  }
-  16% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 1;
-  }
-  51% {
-    opacity: 0.3;
-  }
-  54% {
-    opacity: 1;
-  }
-  75% {
-    opacity: 0.6;
-  }
-  76% {
-    opacity: 1;
-  }
-}
-
-@keyframes lcd-glitch {
-  0%,
-  35%,
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) skewX(0deg);
-  }
-  5% {
-    opacity: 0.2;
-    transform: translate(-3px, 1px) skewX(-2deg);
-  }
-  10% {
-    opacity: 1;
-    transform: translate(2px, -1px) skewX(1deg);
-  }
-  15% {
-    opacity: 0.6;
-    transform: translate(0, 2px) skewX(0deg);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-1px, 0) skewX(-1deg);
-  }
-  30% {
-    opacity: 0.3;
-    transform: translate(4px, -2px) skewX(3deg);
-  }
-  50% {
-    opacity: 0.8;
-    transform: translate(-2px, 1px) skewX(-1deg);
-  }
-  55% {
-    opacity: 0.1;
-    transform: translate(3px, 0) skewX(2deg);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(0, -1px) skewX(0deg);
-  }
-  75% {
-    opacity: 0.4;
-    transform: translate(1px, 2px) skewX(-2deg);
-  }
-  80% {
-    opacity: 1;
-    transform: translate(-3px, 0) skewX(1deg);
-  }
-  90% {
-    opacity: 0.5;
-    transform: translate(2px, -2px) skewX(-3deg);
-  }
-  95% {
-    opacity: 0.2;
-    transform: translate(0, 1px) skewX(0deg);
-  }
-}
-
-@keyframes lcd-glitch-hue {
-  0%,
-  100% {
-    filter: hue-rotate(0deg) brightness(1);
-  }
-  20% {
-    filter: hue-rotate(40deg) brightness(1.5);
-  }
-  40% {
-    filter: hue-rotate(-30deg) brightness(0.5);
-  }
-  60% {
-    filter: hue-rotate(60deg) brightness(1.8);
-  }
-  80% {
-    filter: hue-rotate(-20deg) brightness(0.8);
-  }
-}
-
-@keyframes lcd-tear {
-  0%,
-  20%,
-  40%,
-  60%,
-  80%,
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
-  10% {
-    clip-path: inset(20% 0 30% 0);
-  }
-  30% {
-    clip-path: inset(60% 0 5% 0);
-  }
-  50% {
-    clip-path: inset(10% 0 70% 0);
-  }
-  70% {
-    clip-path: inset(40% 0 20% 0);
-  }
-  90% {
-    clip-path: inset(80% 0 0 0);
-  }
 }
 
 @keyframes progress-indeterminate {
@@ -1358,9 +1565,14 @@
 }
 
 @keyframes shimmer {
-  /* Start (0%) is the element's own value: the overlay sits at -100% (off the left edge);
-   * sweep it fully across to +100% (off the right edge). */
-  100% {
+  /* Both ends are spelled out and both sit fully off-edge, so the loop restarts while the band
+   * is invisible and never pops. Don't lean on a `-translate-x-full` utility for the start:
+   * in Tailwind v4 that sets `translate`, which stacks with `transform` and parks the band on
+   * top of the placeholder at the end of each sweep. */
+  from {
+    transform: translateX(-100%);
+  }
+  to {
     transform: translateX(100%);
   }
 }
@@ -1413,7 +1625,7 @@
 
 /* Disclosure: overflow is discrete, so it holds the clip for the whole tween and drops back to the
    panel's own (visible) value the moment the animation ends. `clip` with a 3px clip margin (the
-   width of `brand-ring`, the widest ring in the system) keeps a flush child's edge ring, hairline
+   width of `focus-ring`, the widest ring in the system) keeps a flush child's edge ring, hairline
    and focus ring painted on the top and sides WHILE the panel moves, where `hidden` shaved them
    until the tween ended. Chromium honours the margin only when both axes clip. `hidden` stays
    first as the fallback for engines without `clip`; one without the margin clips flush, as before. */
@@ -1505,6 +1717,36 @@
   }
   90%,
   to {
+    opacity: 0;
+  }
+}
+
+/* Ring pulse: the focus-ring halo, grey and never the accent, leaves the edge and travels outward (one segment, no stops)... */
+@keyframes ring-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--ring-focus);
+  }
+  to {
+    box-shadow: 0 0 0 8px var(--ring-focus);
+  }
+}
+
+/* ...while it dissolves, on its own clock. */
+@keyframes ring-pulse-dissolve {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ring-pulse-fade {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
   }
 }
@@ -1889,6 +2131,102 @@
   }
 }
 
+@keyframes mascot-breathe {
+  50% {
+    transform: scale(1.015, 0.985);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mascot-ear-l {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(-7deg);
+  }
+  91% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes mascot-ear-r {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(7deg);
+  }
+  91% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes mascot-hop {
+  0%,
+  68%,
+  100% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-5px);
+  }
+  88% {
+    transform: translateY(0);
+  }
+  93% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mascot-float {
+  0% {
+    opacity: 0;
+    transform: translate(-4px, 6px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -8px);
+  }
+}
+
+@keyframes mascot-glint {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @keyframes talk-halo {
   0% {
     box-shadow: 0 0 0 0 color-mix(in oklch, var(--destructive) 50%, transparent);
@@ -2128,7 +2466,7 @@
 /*
  * Festive Banner palette for appearance="festive". `--banner-festive-via` is the flat bar fill;
  * `--banner-festive-to` accents the confetti (alongside `via`). Theme-independent (like --brand)
- * and deliberately deep/saturated so white text holds AA across all four themes - the semantic hue
+ * and deliberately deep/saturated so white text holds AA across all three themes - the semantic hue
  * tokens (--purple, --pink ...) lighten in dark themes and would lose contrast. Override these
  * per-banner (a className or inline style) to theme the bar and its confetti with brand/flag colors.
  */
@@ -2216,10 +2554,6 @@
   /* Gap between neighbouring characters in the AnimatedNumber roll. Small enough that the figure
    * still changes as one gesture, big enough that the eye reads the sweep across the digits. */
   --number-roll-stagger: 45ms;
-  /* How long a printer takes to feed its paper out (HandheldDevicePrinter). Far past the --duration-*
-   * scale on purpose: a receipt is something you watch come out, so it travels at a motor's pace
-   * rather than a UI's. Pulling the paper back in uses --duration-slow. */
-  --duration-feed: 2500ms;
 }
 
 /* ─── Light (default) ──────────────────────────────────────────────────────── */
@@ -2232,11 +2566,11 @@
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
-  /* App canvas: the docked shell's frame. Black under every light theme (declared once here, cream
-     inherits it): a black frame around the white sheet, and the chrome on it pins itself `.dark`,
-     whose ground is this same value. Under a dark theme the frame is that theme's own ground, so
-     frame and sheet are one tone: `.dark`'s ground already is this value, and `.moonlight` rebases
-     it onto its own. `.dark` must never redeclare it, or the rail it pins would drop the page's. */
+  /* App canvas: the docked shell's frame. Black under the light theme: a black frame around the
+     white sheet, and the chrome on it pins itself `.dark`,
+     which inherits this frame (see the rule after `.dark`). Under a dark theme the frame is that
+     theme's own: `.dark` sets it one step above its ground (sidebar above sheet), and `.moonlight`
+     rebases it onto its own ground, where frame and sheet are one tone. */
   --canvas: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -2266,7 +2600,7 @@
   --warning: oklch(0.769 0.188 70.08); /* amber-500 */
   --info: oklch(0.685 0.169 237.323); /* sky-500 */
   /* Ink on a tint (see @theme): each hue taken down to ~L 0.47 with its chroma kept, the 700 step
-     of a Tailwind ramp. Mixing with black instead greyed it into olive and mud on white and cream.
+     of a Tailwind ramp. Mixing with black instead greyed it into olive and mud on white.
      Amber turns toward orange as it darkens, like amber-700. */
   --success-strong: oklch(0.5 0.14 150);
   --warning-strong: oklch(0.5 0.13 55);
@@ -2301,20 +2635,13 @@
   /* Chat sent-bubble blue: fixed blue-600, defined once and inherited by every theme (see
      --rating/--brand). A saturated mid-blue that holds white text at AA on light and dark. */
   --chat-sent: oklch(0.55 0.21 262); /* ~blue-600 (#2563EB) */
-  /* Phosphor inks (see @theme): theme-agnostic like --rating, defined once and inherited by every
-     theme. Each sits inside sRGB (the hex it stands for is noted), so an old engine that needs a
-     converted fallback gets exactly the same glow. */
-  --phosphor: oklch(0.8714 0.286 141.53); /* #39ff14, phosphor green */
-  --phosphor-yellow: oklch(0.8606 0.1731 91.94); /* #facc15, yellow-400 */
-  --phosphor-orange: oklch(0.7576 0.159 55.93); /* #fb923c, orange-400 */
-  --phosphor-red: oklch(0.6553 0.2309 26.4); /* #ff3b3b */
   --syntax-keyword: oklch(0.52 0.24 295);
-  --syntax-string: oklch(0.52 0.17 150);
+  --syntax-string: oklch(0.48 0.17 150);
   --syntax-comment: oklch(0.6 0.03 260);
-  --syntax-function: oklch(0.52 0.21 262);
-  --syntax-number: oklch(0.58 0.18 50);
-  --syntax-tag: oklch(0.56 0.22 25);
-  --syntax-attribute: oklch(0.54 0.14 205);
+  --syntax-function: oklch(0.51 0.21 262);
+  --syntax-number: oklch(0.52 0.18 50);
+  --syntax-tag: oklch(0.53 0.22 25);
+  --syntax-attribute: oklch(0.47 0.14 205);
   --syntax-punctuation: oklch(0.5 0.04 260);
   /* Divider: rows, a footer's rule, a stats strip. Lighter than the contour it sits inside. */
   --border: oklch(0.145 0 0 / 6%);
@@ -2325,18 +2652,23 @@
   /* Control stroke: fields and outline controls, the WCAG 1.4.11 boundary. */
   --input: oklch(0.145 0 0 / 10.6%);
   /* --ring: the neutral edge a control takes on hover (`hover:border-ring/50`). Not a focus color:
-   * keyboard focus rings are `ring-brand` (docs/FOUNDATIONS.md, "Focus rings"). */
+   * keyboard focus rings are `ring-focus` (docs/FOUNDATIONS.md, "Focus rings"). */
   --ring: oklch(0.708 0 0);
+  /* --focus: the keyboard focus ring. A soft opaque grey, never the accent and never full ink, that
+   * reads light; the 1.5px edge and the halo carry it. */
+  --focus: oklch(0.7 0 0);
   /*
-   * Accent: the single knob. This is the DEFAULT accent ("lime": lime-600 #65A30D on the light
-   * themes, lime-400 #A3E635 on the dark ones, see "Accent presets"); switch the whole accent
-   * palette by setting `data-accent="…"` on <html> (see "Accent presets" below).
-   * The themes themselves never redefine --brand: lime follows the theme through the accent
-   * rules below, so accent and theme stay orthogonal axes under any of the four themes.
+   * Accent: the single knob. This is the DEFAULT accent (#F84416, "orange"); switch the
+   * whole accent palette by setting `data-accent="…"` on <html> (see "Accent presets" below).
+   * Themes (dark/moonlight) deliberately DON'T redefine --brand, so accent and theme
+   * are orthogonal axes: any accent works under any of the three themes.
    */
-  --brand: oklch(0.648 0.2 131.684); /* lime-600, #65A30D: the light themes (dark: see presets) */
+  --brand: oklch(0.648 0.222 34.2);
   /* Field focus halo derives from the accent, stronger on dark themes. Set --brand, get this free. */
   --ring-brand: color-mix(in oklch, var(--brand) 16%, transparent);
+  /* Ink halo: the same soft ring in the reading ink, for feedback that is not the accent (a reaction pulse). */
+  --ring-ink: color-mix(in oklch, var(--foreground) 12%, transparent);
+  --ring-focus: color-mix(in oklch, var(--foreground) 7%, transparent);
   --ring-destructive: color-mix(in oklch, var(--destructive) 20%, transparent);
   /* Brand ink: the accent pulled toward black, for brand-colored TEXT on a light page ground (a
      tinted vote chip, syntax highlighting). Contrast is symmetric, so a raw --brand label on white
@@ -2346,14 +2678,14 @@
      Theme-agnostic like --brand, so no theme redefines it. */
   --brand-strong: color-mix(in oklch, var(--brand), black 24%);
   /* Brand foreground: the ink that sits ON a brand fill (a primary Button label, a Radio dot, a
-     selected day, a brand Banner). The default lime is a light accent, so its ink is dark; every
-     mid-lightness preset swaps white back in (see "Accent presets"). Theme-agnostic like --brand. On `bg-brand`, write
+     selected day, a brand Banner). White for every mid-lightness accent; a light accent (lime)
+     swaps in a dark ink from its preset. Theme-agnostic like --brand. On `bg-brand`, write
      `text-brand-foreground`, never `text-white`, or a light accent loses its labels. The one
      exception is the Checkbox / Checklist tick, drawn in its `--surface` (docs/FOUNDATIONS.md). */
-  --brand-foreground: oklch(0.274 0.072 132.109); /* lime-950: lime is light, so its ink is dark */
-  /* The single radius knob. 1rem (16px) anchors the lg step; the quarter-step scale above
-     keeps every rounded-* utility on the 4px grid as this value re-rounds the whole system. */
-  --radius: 1rem;
+  --brand-foreground: oklch(1 0 0);
+  /* The single radius knob. 0.75rem (12px) anchors the lg step; the quarter-step scale above
+     re-rounds every rounded-* utility from this one value. */
+  --radius: 0.75rem;
   /* Two layers: a tight contact line and a soft ambient falloff. */
   --shadow-xs: 0 1px 1px oklch(0 0 0 / 0.04), 0 2px 4px -1px oklch(0 0 0 / 0.05);
   --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
@@ -2363,25 +2695,15 @@
 }
 
 
-/* ─── Cream ────────────────────────────────────────────────────────────────── */
+/* ─── Thermal paper (Receipt) ──────────────────────────────────────────────── */
 /*
- * Cream: Koala's warm light theme, the daylight counterpart to moonlight. It is a LIGHT theme, so
- * it deliberately overrides only the neutral surface ladder and its strokes. The status hues, link
- * blue, categorical hues and syntax colors are already tuned for a light ground and stay inherited
- * from `:root`. That is also why cream is absent from the `dark` custom variant at the top of this
- * file: `dark:` utilities must NOT fire under it.
- *
- * The ladder inverts one relationship from `light`. There, `--background` and `--card` are both
- * pure white. Here the page is toned paper and cards lift ABOVE it, which is what makes the theme
- * read as warm rather than as dirty white.
- * `--popover` sits with the cards, above the page, which is the relationship Toast already assumes
- * for this theme (see components/ui/toast/toast.tsx).
- *
- * PLACEHOLDER values approximating the public site, like moonlight above; replace with the exact
- * Figma "Cream" variable export. Hue ≈ 85 (warm yellow) with chroma held under 0.02, so it reads
- * as paper rather than as beige.
+ * The Receipt is warm thermal paper in every theme. Its root also carries `.light`, so the status
+ * hues, link blue and syntax colors are the light theme's and `dark:` stays off inside it; this
+ * block then overrides only the neutral ladder and its strokes with a warm one. Hue ≈ 85 (warm
+ * yellow) with chroma held under 0.02, so it reads as paper rather than as beige. Declared after
+ * `:root, .light` at the same specificity, so it wins over the `.light` on the same element.
  */
-.cream {
+[data-slot="receipt"] {
   --background: oklch(0.982 0.009 85);
   --foreground: oklch(0.185 0.012 75);
   /* Cards lift above the toned page instead of matching it, so a card reads without leaning on
@@ -2392,7 +2714,7 @@
   --popover-foreground: oklch(0.185 0.012 75);
   --primary: oklch(0.24 0.014 75);
   --primary-foreground: oklch(0.982 0.009 85);
-  /* Warm ink at low alpha, as in light: over the cream page these land on the old solid steps
+  /* Warm ink at low alpha, as in light: over the paper these land on the old solid steps
      (0.952 fills, 0.898 strokes), and they darken a lifted card by the same amount. */
   --secondary: oklch(0.35 0.07 78 / 5.4%);
   --secondary-foreground: oklch(0.24 0.014 75);
@@ -2408,6 +2730,7 @@
   --edge: oklch(0.35 0.07 78 / 10.8%);
   --input: oklch(0.35 0.07 78 / 14.3%);
   --ring: oklch(0.715 0.02 85);
+  --focus: oklch(0.7 0.012 85);
   /* Warm the shadow ink too: neutral black cast over a toned ground reads grey and muddies it. */
   --shadow-xs: 0 1px 1px oklch(0.25 0.03 70 / 0.05), 0 2px 4px -1px oklch(0.25 0.03 70 / 0.06);
   --shadow-sm: 0 1px 3px oklch(0.25 0.03 70 / 0.11), 0 1px 2px -1px oklch(0.25 0.03 70 / 0.11);
@@ -2417,23 +2740,29 @@
 }
 
 /* ─── Dark ─────────────────────────────────────────────────────────────────── */
+/* Pure grey, zero chroma, a compressed value ladder where each elevation steps lighter: ground 0.18
+   < canvas 0.193 < card 0.207 < muted 0.227 < popover 0.243 < hover 0.275. Hairlines sit near 6% so
+   the value steps carry the hierarchy; shadows lean on spread and depth to lift popovers. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --placeholder: oklch(0.58 0 0);
-  --body: oklch(0.83 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.18 0 0);
+  /* The docked frame sits one step above the sheet. Under a light theme the pinned chrome keeps
+     the page's frame instead (see the rule after this block). */
+  --canvas: oklch(0.193 0 0);
+  --foreground: oklch(0.94 0 0);
+  --card: oklch(0.207 0 0);
+  --card-foreground: oklch(0.94 0 0);
+  --popover: oklch(0.243 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.93 0 0);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.227 0 0);
+  --secondary-foreground: oklch(0.94 0 0);
+  --muted: oklch(0.227 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --placeholder: oklch(0.57 0 0);
+  --body: oklch(0.82 0 0);
+  --accent: oklch(0.275 0 0);
+  --accent-foreground: oklch(0.95 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.8 0.17 155);
   --warning: oklch(0.84 0.15 85);
@@ -2468,20 +2797,32 @@
   --syntax-tag: oklch(0.8 0.16 22);
   --syntax-attribute: oklch(0.82 0.13 205);
   --syntax-punctuation: oklch(0.72 0.04 260);
-  --border: oklch(1 0 0 / 10%);
-  --border-soft: color-mix(in oklch, var(--border) 50%, transparent);
-  --edge: var(--border);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 7%);
+  --border-soft: oklch(1 0 0 / 3.5%);
+  --edge: oklch(1 0 0 / 6%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(0.6 0 0);
+  --focus: oklch(0.7 0 0);
   /* --brand is theme-agnostic. The halo is not: a faint mix of the accent over a near-black ground
      reads as grey beside the brand border, so a dark theme mixes it stronger to keep one hue. */
   --ring-brand: color-mix(in oklch, var(--brand) 30%, transparent);
+  --ring-ink: color-mix(in oklch, var(--foreground) 22%, transparent);
+  --ring-focus: color-mix(in oklch, var(--foreground) 10%, transparent);
   --ring-destructive: color-mix(in oklch, var(--destructive) 35%, transparent);
-  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.25);
-  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.35), 0 1px 2px -1px oklch(0 0 0 / 0.3);
-  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.4), 0 2px 4px -2px oklch(0 0 0 / 0.3);
-  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.4), 0 4px 6px -4px oklch(0 0 0 / 0.3);
-  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.45), 0 8px 10px -6px oklch(0 0 0 / 0.3);
+  /* Shadows read faintly on a charcoal ground, so they lean on spread and depth, not darkness alone. */
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.22);
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.3), 0 1px 2px -1px oklch(0 0 0 / 0.25);
+  --shadow-md: 0 4px 8px -1px oklch(0 0 0 / 0.38), 0 2px 4px -2px oklch(0 0 0 / 0.3);
+  --shadow-lg: 0 12px 24px -4px oklch(0 0 0 / 0.45), 0 4px 8px -4px oklch(0 0 0 / 0.35), 0 0 0 1px oklch(1 0 0 / 0.04);
+  --shadow-xl: 0 24px 40px -8px oklch(0 0 0 / 0.5), 0 8px 12px -6px oklch(0 0 0 / 0.35), 0 0 0 1px oklch(1 0 0 / 0.05);
+}
+
+/* The docked chrome (Layout sidebar/topbar/rail, StatusBar) pins `.dark` under the light themes and
+   paints `--canvas`, the frame the light page declares around its sheet. A `.dark` nested in a
+   light scope inherits that frame instead of declaring its own, so sidebar and topbar stay one tone. */
+:root:not(.dark, .moonlight) .dark,
+.light .dark {
+  --canvas: inherit;
 }
 
 /*
@@ -2552,15 +2893,73 @@
   --edge: var(--border);
   --input: oklch(0.85 0.03 265 / 16%);
   --ring: oklch(0.55 0.07 264);
+  --focus: oklch(0.7 0.03 264);
   /* --brand is theme-agnostic. The halo is not: a faint mix of the accent over a near-black ground
      reads as grey beside the brand border, so a dark theme mixes it stronger to keep one hue. */
   --ring-brand: color-mix(in oklch, var(--brand) 30%, transparent);
+  --ring-ink: color-mix(in oklch, var(--foreground) 22%, transparent);
+  --ring-focus: color-mix(in oklch, var(--foreground) 10%, transparent);
   --ring-destructive: color-mix(in oklch, var(--destructive) 35%, transparent);
   --shadow-xs: 0 1px 2px oklch(0.1 0.04 265 / 0.35);
   --shadow-sm: 0 1px 3px oklch(0.1 0.04 265 / 0.45), 0 1px 2px -1px oklch(0.1 0.04 265 / 0.35);
   --shadow-md: 0 4px 6px -1px oklch(0.1 0.04 265 / 0.5), 0 2px 4px -2px oklch(0.1 0.04 265 / 0.4);
   --shadow-lg: 0 10px 15px -3px oklch(0.1 0.04 265 / 0.5), 0 4px 6px -4px oklch(0.1 0.04 265 / 0.4);
   --shadow-xl: 0 20px 25px -5px oklch(0.1 0.04 265 / 0.55), 0 8px 10px -6px oklch(0.1 0.04 265 / 0.35);
+}
+
+/* ─── Theme roles: what used to be a `dark:` override in a component ──────────────
+ * A component names the role; the theme decides the value. Each pair below replaced the same
+ * `light-class dark:other-class` written out in several components, so a theme switch no longer
+ * needs a `dark:` in components/ui (the koala/no-dark-variant lint rule). Dark and moonlight share
+ * every value, as the `dark:` variant made them do. Values reference --foreground/--muted and are
+ * redeclared in each scope, so a pinned `.dark` inside a light page and a `.light` inside a dark one
+ * compute their own. See FOUNDATIONS.md, "Theme roles".
+ */
+:root,
+.light {
+  /* The hairline drawn over a photo or picture so it does not bleed into the ground. */
+  --media-edge: oklch(0 0 0 / 10%);
+  /* A list or result row under the pointer, and the picked row. */
+  --row-hover: color-mix(in oklab, var(--foreground) 3%, transparent);
+  --row-selected: color-mix(in oklab, var(--foreground) 5%, transparent);
+  /* A segmented control: the groove (Tabs pill/segmented, ToggleGroup segmented) and the piece that
+     slides in it (indicator, thumb, the active TabStrip tab). */
+  --track: var(--muted);
+  --thumb: var(--background);
+  /* A navigation item under the pointer or open (Navbar, NavigationMenu, their icon ghosts). */
+  --nav-hover: var(--accent);
+  /* The inset frame around a sheet (Tool, Artifact, Changes, CodeSnippet `inset`, EmailDraft):
+     --frame-ink mixed in at --frame-mix over the ground (`bg-frame`), or over nothing (`bg-well`)
+     for the translucent columns and tiles of boards and Stat `inset`. */
+  --frame-ink: var(--muted);
+  --frame-mix: 50%;
+  --well: color-mix(in oklab, var(--muted) 50%, transparent);
+  /* A Workflow Canvas node's frame (`bg-node-frame`): --node-frame-ink at --node-frame-mix over the
+     canvas it sits on. */
+  --node-frame-ink: var(--muted);
+  --node-frame-mix: 100%;
+  /* Ink on a solid hue (solid Badge, Map symbol marks) and on a solid destructive fill (a close
+     button turning red, HoldButton and PushToTalk while live). */
+  --solid-foreground: oklch(1 0 0);
+  --destructive-foreground: oklch(1 0 0);
+}
+
+.dark,
+.moonlight,
+.moonlight .dark {
+  --media-edge: oklch(1 0 0 / 10%);
+  --row-hover: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --row-selected: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --track: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --thumb: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --nav-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --frame-ink: var(--foreground);
+  --frame-mix: 3%;
+  --well: color-mix(in oklab, var(--foreground) 3%, transparent);
+  --node-frame-ink: oklch(0 0 0);
+  --node-frame-mix: 14%;
+  --solid-foreground: oklch(0.145 0 0);
+  --destructive-foreground: var(--background);
 }
 
 /* ─── Chart: data palette ────────────────────────────────────────────────────────
@@ -2571,12 +2970,13 @@
  * 8.0). Green carries the same chroma as its neighbours so blue + green read as equals; a muted
  * green looked olive beside the blue on dark grounds. Order is fixed and never cycled:
  * a 9th series folds into "Other". All-pairs separation holds for the first THREE slots only, so
- * scatter/bubble charts cap at three groups. Cream inherits the light values, moonlight shares
+ * scatter/bubble charts cap at three groups. Moonlight shares
  * the dark ones.
  *
  * Sequential: one hue, light → dark on light grounds and flipped on dark ones (seq-1 always sits
- * nearest the surface = lowest magnitude). An ORDINAL reading (stacked tiers) starts at seq-3 in
- * light and seq-2 in dark so the faintest step still clears 2:1.
+ * nearest the surface = lowest magnitude). An ORDINAL reading (stacked tiers) uses tone-1…5,
+ * highest magnitude first: seq-7…seq-3 in dark; in light a softer L 0.53…0.75 span at lower
+ * chroma, so a stack is not a near-black navy block and the faintest step still clears 2:1 on white.
  * Diverging: blue pole ↔ red pole with a hueless midpoint (div-4). Status: good / warning /
  * serious / critical. Warning and serious sit under 3:1 on light grounds by design, so they
  * always ship with an icon + label, never colour alone.
@@ -2598,6 +2998,11 @@
   --chart-seq-5: oklch(0.57 0.2 260);
   --chart-seq-6: oklch(0.48 0.189 260);
   --chart-seq-7: oklch(0.39 0.154 260);
+  --chart-tone-1: oklch(0.53 0.15 260);
+  --chart-tone-2: oklch(0.585 0.14 260);
+  --chart-tone-3: oklch(0.64 0.125 260);
+  --chart-tone-4: oklch(0.695 0.105 260);
+  --chart-tone-5: oklch(0.75 0.085 260);
   --chart-div-1: oklch(0.45 0.178 260);
   --chart-div-2: oklch(0.61 0.2 260);
   --chart-div-3: oklch(0.77 0.113 260);
@@ -2629,6 +3034,11 @@
   --chart-seq-5: oklch(0.66 0.175 260);
   --chart-seq-6: oklch(0.74 0.13 260);
   --chart-seq-7: oklch(0.82 0.087 260);
+  --chart-tone-1: var(--chart-seq-7);
+  --chart-tone-2: var(--chart-seq-6);
+  --chart-tone-3: var(--chart-seq-5);
+  --chart-tone-4: var(--chart-seq-4);
+  --chart-tone-5: var(--chart-seq-3);
   --chart-div-1: oklch(0.79 0.103 260);
   --chart-div-2: oklch(0.64 0.187 260);
   --chart-div-3: oklch(0.49 0.193 260);
@@ -2645,7 +3055,7 @@
 /* ─── Map: the basemap's palette ─────────────────────────────────────────────────
  * The Map component paints its vector basemap from these roles (components/ui/map/map-style.ts
  * reads them off the map element and re-reads them when the theme changes). Every role mixes the
- * theme's own tokens, so a map is light, cream, dark or moonlight with the page and needs no
+ * theme's own tokens, so a map is light, dark or moonlight with the page and needs no
  * per-theme hex. Declared on the map element, not :root, so they resolve against the NEAREST theme
  * scope, and so one map can be re-tinted with a utility (`[--map-water:…]`).
  *
@@ -2658,29 +3068,11 @@
  * (layered CSS always loses to unlayered), and the dark block out-ranked even a plain class.
  * MapLibre's chrome below stays unlayered, since maplibre-gl.css is unlayered and must lose to it.
  *
- * The neutral roles (ink into ground) mix in oklab: cream's near-neutral ink and ground came out of
- * an oklch mix with a `none` hue, which paints as 0°, and the cream map's land turned pink. The
+ * The neutral roles (ink into ground) mix in oklab: a near-neutral ink and ground mixed in oklch with
+ * a `none` hue paint it as 0°, and a warm map's land turned pink. The
  * tinted ones (water, parks) stay in oklch, which keeps the hue of `--info` and `--success` vivid.
  * ──────────────────────────────────────────────────────────────────────────── */
 @layer base {
-  /* Button shape follows the domain. Application UI (the default) gives a labelled button the
-     field corner of its size; a marketing surface sets --button-radius to the pill. The nearest
-     scope wins, so an app screen shown inside a landing page (a Layout) resets it. */
-  :where(
-      [data-domain="marketing"],
-      [data-slot="section"],
-      [data-slot="hero"],
-      [data-slot="navbar"],
-      [data-slot="footer"],
-      [data-slot="banner"],
-      [data-slot="gallery"]
-    ) {
-    --button-radius: var(--radius-pill);
-  }
-  :where([data-domain="application"], [data-slot="layout"]) {
-    --button-radius: initial;
-  }
-
   [data-slot="map"] {
     --map-land: color-mix(in oklab, var(--foreground) 4%, var(--background));
     --map-landuse: color-mix(in oklab, var(--foreground) 6%, var(--background));
@@ -2723,7 +3115,7 @@
     outline: none;
   }
   & .maplibregl-canvas:focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
   /* Doubled classes to beat MapLibre's own `.maplibregl-ctrl.maplibregl-ctrl-attrib` white box. */
@@ -2748,8 +3140,8 @@
  * NotebookPage and NotebookBinding (components/ui/notebook-page) take these few marks a school
  * notebook has and the semantic roles don't: the red ruled margin, and the spiral's metal rings
  * with the shade the binding throws on the sheet. Each one mixes the theme's own tokens, so a
- * notebook is light, cream, dark or moonlight with the page. Declared on the parts, not :root, so
- * they resolve against the NEAREST theme (a `.cream` card inside a dark page gets cream rings).
+ * notebook is light, dark or moonlight with the page. Declared on the parts, not :root, so
+ * they resolve against the NEAREST theme (a `.light` card inside a dark page gets light rings).
  *
  *   --notebook-margin           the margin rule: the error red at under half strength, the way a
  *                               printed red line reads next to the ink.
@@ -2772,27 +3164,21 @@
 
 /* ─── Accent presets ("color modes") ─────────────────────────────────────────
  * The accent is a single knob: a preset sets --brand, and --ring-brand, --brand-strong and
- * --link derive from it (see :root), and every component reads the accent through
- * `bg-brand` / `border-brand` / `ring-brand` / `--ring-brand`, so one variable
- * recolors the whole system. Apply by setting `data-accent="<name>"` on <html>
+ * --link derive from it (see :root). The accent colours one thing: the primary call-to-action
+ * Button (`bg-brand`). Focus, fields, selection and pulses are grey, so a preset recolours the
+ * CTAs and nothing else. Apply by setting `data-accent="<name>"` on <html>
  * (the AccentProvider does this and persists the choice). The first eight are tuned to one
  * vivid, accessible lightness (~L 0.6) so each reads well on light AND dark surfaces and holds
  * white text on its fill.
  *
- * Lime is the DEFAULT (since 2026-11-11; orange before) and the one LIGHT accent, so it is the
- * one that follows the theme. On the light themes it is lime-600, deep enough to hold as text on
- * white (3.1:1), so every `text-brand` in the system still reads and --brand-strong keeps
- * deriving; on the dark themes it is the vivid lime-400. Its fill always carries lime-950
- * (--brand-foreground), never white. With no `data-accent` the :root values below are lime, and
- * the dark-theme rule covers `:root:not([data-accent])` too.
+ * Lime is the one LIGHT accent, so it is the one preset that follows the theme. On the light
+ * themes it is lime-600, deep enough to hold as text on white (3.1:1, the ground the default
+ * orange stands on at 3.6:1), so every `text-brand` in the system still reads and --brand-strong
+ * keeps deriving; on the dark themes it is the vivid lime-400. Its fill always carries lime-950
+ * (--brand-foreground), never white, and its link is pulled to 25% black (~5:1 on white).
  * To add an accent: append a preset here and a name to ACCENTS in components/accent-provider.tsx.
  * ──────────────────────────────────────────────────────────────────────────── */
-/* The mid-lightness presets hold white labels; :root's ink is lime's dark one. */
-:is(
-  [data-accent="orange"], [data-accent="red"], [data-accent="amber"], [data-accent="green"],
-  [data-accent="teal"], [data-accent="blue"], [data-accent="violet"], [data-accent="pink"]
-) { --brand-foreground: oklch(1 0 0); }
-[data-accent="orange"] { --brand: oklch(0.648 0.222 34.2); } /* #F84416, the default until 2026-11-11 */
+[data-accent="orange"] { --brand: oklch(0.648 0.222 34.2); } /* #F84416, default */
 [data-accent="red"]    { --brand: oklch(0.585 0.222 27); }
 [data-accent="amber"]  { --brand: oklch(0.705 0.165 70); }
 [data-accent="green"]  { --brand: oklch(0.62 0.17 150); }
@@ -2805,12 +3191,10 @@
   --brand-foreground: oklch(0.274 0.072 132.109); /* lime-950 */
 }
 /* The dark themes: on the page, on any nested dark band, and on a swatch that sets its own
-   accent inside a dark page. The `:root:not([data-accent])` pair is the default lime. */
+   accent inside a dark page. */
 [data-accent="lime"]:is(.dark, .moonlight),
 [data-accent="lime"] :is(.dark, .moonlight),
-:is(.dark, .moonlight) [data-accent="lime"],
-:root:not([data-accent]):is(.dark, .moonlight),
-:root:not([data-accent]) :is(.dark, .moonlight) {
+:is(.dark, .moonlight) [data-accent="lime"] {
   --brand: oklch(0.841 0.238 128.85); /* lime-400, #A3E635 */
 }
 /* White is the monochrome accent, so it also follows the theme: near-white on the dark themes,
@@ -2849,11 +3233,11 @@
 /* ─── High contrast: any theme, under strong light ────────────────────────────
  * `data-contrast="high"` on the root (or any subtree) is an axis of its own beside theme and accent:
  * a kitchen under fluorescent tubes, a terrace at noon, a greasy screen. Theme-agnostic, it
- * pulls each theme's secondary inks and lines toward that theme's own foreground, so cream stays
- * warm and moonlight stays blue. Re-declared on every theme root below it, so a pinned dark band
+ * pulls each theme's secondary inks and lines toward that theme's own foreground, so moonlight
+ * stays blue. Re-declared on every theme root below it, so a pinned dark band
  * resolves against its own ink. */
 [data-contrast="high"],
-[data-contrast="high"] :is(.light, .cream, .dark, .moonlight) {
+[data-contrast="high"] :is(.light, .dark, .moonlight) {
   --body: var(--foreground);
   --muted-foreground: color-mix(in oklch, var(--foreground) 84%, var(--background));
   --placeholder: var(--muted-foreground);
@@ -2863,6 +3247,20 @@
   --hairline: 1px;
 }
 
+/* The inset frame (see the theme roles): --frame-ink at --frame-mix over the ground the element
+   sits on, resolved here so a local --surface counts. */
+@utility bg-frame {
+  background-color: color-mix(in oklab, var(--frame-ink) var(--frame-mix), var(--surface, var(--background)));
+}
+
+/* A Workflow Canvas node's frame: one step off the canvas it sits on, whatever that canvas paints,
+   and opaque so it covers the edges behind it. --node-frame overrides it. */
+@utility bg-node-frame {
+  background-color: var(
+    --node-frame,
+    color-mix(in oklab, var(--node-frame-ink) var(--node-frame-mix), var(--surface, var(--background)))
+  );
+}
 
 /* ─── Ring: the canonical accent halo ─────────────────────────────────────────
  * One definition for the soft ring shared across the system instead of repeating the
@@ -2870,15 +3268,16 @@
  * Date Picker/Input Group/editors) and the featured Pricing tier. A 3px halo hugging
  * the border with NO gap (not a ring-offset), derived from the accent tokens, so it
  * re-themes and re-accents for free:
- *   - `brand-ring`       : the accent at 16%, 30% on dark themes (--ring-brand). The default focus/emphasis ring.
+ *   - `focus-ring`       : the focused edge grows 0.5px (a 1.5px stroke over a 1px border) in --focus, then a faint grey
+ *                          halo, the ink at 7%, 10% on dark themes (--ring-focus). Never the accent.
  *   - `destructive-ring` : the error counterpart (--ring-destructive), for invalid controls.
  * Each is a single `box-shadow`, so don't pair it with a Tailwind `shadow-*` on the SAME
  * element (both write box-shadow); keep them in mutually exclusive states. The two are a
- * conflict group in lib/utils.ts, so the error ring still overrides the brand ring via
- * tailwind-merge. Apply on whatever state owns the ring (`focus-within:brand-ring`,
- * `data-[state=open]:brand-ring`, or always-on for an emphasized surface). */
-@utility brand-ring {
-  box-shadow: 0 0 0 3px var(--ring-brand);
+ * conflict group in lib/utils.ts, so the error ring still overrides the focus halo via
+ * tailwind-merge. Apply on whatever state owns the ring (`focus-within:focus-ring`,
+ * `data-[state=open]:focus-ring`). */
+@utility focus-ring {
+  box-shadow: 0 0 0 0.5px var(--focus), 0 0 0 3px var(--ring-focus);
 }
 @utility destructive-ring {
   box-shadow: 0 0 0 3px var(--ring-destructive);
@@ -2890,7 +3289,7 @@
  * The fill and the text live on different elements, so there are two utilities:
  *   - `autofill-clear` on the <input> / <textarea>: restores the text and caret color, and holds the
  *     UA background off with an effectively endless transition (it can be delayed, not overridden).
- *   - `autofill-tint` on the painted frame: a 6% brand wash over the ground the control sits on
+ *   - `autofill-tint` on the painted frame: a 6% ink wash over the ground the control sits on
  *     (the --surface contract), so "filled for you" reads as a Koala state instead of a browser one.
  * `:autofill` and `:-webkit-autofill` get separate rules: a pseudo-class a browser doesn't know
  * invalidates the whole selector list it sits in. */
@@ -3191,6 +3590,10 @@
 @property --scroll-fade-l { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --scroll-fade-r { syntax: "<number>"; inherits: false; initial-value: 0; }
 
+/* Compare Slider sets its position on each moving part, not inherited, so a drag never restyles
+ * the before/after content underneath. */
+@property --compare-position { syntax: "<length-percentage>"; inherits: false; initial-value: 50%; }
+
 /* One keyframe per edge/direction: an edge fades IN (enter, 0→1) as content scrolls under it, or
  * sharpens (exit, 1→0) as that edge is reached. Each @utility picks the pair and the scroll range. */
 @keyframes scroll-fade-enter-t { from { --scroll-fade-t: 0; } to { --scroll-fade-t: 1; } }
@@ -3336,6 +3739,17 @@
   @supports not (animation-timeline: scroll()) {
     --scroll-fade-r: 1;
   }
+}
+
+/* Conversation's gutter: the column bleeds 10px past its parent so rows can hang into the edge
+ * (follow-ups, their hover fill), and pads 12px back, which leaves 2px for the rings and focus rings
+ * of whatever sits flush (an ArtifactCard's ring-1). Bleed and padding are ONE utility, registered
+ * in lib/utils.ts as conflicting with p/px/m/mx: a consumer's `px-4` drops the whole gutter, so its
+ * padding is measured from the parent and the content can never land outside the clip. As two
+ * classes (`-mx-2.5 px-3`), `px-2` replaced only the padding and the ring got cut. */
+@utility conversation-gutter {
+  margin-inline: calc(var(--spacing) * -2.5);
+  padding-inline: calc(var(--spacing) * 3);
 }
 
 /*
@@ -4162,5 +4576,31 @@
    */
   :not(pre) > code {
     @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground;
+  }
+}
+
+/* Peek moving between sidebar, floating and full screen: the surface reshapes and its content stays unscaled. */
+::view-transition-group(.peek) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-drawer);
+}
+
+::view-transition-image-pair(.peek) {
+  overflow: clip;
+}
+
+::view-transition-old(.peek),
+::view-transition-new(.peek) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.peek) {
+    animation-duration: 1ms;
   }
 }

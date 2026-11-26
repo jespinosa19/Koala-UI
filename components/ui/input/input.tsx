@@ -13,7 +13,7 @@ const inputVariants = tv({
       "flex items-center w-full overflow-hidden",
       "border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:outline-none focus-within:border-brand focus-within:brand-ring",
+      "focus-within:outline-none focus-within:border-focus focus-within:focus-ring",
       "autofill-tint",
     ],
     field: [
@@ -53,7 +53,7 @@ const inputVariants = tv({
       "flex shrink-0 cursor-pointer items-center justify-center",
       "text-muted-foreground hover:text-foreground hover:bg-accent",
       "transition-[color,background-color,scale] duration-fast ease-out",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
     ],
   },
   variants: {

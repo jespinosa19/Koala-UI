@@ -5,6 +5,7 @@ import { Popover } from "radix-ui"
 import { CaretDown, Check, MagnifyingGlass } from "koala-icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
+import { isPickKey, listMoveFor, moveIndex } from "@/lib/listbox"
 import { hitCoarse, hitY } from "@/lib/hit-area"
 import { cn } from "@/lib/utils"
 import { useControlSize, type Density } from "@/lib/density"
@@ -42,8 +43,8 @@ const countrySelectVariants = tv({
       "bg-[var(--surface,var(--background))] text-left text-foreground shadow-xs",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus-visible:border-brand focus-visible:brand-ring",
-      "data-[state=open]:border-brand data-[state=open]:brand-ring",
+      "outline-none focus-visible:border-focus focus-visible:focus-ring",
+      "data-[state=open]:border-focus data-[state=open]:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring aria-[invalid=true]:data-[state=open]:destructive-ring",
     ],
@@ -88,7 +89,7 @@ function CountryFlag({ iso2, className }: { iso2: string; className?: string }) 
     <span
       className={cn(
         "relative inline-flex size-5 shrink-0 overflow-hidden rounded-full",
-        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-black/10 dark:after:ring-white/10",
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
         className,
       )}
       aria-hidden="true"
@@ -177,13 +178,11 @@ export function CountrySelect({
   }, [activeIndex, results])
 
   function onSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "ArrowDown") {
+    const to = listMoveFor(e.nativeEvent)
+    if (to && results.length > 0) {
       e.preventDefault()
-      setActiveIndex((i) => Math.min(i + 1, results.length - 1))
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault()
-      setActiveIndex((i) => Math.max(i - 1, 0))
-    } else if (e.key === "Enter") {
+      setActiveIndex((i) => moveIndex(i, results.length, to))
+    } else if (isPickKey(e.nativeEvent)) {
       e.preventDefault()
       const picked = results[activeIndex]
       if (picked) selectCountry(picked.iso2)

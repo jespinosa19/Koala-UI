@@ -1,4 +1,4 @@
-export const DESIGN_THEMES = ["light", "dark", "cream", "moonlight"] as const
+export const DESIGN_THEMES = ["light", "dark", "moonlight"] as const
 export type DesignTheme = (typeof DESIGN_THEMES)[number]
 
 export const COLOR_ROLES = [
@@ -125,14 +125,12 @@ function rootVars(config: DesignConfig) {
 
 const SHADOW_INK: Record<DesignTheme, string> = {
   light: "#000000",
-  cream: "#2a1f12",
   dark: "#000000",
   moonlight: "#02050f",
 }
 
 const SHADOW_ALPHA: Record<DesignTheme, number[][]> = {
   light: [[0.05], [0.1, 0.1], [0.1, 0.1], [0.1, 0.1], [0.1, 0.1]],
-  cream: [[0.06], [0.11, 0.11], [0.11, 0.11], [0.11, 0.11], [0.11, 0.11]],
   dark: [[0.25], [0.35, 0.3], [0.4, 0.3], [0.4, 0.3], [0.45, 0.3]],
   moonlight: [[0.35], [0.45, 0.35], [0.5, 0.4], [0.5, 0.4], [0.55, 0.4]],
 }
@@ -211,8 +209,7 @@ function block(selector: string, vars: Record<string, string>) {
 }
 
 const THEME_SELECTORS: Record<DesignTheme, string> = {
-  light: ":root:not(.dark, .cream, .moonlight),\n.light.light",
-  cream: ".cream.cream",
+  light: ":root:not(.dark, .moonlight),\n.light.light",
   dark: ".dark.dark",
   moonlight: ".moonlight.moonlight,\n.moonlight.moonlight .dark",
 }

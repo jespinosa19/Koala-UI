@@ -25,7 +25,7 @@ export const dialogVariants = tv({
       "fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4",
     ],
     content: [
-      "relative grid w-full rounded-xl border border-border-soft bg-popover text-popover-foreground",
+      "group/dialog relative grid w-full grid-cols-1 rounded-xl border border-border-soft bg-popover text-popover-foreground",
       "[--surface:var(--popover)]",
       "outline-none",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -40,7 +40,7 @@ export const dialogVariants = tv({
       hitBoxPositioned,
       "text-muted-foreground transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     ],
     header: "flex flex-col text-left [&:has(+[data-slot=dialog-footer])]:mb-0",
@@ -60,11 +60,22 @@ export const dialogVariants = tv({
       media: { content: "aspect-video max-w-[min(96vw,calc(92dvh*16/9))] overflow-hidden border-0 bg-black" },
     },
     density: {
-      comfortable: { content: "gap-4 p-5 [--dialog-inset:--spacing(5)]", header: "mb-2 gap-1", title: "leading-6", stepper: "-mx-5 px-5 pb-4", body: "-mx-5 px-5", footer: "mt-4", close: "top-4.5 right-3.5 size-7", icon: "-mb-2 [&_svg]:size-6" },
-      compact: { content: "gap-3 p-4 [--dialog-inset:--spacing(4)]", header: "mb-2 gap-0.5", title: "leading-5", stepper: "-mx-4 px-4 pb-3", body: "-mx-4 px-4", footer: "mt-2", close: "top-3.5 right-3 size-6", icon: "-mb-1 [&_svg]:size-5" },
+      comfortable: { content: "gap-4 p-5 [--dialog-inset:--spacing(5)]", header: "mb-2 gap-1", title: "leading-6", stepper: "-mx-5 px-5 pb-4", body: "-mx-5 -my-1 px-5 py-1", footer: "mt-4", close: "top-4.5 right-3.5 size-7", icon: "-mb-2 [&_svg]:size-6" },
+      compact: { content: "gap-3 p-4 [--dialog-inset:--spacing(4)]", header: "mb-2 gap-0.5", title: "leading-5", stepper: "-mx-4 px-4 pb-3", body: "-mx-4 -my-1 px-4 py-1", footer: "mt-2", close: "top-3.5 right-3 size-6", icon: "-mb-1 [&_svg]:size-5" },
     },
     bordered: {
       true: {},
+      false: {},
+    },
+    headerBordered: {
+      true: {
+        header: [
+          "mb-0 flex-row items-center border-b border-border",
+          "[&>[data-slot=dialog-icon]]:m-0 [&>[data-slot=dialog-icon]]:flex [&>[data-slot=dialog-icon]]:shrink-0 [&>[data-slot=dialog-icon]]:items-center [&>[data-slot=dialog-icon]]:justify-center",
+          "[&>[data-slot=dialog-icon]]:rounded-lg [&>[data-slot=dialog-icon]]:bg-foreground/8 [&>[data-slot=dialog-icon]]:text-foreground",
+          "[&_[data-slot=dialog-title]]:text-sm [&_[data-slot=dialog-title]]:leading-5 [&_[data-slot=dialog-title]]:font-semibold",
+        ],
+      },
       false: {},
     },
     mobile: {
@@ -89,6 +100,46 @@ export const dialogVariants = tv({
       bordered: true,
       density: "compact",
       class: { footer: "mt-1 -mx-4 -mb-4 border-t border-border px-4 py-3" },
+    },
+    {
+      headerBordered: true,
+      density: "comfortable",
+      class: {
+        header: "-mx-5 -mt-5 gap-2.5 py-2.5 pr-12 pl-3 [&>[data-slot=dialog-icon]]:size-7 [&>[data-slot=dialog-icon]_svg]:size-4",
+      },
+    },
+    {
+      headerBordered: true,
+      density: "compact",
+      class: {
+        header: "-mx-4 -mt-4 gap-2 py-2 pr-10 pl-2.5 [&>[data-slot=dialog-icon]]:size-6 [&>[data-slot=dialog-icon]_svg]:size-4",
+      },
+    },
+    {
+      density: "comfortable",
+      class: {
+        close: "group-has-[[data-slot=dialog-header][data-bordered]]/dialog:top-2.5 group-has-[[data-slot=dialog-header][data-bordered]]/dialog:right-3",
+      },
+    },
+    {
+      density: "compact",
+      class: {
+        close: "group-has-[[data-slot=dialog-header][data-bordered]]/dialog:top-2 group-has-[[data-slot=dialog-header][data-bordered]]/dialog:right-2.5",
+      },
+    },
+    {
+      bordered: true,
+      density: "comfortable",
+      class: {
+        footer: "group-has-[[data-slot=dialog-header][data-bordered]]/dialog:p-3",
+      },
+    },
+    {
+      bordered: true,
+      density: "compact",
+      class: {
+        footer: "group-has-[[data-slot=dialog-header][data-bordered]]/dialog:p-2.5",
+      },
     },
     {
       size: "media",
@@ -116,6 +167,7 @@ export const dialogVariants = tv({
     size: "md",
     density: "comfortable",
     bordered: true,
+    headerBordered: false,
     mobile: "sheet",
   },
 })
@@ -233,9 +285,20 @@ export function DialogIcon({ className, ...props }: React.ComponentProps<"div">)
   return <div data-slot="dialog-icon" className={slots.icon({ className })} {...props} />
 }
 
-export function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
-  const slots = dialogVariants({ density: useDensity() })
-  return <div data-slot="dialog-header" className={slots.header({ className })} {...props} />
+export interface DialogHeaderProps extends React.ComponentProps<"div"> {
+  bordered?: boolean
+}
+
+export function DialogHeader({ className, bordered = false, ...props }: DialogHeaderProps) {
+  const slots = dialogVariants({ density: useDensity(), headerBordered: bordered })
+  return (
+    <div
+      data-slot="dialog-header"
+      data-bordered={bordered ? "" : undefined}
+      className={slots.header({ className })}
+      {...props}
+    />
+  )
 }
 
 export interface DialogStepperProps extends StepperProps {
@@ -244,7 +307,7 @@ export interface DialogStepperProps extends StepperProps {
 
 export function DialogStepper({
   className,
-  variant,
+  variant = "bars",
   bordered = variant !== "bars",
   density,
   orientation = "horizontal",

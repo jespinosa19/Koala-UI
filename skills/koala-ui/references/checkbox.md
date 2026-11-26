@@ -238,5 +238,5 @@ Yes. It is built on Radix Checkbox, so use defaultChecked for uncontrolled, or c
 
 - Components and helpers: `Checkbox`, `CheckboxGroup`, `checkboxVariants`
 - Types: `CheckboxProps`, `CheckboxGroupProps`
-- Koala lib helpers it uses: `field-context`, `hit-area`, `tv`
+- Koala lib helpers it uses: `field-context`, `hit-area`, `pulse`, `tv`
 - npm packages: `radix-ui`

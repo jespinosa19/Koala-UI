@@ -18,7 +18,7 @@ export const linkVariants = tv({
   base: [
     "cursor-pointer rounded-xs underline-offset-4 outline-none",
     "transition-colors duration-base ease-out",
-    "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   ],
   variants: {
     variant: {

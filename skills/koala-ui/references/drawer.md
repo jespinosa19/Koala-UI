@@ -2,7 +2,7 @@
 
 # Drawer
 
-A panel that slides in from any edge of the screen. Built on Radix Dialog for focus trap, scroll lock and a11y; tuned for mobile with full-bleed side panels, a bottom-sheet grab handle, and swipe-to-dismiss.
+A panel that slides in from any edge of the screen. Built on Radix Dialog for focus trap, scroll lock and a11y; side panels float inset from the edges, with a bottom-sheet grab handle, and swipe-to-dismiss.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -112,13 +112,22 @@ import {
 
 ## Sides
 
-`side` on `DrawerContent` picks the edge the panel slides from: `top`, `right` (default), `bottom`, or `left`. Top and bottom render as sheets with a grab handle; left and right as full-height panels. Every variant animates with the dedicated `ease-drawer` curve.
+`side` on `DrawerContent` picks the edge the panel slides from: `top`, `right` (default), `bottom`, or `left`. Top and bottom render as sheets with a grab handle; left and right as floating panels inset from the viewport edges. Every variant animates with the dedicated `ease-drawer` curve.
 
 ```tsx
 <DrawerContent side="top">…</DrawerContent>
 <DrawerContent side="right">…</DrawerContent>  {/* default */}
 <DrawerContent side="bottom">…</DrawerContent>
 <DrawerContent side="left">…</DrawerContent>
+```
+
+## Floating or full bleed
+
+Side panels float by default: 8px off the top, bottom and edge (12px from `sm`), fully rounded with a shadow. Pass `floating={false}` to dock the panel flush and full height, for app shells that already sit on the viewport edge. A top or bottom sheet is always edge to edge; with `floating={false}` it also drops its corners and sits square on the screen.
+
+```tsx
+<DrawerContent side="right">{/* floating */}</DrawerContent>
+<DrawerContent side="right" floating={false}>{/* full bleed */}</DrawerContent>
 ```
 
 ## Mobile: bottom sheet
@@ -200,6 +209,25 @@ A right-side panel is the desktop home for an edit form; it keeps the underlying
     </DrawerFooter>
   </form>
 </DrawerContent>
+```
+
+## Confirm before closing
+
+For a form you can't afford to lose, pass `confirmClose` your dirty flag. While it is true the drawer behaves like a modal: a tap on the scrim, Escape, the ✕, a swipe or `DrawerClose` opens a discard confirmation instead of closing. Submit actions close through your own state.
+
+```tsx
+<Drawer open={open} onOpenChange={setOpen}>
+  <DrawerTrigger asChild>
+    <Button variant="outline">New ticket</Button>
+  </DrawerTrigger>
+  <DrawerContent side="right" confirmClose={dirty}>
+    {/* header + fields */}
+    <DrawerFooter>
+      <DrawerClose asChild><Button variant="ghost">Cancel</Button></DrawerClose>
+      <Button type="submit">Create ticket</Button>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
 ```
 
 ## Navigation menu
@@ -292,10 +320,12 @@ The panel, Radix `Dialog.Content` portalled to the body with its own scrim; forw
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| side | "top" \| "right" \| "bottom" \| "left" | "right" | The edge it slides from. Top and bottom are sheets with a grab handle; left and right are full-height panels. |
+| side | "top" \| "right" \| "bottom" \| "left" | "right" | The edge it slides from. Top and bottom are sheets with a grab handle; left and right are floating panels, inset from the viewport edges. |
 | size | "sm" \| "md" \| "lg" \| "xl" | "md" | Caps the width of a side panel (`max-w-sm` to `max-w-xl`) or the height of a sheet (40 to 92dvh). |
 | density | "comfortable" \| "compact" | "compact" | 24px padding with an 18px title, or 16px with a 16px title. Falls back to the nearest `DensityProvider`. |
 | swipeToClose | boolean | true | Drag the handle or header toward the edge to dismiss: past about 45% of the panel, or on a flick. |
+| floating | boolean | true | Left and right panels sit 8px (12px from `sm`) off the top, bottom and edge, fully rounded with a shadow. `false` docks them flush and full height. |
+| confirmClose | boolean \| { title, description, confirmLabel, cancelLabel } | false | Guard the drawer: the scrim, Escape, the ✕, a swipe and `DrawerClose` open a discard confirmation instead of closing. Pass your dirty flag. Copy defaults to `LabelsProvider`. |
 | showHandle | boolean | true | Show the grab handle on `top` and `bottom` sheets. |
 | showClose | boolean | true | Render the built-in top-right close button. |
 | closeLabel | string | "Close" | Accessible label of the built-in close button. |
@@ -341,6 +371,7 @@ Closes the drawer, Radix `Dialog.Close`. Renders a `<button>` and forwards all i
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | asChild | boolean | false | Merge onto your own element (a footer `Button`, a nav link) instead of rendering a `<button>`. |
+| skipConfirm | boolean | false | Close straight away even when the drawer has `confirmClose`. |
 
 ### DrawerNav
 
@@ -397,7 +428,7 @@ A Drawer interrupts: it opens over the page, dims it, traps focus and closes whe
 
 ### What does the side prop on DrawerContent control?
 
-It picks the edge the panel slides from: `top`, `right` (the default), `bottom`, or `left`. Left and right render as full-height panels, while top and bottom render as sheets with a grab handle and rounded inner corners.
+It picks the edge the panel slides from: `top`, `right` (the default), `bottom`, or `left`. Left and right render as floating panels inset from the viewport edges, while top and bottom render as sheets with a grab handle and rounded inner corners.
 
 ### How does swipe-to-dismiss work and can I turn it off?
 
@@ -424,6 +455,7 @@ Wrap your pages in `DrawerNav` with a `defaultView`, give each page a `DrawerVie
 `npx koalaui-cli@latest add drawer` writes `components/ui/drawer/`. Import from `@/components/ui/drawer`:
 
 - Components and helpers: `Drawer`, `DrawerTrigger`, `DrawerClose`, `DrawerContent`, `DrawerHeader`, `DrawerBody`, `DrawerFooter`, `DrawerTitle`, `DrawerDescription`, `DrawerNav`, `DrawerView`, `DrawerNavTrigger`, `DrawerNavBack`, `useDrawerNav`, `drawerVariants`
-- Types: `DrawerSide`, `DrawerContentProps`, `DrawerNavProps`, `DrawerViewProps`, `DrawerNavTriggerProps`, `DrawerNavBackProps`
-- Koala lib helpers it uses: `create-context`, `density`, `focus-return`, `gesture`, `hit-area`, `motion`, `tv`, `utils`
+- Types: `DrawerSide`, `DrawerContentProps`, `DrawerCloseProps`, `DrawerConfirmClose`, `DrawerNavProps`, `DrawerViewProps`, `DrawerNavTriggerProps`, `DrawerNavBackProps`
+- Koala components it installs with it: `button`, `dialog`
+- Koala lib helpers it uses: `create-context`, `density`, `focus-return`, `gesture`, `hit-area`, `labels`, `motion`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`

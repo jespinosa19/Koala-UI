@@ -28,7 +28,6 @@ export const sliderVariants = tv({
       "motion-reduce:data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:transition-none",
     ],
     track: [
-      "transition-[height,width] duration-fast ease-out motion-reduce:transition-none",
       "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
       "grow",
     ],
@@ -39,11 +38,11 @@ export const sliderVariants = tv({
       "motion-reduce:transition-none",
     ],
     thumb: [
-      "group/thumb relative block shrink-0 rounded-full border-2 bg-background shadow-sm",
+      "group/thumb relative block shrink-0 rounded-full bg-white shadow-sm ring-1 ring-black/10",
       "cursor-grab active:cursor-grabbing group-data-[dragging]/slider:cursor-grabbing",
       "transition-shadow duration-fast ease-out",
       "group-hover/slider:shadow-md group-data-[dragging]/slider:focus:shadow-lg",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-[disabled]:cursor-not-allowed",
       hitBox,
     ],
@@ -66,31 +65,31 @@ export const sliderVariants = tv({
       sm: {
         root: "[--slider-thumb:1rem]",
         track:
-          "data-[orientation=horizontal]:h-1 data-[orientation=vertical]:w-1 group-data-[dragging]/slider:data-[orientation=horizontal]:h-1.5 group-data-[dragging]/slider:data-[orientation=vertical]:w-1.5",
+          "data-[orientation=horizontal]:h-1 data-[orientation=vertical]:w-1",
         thumb: "size-4",
         mark: "size-0.5",
       },
       md: {
         root: "[--slider-thumb:1.25rem]",
         track:
-          "data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 group-data-[dragging]/slider:data-[orientation=horizontal]:h-2 group-data-[dragging]/slider:data-[orientation=vertical]:w-2",
+          "data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5",
         thumb: "size-5",
         mark: "size-1",
       },
       lg: {
         root: "[--slider-thumb:1.5rem]",
         track:
-          "data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5 group-data-[dragging]/slider:data-[orientation=horizontal]:h-3 group-data-[dragging]/slider:data-[orientation=vertical]:w-3",
+          "data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5",
         thumb: "size-6",
         mark: "size-1",
       },
     },
     variant: {
-      default: { range: "bg-primary", thumb: "border-primary" },
-      brand: { range: "bg-brand", thumb: "border-brand" },
-      success: { range: "bg-success", thumb: "border-success" },
-      warning: { range: "bg-warning", thumb: "border-warning" },
-      destructive: { range: "bg-destructive", thumb: "border-destructive" },
+      default: { range: "bg-primary" },
+      brand: { range: "bg-brand" },
+      success: { range: "bg-success" },
+      warning: { range: "bg-warning" },
+      destructive: { range: "bg-destructive" },
     },
     shape: {
       round: {},
@@ -106,7 +105,7 @@ export const sliderVariants = tv({
   },
   defaultVariants: {
     size: "md",
-    variant: "default",
+    variant: "brand",
     shape: "round",
   },
 })

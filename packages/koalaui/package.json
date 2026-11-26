@@ -1,6 +1,6 @@
 {
   "name": "koalaui-cli",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Add Koala UI components to your React project: copies the source in, you own the code.",
   "type": "module",
   "// name": "npm refuses `koalaui`: it is too close to an unrelated package called koala-ui, and the @koalaui scope belongs to someone else. The published name carries the -cli suffix; the command it installs stays `koalaui`, with `koalaui-cli` as an alias so both spellings work.",

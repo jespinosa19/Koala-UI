@@ -8,7 +8,7 @@ The reading type. Wrap a document, CMS rich text, rendered Markdown or plain JSX
 <Prose>
   <h2>Constraints first</h2>
   <p>
-    We started with constraints instead of components: four themes, one spacing
+    We started with constraints instead of components: three themes, one spacing
     scale and a fixed set of <strong>color roles</strong>. Read the{" "}
     <a href="/docs/foundations/colors">color foundations</a> for the full map.
   </p>
@@ -52,7 +52,7 @@ The size picks the type and the rhythm together. `sm` is the 14px body of the pr
   <h2>Release notes</h2>
   <p>Unified spacing across buttons, inputs and selects, so forms line up in dense dashboards.</p>
   <h3>Themes</h3>
-  <p>The Moonlight theme gains contrast, and the branded focus ring follows it.</p>
+  <p>The Moonlight theme gains contrast, and the grey focus ring follows it.</p>
 </Prose>
 ```
 
@@ -61,7 +61,7 @@ The size picks the type and the rhythm together. `sm` is the 14px body of the pr
   <h2>Release notes</h2>
   <p>Unified spacing across buttons, inputs and selects, so forms line up in dense dashboards.</p>
   <h3>Themes</h3>
-  <p>The Moonlight theme gains contrast, and the branded focus ring follows it.</p>
+  <p>The Moonlight theme gains contrast, and the grey focus ring follows it.</p>
 </Prose>
 ```
 
@@ -70,7 +70,7 @@ The size picks the type and the rhythm together. `sm` is the 14px body of the pr
   <h2>Release notes</h2>
   <p>Unified spacing across buttons, inputs and selects, so forms line up in dense dashboards.</p>
   <h3>Themes</h3>
-  <p>The Moonlight theme gains contrast, and the branded focus ring follows it.</p>
+  <p>The Moonlight theme gains contrast, and the grey focus ring follows it.</p>
 </Prose>
 ```
 
@@ -147,7 +147,7 @@ Pass `asChild` to put the styling on your own element, an `article` or a `sectio
 
 ### Prose
 
-Typesets the bare elements under it (headings, lists, quotes, code, tables, media). Renders a `<div>` and forwards all native `<div>` props; accepts `className`, merged last, so a descendant utility like `[&_h2]:text-brand` wins over the recipe.
+Typesets the bare elements under it (headings, lists, quotes, code, tables, media). Renders a `<div>` and forwards all native `<div>` props; accepts `className`, merged last, so a descendant utility like `[&_h2]:text-muted-foreground` wins over the recipe.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ Typesets the bare elements under it (headings, lists, quotes, code, tables, medi
 
 ### Do I need @tailwindcss/typography?
 
-No. Prose is one tv recipe on Koala's own tokens: the body is the `--body` reading ink, headings and bold lift to `--foreground`, list markers step down to `--muted-foreground`, links turn `--link` on hover. It re-themes across light, cream, dark and moonlight with no plugin.
+No. Prose is one tv recipe on Koala's own tokens: the body is the `--body` reading ink, headings and bold lift to `--foreground`, list markers step down to `--muted-foreground`, links turn `--link` on hover. It re-themes across light, dark and moonlight with no plugin.
 
 ### Why does the copy start flush with the top of the wrapper?
 
@@ -183,7 +183,7 @@ Match the surface. `sm` inside product UI, where the body around it is 14px (a c
 
 ### How do I style one element differently?
 
-Give it a class, or pass a descendant utility on Prose itself, for example `className="[&_h2]:text-brand"`. It is merged last, so it wins over the recipe.
+Give it a class, or pass a descendant utility on Prose itself, for example `className="[&_h2]:text-muted-foreground"`. It is merged last, so it wins over the recipe.
 
 ### Why is my Link or Button not underlined inside Prose?
 

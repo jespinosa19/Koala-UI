@@ -70,7 +70,7 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/compon
 
 ## Beside a Select
 
-The closed control is the Select trigger, token for token: the same frame and `--surface` ground, the same caret, and the same brand border and halo once it has focus. Heights come from `size`, the scale every control shares (`sm` 32 · `md` 36 · `lg` 40px), so the two sit in a row without anyone noticing which one is native. Native on the left, Select on the right.
+The closed control is the Select trigger, token for token: the same frame and `--surface` ground, the same caret, and the same grey focus border and halo once it has focus. Heights come from `size`, the scale every control shares (`sm` 32 · `md` 36 · `lg` 40px), so the two sit in a row without anyone noticing which one is native. Native on the left, Select on the right.
 
 ```tsx
 <NativeSelect size="sm" defaultValue="editor">…</NativeSelect>

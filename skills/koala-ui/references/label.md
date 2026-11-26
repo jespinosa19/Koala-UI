@@ -153,6 +153,5 @@ Pass `disabled` to `Label`, or set `disabled` on the surrounding `Field` and the
 
 - Components and helpers: `Label`, `Hint`, `LabelInfoIcon`, `LabelInfoText`, `labelVariants`
 - Types: `LabelProps`, `HintProps`
-- Koala components it installs with it: `tooltip`
+- Koala components it installs with it: `toggletip`
 - Koala lib helpers it uses: `field-context`, `field-group-context`, `tv`
-- npm packages: `koala-icons`

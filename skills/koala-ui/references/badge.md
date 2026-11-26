@@ -68,13 +68,13 @@ The whole control set is derived from the component’s recipe: change a tone or
 
 ## Status
 
-Soft status variants pair a tinted background (the status hue at `/10`) with a darker text counterpart and no border, so the fill carries the color while the label stays legible. Both derive from one semantic token (`--success`, `--warning`, `--info`), so they re-theme across all four themes.
+Soft status variants pair a tinted background (the status hue at `/10`) with a darker text counterpart and no border, so the fill carries the color while the label stays legible. Both derive from one semantic token (`--success`, `--warning`, `--info`), so they re-theme across all three themes.
 
 ```tsx
-<Badge variant="success"><CheckCircle weight="fill" /> Approved</Badge>
+<Badge variant="success"><CheckCircle /> Approved</Badge>
 <Badge variant="success"><Confetti /> Merged</Badge>
 <Badge variant="info"><GitPullRequest /> In review</Badge>
-<Badge variant="warning"><Clock weight="fill" /> Pending</Badge>
+<Badge variant="warning"><Clock /> Pending</Badge>
 <Badge variant="destructive"><X /> Failed</Badge>
 <Badge variant="secondary"><Spinner aria-hidden /> Running</Badge>
 <Badge variant="default"><Minus /> Skipped</Badge>
@@ -82,7 +82,7 @@ Soft status variants pair a tinted background (the status hue at `/10`) with a d
 
 ## Categorical
 
-Four extra hues for labeling categories, feature flags, and tags. All follow the same soft-tint pattern and re-theme across all four themes.
+Four extra hues for labeling categories, feature flags, and tags. All follow the same soft-tint pattern and re-theme across all three themes.
 
 ```tsx
 <Badge variant="purple"><Lightning /> Beta</Badge>
@@ -145,15 +145,15 @@ The ink is read from hex (`#rgb`, `#rrggbb`, with or without alpha) and `rgb()`;
 
 ## Appearance
 
-`variant` picks the tone, `appearance` picks how it is painted. `soft`, the default, is a tint, `surface` adds a hairline in the tone's ink, `solid` fills it, and `modern` is a neutral surface where only the leading icon or dot carries the tone. Each tone carries its own ink and solid per theme, so light and cream read as crisp as dark.
+`variant` picks the tone, `appearance` picks how it is painted. `soft`, the default, is a tint, `surface` adds a hairline in the tone's ink, `solid` fills it, and `modern` is a neutral surface where only the leading icon or dot carries the tone. Each tone carries its own ink and solid per theme, so light reads as crisp as dark.
 
 ```tsx
 <Badge variant="success" appearance="solid">Active</Badge>
 <Badge variant="success" appearance="surface">Active</Badge>
-<Badge variant="success" appearance="modern"><CheckCircle weight="fill" /> Ready</Badge>
-<Badge variant="info" appearance="modern"><CircleHalf weight="fill" /> Building</Badge>
+<Badge variant="success" appearance="modern"><CheckCircle /> Ready</Badge>
+<Badge variant="info" appearance="modern"><CircleHalf /> Building</Badge>
 <Badge variant="warning" appearance="modern"><CircleDashed weight="bold" /> Queued</Badge>
-<Badge variant="destructive" appearance="modern"><XCircle weight="fill" /> Error</Badge>
+<Badge variant="destructive" appearance="modern"><XCircle /> Error</Badge>
 ```
 
 ## Live
@@ -195,7 +195,7 @@ Four client parts give the badge motion that carries meaning. Each one holds sti
 `sweep` passes the ink band through the label for open-ended work; `BadgeProgress` fills a ring when there is a number.
 
 ```tsx
-<Badge variant="purple"><Sparkle weight="fill" /><BadgeText sweep>Generating</BadgeText></Badge>
+<Badge variant="purple"><Sparkle /><BadgeText sweep>Generating</BadgeText></Badge>
 <Badge variant="info"><BadgeProgress value={64} /> Uploading 64%</Badge>
 ```
 
@@ -391,7 +391,7 @@ Pass the color to `color` instead of styling the background yourself. A hard-cod
 
 ### Will the colors adapt to dark and the other themes?
 
-Yes. Every variant, including the categorical hues, derives from semantic tokens, so badges re-theme automatically across light, dark, cream, and moonlight. Avoid hard-coding a palette color if you want that behavior.
+Yes. Every variant, including the categorical hues, derives from semantic tokens, so badges re-theme automatically across light, dark, and moonlight. Avoid hard-coding a palette color if you want that behavior.
 
 ## Exports and dependencies
 

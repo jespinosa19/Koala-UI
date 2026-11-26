@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils"
 import { useDensity, type ControlSize, type Density } from "@/lib/density"
 import { useFieldContext } from "@/lib/field-context"
 import { createContext } from "@/lib/create-context"
+import { isPickKey, listMoveFor, useActiveDescendant, type ActiveDescendant } from "@/lib/listbox"
 import {
   InputField,
   InputPrefix,
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/input/input"
 import { selectVariants } from "@/components/ui/select/select"
 import { Spinner } from "@/components/ui/spinner"
+import { HighlightQueryProvider, highlightChildren } from "@/components/ui/highlight-match/highlight-match"
 
 export const comboboxVariants = tv({
   slots: {
@@ -50,28 +52,6 @@ function textOf(node: React.ReactNode): string {
   return ""
 }
 
-function offsetWithin(el: HTMLElement, container: HTMLElement) {
-  let top = 0
-  let node: HTMLElement | null = el
-  while (node && node !== container) {
-    top += node.offsetTop
-    node = node.offsetParent as HTMLElement | null
-  }
-  return top
-}
-
-function scrollIntoList(list: HTMLElement, el: HTMLElement) {
-  if (list.scrollHeight <= list.clientHeight) return
-  const style = getComputedStyle(list)
-  const padTop = parseFloat(style.scrollPaddingTop) || 0
-  const padBottom = parseFloat(style.scrollPaddingBottom) || 0
-  const top = offsetWithin(el, list)
-  const bottom = top + el.offsetHeight
-  if (top - padTop < list.scrollTop) list.scrollTop = top - padTop
-  else if (bottom + padBottom > list.scrollTop + list.clientHeight)
-    list.scrollTop = bottom + padBottom - list.clientHeight
-}
-
 const ITEM = '[data-slot="combobox-item"]'
 
 type Mode = "combobox" | "autocomplete"
@@ -102,10 +82,7 @@ const [ComboboxProvider, useComboboxContext] = createContext<{
   listRef: React.RefObject<HTMLDivElement | null>
   setPending: (pending: Pending) => void
   takePending: () => Pending
-  getItems: () => HTMLElement[]
-  getActive: () => HTMLElement | null
-  setActive: (el: HTMLElement | null) => void
-}>("Combobox")
+} & ActiveDescendant>("Combobox")
 
 interface SharedRootProps extends Omit<VariantProps<typeof selectVariants>, "panel" | "size"> {
   size?: ControlSize
@@ -114,6 +91,8 @@ interface SharedRootProps extends Omit<VariantProps<typeof selectVariants>, "pan
   onOpenChange?: (open: boolean) => void
   filter?: ComboboxFilter | null
   autoHighlight?: boolean
+  /** Sets what was typed in ink and weight inside each row's text. On by default. */
+  highlightMatches?: boolean
   openOnInputClick?: boolean
   name?: string
   disabled?: boolean
@@ -152,6 +131,7 @@ function ComboboxRoot({
   onOpenChange,
   filter = defaultFilter,
   autoHighlight = mode === "combobox",
+  highlightMatches = true,
   openOnInputClick = mode === "combobox",
   name,
   disabled,
@@ -196,26 +176,8 @@ function ComboboxRoot({
     return pending
   }, [])
 
-  const getItems = React.useCallback(
-    () =>
-      Array.from(listRef.current?.querySelectorAll<HTMLElement>(`${ITEM}:not([data-disabled])`) ?? []),
-    [],
-  )
-  const getActive = React.useCallback(
-    () => listRef.current?.querySelector<HTMLElement>(`${ITEM}[data-active]`) ?? null,
-    [],
-  )
-  const setActive = React.useCallback((el: HTMLElement | null) => {
-    const list = listRef.current
-    list?.querySelectorAll(`${ITEM}[data-active]`).forEach((item) => item.removeAttribute("data-active"))
-    if (!el || !list) {
-      inputRef.current?.removeAttribute("aria-activedescendant")
-      return
-    }
-    el.setAttribute("data-active", "true")
-    inputRef.current?.setAttribute("aria-activedescendant", el.id)
-    scrollIntoList(list, el)
-  }, [])
+  const activeDescendant = useActiveDescendant({ listRef, inputRef, item: ITEM })
+  const { getItems } = activeDescendant
 
   const setValue = React.useCallback(
     (next: string) => {
@@ -337,12 +299,10 @@ function ComboboxRoot({
       listRef={listRef}
       setPending={setPending}
       takePending={takePending}
-      getItems={getItems}
-      getActive={getActive}
-      setActive={setActive}
+      {...activeDescendant}
     >
       <PopoverPrimitive.Root open={open} onOpenChange={changeOpen}>
-        {children}
+        <HighlightQueryProvider query={highlightMatches ? query : ""}>{children}</HighlightQueryProvider>
         {name && mode === "combobox" ? <input type="hidden" name={name} value={value} /> : null}
       </PopoverPrimitive.Root>
     </ComboboxProvider>
@@ -380,58 +340,32 @@ export function ComboboxInput({
   const { mode, text, open, setOpen, type, clear, disabled, parts, slots, inputRef } = ctx
   const withTrigger = showTrigger ?? mode === "combobox"
 
-  function move(to: "next" | "prev" | "first" | "last") {
-    const items = ctx.getItems()
-    if (items.length === 0) return
-    const index = items.indexOf(ctx.getActive() as HTMLElement)
-    const next =
-      to === "first"
-        ? 0
-        : to === "last"
-          ? items.length - 1
-          : to === "next"
-            ? index < items.length - 1
-              ? index + 1
-              : 0
-            : index > 0
-              ? index - 1
-              : items.length - 1
-    ctx.setActive(items[next] ?? null)
-  }
-
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     onKeyDown?.(event)
     if (event.defaultPrevented) return
+    if (!open) {
+      // Closed, the arrows open the list on its first or last row. Home and End stay in the text.
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault()
+        ctx.setPending(event.key === "ArrowDown" ? "first" : "last")
+        setOpen(true)
+      }
+    } else if (isPickKey(event.nativeEvent)) {
+      if (ctx.handleKeyDown(event)) return
+      // No row lit: a combobox keeps the typed text for the close to resolve; autocomplete lets the
+      // form submit what was typed.
+      if (mode === "combobox") event.preventDefault()
+      else setOpen(false)
+      return
+    } else if (event.altKey && event.key === "ArrowUp") {
+      event.preventDefault()
+      setOpen(false)
+      return
+    } else if (listMoveFor(event.nativeEvent)) {
+      ctx.handleKeyDown(event)
+      return
+    }
     switch (event.key) {
-      case "ArrowDown":
-      case "ArrowUp": {
-        event.preventDefault()
-        const down = event.key === "ArrowDown"
-        if (!open) {
-          ctx.setPending(down ? "first" : "last")
-          setOpen(true)
-        } else if (!event.altKey) move(down ? "next" : "prev")
-        return
-      }
-      case "Home":
-      case "End":
-        if (!open) return
-        event.preventDefault()
-        move(event.key === "Home" ? "first" : "last")
-        return
-      case "Enter": {
-        if (!open) return
-        const active = ctx.getActive()
-        if (active) {
-          event.preventDefault()
-          active.click()
-        } else if (mode === "combobox") {
-          event.preventDefault()
-        } else {
-          setOpen(false)
-        }
-        return
-      }
       case "Escape":
         if (open) return
         if (text) {
@@ -613,7 +547,7 @@ export function ComboboxItem({
   onPointerMove,
   ...props
 }: ComboboxItemProps) {
-  const { mode, value: selected, query, filter, slots, commit, setActive } =
+  const { mode, value: selected, query, filter, slots, commit, highlightOnPointer } =
     useComboboxContext("ComboboxItem")
   const id = React.useId()
   const text = textValue ?? (textOf(children).trim() || value)
@@ -635,7 +569,7 @@ export function ComboboxItem({
       className={slots.item({ className })}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        if (!disabled && event.currentTarget.dataset.active !== "true") setActive(event.currentTarget)
+        if (!disabled) highlightOnPointer(event)
       }}
       onClick={(event) => {
         onClick?.(event)
@@ -648,7 +582,7 @@ export function ComboboxItem({
       <span className={slots.itemIndicator()}>
         {isSelected ? <Check weight="bold" className="size-4" /> : null}
       </span>
-      <span data-slot="combobox-item-text">{children}</span>
+      <span data-slot="combobox-item-text">{highlightChildren(children)}</span>
     </div>
   )
 }

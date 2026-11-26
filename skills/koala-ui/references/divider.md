@@ -90,6 +90,16 @@ Pass children to render a centered label between two lines, ideal for an â€œORâ€
 <Divider static labelPosition="end">End</Divider>
 ```
 
+## Brand tone
+
+`tone="brand"` paints the line and the label in the accent. Keep it for one marker the eye has to find, like where the unread messages start in a chat.
+
+```tsx
+<Divider static tone="brand" labelPosition="end">
+  New messages
+</Divider>
+```
+
 ## Vertical
 
 Set `orientation="vertical"` to separate inline content. The divider stretches to the height of its container, so place it in a flex row. Vertical dividers don't take a label.
@@ -118,6 +128,7 @@ A plain rule is Radix `Separator.Root`; with a label it is a `<div role="separat
 | orientation | "horizontal" \| "vertical" | "horizontal" | A vertical divider stretches to its container's height and ignores children. |
 | children | React.ReactNode | - | A label (text or icon) set between two lines. Horizontal only. |
 | labelPosition | "start" \| "center" \| "end" | "center" | Where the label sits; `start` and `end` drop the line on that side. Ignored without children. |
+| tone | "default" \| "brand" | "default" | `brand` paints the line and the label in the accent, for a marker that has to be found, like the first unread message. |
 | decorative | boolean | false | Purely visual: the rule takes `role="none"` and leaves the accessibility tree. |
 | static | boolean | false | Opt out of the smart auto-collapse, so the rule paints even at the edge of its group or next to another divider. |
 

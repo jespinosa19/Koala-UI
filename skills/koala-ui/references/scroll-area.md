@@ -185,7 +185,7 @@ Radix wraps the content in a `display: table` box so a horizontal area can grow 
 
 ### Can a keyboard user scroll it?
 
-Yes. The viewport is a native scroller: browsers let it take focus when nothing inside it can, and the arrow keys then scroll it. It shows an inset brand ring while focused.
+Yes. The viewport is a native scroller: browsers let it take focus when nothing inside it can, and the arrow keys then scroll it. It shows an inset grey ring while focused.
 
 ## Exports and dependencies
 
@@ -193,5 +193,5 @@ Yes. The viewport is a native scroller: browsers let it take focus when nothing 
 
 - Components and helpers: `ScrollArea`, `scrollAreaVariants`
 - Types: `ScrollAreaProps`
-- Koala lib helpers it uses: `motion`, `scroll-fade`, `tv`, `utils`
+- Koala lib helpers it uses: `drag-scroll`, `scroll-fade`, `tv`, `utils`
 - npm packages: `radix-ui`

@@ -6,14 +6,16 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { tv, type VariantProps } from "@/lib/tv"
 import { useFieldContext } from "@/lib/field-context"
 import { hitCoarse } from "@/lib/hit-area"
+import { usePulse } from "@/lib/pulse"
 
 export const checkboxVariants = tv({
   slots: {
     root: [
       "peer inline-flex shrink-0 cursor-pointer items-center justify-center border border-input bg-[var(--surface,var(--background))] shadow-xs",
       hitCoarse,
-      "transition-colors duration-fast ease-out",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "transition-[color,background-color,border-color,scale] duration-fast ease-out",
+      "active:scale-90 disabled:active:scale-100 motion-reduce:active:scale-100",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-[var(--surface,var(--background))]",
       "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-[var(--surface,var(--background))]",
       "disabled:cursor-not-allowed disabled:opacity-50",
@@ -66,6 +68,7 @@ export function Checkbox({
   const { root, indicator, icon } = checkboxVariants({ size })
   const field = useFieldContext()
   const group = React.useContext(CheckboxGroupContext)
+  const [pulse, firePulse] = usePulse({ slot: "checkbox-pulse" })
 
   const snapshot = React.useRef<string[] | null>(null)
   const lastWritten = React.useRef<string[] | null>(null)
@@ -114,7 +117,10 @@ export function Checkbox({
       data-slot="checkbox"
       data-parent={group && parent ? "" : undefined}
       checked={checked}
-      onCheckedChange={handleCheckedChange}
+      onCheckedChange={(next) => {
+        if (next !== false) firePulse()
+        handleCheckedChange?.(next)
+      }}
       value={value}
       id={id ?? field?.id}
       disabled={disabled ?? (group?.disabled || undefined) ?? field?.disabled}
@@ -141,6 +147,7 @@ export function Checkbox({
           />
         </svg>
       </CheckboxPrimitive.Indicator>
+      {pulse}
     </CheckboxPrimitive.Root>
   )
 }

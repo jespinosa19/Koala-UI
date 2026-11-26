@@ -19,7 +19,7 @@ export const accordionVariants = tv({
       "cursor-pointer outline-none",
       "transition-colors duration-fast ease-out",
       "hover:text-foreground/80",
-      "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "disabled:pointer-events-none disabled:opacity-50",
       "[&_svg]:pointer-events-none",
     ],

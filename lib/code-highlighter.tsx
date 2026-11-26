@@ -8,7 +8,7 @@ import * as React from "react"
  * own) and every snippet below the provider reaches the languages it knows.
  *
  * A highlighter answers in Koala's token types, not colors, so the result is painted with the
- * theme's own syntax tokens and follows light, cream, dark and moonlight like the built-in one.
+ * theme's own syntax tokens and follows light, dark and moonlight like the built-in one.
  *
  * It lives in lib/ so CodeSnippet never imports the highlighter itself: a project without Shiki
  * installed builds exactly as before.

@@ -7,6 +7,7 @@ import { createContext } from "@/lib/create-context"
 import { tv, type VariantProps } from "@/lib/tv"
 import { useFieldContext } from "@/lib/field-context"
 import { hitBox, hitCoarse } from "@/lib/hit-area"
+import { pulseOnTurnOn, usePulse } from "@/lib/pulse"
 
 export const radioGroupVariants = tv({
   slots: {
@@ -15,7 +16,7 @@ export const radioGroupVariants = tv({
       "peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-[var(--surface,var(--background))] shadow-xs",
       hitCoarse,
       "transition-colors duration-fast ease-out",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
       "disabled:cursor-not-allowed disabled:opacity-50",
     ],
@@ -33,7 +34,7 @@ export const radioGroupVariants = tv({
       "transition-[box-shadow,scale] duration-fast ease-out",
       "data-[state=unchecked]:hover:ring-[1.5px] data-[state=unchecked]:hover:ring-foreground/25",
       "data-[state=checked]:ring-[1.5px] data-[state=checked]:ring-foreground",
-      "outline-none focus-visible:outline-2 focus-visible:outline-offset-[6px] focus-visible:outline-brand",
+      "outline-none focus-visible:outline-2 focus-visible:outline-offset-[6px] focus-visible:outline-focus",
       "disabled:cursor-not-allowed disabled:opacity-40",
     ],
   },
@@ -83,12 +84,14 @@ export function RadioGroup({
 
 export type RadioGroupItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>
 
-export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
+export function RadioGroupItem({ className, onClick, ...props }: RadioGroupItemProps) {
   const { slots } = useRadioGroupContext("RadioGroupItem")
+  const [pulse, firePulse] = usePulse({ slot: "radio-group-pulse" })
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={slots.item({ className })}
+      onClick={pulseOnTurnOn(firePulse, onClick)}
       {...props}
     >
       <RadioGroupPrimitive.Indicator
@@ -98,6 +101,7 @@ export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
       >
         <span className={slots.dot()} />
       </RadioGroupPrimitive.Indicator>
+      {pulse}
     </RadioGroupPrimitive.Item>
   )
 }
@@ -108,16 +112,20 @@ export interface RadioSwatchProps
   label: string
 }
 
-export function RadioSwatch({ className, color, label, style, ...props }: RadioSwatchProps) {
+export function RadioSwatch({ className, color, label, style, onClick, ...props }: RadioSwatchProps) {
   const { slots } = useRadioGroupContext("RadioSwatch")
+  const [pulse, firePulse] = usePulse({ slot: "radio-swatch-pulse", edge: "flush" })
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-swatch"
       aria-label={label}
       className={slots.swatch({ className })}
       style={{ backgroundColor: color, ...style }}
+      onClick={pulseOnTurnOn(firePulse, onClick)}
       {...props}
-    />
+    >
+      {pulse}
+    </RadioGroupPrimitive.Item>
   )
 }
 
@@ -129,7 +137,7 @@ export const radioCardVariants = tv({
       "outline-none",
       "data-[state=unchecked]:hover:border-primary/25",
       "data-[state=checked]:border-primary",
-      "focus-visible:brand-ring focus-visible:data-[state]:border-brand",
+      "focus-visible:focus-ring focus-visible:data-[state]:border-focus",
       "disabled:cursor-not-allowed disabled:opacity-50",
     ],
     icon: "mt-px shrink-0 text-muted-foreground transition-colors duration-fast ease-out group-data-[state=checked]:text-foreground",
@@ -137,7 +145,7 @@ export const radioCardVariants = tv({
     title: "block text-sm font-semibold leading-none text-foreground",
     description: "block text-pretty text-sm leading-snug text-muted-foreground",
     control:
-      "-mt-px grid shrink-0 place-items-center self-start rounded-full border border-input bg-[var(--surface,var(--background))] transition-colors duration-fast ease-out group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary",
+      "relative -mt-px grid shrink-0 place-items-center self-start rounded-full border border-input bg-[var(--surface,var(--background))] transition-colors duration-fast ease-out group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary",
     dot: "rounded-full bg-primary-foreground scale-50 opacity-0 transition-[scale,opacity] duration-fast ease-out group-data-[state=checked]:scale-100 group-data-[state=checked]:opacity-100",
   },
   variants: {
@@ -162,10 +170,16 @@ export interface RadioCardProps
   icon?: React.ReactNode
 }
 
-export function RadioCard({ className, icon, size, children, ...props }: RadioCardProps) {
+export function RadioCard({ className, icon, size, children, onClick, ...props }: RadioCardProps) {
   const { card, icon: iconSlot, body, control, dot } = radioCardVariants({ size })
+  const [pulse, firePulse] = usePulse({ slot: "radio-card-pulse" })
   return (
-    <RadioGroupPrimitive.Item data-slot="radio-card" className={card({ className })} {...props}>
+    <RadioGroupPrimitive.Item
+      data-slot="radio-card"
+      className={card({ className })}
+      onClick={pulseOnTurnOn(firePulse, onClick)}
+      {...props}
+    >
       {icon ? (
         <span data-slot="radio-card-icon" className={iconSlot()} aria-hidden>
           {icon}
@@ -174,6 +188,7 @@ export function RadioCard({ className, icon, size, children, ...props }: RadioCa
       <span className={body()}>{children}</span>
       <span data-slot="radio-card-control" className={control()} aria-hidden>
         <span className={dot()} />
+        {pulse}
       </span>
     </RadioGroupPrimitive.Item>
   )

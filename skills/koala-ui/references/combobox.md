@@ -460,6 +460,6 @@ It follows the WAI-ARIA combobox pattern: the input has `role="combobox"`, `aria
 
 - Components and helpers: `Combobox`, `Autocomplete`, `ComboboxInput`, `ComboboxContent`, `ComboboxItem`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxSeparator`, `ComboboxEmpty`, `ComboboxStatus`, `comboboxVariants`
 - Types: `ComboboxProps`, `AutocompleteProps`, `ComboboxInputProps`, `ComboboxContentProps`, `ComboboxItemProps`, `ComboboxStatusProps`, `ComboboxFilter`
-- Koala components it installs with it: `input`, `select`, `spinner`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `tv`, `utils`
+- Koala components it installs with it: `highlight-match`, `input`, `select`, `spinner`
+- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `listbox`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`

@@ -72,7 +72,7 @@ Four heights. `xs` (4px) is page chrome: the reading or loading bar pinned under
 
 ## Tones
 
-The fill takes any of the semantic roles, so a bar can report health as well as distance: flip to `success` when a task lands, `destructive` when a quota is nearly spent. Every tone is a token, so all four themes track it.
+The fill takes any of the semantic roles, so a bar can report health as well as distance: flip to `success` when a task lands, `destructive` when a quota is nearly spent. Every tone is a token, so all three themes track it.
 
 ```tsx
 <Progress value={64} tone="brand" />
@@ -129,7 +129,7 @@ The track is a relative tint of the foreground rather than the opaque muted toke
 Between discrete steps the fill glides rather than snapping, so a jump from 24% to 36% reads as movement. Start the upload to watch it climb and land on `tone="success"`.
 
 ```tsx
-<Progress value={value} tone={done ? "success" : "brand"}>
+<Progress value={value} tone={done ? "success" : "foreground"}>
   <ProgressLabel>{done ? "Upload complete" : "Uploading assets"}</ProgressLabel>
   <ProgressValue>{(v) => `${Math.round((v / 100) * 24)} of 24 files`}</ProgressValue>
 </Progress>

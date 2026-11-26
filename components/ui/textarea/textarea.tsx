@@ -13,7 +13,7 @@ const textareaVariants = tv({
       "group/textarea relative flex flex-col w-full overflow-hidden",
       "rounded-lg border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:outline-none focus-within:border-brand focus-within:brand-ring",
+      "focus-within:outline-none focus-within:border-focus focus-within:focus-ring",
       "autofill-tint",
     ],
     field: [

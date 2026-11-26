@@ -34,7 +34,7 @@ body:
     attributes:
       label: Theme
       multiple: true
-      options: [light, cream, dark, moonlight]
+      options: [light, dark, moonlight]
   - type: input
     id: env
     attributes:

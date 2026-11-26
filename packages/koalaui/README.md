@@ -6,8 +6,8 @@ The package is `koalaui-cli`; the command it installs is `koalaui` (and `koalaui
 
 ## Two tiers
 
-- **Free** - the 46 foundation components (button, input, dialog, select, tabs and the rest of the core set), lib helpers and tokens. Fetched from the public repo, **no auth, no account**.
-- **PRO** 🔒 - the other 104 components (data table, charts, chat, calendar and more), every section, full page examples, templates. Requires a license key: [buy one](https://www.koalaui.com/pro), then `npx koalaui-cli@latest login <key>`. PRO items can depend on free ones - those still come from the public repo automatically. `list` marks every PRO item with a lock.
+- **Free** - the 52 foundation components (button, input, dialog, select, tabs and the rest of the core set), lib helpers and tokens. Fetched from the public repo, **no auth, no account**.
+- **PRO** 🔒 - the other 163 components (data table, charts, chat, calendar and more), every section, full page examples, templates. Requires a license key: [buy one](https://www.koalaui.com/pro), then `npx koalaui-cli@latest login <key>`. PRO items can depend on free ones - those still come from the public repo automatically. `list` marks every PRO item with a lock.
 
 ## Usage
 
@@ -97,9 +97,39 @@ With a license activated on the machine, `skill` also writes a reference for eve
 
 Claude Code loads project skills from `.claude/skills/`, so a new session picks it up. For Cursor, Codex and other agents, add a line to your `AGENTS.md` (or a Cursor rule) telling the agent to read `.claude/skills/koala-ui/SKILL.md` before writing UI. Run `skill` again after an update to refresh it: it replaces the folder's files and removes references a newer skill no longer has.
 
+## MCP server
+
+`koalaui mcp` runs the CLI as an [MCP](https://modelcontextprotocol.io) server over stdio, so a coding agent can look Koala up and install it on its own. It has three tools:
+
+| Tool | What it does |
+| --- | --- |
+| `search_components(query, kind?)` | Searches the catalog (components, sections, page examples) and returns each match's name, kind, tier (free or pro) and a one-line description |
+| `get_component(name)` | Returns the item's docs as markdown (the agent skill's reference: API, usage, examples) plus its registry metadata: files, dependencies, tier |
+| `add_component(names[])` | Installs the items into the project like `add`, running `init` first when the project has no Koala setup, and returns the files written |
+
+Register it once with your agent:
+
+```bash
+# Claude Code
+claude mcp add koalaui -- npx -y koalaui-cli mcp
+
+# Codex
+codex mcp add koalaui -- npx -y koalaui-cli mcp
+
+# Cursor: writes .cursor/mcp.json
+npx koalaui-cli@latest mcp init --client cursor
+
+# VS Code (Copilot agent mode): writes .vscode/mcp.json
+npx koalaui-cli@latest mcp init --client vscode
+```
+
+`mcp init` merges into an existing file and leaves the other servers in it alone. A `koalaui` entry you changed is kept (`--force` replaces it), and a file with comments is not touched: the CLI prints the lines to add instead. The entry it writes is `npx -y koalaui-cli mcp`.
+
+The server installs into the folder the client opens it in: the workspace root the client reports, else its working directory, else `--cwd <dir>`; `add_component` also takes a `cwd` for a package in a monorepo. Pro items go through the license activated on the machine, as in the terminal: run `login <key>` once. Without one, `get_component` explains that an item is Pro and `add_component` returns the paywall message, so the agent can tell you instead of rebuilding the item. The server writes nothing to stdout but JSON-RPC; its logs and the package manager's output go to stderr.
+
 ## PRO access
 
-Buy a license at <https://www.koalaui.com/pro>. Lemon Squeezy emails your key with your receipt (it is also in your orders at <https://app.lemonsqueezy.com/my-orders>). Activate it once per machine:
+Buy a license at <https://www.koalaui.com/pro>. Your key comes by email with your receipt, and the page you land on after paying shows it too. Activate it once per machine:
 
 ```bash
 npx koalaui-cli@latest login 38b1460a-5104-4067-a91d-77b872934d51
@@ -145,6 +175,8 @@ Store both as CI secrets; the CLI reads them from the environment. `whoami --ci`
 | `update [item...]` | Update installed items, keeping files you edited |
 | `template <name> [dir]` | Start a new site from a PRO template, in an empty folder |
 | `skill` | Write the Koala UI agent skill into `.claude/skills/koala-ui/` (`--dir` for elsewhere) |
+| `mcp` | Run the MCP server for coding agents, over stdio |
+| `mcp init --client cursor|vscode` | Register the server in `.cursor/mcp.json` or `.vscode/mcp.json` |
 | `login <key>` | Activate your PRO license on this machine (claims a seat) |
 | `logout` | Release this machine's seat and forget the key |
 | `whoami` | Show the active license (`--ci` prints the env lines) |
@@ -165,7 +197,8 @@ Store both as CI secrets; the CLI reads them from the environment. `whoami --ci`
 | `--branch <branch>` | Branch (default: `main`) |
 | `--token <token>` | GitHub token (maintainer PRO access) |
 | `--overwrite` | Overwrite files that already exist |
-| `--force` | `update`: also replace files you edited |
+| `--force` | `update`: also replace files you edited; `mcp init`: replace a `koalaui` entry you changed |
+| `--client <name>` | `mcp init`: `cursor` or `vscode` |
 | `--no-install` | Write files but skip the package-manager install |
 
 ## Requirements

@@ -13,6 +13,7 @@ export {
   tooltipGraphVariants,
   type TooltipAnchor,
   type TooltipProps,
+  type TooltipTouch,
   type TooltipGroupProps,
   type TooltipTone,
   type TooltipSectionProps,

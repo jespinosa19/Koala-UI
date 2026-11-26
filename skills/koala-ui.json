@@ -2,7 +2,7 @@
   "$comment": "Written by `npm run skill`. The files `koalaui skill` installs, relative to this skill's folder.",
   "name": "koala-ui",
   "path": "skills/koala-ui",
-  "hash": "e466d450e116d841",
+  "hash": "92dc2bcc07294e22",
   "files": [
     "SKILL.md",
     "references/accordion.md",
@@ -25,6 +25,7 @@
     "references/drawer.md",
     "references/dropdown-menu.md",
     "references/field.md",
+    "references/highlight-match.md",
     "references/hover-card.md",
     "references/input.md",
     "references/input-group.md",
@@ -34,6 +35,7 @@
     "references/menubar.md",
     "references/native-select.md",
     "references/number-field.md",
+    "references/pager.md",
     "references/pagination.md",
     "references/popover.md",
     "references/progress.md",
@@ -46,13 +48,17 @@
     "references/slider.md",
     "references/spinner.md",
     "references/stepper.md",
+    "references/steps.md",
     "references/switch.md",
     "references/tabs.md",
     "references/textarea.md",
     "references/toast.md",
     "references/toggle.md",
     "references/toggle-group.md",
+    "references/toggletip.md",
     "references/tooltip.md",
-    "references/migrate.md"
+    "references/migrate.md",
+    "references/shadcn.md",
+    "references/behaviors.md"
   ]
 }

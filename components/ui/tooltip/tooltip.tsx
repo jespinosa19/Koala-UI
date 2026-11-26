@@ -39,6 +39,17 @@ export const tooltipVariants = tv({
   },
 })
 
+/**
+ * Touch never opens a tooltip unless asked: a tap that already runs an action must not also leave
+ * a bubble behind. `true` opens on tap (for triggers whose tap does nothing else, like a chart
+ * datum or a locked control), `"hold"` opens on a long press and closes on release.
+ */
+export type TooltipTouch = boolean | "hold"
+
+function touchProp(touch: TooltipTouch | undefined): Props["touch"] {
+  return touch === "hold" ? ["hold", 500] : (touch ?? false)
+}
+
 type TooltipInstance = Instance & { _koalaCancelExit?: () => void; _koalaPointerFocus?: Element }
 
 let pointerModality = false
@@ -80,7 +91,7 @@ const positioning: Pick<Props, "popperOptions" | "plugins" | "sticky"> = {
 }
 
 function mountPoint(): Element {
-  return document.fullscreenElement ?? document.body
+  return document.fullscreenElement ?? Array.from(document.querySelectorAll("dialog:modal")).at(-1) ?? document.body
 }
 
 function box(instance: Instance): HTMLElement | null {
@@ -144,7 +155,7 @@ function TooltipBubble({
 }
 
 type RegisterTrigger = (instance: Instance) => () => void
-type TooltipGroupValue = { register: RegisterTrigger; variant: "text" | "graph" }
+type TooltipGroupValue = { register: RegisterTrigger; variant: "text" | "graph"; touch?: TooltipTouch }
 const TooltipGroupContext = React.createContext<TooltipGroupValue | null>(null)
 
 type CoveredBy = (el: Element) => boolean
@@ -174,6 +185,8 @@ export interface TooltipProps {
   hideOnClick?: boolean
   disabled?: boolean
   auto?: boolean
+  /** Whether a touch opens the tooltip. Off by default: see `TooltipTouch`. */
+  touch?: TooltipTouch
   className?: string
 }
 
@@ -191,6 +204,7 @@ export function Tooltip({
   hideOnClick,
   disabled,
   auto,
+  touch,
   className,
 }: TooltipProps) {
   const group = React.useContext(TooltipGroupContext)
@@ -226,6 +240,7 @@ export function Tooltip({
         trigger={trigger}
         hideOnClick={hideOnClick}
         auto={auto}
+        touch={touch}
         coveredBy={coveredBy}
       >
         {children}
@@ -246,6 +261,7 @@ export function Tooltip({
       hideOnClick={hideOnClick}
       disabled={disabled}
       auto={auto}
+      touch={touch}
       coveredBy={coveredBy}
       className={className}
     >
@@ -267,6 +283,7 @@ function StandaloneTooltip({
   hideOnClick,
   disabled,
   auto,
+  touch,
   coveredBy,
   className,
 }: TooltipProps & { coveredBy: CoveredBy | null }) {
@@ -307,6 +324,7 @@ function StandaloneTooltip({
       appendTo: mountPoint,
       trigger: open !== undefined ? "manual" : (trigger ?? "mouseenter focus"),
       hideOnClick: open !== undefined ? false : (hideOnClick ?? true),
+      touch: touchProp(touch),
       animation: true,
       onMount: handleMount,
       onHide: handleHide,
@@ -337,10 +355,14 @@ function StandaloneTooltip({
       interactive: interactive ?? false,
       trigger: controlled ? "manual" : (trigger ?? "mouseenter focus"),
       hideOnClick: controlled ? false : (hideOnClick ?? true),
+      touch: touchProp(touch),
     })
-    if (disabled) inst.disable()
-    else inst.enable()
-  }, [placement, delay, offset, interactive, trigger, hideOnClick, disabled, open])
+    // Disabling does not close an open tooltip, so close it first (a menu opening from its trigger).
+    if (disabled) {
+      inst.hide()
+      inst.disable()
+    } else inst.enable()
+  }, [placement, delay, offset, interactive, trigger, hideOnClick, touch, disabled, open])
 
   React.useEffect(() => {
     const inst = instanceRef.current
@@ -485,6 +507,7 @@ function GroupTooltip({
   trigger,
   hideOnClick,
   auto,
+  touch,
   coveredBy,
 }: {
   register: RegisterTrigger
@@ -494,12 +517,14 @@ function GroupTooltip({
   trigger?: string
   hideOnClick?: Props["hideOnClick"]
   auto?: boolean
+  touch?: TooltipTouch
   coveredBy: CoveredBy | null
 }) {
   const [triggerEl, setTriggerEl] = React.useState<HTMLElement | null>(null)
   const nodeRef = React.useRef<HTMLElement | null>(null)
   const covers = useCoveredBy(nodeRef)
   const instanceRef = React.useRef<Instance | null>(null)
+  const groupTouch = React.useContext(TooltipGroupContext)?.touch
 
   const childOrigRefRef = React.useRef<React.Ref<unknown> | undefined>(undefined)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any, react-hooks/refs
@@ -526,6 +551,7 @@ function GroupTooltip({
       placement,
       trigger: trigger ?? "mouseenter focus",
       hideOnClick: hideOnClick ?? true,
+      touch: touchProp(touch ?? groupTouch),
       getReferenceClientRect: () => {
         if (triggerEl.isConnected || !lastRect) lastRect = triggerEl.getBoundingClientRect()
         return lastRect
@@ -547,8 +573,9 @@ function GroupTooltip({
       placement,
       trigger: trigger ?? "mouseenter focus",
       hideOnClick: hideOnClick ?? true,
+      touch: touchProp(touch ?? groupTouch),
     })
-  }, [content, placement, trigger, hideOnClick])
+  }, [content, placement, trigger, hideOnClick, touch, groupTouch])
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const triggerNode = React.cloneElement(children as React.ReactElement<any>, { ref: triggerRefCallback })
@@ -565,18 +592,21 @@ export interface TooltipGroupProps {
   delay?: Props["delay"]
   offset?: Props["offset"]
   disabled?: boolean
+  /** Whether a touch opens the group's tooltips. Off by default; a child's own `touch` wins. */
+  touch?: TooltipTouch
   className?: string
 }
 
 export function TooltipGroup(props: TooltipGroupProps) {
   const parent = React.useContext(TooltipGroupContext)
-  const { children, variant, delay, offset, disabled, className } = props
+  const { children, variant, delay, offset, disabled, touch, className } = props
   const joinsParent =
     parent != null &&
     (variant ?? "text") === parent.variant &&
     delay === undefined &&
     offset === undefined &&
     !disabled &&
+    touch === undefined &&
     className === undefined
   return joinsParent ? children : <TooltipGroupRoot {...props} />
 }
@@ -587,6 +617,7 @@ function TooltipGroupRoot({
   delay = [150, 200],
   offset = [0, 6],
   disabled,
+  touch,
   className,
 }: TooltipGroupProps) {
   const [content, setContent] = React.useState<React.ReactNode>(null)
@@ -630,7 +661,8 @@ function TooltipGroupRoot({
       onHidden() {
         activeRef.current = null
       },
-      overrides: ["placement", "getReferenceClientRect", "hideOnClick"],
+      overrides: ["placement", "getReferenceClientRect", "hideOnClick", "touch"],
+      touch: false,
       delay: delay as Props["delay"],
       offset: offset as [number, number],
       appendTo: mountPoint,
@@ -664,7 +696,10 @@ function TooltipGroupRoot({
     else s.enable()
   }, [delay, offset, disabled])
 
-  const group = React.useMemo<TooltipGroupValue>(() => ({ register, variant: variant ?? "text" }), [register, variant])
+  const group = React.useMemo<TooltipGroupValue>(
+    () => ({ register, variant: variant ?? "text", touch }),
+    [register, variant, touch],
+  )
 
   return (
     <TooltipGroupContext.Provider value={group}>

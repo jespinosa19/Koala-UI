@@ -22,7 +22,7 @@ export const alertVariants = tv({
       "text-muted-foreground/60",
       "transition-[color,background-color,scale] duration-fast ease-out",
       "hover:bg-foreground/5 hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
       "[&_svg]:pointer-events-none",
     ],
     actions: "mt-3 flex flex-wrap items-center gap-2",
@@ -60,7 +60,7 @@ export const alertVariants = tv({
       },
       md: {
         root: "gap-3 p-4 text-sm",
-        iconWrap: "[&_svg]:size-[18px]",
+        iconWrap: "mt-0 [&_svg]:size-5",
         title: "text-sm",
         description: "text-sm",
         close: "size-6 [&_svg]:size-3.5 before:absolute before:-inset-2 before:content-['']",
@@ -130,7 +130,7 @@ export function AlertIcon({ children, className, ...props }: React.ComponentProp
   const Icon = VARIANT_ICONS[variant]
   return (
     <div data-slot="alert-icon" className={slots.iconWrap({ className })} {...props}>
-      {children ?? (Icon ? <Icon weight="fill" /> : null)}
+      {children ?? (Icon ? <Icon /> : null)}
     </div>
   )
 }

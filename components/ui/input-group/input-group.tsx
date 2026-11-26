@@ -13,7 +13,7 @@ export const inputGroupVariants = tv({
       "flex w-full items-stretch overflow-hidden",
       "border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:border-brand focus-within:brand-ring",
+      "focus-within:border-focus focus-within:focus-ring",
 
       "[&_[data-slot=input-root]]:h-auto [&_[data-slot=input-root]]:min-w-0 [&_[data-slot=input-root]]:w-auto [&_[data-slot=input-root]]:flex-1",
       "[&_[data-slot=input-root]]:rounded-none [&_[data-slot=input-root]]:border-0 [&_[data-slot=input-root]]:bg-transparent",

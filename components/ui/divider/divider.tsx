@@ -28,6 +28,10 @@ export const dividerVariants = tv({
       dotted: { line: "border-dotted" },
       gradient: { line: "border-0" },
     },
+    tone: {
+      default: {},
+      brand: { line: "border-brand/40", label: "text-brand" },
+    },
   },
   compoundVariants: [
     {
@@ -44,6 +48,7 @@ export const dividerVariants = tv({
   defaultVariants: {
     orientation: "horizontal",
     variant: "solid",
+    tone: "default",
   },
 })
 
@@ -60,13 +65,14 @@ export function Divider({
   className,
   orientation = "horizontal",
   variant = "solid",
+  tone = "default",
   labelPosition = "center",
   decorative = false,
   static: isStatic = false,
   children,
   ...props
 }: DividerProps) {
-  const slots = dividerVariants({ orientation, variant })
+  const slots = dividerVariants({ orientation, variant, tone })
 
   const smart = isStatic ? undefined : ""
 

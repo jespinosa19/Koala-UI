@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive, Slot } from "radix-ui"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { useDensity } from "@/lib/density"
+import { useControllableState } from "@/lib/controllable"
 
 export const popoverVariants = tv({
   slots: {
@@ -22,9 +23,9 @@ export const popoverVariants = tv({
     title: "text-base font-semibold leading-none tracking-tight text-foreground",
     description: "text-sm text-muted-foreground",
     media: [
-      "relative -mx-2 first:-mt-2 last:-mb-2 [&:has(+span[style]:last-child)]:-mb-2 aspect-video overflow-hidden rounded-(--popover-inset-radius) bg-muted",
+      "relative -mx-2 first:-mt-2 last:-mb-2 [&:has(+span:not([data-slot]):last-child)]:-mb-2 aspect-video overflow-hidden rounded-(--popover-inset-radius) bg-muted",
       "[&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover",
-      "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-black/10 dark:after:ring-white/10",
+      "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
     ],
     footer:
       "-mx-2 mt-3 -mb-2 flex items-center gap-3 rounded-(--popover-inset-radius) bg-muted p-2 text-sm [--surface:var(--muted)]",
@@ -32,7 +33,7 @@ export const popoverVariants = tv({
       "absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-md",
       "text-muted-foreground cursor-pointer transition-[background-color,color,scale] duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-popover",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-popover",
       "[&_svg]:size-4 [&_svg]:shrink-0",
     ],
     viewport: [
@@ -199,11 +200,6 @@ function isTriggerOf(store: PopoverStore, target: EventTarget | null) {
   return !!trigger && store.payloads.has(trigger.dataset.popoverTrigger ?? "")
 }
 
-function useControllable<T>(prop: T | undefined, initial: T) {
-  const [state, setState] = React.useState(initial)
-  return [prop === undefined ? state : prop, setState] as const
-}
-
 export interface PopoverProps<Payload = unknown> extends HoverOptions {
   children?: React.ReactNode
   open?: boolean
@@ -231,8 +227,11 @@ export function Popover<Payload = unknown>({
   const [ownStore] = React.useState(() => new PopoverStore())
   const store = handle?.store ?? ownStore
   const contentId = React.useId()
-  const [open, setOpen] = useControllable(openProp, defaultOpen)
-  const [chosenId, setChosenId] = useControllable<string | null>(triggerIdProp, defaultTriggerId)
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen })
+  const [chosenId, setChosenId] = useControllableState<string | null>({
+    value: triggerIdProp,
+    defaultValue: defaultTriggerId,
+  })
   const [openedBy, setOpenedBy] = React.useState<PopoverOpenChangeReason | null>(null)
   React.useSyncExternalStore(store.subscribeRegistry, store.getVersion, store.getVersion)
 
@@ -470,6 +469,7 @@ export interface PopoverContentProps<Payload = unknown>
   extends Omit<React.ComponentProps<typeof PopoverPrimitive.Content>, "children">,
     VariantProps<typeof popoverVariants> {
   showArrow?: boolean
+  container?: HTMLElement | null
   children?: React.ReactNode | ((payload: Payload) => React.ReactNode)
 }
 
@@ -480,6 +480,7 @@ export function PopoverContent<Payload = unknown>({
   collisionPadding = 8,
   density,
   showArrow = false,
+  container,
   children,
   id,
   onOpenAutoFocus,
@@ -547,7 +548,7 @@ export function PopoverContent<Payload = unknown>({
     : { id, onOpenAutoFocus, onCloseAutoFocus, onInteractOutside, onFocus, onPointerEnter, onPointerLeave }
 
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={container}>
       <PopoverPrimitive.Content
         ref={contentRef}
         data-slot="popover-content"

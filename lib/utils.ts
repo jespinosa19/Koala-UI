@@ -36,7 +36,7 @@ export const twMergeConfig = {
       "transition-duration": [{ duration: ["fast", "base", "slow"] }],
       "koala-animation-fill-mode": [{ "fill-mode": ["none", "forwards", "backwards", "both"] }],
       "font-size": ["section-heading"],
-      "koala-ring": ["brand-ring", "destructive-ring"],
+      "koala-ring": ["focus-ring", "destructive-ring"],
       "koala-caret": ["caret-turn", "caret-turn-fast"],
       "koala-eyebrow": ["eyebrow", "eyebrow-mono"],
       "koala-fade": [
@@ -53,6 +53,7 @@ export const twMergeConfig = {
         "scroll-fade-l",
         "scroll-fade-r",
       ],
+      "koala-conversation-gutter": ["conversation-gutter"],
       "koala-hero-stage": [
         "hero-stage-track",
         "hero-stage-pin",
@@ -62,10 +63,18 @@ export const twMergeConfig = {
         "hero-stage-enter",
       ],
     },
+    // A consumer's inline padding or margin replaces the whole gutter (bleed + padding together).
+    conflictingClassGroups: {
+      p: ["koala-conversation-gutter"],
+      px: ["koala-conversation-gutter"],
+      m: ["koala-conversation-gutter"],
+      mx: ["koala-conversation-gutter"],
+    },
   },
 }
 
-const twMerge = extendTailwindMerge(twMergeConfig)
+// The type argument names Koala's own class groups, which `conflictingClassGroups` refers to.
+const twMerge = extendTailwindMerge<string>(twMergeConfig)
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

@@ -51,7 +51,7 @@ export function BreadcrumbLink({ asChild, className, ...props }: BreadcrumbLinkP
       className={cn(
         "relative rounded-sm",
         "transition-colors duration-fast ease-out hover:text-foreground",
-        "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         hitY,
         className,
       )}
@@ -92,6 +92,7 @@ export function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps
   return (
     <span
       data-slot="breadcrumb-ellipsis"
+      role="img"
       aria-label="More pages"
       className={cn(
         "relative flex items-center justify-center text-muted-foreground",

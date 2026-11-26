@@ -342,5 +342,5 @@ No. `tooltip` on a `ToggleGroupItem` is wired like Button's: it shows on hover a
 - Components and helpers: `ToggleGroup`, `ToggleGroupItem`, `toggleGroupVariants`
 - Types: `ToggleGroupProps`, `ToggleGroupItemProps`
 - Koala components it installs with it: `toggle`, `tooltip`
-- Koala lib helpers it uses: `create-context`, `density`, `hit-area`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `density`, `hit-area`, `pulse`, `tv`, `utils`
 - npm packages: `radix-ui`

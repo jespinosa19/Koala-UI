@@ -129,7 +129,7 @@ const SHIPPING = [
 
 ## Cards
 
-Reach for `RadioCard` when each option deserves an icon and a line of supporting text, the affordance behind a plan, theme or payment-method picker. The card *is* the radio, so keyboard and focus come for free; selected, it takes an ink border while the flooded dot tweens in. Reached by keyboard, it takes the same brand stroke and ring as a focused input.
+Reach for `RadioCard` when each option deserves an icon and a line of supporting text, the affordance behind a plan, theme or payment-method picker. The card *is* the radio, so keyboard and focus come for free; selected, it takes an ink border while the flooded dot tweens in. Reached by keyboard, it takes the same grey stroke and ring as a focused input.
 
 ```tsx
 import { RadioGroup, RadioCard, RadioCardTitle, RadioCardDescription } from "@/components/ui/radio-group"
@@ -191,7 +191,7 @@ import { User, Buildings, CreditCard, Wallet } from "koala-icons"
 
 ## Swatches
 
-`RadioSwatch` dresses a radio as a colour chip, the picker on a product page. The chip is filled with its `color` (any CSS colour: a product's colour is data, not a theme role), keeps a hairline edge so a pale colour never dissolves into the page, and takes a fine ink ring, cut off the chip by a gap in the ground's own colour, when chosen. The ring is ink rather than brand on purpose: the chip's colour is the content, so a brand ring would add a colour the product doesn't have. Keyboard focus is a separate brand outline outside it, so focus and selection never look alike. It has no visible text, so `label` is required: it is the name a screen reader announces. Show the chosen name in the legend for everyone else, and lay the group out as a row.
+`RadioSwatch` dresses a radio as a colour chip, the picker on a product page. The chip is filled with its `color` (any CSS colour: a product's colour is data, not a theme role), keeps a hairline edge so a pale colour never dissolves into the page, and takes a fine ink ring, cut off the chip by a gap in the ground's own colour, when chosen. The ring is ink rather than brand on purpose: the chip's colour is the content, so a brand ring would add a colour the product doesn't have. Keyboard focus is a separate grey outline outside it, so focus and selection never look alike. It has no visible text, so `label` is required: it is the name a screen reader announces. Show the chosen name in the legend for everyone else, and lay the group out as a row.
 
 ```tsx
 import { RadioGroup, RadioSwatch } from "@/components/ui/radio-group"
@@ -368,5 +368,5 @@ Both. Use `defaultValue` to let it manage its own selection, or pass `value` wit
 
 - Components and helpers: `RadioGroup`, `RadioGroupItem`, `RadioSwatch`, `RadioCard`, `RadioCardTitle`, `RadioCardDescription`, `radioGroupVariants`, `radioCardVariants`
 - Types: `RadioGroupProps`, `RadioGroupItemProps`, `RadioSwatchProps`, `RadioCardProps`
-- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `tv`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `pulse`, `tv`
 - npm packages: `radix-ui`

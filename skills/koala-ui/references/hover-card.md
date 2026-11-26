@@ -123,7 +123,7 @@ A reference in running text, opened into what it points at: the subject, the aut
         <span className="text-success-strong">+128</span>
         <span className="text-destructive-strong">−14</span>
       </span>
-      <Badge variant="success"><SealCheck weight="fill" /> Verified</Badge>
+      <Badge variant="success"><SealCheck /> Verified</Badge>
     </HoverCardFooter>
   </HoverCardContent>
 </HoverCard>

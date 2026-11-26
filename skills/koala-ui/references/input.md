@@ -287,7 +287,7 @@ Pass `hasError` to `InputRoot` to switch the border and focus ring to the destru
 
 ## Inline
 
-Pass `variant="inline"` to `InputRoot` for a chromeless field: the border and fill stay invisible at rest and the container only materializes on hover, while focus keeps the usual brand ring. Perfect for edit-in-place UI - editable titles, table cells, or settings rows that should read as plain text until you reach for them.
+Pass `variant="inline"` to `InputRoot` for a chromeless field: the border and fill stay invisible at rest and the container only materializes on hover, while focus keeps the usual grey ring. Perfect for edit-in-place UI - editable titles, table cells, or settings rows that should read as plain text until you reach for them.
 
 ```tsx
 <div className="flex flex-col gap-1.5">
@@ -473,7 +473,7 @@ On a touch screen, `sm` and `md` fields switch from 14px to 16px text (`pointer-
 
 ### What happens when the browser autofills the field?
 
-The frame takes a 6% brand tint over whatever surface it sits on, and the text keeps the theme's foreground color. Without it, Chrome and Safari paint their own yellow or blue and force near-black text, which is unreadable in the dark themes. It comes from the `autofill-tint` and `autofill-clear` utilities in globals.css, already applied to `InputRoot` and `InputField`.
+The frame takes a 6% ink wash over whatever surface it sits on, and the text keeps the theme's foreground color. Without it, Chrome and Safari paint their own yellow or blue and force near-black text, which is unreadable in the dark themes. It comes from the `autofill-tint` and `autofill-clear` utilities in globals.css, already applied to `InputRoot` and `InputField`.
 
 ## Exports and dependencies
 
@@ -482,5 +482,5 @@ The frame takes a 6% brand tint over whatever surface it sits on, and the text k
 - Components and helpers: `InputRoot`, `InputField`, `InputFloatingField`, `InputLabel`, `InputHint`, `InputPrefix`, `InputSuffix`, `InputPrefixLabel`, `InputSuffixButton`, `PasswordInput`, `inputVariants`, `NumberInput`, `PhoneInput`, `CountrySelect`, `COUNTRIES`, `COUNTRY_BY_ISO2`
 - Types: `InputRootProps`, `InputFieldProps`, `InputFloatingFieldProps`, `InputLabelProps`, `InputHintProps`, `InputPrefixProps`, `InputSuffixProps`, `InputPrefixLabelProps`, `InputSuffixButtonProps`, `PasswordInputProps`, `NumberInputProps`, `PhoneInputProps`, `PhoneChangePayload`, `CountrySelectProps`, `Country`
 - Koala components it installs with it: `label`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `labels`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `labels`, `listbox`, `tv`, `utils`
 - npm packages: `country-flag-icons`, `koala-icons`, `radix-ui`

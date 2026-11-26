@@ -213,7 +213,7 @@ Pass `inline` and the panel renders in the page flow under its trigger instead o
 
 ## Aligned to the selected item
 
-By default the list opens below the trigger, which keeps the trigger’s brand ring in view and matches the pickers built on Popover (CountrySelect, MultiSelect, DatePicker). Pass `position="item-aligned"` for a short, toolbar-style list: it opens with the current option laid over the trigger, so the eye never moves. Keep it to a handful of options; a long list belongs below the trigger.
+By default the list opens below the trigger, which keeps the trigger’s focus ring in view and matches the pickers built on Popover (CountrySelect, MultiSelect, DatePicker). Pass `position="item-aligned"` for a short, toolbar-style list: it opens with the current option laid over the trigger, so the eye never moves. Keep it to a handful of options; a long list belongs below the trigger.
 
 ```tsx
 <Select defaultValue="newest">
@@ -269,7 +269,7 @@ import { Gift, Lightning, Buildings } from "koala-icons"
 
 ## Option hints
 
-Some labels are too terse to stand on their own. `High` and `Medium` say nothing about the trade-off behind them. Pass a `tooltip` to `SelectItem` to attach a hint that surfaces on hover and on keyboard focus, so the choice is informed without crowding the row. Use `tooltipPlacement` to change the side it grows toward (defaults to `right`).
+Some labels are too terse to stand on their own. `High` and `Medium` say nothing about the trade-off behind them. Pass a `tooltip` to `SelectItem` to attach a hint that surfaces on hover and on keyboard focus, so the choice is informed without crowding the row. Use `tooltipPlacement` to change the side it grows toward (defaults to `right`). A touch screen has no hover and a tap picks the option, so there the hint shows as a muted second line under it.
 
 ```tsx
 import { Gauge, Lightning, Brain } from "koala-icons"
@@ -574,6 +574,6 @@ Koala's convention is a leading Koala icon per option: wrap the icon and label i
 
 - Components and helpers: `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `selectVariants`, `SelectSearch`, `SelectSearchTrigger`, `SelectSearchValue`, `SelectSearchContent`, `SelectSearchInput`, `SelectSearchList`, `SelectSearchItem`, `SelectSearchGroup`, `SelectSearchLabel`, `SelectSearchSeparator`, `SelectSearchEmpty`
 - Types: `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `SelectSearchProps`, `SelectSearchTriggerProps`, `SelectSearchValueProps`, `SelectSearchContentProps`, `SelectSearchInputProps`, `SelectSearchListProps`, `SelectSearchItemProps`, `SelectSearchFilter`
-- Koala components it installs with it: `input`, `tooltip`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `tv`, `utils`
+- Koala components it installs with it: `highlight-match`, `input`, `tooltip`
+- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `listbox`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`

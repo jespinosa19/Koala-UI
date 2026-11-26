@@ -9,7 +9,6 @@ Try it yourself. This one is live, and its code is right below.
 ```tsx
 <Slider
   defaultValue={[60]}
-  variant="brand"
   tooltip
   formatValue={(v) => `${v}%`}
   aria-label="Brightness"
@@ -97,7 +96,6 @@ Pass two values and you get a two-thumb range, no extra component. Each thumb dr
 ```tsx
 <Slider
   defaultValue={[25, 75]}
-  variant="brand"
   tooltip
   formatValue={(v) => `$${v}`}
   aria-label="Price range"
@@ -127,7 +125,6 @@ Pass two values and you get a two-thumb range, no extra component. Each thumb dr
 ```tsx
 <Slider
   defaultValue={[50]}
-  variant="brand"
   tooltip
   formatValue={(v) => `${v}%`}
   marks={[
@@ -149,7 +146,6 @@ Set `orientation="vertical"` and give the root a height. The same recipe styles 
 <Slider
   orientation="vertical"
   defaultValue={[70]}
-  variant="brand"
   className="h-40"
 />
 ```
@@ -160,7 +156,7 @@ Set `orientation="vertical"` and give the root a height. The same recipe styles 
 
 ```tsx
 <Slider shape="square" defaultValue={[60]} />
-<Slider shape="square" size="lg" variant="brand" defaultValue={[40]} />
+<Slider shape="square" size="lg" defaultValue={[40]} />
 ```
 
 ## Equalizer
@@ -176,7 +172,6 @@ const bands = ["60", "150", "400", "1k", "2.4k", "6k", "15k"]
       <Slider
         orientation="vertical"
         shape="square"
-        variant="brand"
         defaultValue={[50]}
         className="h-40"
         aria-label={`${label} Hz`}
@@ -220,7 +215,7 @@ const [value, setValue] = useState([72])
     </span>
     <span className="text-sm tabular-nums text-muted-foreground">{value[0]}%</span>
   </div>
-  <Slider value={value} onValueChange={setValue} variant="brand" />
+  <Slider value={value} onValueChange={setValue} />
 </div>
 ```
 
@@ -399,7 +394,6 @@ const [value, setValue] = useState(1.25)
   min={0.25}
   max={4}
   step={0.05}
-  variant="brand"
   aria-label="Playback speed"
 >
   <SliderInputValue suffix="×" />
@@ -429,7 +423,7 @@ A Radix Slider with its track, range and one thumb per value, all rendered for y
 | min | number | 0 | The lowest value. |
 | max | number | 100 | The highest value. |
 | size | "sm" \| "md" \| "lg" | "md" | Track thickness and thumb size (a 16, 20 or 24px thumb). |
-| variant | "default" \| "brand" \| "success" \| "warning" \| "destructive" | "default" | Tints the range and the thumb border. The value bubble stays neutral, and the focus ring stays brand. |
+| variant | "default" \| "brand" \| "success" \| "warning" \| "destructive" | "brand" | Tints the range; the thumb stays white. Defaults to the accent. The value bubble stays neutral, and the focus ring stays grey. |
 | shape | "round" \| "square" | "round" | `square` squares the rail and gives the thumb a fader-cap look. |
 | tooltip | boolean | false | Shows a value bubble above each thumb on hover, keyboard focus and drag. It stays inside the track at both ends. |
 | marks | Array<number \| { value: number; label?: React.ReactNode }> | - | Stops drawn on the track, with optional labels below it. A dragged thumb is pulled onto a mark within 1.5% of the scale; the keyboard is never pulled. |
@@ -527,7 +521,7 @@ Set `orientation="vertical"` and give the root an explicit height like `classNam
 
 ### What does the variant prop control?
 
-`variant` tints the filled range, the thumb border, and the tooltip together as one accent: `default` is the form-control primary, `brand` is the active accent, and `success`/`warning`/`destructive` carry status meaning. The focus ring stays the brand accent regardless.
+`variant` tints the filled range, the thumb border, and the tooltip together as one accent: `default` is the form-control primary, `brand` is the active accent, and `success`/`warning`/`destructive` carry status meaning. The focus ring stays grey regardless.
 
 ### When should I use SliderInput instead of Slider?
 

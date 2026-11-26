@@ -375,6 +375,8 @@ One action row, Radix `ContextMenu.Item`; forwards all its props. A leading Koal
 | variant | "default" \| "destructive" | "default" | `destructive` colours the label, icon and highlight red. |
 | inset | boolean | false | Indent the label to line up with siblings that lead with an icon. |
 | density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
+| tooltip | React.ReactNode | - | A hint beside the row on hover and keyboard focus, for a terse label; on touch it shows as a muted second line. |
+| tooltipPlacement | TooltipProps["placement"] | "right" | Where the hint opens. |
 | disabled | boolean | false | Skip the row in keyboard navigation and ignore clicks. |
 | onSelect | (event: Event) => void | - | Called when the row is chosen; `preventDefault()` to keep the menu open. |
 | textValue | string | - | Text used for typeahead when the row's content is not plain text. |
@@ -546,6 +548,6 @@ Rows are `compact` (32px) by default. For 36px rows, set `density="comfortable"`
 
 - Components and helpers: `ContextMenu`, `ContextMenuTrigger`, `ContextMenuGroup`, `ContextMenuRadioGroup`, `ContextMenuSub`, `ContextMenuPortal`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `contextMenuVariants`
 - Types: `ContextMenuContentProps`, `ContextMenuItemProps`, `ContextMenuCheckboxItemProps`, `ContextMenuRadioItemProps`, `ContextMenuLabelProps`, `ContextMenuSubTriggerProps`, `ContextMenuSubContentProps`
-- Koala components it installs with it: `kbd`, `switch`
+- Koala components it installs with it: `dropdown-menu`, `kbd`, `switch`
 - Koala lib helpers it uses: `density`, `phone-submenu`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`

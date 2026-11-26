@@ -9,8 +9,10 @@ import { type VariantProps } from "@/lib/tv"
 import { useControlSize, useDensity, type Density } from "@/lib/density"
 import { useFieldContext } from "@/lib/field-context"
 import { createContext } from "@/lib/create-context"
+import { useActiveDescendant, type ActiveDescendant } from "@/lib/listbox"
 import { InputField, InputPrefix, InputRoot } from "@/components/ui/input/input"
 import { selectVariants } from "./select"
+import { HighlightQueryProvider, highlightChildren } from "@/components/ui/highlight-match/highlight-match"
 
 export type SelectSearchFilter = (
   query: string,
@@ -23,28 +25,6 @@ const defaultFilter: SelectSearchFilter = (query, value, keywords) => {
   if (!q) return 1
   const haystack = `${value} ${keywords?.join(" ") ?? ""}`.toLowerCase()
   return haystack.includes(q) ? 1 : 0
-}
-
-function offsetWithin(el: HTMLElement, container: HTMLElement) {
-  let top = 0
-  let node: HTMLElement | null = el
-  while (node && node !== container) {
-    top += node.offsetTop
-    node = node.offsetParent as HTMLElement | null
-  }
-  return top
-}
-
-function scrollIntoList(list: HTMLElement, el: HTMLElement) {
-  if (list.scrollHeight <= list.clientHeight) return
-  const style = getComputedStyle(list)
-  const padTop = parseFloat(style.scrollPaddingTop) || 0
-  const padBottom = parseFloat(style.scrollPaddingBottom) || 0
-  const top = offsetWithin(el, list)
-  const bottom = top + el.offsetHeight
-  if (top - padTop < list.scrollTop) list.scrollTop = top - padTop
-  else if (bottom + padBottom > list.scrollTop + list.clientHeight)
-    list.scrollTop = bottom + padBottom - list.clientHeight
 }
 
 type SelectSlots = ReturnType<typeof selectVariants>
@@ -67,9 +47,7 @@ const [SelectSearchProvider, useSelectSearchContext] = createContext<{
   contentRef: React.RefObject<HTMLDivElement | null>
   listRef: React.RefObject<HTMLDivElement | null>
   inputRef: React.RefObject<HTMLInputElement | null>
-  getItems: () => HTMLElement[]
-  setActive: (el: HTMLElement | null) => void
-}>("SelectSearch")
+} & ActiveDescendant>("SelectSearch")
 
 export interface SelectSearchProps
   extends Omit<VariantProps<typeof selectVariants>, "panel"> {
@@ -81,6 +59,8 @@ export interface SelectSearchProps
   onOpenChange?: (open: boolean) => void
   inline?: boolean
   filter?: SelectSearchFilter
+  /** Sets what was typed in ink and weight inside each row's text. On by default. */
+  highlightMatches?: boolean
   name?: string
   disabled?: boolean
   className?: string
@@ -96,6 +76,7 @@ export function SelectSearch({
   onOpenChange,
   inline = false,
   filter = defaultFilter,
+  highlightMatches = true,
   name,
   size,
   density,
@@ -148,36 +129,11 @@ export function SelectSearch({
     [isControlled, onValueChange, inline, setOpen],
   )
 
-  const getItems = React.useCallback(
-    () =>
-      Array.from(
-        listRef.current?.querySelectorAll<HTMLElement>(
-          '[data-slot="select-search-item"]:not([data-disabled])',
-        ) ?? [],
-      ),
-    [],
-  )
-
-  const setActive = React.useCallback((el: HTMLElement | null) => {
-    const list = listRef.current
-    if (!list) return
-    for (const item of list.querySelectorAll<HTMLElement>(
-      '[data-slot="select-search-item"][data-active]',
-    )) {
-      item.removeAttribute("data-active")
-    }
-    if (!el) {
-      inputRef.current?.removeAttribute("aria-activedescendant")
-      return
-    }
-    el.setAttribute("data-active", "true")
-    inputRef.current?.setAttribute("aria-activedescendant", el.id)
-    scrollIntoList(list, el)
-  }, [])
+  const activeDescendant = useActiveDescendant({ listRef, inputRef, item: '[data-slot="select-search-item"]' })
 
   const body = (
     <>
-      {children}
+      <HighlightQueryProvider query={highlightMatches ? query : ""}>{children}</HighlightQueryProvider>
       {name ? <input type="hidden" name={name} value={selected} /> : null}
     </>
   )
@@ -201,8 +157,7 @@ export function SelectSearch({
       contentRef={contentRef}
       listRef={listRef}
       inputRef={inputRef}
-      getItems={getItems}
-      setActive={setActive}
+      {...activeDescendant}
     >
       {inline ? (
         <div data-slot="select-search" className={cn("flex flex-col gap-2", className)}>
@@ -321,22 +276,12 @@ export function SelectSearchContent({
     setQuery,
     contentRef,
     inputRef,
-    getItems,
-    setActive,
+    handleKeyDown: handleListKey,
   } = useSelectSearchContext("SelectSearchContent")
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(event)
     if (event.defaultPrevented) return
-    const items = getItems()
-    if (event.key === "Enter") {
-      const active = items.find((el) => el.getAttribute("data-active") === "true")
-      if (active) {
-        event.preventDefault()
-        active.click()
-      }
-      return
-    }
     if (event.key === "Escape" && inline) {
       if (query) {
         event.preventDefault()
@@ -344,19 +289,7 @@ export function SelectSearchContent({
       }
       return
     }
-    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return
-    if (items.length === 0) return
-    event.preventDefault()
-    const current = items.findIndex((el) => el.getAttribute("data-active") === "true")
-    const next =
-      event.key === "ArrowDown"
-        ? current < items.length - 1
-          ? current + 1
-          : 0
-        : current > 0
-          ? current - 1
-          : items.length - 1
-    setActive(items[next] ?? null)
+    handleListKey(event)
   }
 
   const panel = slots.content({
@@ -526,7 +459,7 @@ export function SelectSearchItem({
     query,
     filter,
     slots,
-    setActive,
+    highlightOnPointer,
   } = useSelectSearchContext("SelectSearchItem")
   const id = React.useId()
 
@@ -546,7 +479,7 @@ export function SelectSearchItem({
       className={slots.item({ className })}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        if (!disabled) setActive(event.currentTarget)
+        if (!disabled) highlightOnPointer(event)
       }}
       onClick={(event) => {
         onClick?.(event)
@@ -559,7 +492,7 @@ export function SelectSearchItem({
       <span className={slots.itemIndicator()}>
         {isSelected ? <Check weight="bold" className="size-4" /> : null}
       </span>
-      <span>{children}</span>
+      <span>{highlightChildren(children)}</span>
     </div>
   )
 }

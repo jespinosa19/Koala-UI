@@ -16,7 +16,7 @@ export const collapsibleVariants = tv({
     trigger: [
       "group/collapsible-trigger inline-flex cursor-pointer select-none items-center gap-1.5 rounded-sm text-sm font-medium text-foreground",
       "transition-colors duration-fast ease-out hover:text-foreground/80",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "[&_svg]:pointer-events-none",
       hitX,

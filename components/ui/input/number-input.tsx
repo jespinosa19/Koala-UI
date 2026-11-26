@@ -18,11 +18,11 @@ const numberStepperVariants = tv({
   slots: {
     rail: "flex shrink-0 self-stretch border-input",
     button: [
-      "flex flex-1 items-center justify-center",
+      "flex flex-1 cursor-pointer items-center justify-center",
       "text-muted-foreground hover:text-foreground hover:bg-accent",
       "transition-[color,background-color,scale] duration-fast ease-out",
       "disabled:pointer-events-none disabled:opacity-40",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     ],
   },

@@ -70,6 +70,7 @@ export function Button({
   const button = (
     <Comp
       data-slot="button"
+      data-variant={variant ?? "primary"}
       data-icon-only={iconOnly || undefined}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}

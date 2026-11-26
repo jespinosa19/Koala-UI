@@ -66,7 +66,7 @@ npx koalaui-cli@latest add button
 
 ## More languages
 
-For Python, Go, SQL, YAML and the two hundred other languages Shiki knows, put a `CodeHighlighterProvider` above your snippets. A highlighter answers in Koala's token types, not colors, so Shiki paints with the same syntax tokens and follows all four themes. Nothing in Code Snippet imports Shiki: without the provider, the bundle is as small as before.
+For Python, Go, SQL, YAML and the two hundred other languages Shiki knows, put a `CodeHighlighterProvider` above your snippets. A highlighter answers in Koala's token types, not colors, so Shiki paints with the same syntax tokens and follows all three themes. Nothing in Code Snippet imports Shiki: without the provider, the bundle is as small as before.
 
 Install Shiki, add the adapter, and provide it once near the root of your app. Languages load the first time a snippet asks for one, on Shiki's JavaScript engine (no WASM).
 
@@ -198,6 +198,60 @@ export function buildResetLink(userId: string) {
 }
 ```
 
+## Split gutter and folds
+
+For a longer diff, `showLineNumbers="split"` numbers both sides of the change: a removed line keeps its old number, an added line gets only its new one. `foldUnchanged` folds the long runs between changes into a row that says how many lines it holds; click it and they open in place.
+
+```ts title="auth/session.ts"
+import { cookies } from "next/headers"
+import { sign, verify } from "@/lib/auth/jwt"
+import { db } from "@/lib/db"
+
+const SESSION_COOKIE = "koala_session"
+const SESSION_TTL = 60 * 60 * 24
+const SESSION_TTL = 60 * 60 * 24 * 7
+const REFRESH_WINDOW = 60 * 60 * 24
+
+type SessionPayload = {
+  userId: string
+  workspaceId: string
+  exp: number
+}
+
+export async function createSession(userId: string, workspaceId: string) {
+  const token = await sign({ userId, workspaceId }, SESSION_TTL)
+  const jar = await cookies()
+  jar.set(SESSION_COOKIE, token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    maxAge: SESSION_TTL,
+    path: "/",
+  })
+  return token
+}
+
+export async function destroySession() {
+  const jar = await cookies()
+  jar.delete(SESSION_COOKIE)
+}
+
+export async function getSession() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value
+  if (!token) return null
+  return verify(token)
+  const session = await verify<SessionPayload>(token)
+  if (!session) return null
+
+  const expiresIn = session.exp * 1000 - Date.now()
+  if (expiresIn < REFRESH_WINDOW * 1000) {
+    await createSession(session.userId, session.workspaceId)
+  }
+
+  return db.user.findUnique({ where: { id: session.userId } })
+}
+```
+
 ## Collapsible
 
 Long listings get noisy. Set `collapsible` to clamp the block to `collapsedHeight` (320px by default): the last lines dissolve into a bottom fade and a *Show more* toggle expands it to full height, animated. The toggle only appears once the content actually overflows the clamp, measured from the DOM, so short blocks are left untouched.
@@ -267,9 +321,11 @@ A highlighted, copyable code block with a copy button on hover. Forwards native 
 | filename | string | - | A filename chip in the header (and turns the header on). |
 | dots | boolean | false | macOS-style window dots in the header (and turns the header on). |
 | inset | boolean | true | With a header: a tinted frame with the code set 8px in as a sheet. `false` makes it a strip across one surface. |
-| showLineNumbers | boolean | false | A tabular line-number gutter. |
-| startLine | number | 1 | The first gutter number, for an excerpt; `diff` uses the same numbering. |
-| diff | { added?: number[]; removed?: number[] } | - | Lines marked by gutter number: a tinted band and gutter bar, announced as Added or Removed. |
+| showLineNumbers | boolean \| "split" | false | A tabular line-number gutter. `"split"` gives a diff two columns, the old number and the new one. |
+| startLine | number | 1 | The first gutter number, for an excerpt (the new file's, when split); `diff` counts lines from it. |
+| oldStartLine | number | startLine | The first line's number in the old file, for a split gutter. |
+| diff | { added?: number[]; removed?: number[] } | - | Lines marked by their position from `startLine`: a tinted band and gutter bar, announced as Added or Removed. |
+| foldUnchanged | boolean \| number | false | Fold long runs of unchanged lines into a row that opens them in place. `true` keeps three lines of context beside each change. |
 | collapsible | boolean | false | Clamps a long listing behind Show more / Show less, once it overflows. |
 | collapsedHeight | number | 320 | The clamped height in px. |
 | wrap | boolean | false | Folds long lines instead of scrolling sideways: for a prompt or prose, not shaped code. |
@@ -315,7 +371,7 @@ Use lang="bash" and start each command line with "$ ". Lines without the prompt 
 
 ### Will the syntax colors follow my theme?
 
-Yes. Highlighting is driven by syntax tokens (CSS variables), so the code re-themes across all four palettes rather than using fixed colors. Density retunes spacing only, never radius or color.
+Yes. Highlighting is driven by syntax tokens (CSS variables), so the code re-themes across all three palettes rather than using fixed colors. Density retunes spacing only, never radius or color.
 
 ### How do I add a line-number gutter?
 
@@ -344,5 +400,5 @@ Yes. The block shows a copy-on-hover control that copies the exact code string y
 - Components and helpers: `CodeSnippet`, `codeSnippetVariants`
 - Types: `CodeSnippetProps`
 - Koala components it installs with it: `animated-label`, `button`
-- Koala lib helpers it uses: `code-highlighter`, `density`, `tv`
+- Koala lib helpers it uses: `code-highlighter`, `density`, `labels`, `tv`
 - npm packages: `koala-icons`

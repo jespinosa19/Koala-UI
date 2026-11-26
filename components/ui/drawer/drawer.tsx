@@ -12,6 +12,16 @@ import { hitBox, hitBoxPositioned } from "@/lib/hit-area"
 import { useFocusReturn } from "@/lib/focus-return"
 import { FLICK_VELOCITY, createVelocityTracker, rubberband } from "@/lib/gesture"
 import { duration, prefersReducedMotion } from "@/lib/motion"
+import { useLabels } from "@/lib/labels"
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 export type DrawerSide = "top" | "right" | "bottom" | "left"
 
@@ -41,7 +51,7 @@ export const drawerVariants = tv({
       "absolute top-4 right-4 z-10 inline-flex cursor-pointer items-center justify-center rounded-md",
       "text-muted-foreground transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       hitBoxPositioned,
     ],
@@ -56,7 +66,7 @@ export const drawerVariants = tv({
       "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md",
       "text-muted-foreground transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "[&_svg]:size-4 [&_svg]:shrink-0",
       hitBox,
     ],
@@ -68,15 +78,19 @@ export const drawerVariants = tv({
         handle: "order-last mb-1",
       },
       right: {
-        content: "inset-y-0 right-0 h-full w-full rounded-l-xl border-l motion-safe:starting:translate-x-full motion-safe:data-[state=closed]:translate-x-full",
+        content: "right-(--drawer-gap) motion-safe:starting:translate-x-[calc(100%+var(--drawer-gap))] motion-safe:data-[state=closed]:translate-x-[calc(100%+var(--drawer-gap))]",
       },
       bottom: {
         content: "inset-x-0 bottom-0 w-full rounded-t-xl border-t pb-[env(safe-area-inset-bottom)] motion-safe:starting:translate-y-full motion-safe:data-[state=closed]:translate-y-full",
         handle: "mt-1",
       },
       left: {
-        content: "inset-y-0 left-0 h-full w-full rounded-r-xl border-r motion-safe:starting:-translate-x-full motion-safe:data-[state=closed]:-translate-x-full",
+        content: "left-(--drawer-gap) motion-safe:starting:-translate-x-[calc(100%+var(--drawer-gap))] motion-safe:data-[state=closed]:-translate-x-[calc(100%+var(--drawer-gap))]",
       },
+    },
+    floating: {
+      true: {},
+      false: {},
     },
     density: {
       comfortable: { handle: "mt-3", close: "size-7", navBack: "size-7", header: "gap-1.5 p-6 pb-4", body: "px-6 py-1", footer: "p-6 pt-4", title: "text-lg" },
@@ -94,6 +108,19 @@ export const drawerVariants = tv({
     },
   },
   compoundVariants: [
+    {
+      side: ["left", "right"],
+      floating: true,
+      class: {
+        content:
+          "inset-y-(--drawer-gap) w-[calc(100%-var(--drawer-gap)*2)] rounded-xl border shadow-xl [--drawer-gap:--spacing(2)] sm:[--drawer-gap:--spacing(3)]",
+      },
+    },
+    { side: ["left", "right"], floating: false, class: { content: "inset-y-0 h-full w-full [--drawer-gap:0px]" } },
+    { side: "right", floating: false, class: { content: "rounded-l-xl border-l" } },
+    { side: "left", floating: false, class: { content: "rounded-r-xl border-r" } },
+    // A full bleed top or bottom sheet meets the screen edge to edge: square corners, like a bar.
+    { side: ["top", "bottom"], floating: false, class: { content: "rounded-none" } },
     { side: ["left", "right"], size: "sm", class: { content: "max-w-sm" } },
     { side: ["left", "right"], size: "md", class: { content: "max-w-md" } },
     { side: ["left", "right"], size: "lg", class: { content: "max-w-lg" } },
@@ -107,6 +134,7 @@ export const drawerVariants = tv({
     side: "right",
     size: "md",
     density: "comfortable",
+    floating: true,
   },
 })
 
@@ -131,7 +159,28 @@ export const Drawer = DialogPrimitive.Root
 
 export const DrawerTrigger = DialogPrimitive.Trigger
 
-export const DrawerClose = DialogPrimitive.Close
+const DrawerGuardContext = React.createContext<(() => void) | null>(null)
+
+export interface DrawerCloseProps extends React.ComponentProps<typeof DialogPrimitive.Close> {
+  /** Close straight away even when the drawer has `confirmClose`, e.g. a Save action. */
+  skipConfirm?: boolean
+}
+
+export function DrawerClose({ skipConfirm = false, onClick, ...props }: DrawerCloseProps) {
+  const guard = React.useContext(DrawerGuardContext)
+  return (
+    <DialogPrimitive.Close
+      data-slot="drawer-close"
+      onClick={(e) => {
+        onClick?.(e)
+        if (e.defaultPrevented || skipConfirm || !guard) return
+        e.preventDefault()
+        guard()
+      }}
+      {...props}
+    />
+  )
+}
 
 const SWIPE_AXIS: Record<DrawerSide, { axis: "x" | "y"; sign: 1 | -1 }> = {
   top: { axis: "y", sign: -1 },
@@ -171,7 +220,7 @@ function unrubberband(offset: number, dimension: number) {
   return -((dimension / RUBBERBAND) * (r / (dimension - r)))
 }
 
-function useDrawerSwipe(side: DrawerSide, enabled: boolean) {
+function useDrawerSwipe(side: DrawerSide, enabled: boolean, intercept?: () => boolean) {
   const [tracker] = React.useState(createVelocityTracker)
   const overlayRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -294,7 +343,8 @@ function useDrawerSwipe(side: DrawerSide, enabled: boolean) {
     if (!el) return
     setPhase(null)
     if (!prefersReducedMotion()) {
-      el.style.translate = axis === "x" ? `${sign * 100}% 0` : `0 ${sign * 100}%`
+      const off = `calc(${sign} * (100% + var(--drawer-gap, 0px)))`
+      el.style.translate = axis === "x" ? `${off} 0` : `0 ${off}`
     }
     if (overlayRef.current) overlayRef.current.style.opacity = "0"
     el.querySelector<HTMLElement>("[data-drawer-close]")?.click()
@@ -319,7 +369,7 @@ function useDrawerSwipe(side: DrawerSide, enabled: boolean) {
       travelled > 0 &&
       (travelled >= g.dimension * DISMISS_FRACTION || velocity >= FLICK_VELOCITY)
 
-    if (shouldClose) dismiss()
+    if (shouldClose && !intercept?.()) dismiss()
     else settleBack()
   }
 
@@ -354,6 +404,15 @@ export interface DrawerContentProps
   showHandle?: boolean
   swipeToClose?: boolean
   container?: HTMLElement | null
+  /** Guard every dismiss (scrim, Escape, ✕, swipe, DrawerClose) behind a discard confirmation. */
+  confirmClose?: boolean | DrawerConfirmClose
+}
+
+export interface DrawerConfirmClose {
+  title?: React.ReactNode
+  description?: React.ReactNode
+  confirmLabel?: React.ReactNode
+  cancelLabel?: React.ReactNode
 }
 
 export function DrawerContent({
@@ -362,24 +421,46 @@ export function DrawerContent({
   side,
   size,
   density,
+  floating,
   showClose = true,
-  closeLabel = "Close",
+  closeLabel,
   showHandle = true,
   swipeToClose = true,
   container,
+  confirmClose = false,
   onCloseAutoFocus,
   onPointerDownOutside,
+  onEscapeKeyDown,
   ...props
 }: DrawerContentProps) {
-  const focusReturn = useFocusReturn({ onCloseAutoFocus, onPointerDownOutside })
+  const labels = useLabels()
+  const [confirming, setConfirming] = React.useState(false)
+  const closeRef = React.useRef<HTMLButtonElement>(null)
+  const guarded = !!confirmClose
+  const guard = guarded ? () => setConfirming(true) : null
+
+  const focusReturn = useFocusReturn({
+    onCloseAutoFocus,
+    onPointerDownOutside: (e) => {
+      onPointerDownOutside?.(e)
+      if (e.defaultPrevented || !guard) return
+      e.preventDefault()
+      guard()
+    },
+  })
   const resolvedSide = side ?? "right"
   const resolvedDensity = useDensity(density)
-  const slots = drawerVariants({ side: resolvedSide, size, density: resolvedDensity, contained: !!container })
+  const slots = drawerVariants({ side: resolvedSide, size, density: resolvedDensity, floating, contained: !!container })
 
-  const { overlayRef, swipe } = useDrawerSwipe(resolvedSide, swipeToClose)
+  const { overlayRef, swipe } = useDrawerSwipe(resolvedSide, swipeToClose, () => {
+    if (!guard) return false
+    guard()
+    return true
+  })
   const isSheet = resolvedSide === "top" || resolvedSide === "bottom"
 
   const ctx: DrawerContextValue = { slots, side: resolvedSide, swipe }
+  const copy = typeof confirmClose === "object" ? confirmClose : {}
 
   return (
     <DialogPrimitive.Portal container={container}>
@@ -388,12 +469,44 @@ export function DrawerContent({
         data-slot="drawer-content"
         data-side={resolvedSide}
         className={slots.content({ className })}
+        onEscapeKeyDown={(e) => {
+          onEscapeKeyDown?.(e)
+          if (e.defaultPrevented || !guard) return
+          e.preventDefault()
+          guard()
+        }}
         {...props}
         {...focusReturn.contentProps}
       >
         {focusReturn.marker}
-        <DialogPrimitive.Close data-drawer-close tabIndex={-1} aria-hidden className="sr-only" />
+        <DialogPrimitive.Close ref={closeRef} data-drawer-close tabIndex={-1} aria-hidden className="sr-only" />
 
+        {guarded && (
+          <Dialog open={confirming} onOpenChange={setConfirming}>
+            <DialogContent size="sm" showClose={false} role="alertdialog">
+              <DialogHeader>
+                <DialogTitle>{copy.title ?? labels.discardTitle}</DialogTitle>
+                <DialogDescription>{copy.description ?? labels.discardDescription}</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button variant="ghost" onClick={() => setConfirming(false)}>
+                  {copy.cancelLabel ?? labels.discardCancel}
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    setConfirming(false)
+                    closeRef.current?.click()
+                  }}
+                >
+                  {copy.confirmLabel ?? labels.discardConfirm}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        )}
+
+        <DrawerGuardContext.Provider value={guard}>
         <DrawerProvider {...ctx}>
           {isSheet && showHandle && (
             <div
@@ -407,10 +520,11 @@ export function DrawerContent({
         </DrawerProvider>
 
         {showClose && (
-          <DialogPrimitive.Close aria-label={closeLabel} className={slots.close()}>
+          <DrawerClose aria-label={closeLabel ?? labels.close} className={slots.close()}>
             <X weight="bold" />
-          </DialogPrimitive.Close>
+          </DrawerClose>
         )}
+        </DrawerGuardContext.Provider>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )

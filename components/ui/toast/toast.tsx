@@ -24,7 +24,7 @@ export const toastVariants = tv({
       "group-data-[swipe=end]/toast:translate-x-(--radix-toast-swipe-end-x)",
       "[--shake-distance:3px] motion-reduce:animate-none",
     ],
-    iconWrap: "relative mt-px size-[18px] shrink-0 [&_svg]:size-[18px]",
+    iconWrap: "relative size-5 shrink-0 [&_svg]:size-5",
     iconLayer: "absolute inset-0 grid place-items-center transition-[opacity,scale,filter] duration-fast ease-out",
     content: "flex min-w-0 flex-1 flex-col gap-0.5 pr-5",
     title: "text-sm font-semibold leading-snug",
@@ -36,7 +36,7 @@ export const toastVariants = tv({
       "text-muted-foreground/60",
       "transition-[color,background-color,scale] duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
       "[&_svg]:size-3.5 [&_svg]:pointer-events-none",
     ],
     action: "mt-2 self-start",
@@ -263,7 +263,7 @@ export function ToastItem({
             )}
             {Icon && (
               <span className={cn(slots.iconLayer(), isLoading ? LAYER_HIDDEN : LAYER_SHOWN)}>
-                <Icon weight="fill" />
+                <Icon />
               </span>
             )}
           </div>
@@ -387,7 +387,7 @@ export function AnchoredToast({ toast }: AnchoredToastProps) {
           )}
           {Icon && (
             <span className={cn(slots.iconLayer(), isLoading ? LAYER_HIDDEN : LAYER_SHOWN)}>
-              <Icon weight="fill" />
+              <Icon />
             </span>
           )}
         </span>

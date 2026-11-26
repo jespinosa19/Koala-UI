@@ -67,7 +67,8 @@ export const dropdownMenuVariants = tv({
       "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
     ],
     itemIndicator: "absolute right-2 flex size-4 items-center justify-center text-foreground",
-    label: "font-medium text-muted-foreground",
+    // A stacked label (name over email) is an identity header: its first line reads as ink at body size.
+    label: "font-medium text-muted-foreground [&>:first-child:not(:only-child)]:text-sm [&>:first-child:not(:only-child)]:text-foreground",
     separator: "-mx-0.75 h-px bg-border",
     subCaret: "ml-auto size-4 text-muted-foreground",
     navigationViewport: [
@@ -344,11 +345,31 @@ export interface DropdownMenuItemHintProps {
   tooltipPlacement?: TooltipProps["placement"]
 }
 
-function withHint(item: React.ReactElement, tooltip: React.ReactNode, placement: TooltipProps["placement"] = "right") {
+/**
+ * A pointer that hovers gets the hint as a tooltip. Touch has no hover, and a tap on the row picks
+ * it, so on a coarse pointer the hint is a muted second line under the row's text instead.
+ */
+/** Wraps a menu row in the hint tooltip (inline line on touch). Shared with menus built from these parts, like the slash menu. */
+export function withHint(item: React.ReactElement, tooltip: React.ReactNode, placement: TooltipProps["placement"] = "right") {
   if (!tooltip) return item
+  const row = item as React.ReactElement<{ className?: string; children?: React.ReactNode }>
+  const withLine = React.cloneElement(row, {
+    className: cn(row.props.className, "pointer-coarse:flex-wrap pointer-coarse:gap-y-0.5"),
+    children: (
+      <>
+        {row.props.children}
+        <span
+          data-slot="dropdown-menu-item-hint"
+          className="hidden basis-full text-xs font-normal text-pretty text-muted-foreground [contain:inline-size] pointer-coarse:block in-[[data-slot=dropdown-menu-item]:has(>svg:first-child)]:pl-7 in-[[data-slot=context-menu-item]:has(>svg:first-child)]:pl-7"
+        >
+          {tooltip}
+        </span>
+      </>
+    ),
+  })
   return (
     <Tooltip auto content={tooltip} placement={placement} offset={[0, 8]}>
-      {item}
+      {withLine}
     </Tooltip>
   )
 }

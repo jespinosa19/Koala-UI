@@ -11,10 +11,10 @@ Try it yourself. This one is live, and its code is right below.
   <EnvelopeSimple /> Unread only
 </Toggle>
 <Toggle variant="ghost" iconOnly aria-label="Bookmark" defaultPressed>
-  <ToggleIcon off={<BookmarkSimple />} on={<BookmarkSimple weight="fill" />} />
+  <BookmarkSimple />
 </Toggle>
 <Toggle variant="ghost" iconOnly aria-label="Pin">
-  <ToggleIcon off={<PushPin />} on={<PushPin weight="fill" />} />
+  <PushPin />
 </Toggle>
 ```
 
@@ -78,17 +78,14 @@ The Button scale: `sm` is 32px, `md` (the default) 36px, `lg` 40px and `xl` 44px
 
 ## Pressed glyph
 
-`ToggleIcon` holds two glyphs in one cell and cross-fades them on the toggle's state: the outgoing one shrinks to a quarter, fades and blurs as the incoming one resolves, on a CSS transition, so pressing twice quickly reverses mid-way instead of restarting. Pass the pressed glyph in its `fill` weight, which is how the system marks a selected state, or a different glyph when on means something else (a slashed microphone). Press them.
+`ToggleIcon` holds two glyphs in one cell and cross-fades them on the toggle's state: the outgoing one shrinks to a quarter, fades and blurs as the incoming one resolves, on a CSS transition, so pressing twice quickly reverses mid-way instead of restarting. Give the pressed glyph a colour that says on (a red heart, an amber star), or use a different glyph when on means something else (a slashed microphone). Press them.
 
 ```tsx
-<Toggle variant="ghost" iconOnly aria-label="Bookmark" defaultPressed>
-  <ToggleIcon off={<BookmarkSimple />} on={<BookmarkSimple weight="fill" />} />
-</Toggle>
 <Toggle variant="ghost" iconOnly aria-label="Like">
-  <ToggleIcon off={<Heart />} on={<Heart weight="fill" className="text-destructive" />} />
+  <ToggleIcon off={<Heart />} on={<Heart className="text-destructive" />} />
 </Toggle>
 <Toggle variant="ghost" iconOnly aria-label="Star">
-  <ToggleIcon off={<Star />} on={<Star weight="fill" className="text-warning" />} />
+  <ToggleIcon off={<Star />} on={<Star className="text-warning" />} />
 </Toggle>
 <Toggle variant="ghost" iconOnly aria-label="Mute">
   <ToggleIcon off={<Microphone />} on={<MicrophoneSlash />} />
@@ -194,5 +191,5 @@ Yes. Under `prefers-reduced-motion` the two glyphs swap without the transition.
 
 - Components and helpers: `Toggle`, `ToggleIcon`, `toggleVariants`, `toggleItemBase`
 - Types: `ToggleProps`, `ToggleIconProps`
-- Koala lib helpers it uses: `density`, `hit-area`, `tv`
+- Koala lib helpers it uses: `density`, `hit-area`, `pulse`, `tv`
 - npm packages: `radix-ui`

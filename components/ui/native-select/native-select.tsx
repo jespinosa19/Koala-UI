@@ -15,7 +15,7 @@ export const nativeSelectVariants = tv({
       "bg-[var(--surface,var(--background))] pl-3 text-sm pointer-coarse:text-base font-medium text-foreground shadow-xs",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus:border-brand focus:brand-ring",
+      "outline-none focus:border-focus focus:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus:destructive-ring",
       "has-[option[value='']:checked]:font-normal has-[option[value='']:checked]:text-muted-foreground",

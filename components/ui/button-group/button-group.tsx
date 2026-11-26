@@ -22,7 +22,7 @@ export const buttonGroupVariants = tv({
         "[&>[data-slot=button-group-item]:not(:first-child)]:border-l-0",
         "[&>[data-slot=button-group-item]:focus-visible]:z-10",
       ],
-      false: "gap-1",
+      false: "gap-1 has-[>[data-variant=ghost]]:gap-0.5",
     },
   },
   defaultVariants: { attached: true },
@@ -121,6 +121,7 @@ export function ButtonGroupItem({
   return (
     <Comp
       data-slot="button-group-item"
+      data-variant={variant ?? ctx.variant}
       className={buttonVariants({
         variant: variant ?? ctx.variant,
         size: resolvedSize,

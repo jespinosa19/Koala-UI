@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CaretDown, Check, Copy } from "koala-icons"
+import { ArrowsOutLineVertical, CaretDown, Check, Copy } from "koala-icons"
 
 import { useCodeHighlighter, type CodeToken } from "@/lib/code-highlighter"
 import { useDensity } from "@/lib/density"
+import { useLabels } from "@/lib/labels"
 import { tv, type VariantProps } from "@/lib/tv"
 import { AnimatedLabel } from "@/components/ui/animated-label"
 import { Button } from "@/components/ui/button"
@@ -127,8 +128,41 @@ const LINE_MARK: Record<CodeSnippetLineMark, string> = {
   removed: "bg-destructive/10",
 }
 const GUTTER_MARK: Record<CodeSnippetLineMark, string> = {
-  added: "bg-success/10 text-success before:bg-success",
-  removed: "bg-destructive/10 text-destructive before:bg-destructive",
+  added: "bg-success/10 text-success-strong before:bg-success",
+  removed: "bg-destructive/10 text-destructive-strong before:bg-destructive",
+}
+
+/** Fewer hidden lines than this and the fold row would cost as much room as the lines it hides. */
+const MIN_FOLD = 4
+
+type Fold = { start: number; end: number }
+type Segment = ({ kind: "fold" } & Fold) | { kind: "line"; n: number }
+
+/** The old and new file's number for each line of a diff. */
+function splitNumbers(marks: (CodeSnippetLineMark | undefined)[], oldStart: number, newStart: number) {
+  let oldLine = oldStart
+  let newLine = newStart
+  return marks.map((mark) => ({
+    old: mark === "added" ? null : oldLine++,
+    new: mark === "removed" ? null : newLine++,
+  }))
+}
+
+/** The runs of unchanged lines to fold, keeping `context` lines beside every change. */
+function foldRuns(marks: (CodeSnippetLineMark | undefined)[], context: number | null): Fold[] {
+  if (context === null || !marks.some(Boolean)) return []
+  const last = marks.length - 1
+  const folds: Fold[] = []
+  for (let i = 0; i <= last; i++) {
+    if (marks[i]) continue
+    let j = i
+    while (j < last && !marks[j + 1]) j++
+    const start = i === 0 ? 0 : i + context
+    const end = j === last ? last : j - context
+    if (end - start + 1 >= MIN_FOLD) folds.push({ start, end })
+    i = j
+  }
+  return folds
 }
 
 const LANG_LABEL: Record<string, string> = {
@@ -158,20 +192,43 @@ const LANG_LABEL: Record<string, string> = {
 
 export const codeSnippetVariants = tv({
   slots: {
-    root: "group relative overflow-hidden rounded-sm bg-[var(--surface,var(--background))] shadow-xs ring-1 ring-edge",
+    root: "group relative overflow-hidden rounded-sm bg-[var(--surface,var(--background))] shadow-xs ring-1 ring-edge has-[[data-slot=code-snippet-pre]:focus-visible]:ring-2 has-[[data-slot=code-snippet-pre]:focus-visible]:ring-focus",
     header: "flex items-center gap-3",
     dots: "flex gap-1.5",
     dot: "size-2.5 rounded-full bg-muted-foreground/25",
     filename: "font-mono text-xs text-muted-foreground",
     langLabel:
-      "ml-auto font-mono text-[10px] font-medium tracking-wide text-muted-foreground/60 uppercase",
+      "ml-auto font-mono text-[10px] font-medium tracking-wide text-muted-foreground uppercase",
     viewport: "relative",
     copy: "absolute top-3 right-3 z-10 size-7 bg-card/90 backdrop-blur opacity-0 before:absolute before:-inset-2 before:content-[''] group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
     scroller: "flex text-sm leading-relaxed",
     gutter:
       "shrink-0 border-r border-border/60 text-right font-mono text-muted-foreground/40 tabular-nums select-none",
-    gutterCell: "relative before:absolute before:inset-y-0 before:left-0 before:w-0.5",
-    pre: "min-w-0 flex-1 overflow-x-auto",
+    gutterCell: "relative block min-h-lh before:absolute before:inset-y-0 before:left-0 before:w-0.5",
+    gutterNumber: "min-w-[calc(var(--digits)*1ch)] text-right",
+    // A fold is one row across the gutter and the code: the row gives way while the lines it held
+    // grow in its place, so the code opens where it was, not somewhere new.
+    fold: [
+      "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-base ease-out",
+      "data-[open]:grid-rows-[0fr] data-[open]:opacity-0 motion-reduce:transition-none",
+    ],
+    foldBody: [
+      "grid grid-rows-[0fr] transition-[grid-template-rows] duration-base ease-out",
+      "data-[open]:grid-rows-[1fr] motion-reduce:transition-none",
+    ],
+    foldClip: "block min-h-0 overflow-hidden",
+    foldGutter: [
+      "flex h-8 cursor-pointer items-center justify-center bg-muted/70 text-muted-foreground/60",
+      "transition-colors duration-fast ease-out in-data-[hover]:text-foreground",
+    ],
+    foldRow: "block h-8 bg-muted/70",
+    foldButton: [
+      "sticky left-0 flex h-full cursor-pointer items-center font-sans text-xs text-muted-foreground tabular-nums",
+      "before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']",
+      "outline-none transition-colors duration-fast ease-out in-data-[hover]:text-foreground",
+      "focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
+    ],
+    pre: "min-w-0 flex-1 overflow-x-auto outline-none",
     code: "block min-w-fit font-mono text-foreground",
     line: "block min-h-lh",
     fade: "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-background via-background/85 to-transparent",
@@ -183,8 +240,7 @@ export const codeSnippetVariants = tv({
       inset: {
         root: [
           "flex flex-col rounded-xl px-2 pb-2 shadow-none",
-          "bg-[color-mix(in_oklab,var(--muted)_50%,var(--surface,var(--background)))]",
-          "dark:bg-[color-mix(in_oklab,var(--foreground)_3%,var(--surface,var(--background)))]",
+          "bg-frame",
         ],
         header: "shrink-0",
         viewport:
@@ -197,6 +253,10 @@ export const codeSnippetVariants = tv({
       true: { pre: "overflow-x-visible", code: "min-w-0", line: "whitespace-pre-wrap break-words" },
       false: {},
     },
+    split: {
+      true: { gutterCell: "flex justify-end gap-3" },
+      false: {},
+    },
     density: {
       comfortable: {
         header: "px-4 py-2.5",
@@ -204,6 +264,7 @@ export const codeSnippetVariants = tv({
         gutterCell: "px-4",
         pre: "py-4",
         line: "pr-12 pl-4",
+        foldButton: "px-4",
       },
       compact: {
         header: "px-3 py-1.5",
@@ -211,6 +272,7 @@ export const codeSnippetVariants = tv({
         gutterCell: "px-3",
         pre: "py-3",
         line: "pr-10 pl-3",
+        foldButton: "px-3",
       },
     },
   },
@@ -269,7 +331,7 @@ function useHighlightedLines(code: string, lang: string, enabled: boolean): Code
 
 export interface CodeSnippetProps
   extends Omit<React.ComponentProps<"div">, "children">,
-    Omit<VariantProps<typeof codeSnippetVariants>, "chrome"> {
+    Omit<VariantProps<typeof codeSnippetVariants>, "chrome" | "split"> {
   code: string
   /**
    * The language. TSX, TS, JS (and JSON), CSS and shell are highlighted out of the box; any other
@@ -281,9 +343,22 @@ export interface CodeSnippetProps
   showLang?: boolean
   dots?: boolean
   inset?: boolean
-  showLineNumbers?: boolean
+  /**
+   * Line numbers in a gutter. `"split"` gives a diff two columns, the old file's number and the
+   * new one's: a removed line has no new number, an added line no old one.
+   */
+  showLineNumbers?: boolean | "split"
+  /** The first line's number, in the new file when the gutter is split. */
   startLine?: number
+  /** The first line's number in the old file, for a split gutter. Defaults to `startLine`. */
+  oldStartLine?: number
+  /** Lines to mark, by their position in the snippet (counting from `startLine`). */
   diff?: { added?: number[]; removed?: number[] }
+  /**
+   * Fold long runs of unchanged lines in a diff into a row that opens them in place. `true` keeps
+   * three lines of context around each change, a number keeps that many.
+   */
+  foldUnchanged?: boolean | number
   collapsible?: boolean
   collapsedHeight?: number
   /** Fold long lines instead of scrolling sideways: for a prompt or prose, not shaped code. */
@@ -299,7 +374,9 @@ export function CodeSnippet({
   inset = true,
   showLineNumbers = false,
   startLine = 1,
+  oldStartLine,
   diff,
+  foldUnchanged = false,
   collapsible = false,
   collapsedHeight = 320,
   density,
@@ -316,6 +393,7 @@ export function CodeSnippet({
     density: useDensity(density),
     chrome: !showHeader ? "none" : inset ? "inset" : "band",
     wrap,
+    split: showLineNumbers === "split",
   })
   const grammar = builtinGrammar(lang, code)
   const session = grammar === "console"
@@ -330,6 +408,68 @@ export function CodeSnippet({
   const settle = highlighted ? " transition-colors duration-base ease-out starting:text-foreground" : ""
   const markOf = (n: number): CodeSnippetLineMark | undefined =>
     diff?.added?.includes(n) ? "added" : diff?.removed?.includes(n) ? "removed" : undefined
+  const marks = lines.map((_, n) => markOf(startLine + n))
+  const labels = useLabels()
+
+  // A split gutter counts each side on its own: a removed line only exists in the old file, an
+  // added one only in the new.
+  const split = showLineNumbers === "split"
+  const numbers = split ? splitNumbers(marks, oldStartLine ?? startLine, startLine) : null
+  const digits = numbers
+    ? String(Math.max(...numbers.flatMap((pair) => [pair.old ?? 0, pair.new ?? 0]))).length
+    : 0
+
+  const context = foldUnchanged === true ? 3 : typeof foldUnchanged === "number" ? foldUnchanged : null
+  const folds = foldRuns(marks, context)
+  const [openFolds, setOpenFolds] = React.useState<ReadonlySet<number>>(() => new Set())
+  const [hoveredFold, setHoveredFold] = React.useState<number | null>(null)
+  const openFold = (start: number) => {
+    setOpenFolds((prev) => new Set(prev).add(start))
+    setHoveredFold(null)
+  }
+
+  // The gutter and the code are two columns; a fold is one row across both, so each column walks
+  // the same segments and the fold's two halves open together.
+  const segments: Segment[] = []
+  for (let n = 0; n < lines.length; ) {
+    const fold = folds.find((f) => f.start === n)
+    if (fold) {
+      segments.push({ kind: "fold", ...fold })
+      n = fold.end + 1
+    } else {
+      segments.push({ kind: "line", n })
+      n++
+    }
+  }
+
+  const renderColumn = (
+    line: (n: number) => React.ReactNode,
+    row: (fold: Fold, open: boolean) => React.ReactNode,
+  ) =>
+    segments.map((segment) => {
+      if (segment.kind === "line") return line(segment.n)
+      const open = openFolds.has(segment.start)
+      const hidden: number[] = []
+      for (let n = segment.start; n <= segment.end; n++) hidden.push(n)
+      return (
+        <React.Fragment key={`fold-${segment.start}`}>
+          <span
+            data-slot="code-snippet-fold"
+            data-open={open || undefined}
+            data-hover={hoveredFold === segment.start || undefined}
+            inert={open || undefined}
+            className={slots.fold()}
+            onPointerEnter={() => setHoveredFold(segment.start)}
+            onPointerLeave={() => setHoveredFold(null)}
+          >
+            <span className={slots.foldClip()}>{row(segment, open)}</span>
+          </span>
+          <span data-open={open || undefined} className={slots.foldBody()}>
+            <span className={slots.foldClip()}>{open ? hidden.map(line) : null}</span>
+          </span>
+        </React.Fragment>
+      )
+    })
 
   React.useLayoutEffect(() => {
     if (!collapsible) return
@@ -344,6 +484,19 @@ export function CodeSnippet({
     ro.observe(el)
     return () => ro.disconnect()
   }, [collapsible, code])
+
+  const preRef = React.useRef<HTMLPreElement>(null)
+  const [scrollsX, setScrollsX] = React.useState(false)
+
+  React.useLayoutEffect(() => {
+    const el = preRef.current
+    if (!el) return
+    const measure = () => setScrollsX(el.scrollWidth > el.clientWidth + 1)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [code])
 
   const overflows =
     collapsible &&
@@ -425,25 +578,45 @@ export function CodeSnippet({
           className={slots.scroller()}
         >
           {showLineNumbers && (
-            <div data-slot="code-snippet-gutter" aria-hidden className={slots.gutter()}>
-              {lines.map((_, i) => {
-                const mark = markOf(startLine + i)
-                return (
-                  <div
-                    key={i}
-                    data-diff={mark}
-                    className={slots.gutterCell({ className: mark && GUTTER_MARK[mark] })}
-                  >
-                    {startLine + i}
-                  </div>
-                )
-              })}
+            <div
+              data-slot="code-snippet-gutter"
+              aria-hidden
+              className={slots.gutter()}
+              style={numbers ? ({ "--digits": digits } as React.CSSProperties) : undefined}
+            >
+              {renderColumn(
+                (i) => {
+                  const mark = marks[i]
+                  return (
+                    <span
+                      key={i}
+                      data-diff={mark}
+                      className={slots.gutterCell({ className: mark && GUTTER_MARK[mark] })}
+                    >
+                      {numbers ? (
+                        <>
+                          <span className={slots.gutterNumber()}>{numbers[i].old}</span>
+                          <span className={slots.gutterNumber()}>{numbers[i].new}</span>
+                        </>
+                      ) : (
+                        startLine + i
+                      )}
+                    </span>
+                  )
+                },
+                (fold) => (
+                  <span className={slots.foldGutter()} onClick={() => openFold(fold.start)}>
+                    <ArrowsOutLineVertical weight="bold" className="size-4" />
+                  </span>
+                ),
+              )}
             </div>
           )}
-          <pre data-slot="code-snippet-pre" className={slots.pre()}>
+          <pre ref={preRef} data-slot="code-snippet-pre" tabIndex={scrollsX ? 0 : undefined} className={slots.pre()}>
             <code className={slots.code()}>
-              {lines.map((line, n) => {
-                const mark = markOf(startLine + n)
+              {renderColumn((n) => {
+                const line = lines[n]
+                const mark = marks[n]
                 return (
                   <span
                     key={n}
@@ -466,6 +639,22 @@ export function CodeSnippet({
                       ),
                     )}
                     {n < lines.length - 1 && <span className="hidden">{"\n"}</span>}
+                  </span>
+                )
+              }, (fold, open) => {
+                const count = fold.end - fold.start + 1
+                return (
+                  <span className={slots.foldRow()}>
+                    <button
+                      type="button"
+                      tabIndex={open ? -1 : undefined}
+                      aria-expanded={open}
+                      aria-label={labels.showUnchangedLines(count)}
+                      onClick={() => openFold(fold.start)}
+                      className={slots.foldButton()}
+                    >
+                      <span aria-hidden className="select-none">{labels.unchangedLines(count)}</span>
+                    </button>
                   </span>
                 )
               })}

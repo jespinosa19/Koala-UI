@@ -10,6 +10,8 @@
  *   koalaui update [item...]     update installed items, keeping any file you edited
  *   koalaui template <name> [dir]  start a new site from a PRO template (whole Next.js app)
  *   koalaui skill                write the Koala UI agent skill into .claude/skills/koala-ui
+ *   koalaui mcp                  run the MCP server for coding agents (stdio)
+ *   koalaui mcp init --client cursor|vscode   register it in .cursor/mcp.json or .vscode/mcp.json
  *
  * Tiers:
  *   FREE  the foundation components, lib and tokens - fetched from the PUBLIC repo, no auth.
@@ -33,6 +35,7 @@ import { join, dirname, isAbsolute, resolve as resolvePath } from "node:path"
 import { hostname } from "node:os"
 import { createHash } from "node:crypto"
 import { execFileSync, execSync } from "node:child_process"
+import { fileURLToPath } from "node:url"
 
 import {
   ACCOUNT_URL,
@@ -92,7 +95,10 @@ const c = {
   yellow: (s) => `\x1b[33m${s}\x1b[0m`,
   red: (s) => `\x1b[31m${s}\x1b[0m`,
 }
-const log = (s = "") => console.log(s)
+// Where CLI output goes. `koalaui mcp` owns stdout for JSON-RPC, so it points this at stderr, or at a
+// buffer while a tool call runs (the transcript becomes the tool result).
+let print = (s) => console.log(s)
+const log = (s = "") => print(s)
 const ok = (s) => log(`${c.green("✓")} ${s}`)
 const info = (s) => log(`${c.cyan("›")} ${s}`)
 const warn = (s) => log(`${c.yellow("!")} ${s}`)
@@ -106,6 +112,8 @@ function parseArgs(argv) {
   const out = {
     _: [],
     cwd: process.cwd(),
+    cwdSet: false,
+    client: null,
     registry: null,
     pro: null,
     branch: DEFAULT_BRANCH,
@@ -124,7 +132,10 @@ function parseArgs(argv) {
   }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
-    if (a === "--cwd") out.cwd = argv[++i]
+    if (a === "--cwd") {
+      out.cwd = argv[++i]
+      out.cwdSet = true
+    } else if (a === "--client") out.client = argv[++i]
     else if (a === "--registry") out.registry = argv[++i]
     else if (a === "--pro") out.pro = argv[++i]
     else if (a === "--branch") out.branch = argv[++i]
@@ -486,6 +497,10 @@ function recordInstall(manifest, name, hash, contents, w) {
 }
 
 // ── package manager detection + install ──────────────────────────────────────
+/** A child process prints to the terminal, except under `koalaui mcp`, where stdout is the protocol. */
+let mcpMode = false
+/** @returns {import("node:child_process").StdioOptions} */
+const childStdio = () => (mcpMode ? ["ignore", 2, 2] : "inherit")
 function detectPM(root) {
   if (existsSync(join(root, "bun.lockb")) || existsSync(join(root, "bun.lock"))) return "bun"
   if (existsSync(join(root, "pnpm-lock.yaml"))) return "pnpm"
@@ -508,8 +523,8 @@ function installDeps(root, deps) {
   const pm = detectPM(root)
   const run = installCommand(pm, specs)
   info(`${pm} ${pm === "npm" ? "install" : "add"} ${specs.join(" ")}`)
-  if (run.shell) execSync(run.command, { cwd: root, stdio: "inherit" })
-  else execFileSync(run.file, run.args, { cwd: root, stdio: "inherit" })
+  if (run.shell) execSync(run.command, { cwd: root, stdio: childStdio() })
+  else execFileSync(run.file, run.args, { cwd: root, stdio: childStdio() })
 }
 
 // ── registry helpers ──────────────────────────────────────────────────────────
@@ -556,6 +571,8 @@ function resolveItems(m, names) {
     fail(`unknown item(s): ${missing.join(", ")}\n  Run ${c.cyan(cli("list"))} to see what's available.`)
   return resolved
 }
+/** What an install left on disk, from the project root: for the MCP server's tool results. */
+const summarize = (w) => ({ written: w.written.map(w.fromRoot), skipped: w.skipped.map(w.fromRoot), unchanged: w.same.map(w.fromRoot) })
 function reportWrites(w) {
   for (const t of w.written) ok(`wrote ${c.dim(w.fromRoot(t))}`)
   for (const t of w.skipped) warn(`exists, skipped ${c.dim(w.fromRoot(t))} ${c.dim("(use --overwrite)")}`)
@@ -807,6 +824,7 @@ async function cmdInit(reg, opts) {
         `     ${c.dim(MIGRATION_URL)}`
     )
   log(`  ${step++}. Add components: ${c.cyan(cli("add button card"))}\n`)
+  return summarize(w)
 }
 
 async function cmdAdd(reg, opts) {
@@ -874,6 +892,7 @@ async function cmdAdd(reg, opts) {
         `  Swap those imports for your router's link and a plain <img>.`
     )
   log()
+  return summarize(w)
 }
 
 // ── templates: a whole site, written into a new folder ──────────────────────────
@@ -1449,6 +1468,484 @@ function cmdWhoami(opts) {
   log(`account: ${c.dim(ACCOUNT_URL)}`)
 }
 
+// ── koalaui mcp: the CLI as an MCP server, for coding agents ─────────────────────────
+/**
+ * A stdio MCP server (JSON-RPC 2.0, one message per line) over the same registry and install code
+ * as the commands above, so an agent finds, reads and installs Koala UI the way a person does with
+ * `list`, the docs and `add`. Zero dependencies like the rest of the CLI.
+ *
+ * stdout carries the protocol and nothing else: CLI output goes to stderr, or into the tool result
+ * while a tool runs, and the package manager's output goes to stderr too.
+ */
+const MCP_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
+const MCP_KINDS = ["component", "section", "page"]
+const MCP_ARGS = ["-y", "koalaui-cli", "mcp"]
+const ITEM_NAME = /^[a-z0-9][a-z0-9-]*$/
+const META_TTL_MS = 10 * 60_000
+const stripAnsi = (s) => String(s).replace(/\x1b\[[0-9;]*m/g, "")
+
+const MCP_INSTRUCTIONS =
+  "Koala UI is a React component library (Tailwind CSS v4, Radix UI, tailwind-variants) whose components are copied into the project as source the project owns. " +
+  "Before writing UI: search_components to see what exists, get_component to read an item's docs and usage before writing code with it, add_component to install it with its dependencies. " +
+  "Prefer an existing Koala component, section or page over hand-writing one. Pro items need a license activated on this machine (`npx koalaui-cli login <key>` in a terminal)."
+
+const MCP_TOOLS = [
+  {
+    name: "search_components",
+    title: "Search Koala UI",
+    description:
+      "Search the Koala UI catalog: components, marketing and app sections (hero, pricing, FAQ, sidebar...) and whole page examples. " +
+      "Returns each match's name, kind, tier (free or pro) and a one-line description. An empty query lists everything of the kind.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: 'Words to look for, e.g. "date picker", "pricing", "data table".' },
+        kind: { type: "string", enum: MCP_KINDS, description: "Only items of this kind." },
+        limit: { type: "integer", minimum: 1, maximum: 100, description: "At most this many results (default 20)." },
+      },
+      required: ["query"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: "get_component",
+    title: "Read a Koala UI component",
+    description:
+      "Read one Koala UI item: its docs (what it is for, anatomy, API, usage and examples as code) and its registry metadata (tier, files, dependencies). " +
+      "Read it before writing code with a component.",
+    inputSchema: {
+      type: "object",
+      properties: { name: { type: "string", description: 'The item\'s name, as search_components returns it, e.g. "button".' } },
+      required: ["name"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: "add_component",
+    title: "Add Koala UI components",
+    description:
+      "Install Koala UI items into the project: copies their source, and every Koala component and helper they depend on, into components/, lib/ and app/, " +
+      "records them in koala.json and installs their npm dependencies. Runs the one-time setup (tokens, core helpers) first when the project has none. " +
+      "A file the project already changed is never overwritten unless overwrite is true.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        names: { type: "array", items: { type: "string" }, minItems: 1, description: 'Items to add, e.g. ["button", "card"].' },
+        overwrite: { type: "boolean", description: "Replace files that differ from Koala's (default false)." },
+        install: { type: "boolean", description: "Install the npm dependencies (default true)." },
+        cwd: { type: "string", description: "The project folder, absolute or relative to the workspace (default: the workspace)." },
+      },
+      required: ["names"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  },
+]
+
+class RpcError extends Error {
+  /** @param {number} code @param {string} message */
+  constructor(code, message) {
+    super(message)
+    this.code = code
+  }
+}
+
+const docsUrl = (item) => (item.type === "component" ? `${SITE}/docs/components/${item.name}` : undefined)
+const describeItem = (item) => ({
+  name: item.name,
+  kind: item.type,
+  tier: item.tier,
+  title: item.title,
+  description: item.description || item.title,
+  ...(docsUrl(item) ? { docs: docsUrl(item) } : {}),
+})
+
+/** Levenshtein distance, for "did you mean" on a misspelt name. */
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i]
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    prev = row
+  }
+  return prev[b.length]
+}
+
+/** The catalog's best matches for `query`: every word has to land, else the closest partial matches. */
+function searchItems(items, query, kind, limit) {
+  const pool = items.filter((i) => MCP_KINDS.includes(i.type) && (!kind || i.type === kind))
+  const words = String(query).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  const kindOrder = (i) => MCP_KINDS.indexOf(i.type)
+  const byName = (a, b) => kindOrder(a) - kindOrder(b) || a.name.localeCompare(b.name, "en", { numeric: true })
+  if (!words.length) return { total: pool.length, results: pool.sort(byName).slice(0, limit).map(describeItem) }
+  // "buttons" finds button: a plural word also counts as its singular.
+  const hit = (hay, w) => hay.includes(w) || (w.length > 3 && w.endsWith("s") && hay.includes(w.slice(0, -1)))
+  const joined = words.join("-")
+  const scored = pool.map((i) => {
+    const name = i.name
+    const title = (i.title || "").toLowerCase()
+    const desc = (i.description || "").toLowerCase()
+    let score = name === joined ? 100 : name.startsWith(joined) ? 40 : 0
+    let hits = 0
+    for (const w of words) {
+      const inName = name.split("-").includes(w) ? 12 : hit(name, w) ? 6 : 0
+      const inTitle = hit(title, w) ? 4 : 0
+      const inDesc = hit(desc, w) ? 2 : 0
+      if (inName || inTitle || inDesc) hits++
+      score += inName + inTitle + inDesc
+    }
+    return { i, score, all: hits === words.length }
+  })
+  const strict = scored.filter((r) => r.all)
+  const found = (strict.length ? strict : scored.filter((r) => r.score > 0)).sort((a, b) => b.score - a.score || byName(a.i, b.i))
+  return { total: found.length, results: found.slice(0, limit).map((r) => describeItem(r.i)) }
+}
+
+/**
+ * A Pro component's skill reference, through the entitlement API's /cli-skill (as `skill` gets
+ * them), for a license with this machine's seat. Otherwise, or when asking fails, a note saying why.
+ * @returns {Promise<{ markdown?: string, note?: string }>}
+ */
+async function proReference(opts, item) {
+  const cfg = loadConfig()
+  const license = resolveLicense(opts, cfg)
+  const instanceId = resolveInstance(opts, cfg, license)
+  const docs = docsUrl(item) ? ` Its public docs: ${docsUrl(item)}` : ""
+  const notice = (why) =>
+    `${item.name} is part of Koala UI Pro. ${why}\n` +
+    `To use it, activate a license once in a terminal: ${cli("login <key>")}. Get one at ${PURCHASE_URL}.${docs}`
+  if (!license) return { note: notice("No license is activated on this machine, so its full reference is not available.") }
+  if (!instanceId) return { note: notice("This machine has no activated seat for the license.") }
+  if (opts.registry && !opts.api && !process.env.KOALAUI_API)
+    return { note: `${item.name} is Pro: a local registry (--registry) reads Pro references only when pointed at an API (--api).` }
+  const api = resolveApi(opts)
+  try {
+    const res = await request(`${api}/cli-skill`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: license, instanceId, names: [item.name] }),
+    })
+    const body = await readBody(res)
+    if (!res.ok || !body) throw new Error(body?.error || describeHttpError(res.status, body, res.headers.get("retry-after"), "the reference"))
+    const markdown = body.files?.[item.name]
+    if (typeof markdown === "string") return { markdown }
+    return { note: `${item.name} has no Pro reference yet (sections and pages have none).${docs}` }
+  } catch (error) {
+    const reason = error instanceof Error && error.name !== "TimeoutError" ? error.message : `could not reach ${api}`
+    return { note: `could not read the Pro reference of ${item.name}: ${reason}.${docs}` }
+  }
+}
+
+/** What the tools see: the registry (catalog cached for a while) and the project folder. */
+function mcpTools(ctx) {
+  const text = (t) => ({ type: "text", text: t })
+  const toolError = (message) => {
+    throw new FailError(message)
+  }
+  return {
+    async search_components(args) {
+      const query = typeof args.query === "string" ? args.query : ""
+      const kind = args.kind == null ? undefined : String(args.kind)
+      if (kind && !MCP_KINDS.includes(kind)) toolError(`kind must be one of: ${MCP_KINDS.join(", ")}`)
+      const limit = Number.isInteger(args.limit) ? Math.min(Math.max(args.limit, 1), 100) : 20
+      const m = await ctx.registry(ctx.opts()).meta()
+      const { total, results } = searchItems(m.items, query, kind, limit)
+      const summary = total
+        ? `${total} match${total === 1 ? "" : "es"}${total > results.length ? `, showing ${results.length}` : ""}. Read one with get_component, install with add_component.`
+        : `Nothing matches "${query}". Try fewer or broader words, or an empty query to list everything.`
+      return () => ({ content: [text(JSON.stringify({ total, results }, null, 2)), text(summary)] })
+    },
+
+    async get_component(args) {
+      const name = String(args.name ?? "").trim().toLowerCase()
+      if (!ITEM_NAME.test(name)) toolError('name must be an item name, like "button" or "hero-section-3"')
+      const opts = ctx.opts()
+      const reg = ctx.registry(opts)
+      const m = await reg.meta()
+      const item = m.items.find((i) => i.name === name && i.type !== "lib")
+      if (!item) {
+        const typos = m.items.filter((i) => MCP_KINDS.includes(i.type) && editDistance(i.name, name) <= 2).map((i) => i.name)
+        const near = typos.length ? typos.slice(0, 5) : searchItems(m.items, name.replace(/-/g, " "), undefined, 5).results.map((r) => r.name)
+        toolError(`no Koala UI item called "${name}".${near.length ? ` Closest: ${near.join(", ")}.` : ""} Use search_components to find one.`)
+      }
+      let markdown = null
+      let note = null
+      if (item.type === "template") {
+        note = `${item.name} is a template, a whole Next.js site (Pro). Start one in an empty folder from a terminal: ${cli(`template ${item.name} <dir>`)}`
+      } else if (item.tier === "free") {
+        try {
+          markdown = await reg.freeFile(`skills/koala-ui/references/${item.name}.md`)
+        } catch {
+          note = `${item.name} has no reference in the agent skill yet.${docsUrl(item) ? ` Docs: ${docsUrl(item)}` : ""}`
+        }
+      } else {
+        ;({ markdown = null, note = null } = await proReference(opts, item))
+      }
+      const meta = {
+        ...describeItem(item),
+        dependencies: item.dependencies || {},
+        registryDependencies: item.registryDependencies || [],
+        libDependencies: item.libDependencies || [],
+        files: item.files,
+        ...(item.type === "template" ? {} : { install: `add_component({ "names": ["${item.name}"] })` }),
+      }
+      const lede = item.description && item.description !== item.title ? `${item.description}\n\n` : ""
+      const doc = markdown ?? `# ${item.title}\n\n${lede}> ${note}`
+      return () => ({ content: [text(doc), text(`Registry metadata:\n${JSON.stringify(meta, null, 2)}`)] })
+    },
+
+    async add_component(args) {
+      const names = Array.isArray(args.names) ? args.names.map((n) => String(n).trim().toLowerCase()) : []
+      if (!names.length) toolError('names must list at least one item, e.g. ["button"]')
+      const bad = names.filter((n) => !ITEM_NAME.test(n))
+      if (bad.length) toolError(`not item names: ${bad.join(", ")}`)
+      const root = typeof args.cwd === "string" && args.cwd.trim() ? resolvePath(ctx.root(), args.cwd) : ctx.root()
+      if (!existsSync(join(root, "package.json")))
+        toolError(`no package.json in ${root}. Start the server from the project (or with --cwd), or pass add_component the project folder as cwd.`)
+      const opts = { ...ctx.opts(), _: names, cwd: root, overwrite: args.overwrite === true, install: args.install !== false }
+      const reg = ctx.registry(opts)
+      // Every name has to exist, and none be a template, before the setup writes anything.
+      const template = [...resolveItems(await reg.meta(), names).values()].find((i) => i.type === "template")
+      if (template) toolError(`${template.name} is a template, a whole site. Start one from a terminal: ${cli(`template ${template.name} <dir>`)}`)
+      // Components without the tokens render unstyled: a project with no Koala setup gets it first.
+      const setup = loadManifest(root).items.init ? null : await cmdInit(reg, { ...opts, _: [] })
+      const added = await cmdAdd(reg, opts)
+      return (transcript) => ({
+        content: [
+          text(JSON.stringify({ project: root, setup: setup ? "ran init first" : "already set up", ...merge(setup, added) }, null, 2)),
+          text(transcript),
+        ],
+      })
+    },
+  }
+}
+const merge = (a, b) => {
+  if (!a) return b
+  const all = (k) => [...new Set([...a[k], ...b[k]])]
+  const written = all("written")
+  return { written, skipped: all("skipped"), unchanged: all("unchanged").filter((t) => !written.includes(t)) }
+}
+
+/** Run `fn` with CLI output captured: the transcript a person would have seen in the terminal. */
+async function captured(fn) {
+  const lines = []
+  const prev = print
+  print = (s) => lines.push(stripAnsi(s))
+  try {
+    return { value: await fn(), transcript: lines.join("\n").trim() }
+  } catch (error) {
+    throw Object.assign(error instanceof Error ? error : new Error(String(error)), { transcript: lines.join("\n").trim() })
+  } finally {
+    print = prev
+  }
+}
+
+async function cmdMcp(opts) {
+  if (opts._[0] === "init") return mcpInit(opts)
+  if (opts._.length) fail(`unknown: mcp ${opts._.join(" ")}\n  Usage: ${cli("mcp")} (the server) or ${cli("mcp init --client cursor|vscode")}`)
+
+  mcpMode = true
+  print = (s) => process.stderr.write(`${stripAnsi(s)}\n`)
+  // Anything that still reaches console.log would corrupt the protocol.
+  console.log = (...a) => console.error(...a)
+  const send = (msg) => process.stdout.write(`${JSON.stringify(msg)}\n`)
+
+  let cache = null
+  const cachedMeta = (read) => {
+    if (!cache || Date.now() - cache.at > META_TTL_MS) {
+      const p = read()
+      cache = { at: Date.now(), p }
+      p.catch(() => {
+        if (cache?.p === p) cache = null
+      })
+    }
+    return cache.p
+  }
+  // A fresh registry per call (a login while the server runs takes effect), one cached catalog.
+  const registry = (o) => {
+    const reg = makeRegistry(o)
+    const read = reg.meta.bind(reg)
+    reg.meta = () => cachedMeta(read)
+    return reg
+  }
+
+  // The project: --cwd, else the client's first workspace root (MCP roots), else where we started.
+  let workspace = null
+  let workspaceReady = Promise.resolve()
+  let clientCaps = {}
+  let nextId = 1
+  const pending = new Map()
+  const askClient = (method) =>
+    new Promise((resolve, reject) => {
+      const id = `koalaui-${nextId++}`
+      const timer = setTimeout(() => {
+        pending.delete(id)
+        reject(new Error(`${method} timed out`))
+      }, 5000)
+      pending.set(id, { resolve, reject, timer })
+      send({ jsonrpc: "2.0", id, method })
+    })
+  const refreshRoots = () => {
+    if (opts.cwdSet || !clientCaps.roots) return
+    workspaceReady = askClient("roots/list")
+      .then((r) => {
+        const uri = (Array.isArray(r?.roots) ? r.roots : []).map((x) => x?.uri).find((u) => typeof u === "string" && u.startsWith("file:"))
+        if (uri) workspace = fileURLToPath(uri)
+      })
+      .catch(() => {})
+  }
+
+  const ctx = { opts: () => ({ ...opts, _: [] }), root: () => workspace || opts.cwd, registry }
+  const tools = mcpTools(ctx)
+  let queue = Promise.resolve()
+  const serial = (fn) => {
+    const run = queue.then(fn, fn)
+    queue = run.catch(() => {})
+    return run
+  }
+
+  async function callTool(params) {
+    const name = params?.name
+    const run = typeof name === "string" && Object.hasOwn(tools, name) ? tools[name] : null
+    if (!run) throw new RpcError(-32602, `Unknown tool: ${name}`)
+    const args = params.arguments ?? {}
+    if (typeof args !== "object" || Array.isArray(args)) throw new RpcError(-32602, "arguments must be an object")
+    await workspaceReady
+    try {
+      const { value, transcript } = await captured(() => run(args))
+      return value(transcript)
+    } catch (error) {
+      const message = stripAnsi(error instanceof Error ? error.message : String(error))
+      const transcript = error?.transcript
+      if (!(error instanceof FailError)) process.stderr.write(`${error instanceof Error ? error.stack : message}\n`)
+      return { content: [{ type: "text", text: transcript && !transcript.includes(message) ? `${message}\n\n${transcript}` : message }], isError: true }
+    }
+  }
+
+  async function handle(msg) {
+    if (!msg || typeof msg !== "object" || Array.isArray(msg)) return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }
+    if (!("method" in msg)) {
+      // A response to one of our requests (roots/list).
+      const p = pending.get(msg.id)
+      if (p) {
+        pending.delete(msg.id)
+        clearTimeout(p.timer)
+        if (msg.error) p.reject(new Error(msg.error.message))
+        else p.resolve(msg.result)
+      }
+      return null
+    }
+    const notification = !("id" in msg)
+    const reply = (result) => (notification ? null : { jsonrpc: "2.0", id: msg.id, result })
+    try {
+      switch (msg.method) {
+        case "initialize": {
+          const asked = msg.params?.protocolVersion
+          clientCaps = msg.params?.capabilities || {}
+          return reply({
+            protocolVersion: MCP_PROTOCOLS.includes(asked) ? asked : MCP_PROTOCOLS[0],
+            capabilities: { tools: { listChanged: false } },
+            serverInfo: { name: "koalaui", title: "Koala UI", version: VERSION },
+            instructions: MCP_INSTRUCTIONS,
+          })
+        }
+        case "notifications/initialized":
+        case "notifications/roots/list_changed":
+          refreshRoots()
+          return null
+        case "ping":
+          return reply({})
+        case "tools/list":
+          return reply({ tools: MCP_TOOLS })
+        case "tools/call":
+          return reply(await serial(() => callTool(msg.params)))
+        default:
+          if (notification) return null
+          throw new RpcError(-32601, `Method not found: ${msg.method}`)
+      }
+    } catch (error) {
+      if (notification) return null
+      const code = error instanceof RpcError ? error.code : -32603
+      return { jsonrpc: "2.0", id: msg.id, error: { code, message: error instanceof Error ? error.message : String(error) } }
+    }
+  }
+
+  const { createInterface } = await import("node:readline")
+  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity })
+  lines.on("line", async (line) => {
+    if (!line.trim()) return
+    let msg
+    try {
+      msg = JSON.parse(line)
+    } catch {
+      send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } })
+      return
+    }
+    if (Array.isArray(msg)) {
+      const out = (await Promise.all(msg.map(handle))).filter(Boolean)
+      if (out.length) send(out)
+    } else {
+      const out = await handle(msg)
+      if (out) send(out)
+    }
+  })
+  print(`koalaui ${VERSION} MCP server on stdio (project: ${opts.cwd})`)
+}
+
+/**
+ * Register the server with an editor in this project: .cursor/mcp.json or .vscode/mcp.json. An
+ * existing file is merged into, never replaced; a koalaui entry someone changed is kept (--force
+ * replaces it), and a file that is not plain JSON is left alone with the lines to add.
+ */
+function mcpInit(opts) {
+  const client = opts.client || opts._[1]
+  const CLIENTS = {
+    cursor: { file: ".cursor/mcp.json", key: "mcpServers", entry: { command: "npx", args: MCP_ARGS } },
+    vscode: { file: ".vscode/mcp.json", key: "servers", entry: { type: "stdio", command: "npx", args: MCP_ARGS } },
+  }
+  const spec = client ? CLIENTS[client] : null
+  if (!spec)
+    fail(
+      `${client ? `unknown client: ${client}` : "which client?"} Usage: ${c.cyan(cli("mcp init --client cursor"))} or ${c.cyan("--client vscode")}\n` +
+        `  Claude Code: ${c.cyan(`claude mcp add koalaui -- npx ${MCP_ARGS.join(" ")}`)}\n` +
+        `  Codex:       ${c.cyan(`codex mcp add koalaui -- npx ${MCP_ARGS.join(" ")}`)}`
+    )
+  const { file, key, entry } = spec
+  const abs = join(opts.cwd, ...file.split("/"))
+  const snippet = JSON.stringify({ [key]: { koalaui: entry } }, null, 2)
+  let config = {}
+  if (existsSync(abs)) {
+    const raw = readFileSync(abs, "utf8")
+    try {
+      config = raw.trim() ? JSON.parse(raw) : {}
+    } catch {
+      config = null
+    }
+    if (!config || typeof config !== "object" || Array.isArray(config))
+      fail(`${file} is not plain JSON (comments?), so it was left as it is. Add the server to it by hand:\n${snippet}`)
+  }
+  const servers = config[key] && typeof config[key] === "object" && !Array.isArray(config[key]) ? config[key] : {}
+  const had = servers.koalaui != null
+  if (had && JSON.stringify(servers.koalaui) === JSON.stringify(entry)) {
+    ok(`${file} already runs the koalaui server`)
+    return
+  }
+  if (had && !opts.force) {
+    warn(`${file} already has a koalaui server with its own settings, kept it ${c.dim("(--force to replace it)")}`)
+    return
+  }
+  config[key] = { ...servers, koalaui: entry }
+  mkdirSync(dirname(abs), { recursive: true })
+  writeFileSync(abs, `${JSON.stringify(config, null, 2)}\n`)
+  ok(`${had ? "replaced" : "added"} the koalaui server in ${c.dim(file)}`)
+  log(`\n${c.bold("Next:")}`)
+  if (client === "cursor") log(`  Open Cursor Settings › MCP and turn ${c.bold("koalaui")} on. The agent then has search_components, get_component and add_component.`)
+  else log(`  Open ${file} and press Start, then use the tools in Copilot Chat's agent mode.`)
+  log(`  Pro items: activate your license once in a terminal, ${c.cyan(cli("login <key>"))}.\n`)
+}
+
 function help() {
   log(`
 ${c.bold("koalaui")} - add Koala UI components & sections to your project
@@ -1461,6 +1958,8 @@ ${c.bold("Usage")}${SELF === "koalaui" ? "" : c.dim(`  through a package runner,
   koalaui update [item...]     update installed items, keeping files you edited
   koalaui template <name> [dir]  start a new site from a PRO template, in an empty folder
   koalaui skill                write the Koala UI agent skill into .claude/skills/koala-ui
+  koalaui mcp                  run the MCP server for coding agents (stdio)
+  koalaui mcp init --client cursor|vscode   add it to .cursor/mcp.json or .vscode/mcp.json
   koalaui login <key>          activate your PRO license on this machine
   koalaui logout               release this machine's seat and forget the key
   koalaui whoami               show the active license
@@ -1489,7 +1988,8 @@ ${c.bold("Options")}
   --branch <b>       branch (default: ${DEFAULT_BRANCH})
   --token <t>        GitHub token (owner/dev PRO access)
   --overwrite        overwrite existing files
-  --force            update: also replace files you edited
+  --force            update: also replace files you edited; mcp init: replace a changed entry
+  --client <name>    mcp init: cursor or vscode
   --no-install       write files but don't run the package manager
   -h, --help         show this help
 `)
@@ -1504,6 +2004,7 @@ async function main() {
     if (cmd === "login") return await cmdLogin(opts)
     if (cmd === "logout") return await cmdLogout(opts)
     if (cmd === "whoami") return cmdWhoami(opts)
+    if (cmd === "mcp") return await cmdMcp(opts)
     const reg = makeRegistry(opts)
     if (cmd === "list") return await cmdList(reg)
     if (cmd === "init") return await cmdInit(reg, opts)

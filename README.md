@@ -2,7 +2,7 @@
   <a href="https://www.koalaui.com">
     <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.png">
-    <img alt="Koala UI: React components that ship finished. Tailwind CSS v4 and Radix UI, four themes, and source you own." src="./.github/assets/banner-light.png" width="100%">
+    <img alt="Koala UI: React components that ship finished. Tailwind CSS v4 and Radix UI, three themes, and source you own." src="./.github/assets/banner-light.png" width="100%">
     </picture>
   </a>
 </p>
@@ -12,7 +12,7 @@
   <a href="https://www.npmjs.com/package/koalaui-cli"><img alt="koalaui-cli on npm" src="https://img.shields.io/npm/v/koalaui-cli?style=flat-square&color=111111&label=koalaui-cli"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
   <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind%20CSS-v4-111111?style=flat-square">
-  <img alt="48 free components" src="https://img.shields.io/badge/free%20components-48-f84416?style=flat-square">
+  <img alt="52 free components" src="https://img.shields.io/badge/free%20components-52-f84416?style=flat-square">
 </p>
 
 <p align="center">
@@ -30,18 +30,18 @@
 </p>
 
 **Koala UI is a React design system that ships finished.** Components on Tailwind CSS v4, Radix UI
-and `tailwind-variants`, with four themes, accent presets and a density system. The CLI copies the
+and `tailwind-variants`, with three themes, accent presets and a density system. The CLI copies the
 source into your project, so the code is yours to read and change, and Koala UI never becomes a
 runtime dependency.
 
-This repository is the **free tier**: 48 foundation components, the lib helpers and the
+This repository is the **free tier**: 52 foundation components, the lib helpers and the
 design tokens, all MIT.
 
 ## Why Koala UI
 
 - **Source you own.** `add` writes the component into `components/ui/`. Edit it like your own code; there is no package to fork.
 - **Accessible underneath.** Focus, keyboard and ARIA come from Radix UI primitives, so menus, dialogs and selects behave the way people expect.
-- **Four themes from one set of tokens.** Light, cream, dark and moonlight, plus accent presets and one radius knob. Semantic color roles mean a component never hard-codes a color.
+- **Three themes from one set of tokens.** Light, dark and moonlight, plus accent presets and one radius knob. Semantic color roles mean a component never hard-codes a color.
 - **Two densities.** `comfortable` for marketing pages, `compact` for dense app screens, from the same components.
 - **Updates that respect your edits.** `diff` shows what changed upstream and what you touched; `update` replaces untouched files and keeps yours.
 - **Ready for coding agents.** An agent skill with one reference per component, every docs page as markdown, and an `llms.txt` index.
@@ -95,7 +95,7 @@ part takes `className`, merged last.
 
 ## Components
 
-The 48 free components. Each links to its docs page: live examples, every variant and the API.
+The 52 free components. Each links to its docs page: live examples, every variant and the API.
 
 <table>
 <tr><td width="25%"><a href="https://www.koalaui.com/docs/components/accordion">Accordion</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/alert">Alert</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/animated-label">Animated Label</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/avatar">Avatar</a></td></tr>
@@ -103,13 +103,14 @@ The 48 free components. Each links to its docs page: live examples, every varian
 <tr><td width="25%"><a href="https://www.koalaui.com/docs/components/button-group">Button Group</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/card">Card</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/checkbox">Checkbox</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/code-snippet">Code Snippet</a></td></tr>
 <tr><td width="25%"><a href="https://www.koalaui.com/docs/components/collapsible">Collapsible</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/combobox">Combobox</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/context-menu">Context Menu</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/dialog">Dialog</a></td></tr>
 <tr><td width="25%"><a href="https://www.koalaui.com/docs/components/divider">Divider</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/drawer">Drawer</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/dropdown-menu">Dropdown Menu</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/field">Field</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/hover-card">Hover Card</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/input">Input</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/input-group">Input Group</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/kbd">Kbd</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/label">Label</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/link">Link</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/menubar">Menubar</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/native-select">Native Select</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/number-field">Number Field</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/pagination">Pagination</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/popover">Popover</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/progress">Progress</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/prose">Prose</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/radio-group">Radio Group</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/scroll-area">Scroll Area</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/select">Select</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/sheet">Sheet</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/skeleton">Skeleton</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/slider">Slider</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/spinner">Spinner</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/stepper">Stepper</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/switch">Switch</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/tabs">Tabs</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/textarea">Textarea</a></td></tr>
-<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/toast">Toast</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/toggle">Toggle</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/toggle-group">Toggle Group</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/tooltip">Tooltip</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/highlight-match">Highlight Match</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/hover-card">Hover Card</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/input">Input</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/input-group">Input Group</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/kbd">Kbd</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/label">Label</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/link">Link</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/menubar">Menubar</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/native-select">Native Select</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/number-field">Number Field</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/pager">Pager</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/pagination">Pagination</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/popover">Popover</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/progress">Progress</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/prose">Prose</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/radio-group">Radio Group</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/scroll-area">Scroll Area</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/select">Select</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/sheet">Sheet</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/skeleton">Skeleton</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/slider">Slider</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/spinner">Spinner</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/stepper">Stepper</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/steps">Steps</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/switch">Switch</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/tabs">Tabs</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/textarea">Textarea</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/toast">Toast</a></td></tr>
+<tr><td width="25%"><a href="https://www.koalaui.com/docs/components/toggle">Toggle</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/toggle-group">Toggle Group</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/toggletip">Toggletip</a></td><td width="25%"><a href="https://www.koalaui.com/docs/components/tooltip">Tooltip</a></td></tr>
 </table>
 
 ## For coding agents
@@ -123,8 +124,8 @@ the docs. Every docs page is also served as markdown at its URL plus `.md`, inde
 
 | Tier | What | Install |
 | --- | --- | --- |
-| **Free** | the 48 foundation components, lib helpers, tokens | `npx koalaui-cli@latest add <name>`, no account |
-| **Pro** | the other 142 components, every section, page examples, templates | a license, then `npx koalaui-cli@latest login <key>` |
+| **Free** | the 52 foundation components, lib helpers, tokens | `npx koalaui-cli@latest add <name>`, no account |
+| **Pro** | the other 168 components, every section, page examples, templates | a license, then `npx koalaui-cli@latest login <key>` |
 
 Pro source lives in a private repository and reaches buyers through the licensing API, so a
 license is the only thing that grants access. [See the plans](https://www.koalaui.com/pro).

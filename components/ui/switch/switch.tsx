@@ -1,11 +1,13 @@
 "use client"
 
+import * as React from "react"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { tv } from "@/lib/tv"
 import { useFieldContext } from "@/lib/field-context"
 import { hitX } from "@/lib/hit-area"
+import { usePulse } from "@/lib/pulse"
 
 export const switchVariants = tv({
   slots: {
@@ -14,7 +16,7 @@ export const switchVariants = tv({
       "h-5 w-9",
       hitX,
       "transition-colors duration-fast ease-out",
-      "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "bg-input data-[state=checked]:bg-primary",
       "disabled:cursor-not-allowed disabled:opacity-50",
     ],
@@ -35,11 +37,13 @@ export function Switch({
   static: isStatic = false,
   id,
   disabled,
+  onCheckedChange,
   "aria-describedby": ariaDescribedBy,
   ...props
 }: SwitchProps) {
   const { root, thumb } = switchVariants()
   const field = useFieldContext()
+  const [pulse, firePulse] = usePulse({ slot: "switch-pulse", edge: "flush" })
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
@@ -47,9 +51,14 @@ export function Switch({
       disabled={disabled ?? field?.disabled}
       aria-describedby={ariaDescribedBy ?? field?.describedBy}
       className={root({ className: cn(isStatic && "active:scale-100", className) })}
+      onCheckedChange={(next) => {
+        if (next) firePulse()
+        onCheckedChange?.(next)
+      }}
       {...props}
     >
       <SwitchPrimitive.Thumb data-slot="switch-thumb" className={thumb()} />
+      {pulse}
     </SwitchPrimitive.Root>
   )
 }

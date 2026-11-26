@@ -107,7 +107,7 @@ The fallback adapts to the box. A small avatar (`xs`/`sm`) shows a single initia
 
 ## Color
 
-`color` tints the initials fallback with a soft background and strong text from a single categorical token - the same palette as the [Badge](https://www.koalaui.com/docs/components/badge.md#categorical) hues, so it re-themes across all four themes. Use it to distribute initials across users, teams, or tags. It only paints the fallback; an image, when present, covers it.
+`color` tints the initials fallback with a soft background and strong text from a single categorical token - the same palette as the [Badge](https://www.koalaui.com/docs/components/badge.md#categorical) hues, so it re-themes across all three themes. Use it to distribute initials across users, teams, or tags. It only paints the fallback; an image, when present, covers it.
 
 ```tsx
 <Avatar color="brand"><AvatarFallback>JE</AvatarFallback></Avatar>
@@ -354,7 +354,7 @@ Add an `AvatarBadge` as a child and drop an `<img>` (or icon) inside it. It is t
 
 ### What does the color prop tint, and when should I use it?
 
-color tints only the initials fallback with a soft background and strong text (`brand`, `purple`, `pink`, `teal`, `orange`, or neutral `default`), using the same categorical palette as Badge so it re-themes across all four themes. An image, when present, covers it, so use color to distinguish users or teams that fall back to initials.
+color tints only the initials fallback with a soft background and strong text (`brand`, `purple`, `pink`, `teal`, `orange`, or neutral `default`), using the same categorical palette as Badge so it re-themes across all three themes. An image, when present, covers it, so use color to distinguish users or teams that fall back to initials.
 
 ### How do I move the presence dot off the bottom-right corner?
 

@@ -42,8 +42,15 @@ npx koalaui-cli@latest skill                 # refresh this skill
     `src/index.css`, where `init` also wires both faces from `@fontsource-variable`. `src/main.tsx`
     wraps `<App />` in `ThemeProvider`.
 - A single-theme app pins it: `<ThemeProvider forcedTheme="dark">`.
-- Coming from shadcn/ui: `init` replaces its stock `lib/utils.ts`, and `add` refuses while a flat
-  `components/ui/<name>.tsx` would shadow Koala's folder. Delete that file first, then add.
+- Coming from shadcn/ui: migrating is remove, then add, never replace. Delete each shadcn file and
+  every call-site override aimed at its look, then `add` Koala's: what the project customised in
+  shadcn is lost unless it fits Koala's tokens, and nothing brings it back with `className`. `init`
+  replaces its stock `lib/utils.ts`, and `add` refuses while a flat `components/ui/<name>.tsx`
+  would shadow Koala's folder. Follow [references/shadcn.md](references/shadcn.md).
+- The shell is Layout and it is strict: only its parts and props, never `className` on a Layout part.
+  If a shell needs one, a prop is missing. See the Rules in
+  [references/layout.md](references/layout.md) when the project has a license, or
+  `https://www.koalaui.com/docs/components/layout.md`.
 - Everything imports through the `@/*` path alias: `import { Button } from "@/components/ui/button"`.
 - `koala.json` records each installed item and a fingerprint of each file; it belongs in git.
   `update` leaves a file the project edited alone unless `--force` is passed. Ask before forcing:
@@ -69,8 +76,9 @@ whole interface on Koala and nothing of the old one left, so the job ends when i
 - Handlers, validation, data fetching and analytics stay exactly as they were. A changed URL
   redirects from the old one.
 - Never skip or weaken a check to move on. If something fails or cannot be moved, say so.
-- A project coming from shadcn/ui or AI Elements also reads its own guide:
-  `https://www.koalaui.com/docs/migrating-from-shadcn.md` or
+- A project coming from shadcn/ui follows [references/shadcn.md](references/shadcn.md): remove each
+  shadcn file and its overrides, add Koala's, accept what is lost, and end with nothing of shadcn
+  left. One coming from AI Elements reads
   `https://www.koalaui.com/docs/migrating-from-ai-elements.md`.
 
 ## Free and Pro
@@ -99,8 +107,12 @@ project like any other; read its source there.
   `[&_[data-slot=card-title]]:text-lg` rather than by element order.
 - **Tokens only.** No hex, `rgb()`, `oklch()`, `cubic-bezier()` or millisecond literals inside a
   component: use the color roles, the radius and shadow scales and the motion utilities below.
-- **Radix first.** Focus, keyboard and ARIA come from Radix primitives (`radix-ui`). Do not
-  hand-roll a dialog, menu, popover or tabs.
+- **Radix first, then Koala behaviors.** Focus, keyboard and ARIA come from Radix primitives
+  (`radix-ui`). Do not hand-roll a dialog, menu, popover or tabs. Where Radix has no primitive
+  (an input that drives a list, a group with one tab stop, a value the parent may own), use the
+  hooks in [references/behaviors.md](references/behaviors.md): `useActiveDescendant`,
+  `useRovingFocus`, `useControllableState`. Never write arrow-key or `aria-activedescendant`
+  logic inside a component.
 - **React 19.** `ref` is a regular prop; there is no `forwardRef`.
 - **Buttons.** `variant="primary"` carries the brand and is the one action a screen leads with.
   The others are `neutral`, `secondary`, `outline`, `ghost`, `destructive`, `destructiveGhost`
@@ -135,7 +147,7 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 | Lines and focus | `border-border`, `border-input`, `ring-ring` |
 | Categories | `purple`, `pink`, `teal`, `orange` |
 
-- **Themes:** `light`, `cream`, `dark`, `moonlight`, a class on `<html>` set by next-themes
+- **Themes:** `light`, `dark`, `moonlight`, a class on `<html>` set by next-themes
   (`useTheme().setTheme("moonlight")`). A band that must stay dark on a light page takes the class
   itself: `<section className="dark">`. Never style with `dark:` hex values; the roles already flip.
 - **Accents:** eight presets, set with `data-accent` on `<html>`: `orange` (the default), `red`,
@@ -191,9 +203,10 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Context Menu](references/context-menu.md): The actions menu that opens where you right-click. Built on Radix ContextMenu for keyboard navigation and a11y; it shares its surface and density with Dropdown Menu, but anchors to the cursor.
 - [Dialog](references/dialog.md): A modal window over the page. Built on Radix Dialog for focus trap, scroll lock, and a11y; styled with one tv slots recipe and animated with interruptible enter/exit.
 - [Divider](references/divider.md): A thin rule that separates content, optionally with a centered label. Smart by default: it collapses when it would be orphaned, so a dynamic list never leaves a rule at the edge or over an empty state.
-- [Drawer](references/drawer.md): A panel that slides in from any edge of the screen. Built on Radix Dialog for focus trap, scroll lock and a11y; tuned for mobile with full-bleed side panels, a bottom-sheet grab handle, and swipe-to-dismiss.
+- [Drawer](references/drawer.md): A panel that slides in from any edge of the screen. Built on Radix Dialog for focus trap, scroll lock and a11y; side panels float inset from the edges, with a bottom-sheet grab handle, and swipe-to-dismiss.
 - [Dropdown Menu](references/dropdown-menu.md): A contextual menu that opens on trigger. Built on Radix DropdownMenu for keyboard navigation, focus management, and a11y; animated with interruptible enter/exit transitions.
 - [Field](references/field.md): The wrapper that turns any control into a labelled form field. Field generates the id, htmlFor and aria-describedby wiring for you and cascades error and disabled state to the control inside.
+- [Highlight Match](references/highlight-match.md): Marks what was typed inside a search result, so the eye lands on why each row matched. The search lists use it on their own; reach for it directly in custom rows and find-in-text.
 - [Hover Card](references/hover-card.md): A preview that opens while the pointer rests on a link: the profile behind a mention, the page behind a link, the commit behind a hash. Popover's surface, grown out of the link it previews.
 - [Input](references/input.md): A compound text field with a label, optional hint, prefix icons, suffix icons, prefix labels, and interactive suffix buttons. Built with slots and Context - each part is a named export.
 - [Input Group](references/input-group.md): Joins several controls, a field, a Select, a static affix, a small icon-only action, into one seamless segmented shell. The group owns the border and focus ring; each segment goes chromeless and melts in.
@@ -203,6 +216,7 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Menubar](references/menubar.md): The File, Edit, View row of a desktop-style app. One tab stop, arrow keys across the menus, and once one is open the next opens on hover. The menus are Dropdown Menu's panels, so both read as one object.
 - [Native Select](references/native-select.md): The browser's own select, dressed as Koala's Select trigger. The list that opens is the operating system's: the wheel on iOS, the sheet on Android. Closed, it is indistinguishable from a Select of the same size.
 - [Number Field](references/number-field.md): A numeric input with steppers, a scrub-to-change label, keyboard stepping and Intl formatting. It is an Input underneath, so it sizes, focuses and joins an InputGroup like any other field.
+- [Pager](references/pager.md): The previous and next links at the foot of a docs page or blog post. Two outline cards that walk the reader through your content in order, with an arrow that leans the way it goes.
 - [Pagination](references/pagination.md): A toolbar for navigating a paged dataset: current page and total, prev/next, a go-to-page field and a rows-per-page select. Each addon is toggled by a show* boolean, from a bare bar to a full footer.
 - [Popover](references/popover.md): A general-purpose floating surface over Radix Popover: focus management, dismiss and collision-aware positioning. Hosts forms, pickers and info cards, with an exposed --surface so nested controls blend in.
 - [Progress](references/progress.md): A bar that reports how far along something is. Built on Radix Progress, so the value is announced to assistive tech for free. The label and readout are droppable parts, a chrome variant strips the track, and a duration makes it a self-running countdown.
@@ -214,13 +228,15 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Skeleton](references/skeleton.md): A loading placeholder that mirrors the shape of the content it stands in for. Single-element like Badge; the fill is a semantic token, so it re-themes everywhere, and the optional shimmer rides the shared motion tokens.
 - [Slider](references/slider.md): Pick a value or a range by dragging along a track. Built on Radix Slider: thumbs auto-render from the value array, with an optional live bubble and full keyboard support. SliderInput pairs a rail with a number.
 - [Spinner](references/spinner.md): The one loading glyph in the system. It takes its size from whatever holds it and its color from the text around it, and it is announced once, never twice.
-- [Stepper](references/stepper.md): A progress indicator for sequential flows: onboarding, checkout and multi-step dialogs. Each step derives its state from a single active value, and the connecting line fills as you advance.
+- [Stepper](references/stepper.md): A progress indicator for sequential flows: onboarding, checkout and multi-step dialogs. Each step derives its state from a single active value, and each bar fills as you advance.
+- [Steps](references/steps.md): A numbered procedure for guides and docs. Each step pairs a title with any content you need, from a paragraph to a code block, a callout or an image, threaded on one quiet rail.
 - [Switch](references/switch.md): A toggle for an instant, self-applying boolean, built on Radix Switch. Use it for settings that take effect immediately (notifications, airplane mode); reach for a Checkbox when the choice is submitted with a form.
 - [Tabs](references/tabs.md): Switch between related panels. Built on Radix Tabs for behavior and a11y, styled with one tv slots recipe. The active state is a single indicator measured in JS and slid with transform.
 - [Textarea](references/textarea.md): A multi-line text field built from slots and Context: pairs with a label and hint, grows to fit its content, and carries an optional character counter in its footer. Each part is a named export.
 - [Toast](references/toast.md): Transient status messages at the bottom of the screen. Toasts stack with a compressed fan when several are queued, hover to expand, follow a promise from loading to its result, and update in place.
 - [Toggle](references/toggle.md): One control that stays pressed: bookmark, pin, mute, unread only. The single-item sibling of Toggle Group, sharing its paint and its heights, with a pressed glyph that fills in instead of blinking.
 - [Toggle Group](references/toggle-group.md): A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item carries the ink outline.
+- [Toggletip](references/toggletip.md): Extra information behind an info button that works on every input. A pointer that can hover gets it as a tooltip; a click or a tap pins it open; Escape or a tap outside closes it.
 - [Tooltip](references/tooltip.md): A small hint shown on hover or focus. Positioning, hover-intent and a11y come from Tippy.js in headless mode - Koala owns the bubble's markup, styled with our tokens. The one component built on a non-Radix primitive.
 <!-- components:end -->
 
@@ -233,12 +249,16 @@ the user the component is Pro instead of rebuilding it.
 <!-- pro:start -->
 - Activity Feed (`activity-feed`)
 - Agent Avatar (`agent-avatar`)
+- Agent Cost (`agent-cost`)
 - Agent Cursors (`agent-cursors`)
+- Agent Mascot (`agent-mascot`)
 - Agent Monitor (`agent-monitor`)
+- Agent Panel (`agent-panel`)
 - Agent Status (`agent-status`)
 - Agent Task Board (`agent-task-board`)
 - Agent Timeline (`agent-timeline`)
 - Agent Tree (`agent-tree`)
+- Agent Work (`agent-work`)
 - AI Panel (`ai-panel`)
 - Animated Number (`animated-number`)
 - Announcement (`announcement`)
@@ -249,14 +269,22 @@ the user the component is Pro instead of rebuilding it.
 - Badge Group (`badge-group`)
 - Banner (`banner`)
 - Bento (`bento`)
+- Call Controls (`call-controls`)
+- Call Incoming (`call-incoming`)
+- Call Invite (`call-invite`)
+- Call Lobby (`call-lobby`)
+- Call Participants (`call-participants`)
+- Call Stage (`call-stage`)
 - Carousel (`carousel`)
 - Changes (`changes`)
 - Channel Chat (`channel-chat`)
 - Chart (`chart`)
 - Chat (`chat`)
+- Chat Permission (`chat-permission`)
 - Checklist (`checklist`)
 - Checkpoint (`checkpoint`)
 - Chip (`chip`)
+- Chip Group (`chip-group`)
 - Citation (`citation`)
 - Color Picker (`color-picker`)
 - Command (`command`)
@@ -270,10 +298,12 @@ the user the component is Pro instead of rebuilding it.
 - Description List (`description-list`)
 - Dock (`dock`)
 - Document Chain (`document-chain`)
+- Document Editor (`document-editor`)
 - Document Fields (`document-fields`)
 - Document Match (`document-match`)
 - Dot (`dot`)
 - Dot Matrix (`dot-matrix`)
+- Editable Text (`editable-text`)
 - Email Draft (`email-draft`)
 - Emoji Picker (`emoji-picker`)
 - Empty State (`empty-state`)
@@ -294,7 +324,7 @@ the user the component is Pro instead of rebuilding it.
 - Gallery (`gallery`)
 - Generation (`generation`)
 - Generative UI (`generative-ui`)
-- Handheld Device (`handheld-device`)
+- Globe (`globe`)
 - Heatmap (`heatmap`)
 - Hero (`hero`)
 - Histogram Slider (`histogram-slider`)
@@ -308,9 +338,12 @@ the user the component is Pro instead of rebuilding it.
 - List (`list`)
 - Load More (`load-more`)
 - Map (`map`)
+- Map Card (`map-card`)
 - Markdown (`markdown`)
+- Mention (`mention`)
 - Menu Grid (`menu-grid`)
 - Meter (`meter`)
+- Model Cost (`model-cost`)
 - Model Selector (`model-selector`)
 - Modifier Picker (`modifier-picker`)
 - Multi Select (`multi-select`)
@@ -318,6 +351,7 @@ the user the component is Pro instead of rebuilding it.
 - Navigation Menu (`navigation-menu`)
 - Newsletter Form (`newsletter-form`)
 - Notebook Page (`notebook-page`)
+- Notification Inbox (`notification-inbox`)
 - On Screen Keyboard (`on-screen-keyboard`)
 - Order Summary (`order-summary`)
 - Order Tracker (`order-tracker`)
@@ -325,6 +359,7 @@ the user the component is Pro instead of rebuilding it.
 - Paper (`paper`)
 - Password Strength (`password-strength`)
 - Payment Form (`payment-form`)
+- Peek (`peek`)
 - Place Card (`place-card`)
 - Placeholder Logos (`placeholder-logos`)
 - Plan (`plan`)
@@ -339,6 +374,7 @@ the user the component is Pro instead of rebuilding it.
 - Question (`question`)
 - Ranking (`ranking`)
 - Rating (`rating`)
+- Reactions (`reactions`)
 - Receipt (`receipt`)
 - Receipt Card (`receipt-card`)
 - Research (`research`)
@@ -353,6 +389,11 @@ the user the component is Pro instead of rebuilding it.
 - Sidebar (`sidebar`)
 - Signature (`signature`)
 - Signature Pad (`signature-pad`)
+- Slide (`slide`)
+- Slides (`slides`)
+- Smooth Anchors (`smooth-anchors`)
+- Sound Library (`sound-library`)
+- Split View (`split-view`)
 - Stat (`stat`)
 - Status Bar (`status-bar`)
 - Suggestions (`suggestions`)
@@ -373,4 +414,5 @@ the user the component is Pro instead of rebuilding it.
 - Voice Roster (`voice-roster`)
 - Waitlist Form (`waitlist-form`)
 - Weather Card (`weather-card`)
+- Workflow Canvas (`workflow-canvas`)
 <!-- pro:end -->

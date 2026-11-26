@@ -25,6 +25,10 @@ export const duration = {
 
 export const countUpDuration = 1800;
 
+export const flightDuration = 1800;
+
+export const scrollDuration = 700;
+
 export const signatureDraw = {
   fast: { duration: 900, lift: 80 },
   base: { duration: 1600, lift: 140 },

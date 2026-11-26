@@ -21,6 +21,7 @@ export const paginationVariants = tv({
   slots: {
     root: "flex flex-wrap items-center justify-between gap-x-6 gap-y-3",
     cluster: "flex items-center gap-2",
+    controls: "flex items-center gap-0.5",
     label: "text-muted-foreground whitespace-nowrap select-none",
     info: "text-muted-foreground tabular-nums whitespace-nowrap select-none",
     current: "font-medium text-foreground",
@@ -210,7 +211,7 @@ export type PaginationControlsProps = React.ComponentProps<"div">
 export function PaginationControls({ className, ...props }: PaginationControlsProps) {
   const { slots } = usePaginationContext("PaginationControls")
   return (
-    <div data-slot="pagination-controls" className={slots.cluster({ className })} {...props}>
+    <div data-slot="pagination-controls" className={slots.controls({ className })} {...props}>
       <PaginationPrevButton />
       <PaginationNextButton />
     </div>

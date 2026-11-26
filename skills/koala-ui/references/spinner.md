@@ -65,7 +65,7 @@ The ring is `currentColor`, so it is whatever text color it sits in. Set it with
 
 ```tsx
 <Spinner size="lg" className="text-muted-foreground" />
-<Spinner size="lg" className="text-brand" />
+<Spinner size="lg" className="text-foreground" />
 <span className="rounded-lg bg-foreground p-3 text-background">
   <Spinner size="lg" />
 </span>

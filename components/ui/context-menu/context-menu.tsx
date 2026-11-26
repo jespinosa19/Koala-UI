@@ -10,6 +10,7 @@ import { DensityProvider, useDensity } from "@/lib/density"
 import { usePhoneSubmenuOffset } from "@/lib/phone-submenu"
 import { Kbd } from "@/components/ui/kbd"
 import { SwitchIndicator } from "@/components/ui/switch"
+import { withHint, type DropdownMenuItemHintProps } from "@/components/ui/dropdown-menu"
 
 export const contextMenuVariants = tv({
   slots: {
@@ -142,7 +143,8 @@ export function ContextMenuContent({
 
 export interface ContextMenuItemProps
   extends React.ComponentProps<typeof ContextMenuPrimitive.Item>,
-    Omit<VariantProps<typeof contextMenuVariants>, "indicator"> {
+    Omit<VariantProps<typeof contextMenuVariants>, "indicator">,
+    DropdownMenuItemHintProps {
   inset?: boolean
 }
 
@@ -151,16 +153,20 @@ export function ContextMenuItem({
   inset,
   density,
   variant,
+  tooltip,
+  tooltipPlacement,
   ...props
 }: ContextMenuItemProps) {
   const slots = contextMenuVariants({ density: useDensity(density), variant })
-  return (
+  return withHint(
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
       data-inset={inset || undefined}
       className={slots.item({ className: cn(inset && "pl-9", className) })}
       {...props}
-    />
+    />,
+    tooltip,
+    tooltipPlacement,
   )
 }
 

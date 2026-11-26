@@ -6,12 +6,13 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 import { useButtonSize } from "@/lib/density"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitBox, hitCoarse, hitY } from "@/lib/hit-area"
+import { usePulse } from "@/lib/pulse"
 
 export const toggleItemBase = [
   "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--button-radius,var(--button-corner))] border border-input bg-[var(--surface,var(--background))] font-medium text-muted-foreground",
   "data-[state=off]:hover:bg-accent data-[state=off]:hover:text-accent-foreground",
   "data-[state=on]:border-primary data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary/10",
-  "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "disabled:pointer-events-none disabled:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 ]
@@ -72,10 +73,24 @@ export interface ToggleProps
   extends React.ComponentProps<typeof TogglePrimitive.Root>,
     VariantProps<typeof toggleVariants> {}
 
-export function Toggle({ className, variant, size, iconOnly, ...props }: ToggleProps) {
+export function Toggle({ className, variant, size, iconOnly, onPressedChange, asChild, children, ...props }: ToggleProps) {
   const resolved = useButtonSize(size)
   const { root } = toggleVariants({ variant, size: resolved === "xs" ? "sm" : resolved, iconOnly })
-  return <TogglePrimitive.Root data-slot="toggle" className={root({ className })} {...props} />
+  const [pulse, firePulse] = usePulse({ slot: "toggle-pulse", edge: variant === "ghost" ? "flush" : "border" })
+  return (
+    <TogglePrimitive.Root
+      data-slot="toggle"
+      className={root({ className })}
+      onPressedChange={(next) => {
+        if (next) firePulse()
+        onPressedChange?.(next)
+      }}
+      asChild={asChild}
+      {...props}
+    >
+      {asChild ? children : <>{children}{pulse}</>}
+    </TogglePrimitive.Root>
+  )
 }
 
 export interface ToggleIconProps extends Omit<React.ComponentProps<"span">, "children"> {

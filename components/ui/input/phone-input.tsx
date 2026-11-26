@@ -86,7 +86,7 @@ function CountryFlag({ iso2, className }: { iso2: string; className?: string }) 
     <span
       className={cn(
         "relative inline-flex size-5 shrink-0 overflow-hidden rounded-full",
-        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-black/10 dark:after:ring-white/10",
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
         className,
       )}
       aria-hidden="true"

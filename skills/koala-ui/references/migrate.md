@@ -228,7 +228,7 @@ What most projects have, whatever it is called there. Every Koala name links to 
 
 | Hard-coded today | Koala token | Notes |
 | --- | --- | --- |
-| Brand color | `bg-brand`, `text-brand`, `--brand` | One value recolors every brand surface. |
+| Brand color | `--brand` | Paints primary buttons only. Everything else is ink. |
 | Page background | `bg-background` | `bg-canvas` for the back layer of an app shell. |
 | Card or panel fill | `bg-card`, `bg-popover` | Only on surfaces that are raised. In-flow containers paint no fill. |
 | Main text | `text-foreground` | Headings and labels. |

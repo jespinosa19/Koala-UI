@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { useButtonSize } from "@/lib/density"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitY } from "@/lib/hit-area"
+import { pulseOnTurnOn, usePulse } from "@/lib/pulse"
 import { toggleItemBase } from "@/components/ui/toggle"
 import { Tooltip, TooltipGroup, type TooltipProps } from "@/components/ui/tooltip/tooltip"
 
@@ -20,7 +21,7 @@ export const toggleGroupVariants = tv({
     root: "group/toggle-group inline-flex items-center gap-2",
     thumb: "pointer-events-none absolute left-0 top-0 z-0",
     thumbSurface: [
-      "block size-full rounded-[inherit] bg-background shadow-sm ring-1 ring-border dark:bg-foreground/10",
+      "block size-full rounded-[inherit] bg-thumb shadow-sm ring-1 ring-border",
       "transition-[scale] duration-fast ease-out motion-reduce:transition-none",
     ],
     item: [
@@ -33,14 +34,13 @@ export const toggleGroupVariants = tv({
     variant: {
       outline: {},
       segmented: {
-        root: "relative gap-0.5 bg-muted dark:bg-foreground/6",
+        root: "relative gap-0.5 bg-track",
         item: [
           "z-10 border-transparent bg-transparent",
           "data-[state=off]:hover:bg-transparent data-[state=off]:hover:text-foreground",
           "data-[state=on]:border-transparent data-[state=on]:text-foreground",
           "data-[state=on]:ring-0 data-[state=on]:ring-border",
-          "group-data-[thumb=off]/toggle-group:data-[state=on]:bg-background",
-          "dark:group-data-[thumb=off]/toggle-group:data-[state=on]:bg-foreground/10",
+          "group-data-[thumb=off]/toggle-group:data-[state=on]:bg-thumb",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-sm",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:ring-1",
         ],
@@ -93,7 +93,7 @@ export const toggleGroupVariants = tv({
 
 type ToggleGroupSlots = ReturnType<typeof toggleGroupVariants>
 const [ToggleGroupProvider, useToggleGroupContext] =
-  createContext<{ slots: ToggleGroupSlots }>("ToggleGroup")
+  createContext<{ slots: ToggleGroupSlots; variant: ToggleGroupProps["variant"] }>("ToggleGroup")
 
 function useSelectedThumb(rootRef: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
   const [style, setStyle] = React.useState<React.CSSProperties>()
@@ -147,7 +147,7 @@ export function ToggleGroup({ className, size, variant, children, ref, ...props 
   const { style, ready, animate } = useSelectedThumb(rootRef, segmented)
 
   return (
-    <ToggleGroupProvider slots={slots}>
+    <ToggleGroupProvider slots={slots} variant={variant}>
       <ToggleGroupPrimitive.Root
         ref={(node) => {
           rootRef.current = node
@@ -194,9 +194,13 @@ export function ToggleGroupItem({
   iconOnly = false,
   tooltip,
   tooltipPlacement,
+  onClick,
+  asChild,
   ...props
 }: ToggleGroupItemProps) {
-  const { slots } = useToggleGroupContext("ToggleGroupItem")
+  const { slots, variant } = useToggleGroupContext("ToggleGroupItem")
+  const [pulse, firePulse] = usePulse({ slot: "toggle-group-pulse" })
+  const pulses = !asChild && (variant ?? "outline") === "outline"
 
   const ariaLabel = props["aria-label"]
   const ariaLabelledby = props["aria-labelledby"]
@@ -216,6 +220,8 @@ export function ToggleGroupItem({
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={slots.item({ iconOnly, className })}
+      onClick={pulses ? pulseOnTurnOn(firePulse, onClick) : onClick}
+      asChild={asChild}
       {...props}
       aria-label={name}
     >
@@ -228,6 +234,7 @@ export function ToggleGroupItem({
         />
       ) : null}
       {children}
+      {pulses ? pulse : null}
     </ToggleGroupPrimitive.Item>
   )
 

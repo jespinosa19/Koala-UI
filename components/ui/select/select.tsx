@@ -18,7 +18,7 @@ export const selectVariants = tv({
       "bg-[var(--surface,var(--background))] px-3.5 text-sm pointer-coarse:text-base font-normal text-left text-foreground shadow-xs",
       "transition-[border-color,box-shadow,scale] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus-visible:border-brand focus-visible:brand-ring",
+      "outline-none focus-visible:border-focus focus-visible:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring aria-[invalid=true]:data-[state=open]:destructive-ring",
       "data-[placeholder]:font-normal data-[placeholder]:text-placeholder",
@@ -34,6 +34,7 @@ export const selectVariants = tv({
     ],
     content: [
       "relative z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden",
+      "pointer-coarse:has-[[data-slot=select-item-hint]]:min-w-[max(var(--radix-select-trigger-width),--spacing(56))]",
       "rounded-lg border border-border bg-popover text-popover-foreground shadow-lg [--surface:var(--popover)]",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
       "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
@@ -49,7 +50,7 @@ export const selectVariants = tv({
       "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
-      "[&>span:last-child]:flex [&>span:last-child]:min-w-0 [&>span:last-child]:items-center [&>span:last-child]:gap-2",
+      "[&>span:last-child:not([data-slot=select-item-hint])]:flex [&>span:last-child:not([data-slot=select-item-hint])]:min-w-0 [&>span:last-child:not([data-slot=select-item-hint])]:items-center [&>span:last-child:not([data-slot=select-item-hint])]:gap-2",
       "[&>[data-slot=select-item-text]_svg]:text-muted-foreground [&>[data-slot=combobox-item-text]_svg]:text-muted-foreground",
     ],
     itemText: "flex min-w-0 items-center gap-2",
@@ -74,7 +75,7 @@ export const selectVariants = tv({
       lg: { trigger: `h-control-lg rounded-lg px-4 text-sm pointer-coarse:text-base ${hitCoarse}` },
     },
     panel: {
-      floating: { trigger: "data-[state=open]:border-brand data-[state=open]:brand-ring" },
+      floating: { trigger: "data-[state=open]:border-focus data-[state=open]:focus-ring" },
       inline: {},
     },
     density: {
@@ -203,7 +204,7 @@ export function SelectItem({
   const item = (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={slots.item({ className })}
+      className={slots.item({ className: cn(tooltip && "pointer-coarse:flex-wrap pointer-coarse:gap-y-0.5", className) })}
       {...props}
     >
       <span className={slots.itemIndicator()}>
@@ -214,6 +215,15 @@ export function SelectItem({
       <SelectPrimitive.ItemText data-slot="select-item-text" className={slots.itemText()}>
         {children}
       </SelectPrimitive.ItemText>
+      {/* Touch has no hover and a tap picks the row, so there the hint is a second line instead. */}
+      {tooltip ? (
+        <span
+          data-slot="select-item-hint"
+          className="hidden basis-full text-muted-foreground [contain:inline-size] pointer-coarse:block in-[[data-slot=select-item]:has([data-slot=select-item-text]>svg:first-child,[data-slot=select-item-text]>span:first-child>svg:first-child)]:pl-[calc(1em+--spacing(2))]"
+        >
+          <span className="block text-xs text-pretty">{tooltip}</span>
+        </span>
+      ) : null}
     </SelectPrimitive.Item>
   )
 

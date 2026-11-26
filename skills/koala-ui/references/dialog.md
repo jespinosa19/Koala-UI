@@ -104,6 +104,125 @@ import {
 </Dialog>
 ```
 
+## Bordered header
+
+Pass `bordered` to `DialogHeader` for a header band: the icon and title share one row over a full-bleed rule, mirroring the footer. The description and the rest of the content sit below it.
+
+```tsx
+<DialogContent>
+  <DialogHeader bordered>
+    <DialogIcon><UserCircle /></DialogIcon>
+    <DialogTitle>Edit profile</DialogTitle>
+  </DialogHeader>
+  <DialogDescription>Visible to everyone in your workspace.</DialogDescription>
+  <DialogFooter>
+    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <Button>Save changes</Button>
+  </DialogFooter>
+</DialogContent>
+```
+
+The band earns its place when the body carries real content: a form, a list of people, a set of preferences.
+
+```tsx
+<DialogContent>
+  <DialogHeader bordered>
+    <DialogIcon><UserCircle /></DialogIcon>
+    <DialogTitle>Edit profile</DialogTitle>
+  </DialogHeader>
+  <div className="flex items-center gap-4">
+    <Avatar size="lg">
+      <AvatarImage src="/sarah.jpg" alt="Sarah Chen" />
+      <AvatarFallback>SC</AvatarFallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <span className="text-sm font-medium">Profile photo</span>
+      <span className="text-sm text-muted-foreground">PNG or JPG, up to 2 MB.</span>
+    </div>
+    <Button variant="outline" size="sm" className="ml-auto">Change</Button>
+  </div>
+  <FormSection>
+    <FieldRow>
+      <Field><FieldLabel>First name</FieldLabel><InputRoot><InputField defaultValue="Sarah" /></InputRoot></Field>
+      <Field><FieldLabel>Last name</FieldLabel><InputRoot><InputField defaultValue="Chen" /></InputRoot></Field>
+    </FieldRow>
+    <Field>
+      <FieldLabel>Username</FieldLabel>
+      <InputRoot><InputPrefix><At /></InputPrefix><InputField defaultValue="sarahchen" /></InputRoot>
+      <FieldHint>Visible to everyone in your workspace.</FieldHint>
+    </Field>
+    <Field>
+      <FieldLabel>Email</FieldLabel>
+      <InputRoot><InputPrefix><EnvelopeSimple /></InputPrefix><InputField type="email" defaultValue="sarah@koala.com" /></InputRoot>
+    </Field>
+  </FormSection>
+  <DialogFooter>
+    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <Button>Save changes</Button>
+  </DialogFooter>
+</DialogContent>
+```
+
+```tsx
+<DialogContent>
+  <DialogHeader bordered>
+    <DialogIcon><UserPlus /></DialogIcon>
+    <DialogTitle>Invite to Koala Web</DialogTitle>
+  </DialogHeader>
+  <form className="flex flex-col gap-2 sm:flex-row">
+    <InputRoot className="sm:flex-1">
+      <InputPrefix><EnvelopeSimple /></InputPrefix>
+      <InputField type="email" placeholder="name@company.com" aria-label="Email" />
+    </InputRoot>
+    <RoleSelect defaultValue="editor" />
+    <Button>Invite</Button>
+  </form>
+  <div className="flex flex-col gap-1">
+    <span className="text-sm font-medium">People with access</span>
+    <ul>
+      {members.map((m) => (
+        <li key={m.email} className="flex items-center gap-3 py-2">
+          <Avatar size="sm"><AvatarImage src={m.avatar} alt={m.name} /></Avatar>
+          <div className="flex flex-1 flex-col">
+            <span className="text-sm font-medium">{m.name}</span>
+            <span className="text-sm text-muted-foreground">{m.email}</span>
+          </div>
+          {m.owner ? <Badge>Owner</Badge> : <RoleSelect size="sm" defaultValue={m.role} />}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <DialogFooter>
+    <DialogClose asChild><Button>Done</Button></DialogClose>
+  </DialogFooter>
+</DialogContent>
+```
+
+```tsx
+<DialogContent>
+  <DialogHeader bordered>
+    <DialogIcon><Bell /></DialogIcon>
+    <DialogTitle>Notifications</DialogTitle>
+  </DialogHeader>
+  <DialogDescription>Choose what reaches your inbox and desktop.</DialogDescription>
+  <ul className="flex flex-col gap-4">
+    {channels.map((c) => (
+      <li key={c.id} className="flex items-center justify-between gap-4">
+        <label htmlFor={c.id} className="flex flex-col">
+          <span className="text-sm font-medium">{c.title}</span>
+          <span className="text-sm text-muted-foreground">{c.hint}</span>
+        </label>
+        <Switch id={c.id} defaultChecked={c.on} />
+      </li>
+    ))}
+  </ul>
+  <DialogFooter>
+    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <Button>Save preferences</Button>
+  </DialogFooter>
+</DialogContent>
+```
+
 ## Confirmation
 
 A destructive confirmation: no header close button (`showClose={false}`) forces an explicit choice, and the leading icon is tinted red.
@@ -502,9 +621,8 @@ A leading `DialogIcon`, a hero media band, and a split footer: a helper on the l
   </DialogHeader>
 
   {/* hero media */}
-  <div className="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-lg bg-gradient-to-br from-accent to-muted text-muted-foreground">
-    <DeviceMobile className="size-12" />
-    <span className="text-sm font-medium">Dashboard on mobile</span>
+  <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
+    <Image src="/demo/layout/bedroom.webp" alt="" fill className="object-cover" />
   </div>
   <p className="text-pretty text-sm text-muted-foreground">
     Enjoy a seamless experience on the go with our mobile-friendly dashboard.
@@ -597,7 +715,7 @@ const BENEFITS = [
     <DialogIcon><Crown /></DialogIcon>
     <DialogHeader className="gap-2 text-left">
       <DialogTitle className="text-xl leading-snug">
-        Upgrade to <span className="text-brand">Team</span>
+        Upgrade to <span>Team</span>
       </DialogTitle>
       <DialogDescription>Everything your team needs, with room to grow.</DialogDescription>
     </DialogHeader>
@@ -606,13 +724,15 @@ const BENEFITS = [
     <div role="list" className="flex flex-col gap-4">
       {BENEFITS.map(({ icon: Icon, title, description }, i) => (
         <React.Fragment key={title}>
-          {i > 0 && <Divider />}
-          <div role="listitem" className="flex gap-3.5">
-            <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <div role="listitem" className="flex flex-col gap-4">
+            {i > 0 && <Divider decorative />}
+          <div className="flex gap-3.5">
+            <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
             <div className="flex flex-col gap-1">
               <p className="text-sm font-semibold text-foreground">{title}</p>
               <p className="text-sm text-pretty text-muted-foreground">{description}</p>
             </div>
+          </div>
           </div>
         </React.Fragment>
       ))}
@@ -620,7 +740,7 @@ const BENEFITS = [
 
     <div className="mt-auto flex flex-col gap-3">
       <DialogClose asChild>
-        <Button size="lg" className="w-full">Subscribe to Team</Button>
+        <Button className="w-full">Subscribe to Team</Button>
       </DialogClose>
     </div>
   </div>
@@ -815,6 +935,14 @@ An optional muted leading icon above the title, sized by density (24px or 20px).
 
 A left-aligned column holding the title and description. Forwards all native `<div>` props.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| bordered | boolean | false | Header band: the icon and title sit in one row over a full-bleed bottom rule, the close button centred on it. The description moves below the rule. |
+
+| Data attribute | Description |
+| --- | --- |
+| data-bordered | Present when `bordered` is set. |
+
 ### DialogTitle
 
 The heading the dialog is announced by, Radix `Dialog.Title` (an `<h2>`). Required for accessibility; hide it with `sr-only` when the design has none.
@@ -892,7 +1020,7 @@ By default those dismissals are uncontrolled, so wire a controlled open and onOp
 `npx koalaui-cli@latest add dialog` writes `components/ui/dialog/`. Import from `@/components/ui/dialog`:
 
 - Components and helpers: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogContent`, `DialogIcon`, `DialogHeader`, `DialogStepper`, `DialogBody`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `dialogVariants`, `useDialogStack`
-- Types: `DialogContentProps`, `DialogFooterProps`, `DialogStepperProps`
+- Types: `DialogContentProps`, `DialogFooterProps`, `DialogHeaderProps`, `DialogStepperProps`
 - Koala components it installs with it: `stepper`
 - Koala lib helpers it uses: `density`, `focus-return`, `hit-area`, `labels`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`

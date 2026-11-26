@@ -144,5 +144,5 @@ No. A transparent pseudo-element extends the vertical click area to 40px without
 
 - Components and helpers: `Switch`, `SwitchIndicator`, `switchVariants`
 - Types: `SwitchProps`, `SwitchIndicatorProps`
-- Koala lib helpers it uses: `field-context`, `hit-area`, `tv`, `utils`
+- Koala lib helpers it uses: `field-context`, `hit-area`, `pulse`, `tv`, `utils`
 - npm packages: `radix-ui`

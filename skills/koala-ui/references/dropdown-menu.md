@@ -162,7 +162,7 @@ Any element can be the trigger via `asChild`. A common pattern is a header avata
   <DropdownMenuTrigger asChild>
     <button
       aria-label="Open user menu"
-      className="cursor-pointer rounded-full outline-none ring-brand ring-offset-2 ring-offset-background transition-transform duration-fast ease-out focus-visible:ring-2"
+      className="cursor-pointer rounded-full outline-none ring-focus ring-offset-2 ring-offset-background transition-transform duration-fast ease-out focus-visible:ring-2"
     >
       <Avatar size="md">
         <AvatarImage src="/avatar.jpg" alt="Jordi Espinosa" />
@@ -711,8 +711,8 @@ Fly out (the default, `submenu="nested"`) when the menu is shallow and has room 
 
 `npx koalaui-cli@latest add dropdown-menu` writes `components/ui/dropdown-menu/`. Import from `@/components/ui/dropdown-menu`:
 
-- Components and helpers: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuRadioGroup`, `DropdownMenuSub`, `DropdownMenuPortal`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuItemText`, `DropdownMenuItemDescription`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `dropdownMenuVariants`
-- Types: `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubProps`, `DropdownMenuSubTriggerProps`, `DropdownMenuSubContentProps`
+- Components and helpers: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuRadioGroup`, `DropdownMenuSub`, `DropdownMenuPortal`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuItemText`, `DropdownMenuItemDescription`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `withHint`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `dropdownMenuVariants`
+- Types: `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuItemHintProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubProps`, `DropdownMenuSubTriggerProps`, `DropdownMenuSubContentProps`
 - Koala components it installs with it: `kbd`, `switch`, `tooltip`
 - Koala lib helpers it uses: `density`, `motion`, `tv`, `utils`
 - npm packages: `koala-icons`, `radix-ui`
