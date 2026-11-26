@@ -14,11 +14,11 @@ Try it yourself. This one is live, and its code is right below.
   <HoverCardContent className="w-80">
     <div className="flex gap-3">
       <AvatarRoot size="lg">
-        <AvatarImage src="https://i.pravatar.cc/160?img=5" alt="Katie Park" />
-        <AvatarFallback>KP</AvatarFallback>
+        <AvatarImage src="https://i.pravatar.cc/160?img=5" alt="Molly Choi" />
+        <AvatarFallback>MC</AvatarFallback>
       </AvatarRoot>
       <div className="flex flex-col gap-1">
-        <HoverCardTitle>Katie Park</HoverCardTitle>
+        <HoverCardTitle>Molly Choi</HoverCardTitle>
         <span className="text-sm text-muted-foreground">@katiep · Design Systems at Koala</span>
       </div>
     </div>
@@ -59,7 +59,7 @@ export function Example() {
       <HoverCardTrigger asChild>
         <a href="/people/katiep">@katiep</a>
       </HoverCardTrigger>
-      <HoverCardContent>Katie Park, Design Systems</HoverCardContent>
+      <HoverCardContent>Molly Choi, Design Systems</HoverCardContent>
     </HoverCard>
   )
 }

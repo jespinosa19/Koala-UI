@@ -202,7 +202,7 @@ Pass `inline` and the panel renders in the page flow under its trigger instead o
   <SelectSearchContent>
     <SelectSearchInput placeholder="Search people…" />
     <SelectSearchList label="Teammates">
-      <SelectSearchItem value="ava" textValue="Ava Smith" keywords={["design lead"]}>
+      <SelectSearchItem value="ava" textValue="Hattie Cartwright" keywords={["design lead"]}>
         <Assignee value="ava" />
       </SelectSearchItem>
       <SelectSearchEmpty>Nobody by that name.</SelectSearchEmpty>

@@ -741,7 +741,7 @@
         "components/pages/auth-login-split/auth-login-split.tsx",
         "components/pages/auth-login-split/index.ts"
       ],
-      "hash": "4fd17250ea1234bf"
+      "hash": "69176ae702db36d3"
     },
     {
       "name": "auth-provider-stack",
@@ -1084,7 +1084,7 @@
         "components/pages/billing-invoices/billing-invoices.tsx",
         "components/pages/billing-invoices/index.ts"
       ],
-      "hash": "b80d7ece0bae12e3"
+      "hash": "da56e7b91a9b0ed7"
     },
     {
       "name": "billing-plan",
@@ -1127,7 +1127,7 @@
         "components/pages/billing-plan/billing-plan.tsx",
         "components/pages/billing-plan/index.ts"
       ],
-      "hash": "2c740b49dee683c9"
+      "hash": "1487ee6f01d1e65f"
     },
     {
       "name": "blog-post-1",
@@ -1168,7 +1168,7 @@
         "components/pages/blog-post-1/reading-progress.tsx",
         "components/pages/blog-post-1/related-posts.tsx"
       ],
-      "hash": "622a93876eba88cd"
+      "hash": "6ee6d43e5e473042"
     },
     {
       "name": "blog-post-2",
@@ -1209,7 +1209,7 @@
         "components/pages/blog-post-2/related-posts.tsx",
         "components/pages/blog-post-2/table-of-contents.tsx"
       ],
-      "hash": "9d5e66c1701f93f1"
+      "hash": "99dfa94870f663ba"
     },
     {
       "name": "blog-post-3",
@@ -1249,7 +1249,7 @@
         "components/pages/blog-post-3/reading-progress.tsx",
         "components/pages/blog-post-3/related-posts.tsx"
       ],
-      "hash": "63db88cef7d697f5"
+      "hash": "94d612119802e1b7"
     },
     {
       "name": "blog-section-1",
@@ -1273,7 +1273,7 @@
         "components/sections/blog-section-1/blog-section-1.tsx",
         "components/sections/blog-section-1/index.ts"
       ],
-      "hash": "65e065a20fd00983"
+      "hash": "18d32d7084890cbd"
     },
     {
       "name": "blog-section-2",
@@ -1296,7 +1296,7 @@
         "components/sections/blog-section-2/blog-section-2.tsx",
         "components/sections/blog-section-2/index.ts"
       ],
-      "hash": "1af68497a6fb7e60"
+      "hash": "323cbc4d8d9d8c06"
     },
     {
       "name": "blog-section-3",
@@ -1319,7 +1319,7 @@
         "components/sections/blog-section-3/blog-section-3.tsx",
         "components/sections/blog-section-3/index.ts"
       ],
-      "hash": "0523e8fb1f30c4d4"
+      "hash": "2385f992735b07ee"
     },
     {
       "name": "blog-section-4",
@@ -1343,7 +1343,7 @@
         "components/sections/blog-section-4/blog-section-4.tsx",
         "components/sections/blog-section-4/index.ts"
       ],
-      "hash": "0025e049d0d12a38"
+      "hash": "986c27eac154f797"
     },
     {
       "name": "blog-section-5",
@@ -1503,7 +1503,7 @@
         "components/pages/calendar-month/index.ts",
         "components/pages/calendar-month/new-event-dialog.tsx"
       ],
-      "hash": "9937c8b9efa3d22b"
+      "hash": "6c15f334701f4b60"
     },
     {
       "name": "calendar-week",
@@ -1549,7 +1549,7 @@
         "components/pages/calendar-week/index.ts",
         "components/pages/calendar-week/new-event-dialog.tsx"
       ],
-      "hash": "a672c8e8ddde83b8"
+      "hash": "23f754fd7ae08bf6"
     },
     {
       "name": "call-controls",
@@ -1970,7 +1970,7 @@
         "components/sections/careers-section-8/careers-section-8.tsx",
         "components/sections/careers-section-8/index.ts"
       ],
-      "hash": "50ba8171b3e00eb6"
+      "hash": "85ef2370316a54fe"
     },
     {
       "name": "careers-section-9",
@@ -2159,7 +2159,7 @@
         "components/sections/changelog-section-5/index.ts",
         "components/sections/changelog-section-5/tablets.tsx"
       ],
-      "hash": "c97eab6cad597967"
+      "hash": "a5788ed4eda87170"
     },
     {
       "name": "changelog-section-6",
@@ -2404,7 +2404,7 @@
         "components/pages/chat-messenger/chat-messenger.tsx",
         "components/pages/chat-messenger/index.ts"
       ],
-      "hash": "7152c63aa3cf247f"
+      "hash": "d31714f2db07d0a3"
     },
     {
       "name": "chat-permission",
@@ -2477,7 +2477,7 @@
         "components/pages/chat-thread/chat-thread.tsx",
         "components/pages/chat-thread/index.ts"
       ],
-      "hash": "62b70dda80a9f693"
+      "hash": "b165eb9b3f289d51"
     },
     {
       "name": "checkbox",
@@ -2557,7 +2557,7 @@
         "components/pages/checkout-billing-split/checkout-billing-split.tsx",
         "components/pages/checkout-billing-split/index.ts"
       ],
-      "hash": "fda4c6724ec0ef3e"
+      "hash": "4a805b6c7f765abc"
     },
     {
       "name": "checkout-cart",
@@ -2588,7 +2588,7 @@
         "components/pages/checkout-cart/checkout-cart.tsx",
         "components/pages/checkout-cart/index.ts"
       ],
-      "hash": "a4ffa84a9279ca62"
+      "hash": "a179c395ea8936f2"
     },
     {
       "name": "checkpoint",
@@ -2904,7 +2904,7 @@
         "components/ui/contact-form/contact-form.tsx",
         "components/ui/contact-form/index.ts"
       ],
-      "hash": "9b32cf7f9f6b4582"
+      "hash": "cd6043b92fc715ec"
     },
     {
       "name": "contact-section-1",
@@ -3240,7 +3240,7 @@
         "components/pages/crm-profile/crm-profile.tsx",
         "components/pages/crm-profile/index.ts"
       ],
-      "hash": "33e18b1a62f651f4"
+      "hash": "13f103a61fca47b4"
     },
     {
       "name": "cta-section-1",
@@ -3312,7 +3312,7 @@
         "components/sections/cta-section-11/cta-section-11.tsx",
         "components/sections/cta-section-11/index.ts"
       ],
-      "hash": "976b9491f8cd36b1"
+      "hash": "309bcda9dd46e891"
     },
     {
       "name": "cta-section-12",
@@ -3335,7 +3335,7 @@
         "components/sections/cta-section-12/cta-section-12.tsx",
         "components/sections/cta-section-12/index.ts"
       ],
-      "hash": "f47bd790096c4c81"
+      "hash": "159cb06ee285381d"
     },
     {
       "name": "cta-section-13",
@@ -3445,7 +3445,7 @@
         "components/sections/cta-section-16/index.ts",
         "components/sections/cta-section-16/screen.tsx"
       ],
-      "hash": "8f60b4bd8ef56bb1"
+      "hash": "2e2bc14f9d0a3e28"
     },
     {
       "name": "cta-section-17",
@@ -3502,7 +3502,7 @@
         "components/sections/cta-section-18/cta-section-18.tsx",
         "components/sections/cta-section-18/index.ts"
       ],
-      "hash": "ab0a00ea8edba892"
+      "hash": "53648fd9d1a9bfd3"
     },
     {
       "name": "cta-section-19",
@@ -3531,7 +3531,7 @@
         "components/sections/cta-section-19/cta-section-19.tsx",
         "components/sections/cta-section-19/index.ts"
       ],
-      "hash": "12131bc64b31afbb"
+      "hash": "6f28ade96982b0e4"
     },
     {
       "name": "cta-section-2",
@@ -3590,7 +3590,7 @@
         "components/sections/cta-section-20/cta-section-20.tsx",
         "components/sections/cta-section-20/index.ts"
       ],
-      "hash": "aca4ee1b7a2f3910"
+      "hash": "e5b2e6f34f263ec6"
     },
     {
       "name": "cta-section-21",
@@ -3646,7 +3646,7 @@
         "components/sections/cta-section-22/cta-section-22.tsx",
         "components/sections/cta-section-22/index.ts"
       ],
-      "hash": "ca25c3bc082baf4e"
+      "hash": "ea540d3f539bd976"
     },
     {
       "name": "cta-section-23",
@@ -3712,7 +3712,7 @@
         "components/sections/cta-section-24/cta-section-24.tsx",
         "components/sections/cta-section-24/index.ts"
       ],
-      "hash": "8b1c85f36fb1debb"
+      "hash": "20af2761cf931243"
     },
     {
       "name": "cta-section-3",
@@ -3913,7 +3913,7 @@
         "components/pages/dashboard-analytics/dashboard-analytics.tsx",
         "components/pages/dashboard-analytics/index.ts"
       ],
-      "hash": "6a3a802c69f35149"
+      "hash": "692ac01de105ec6a"
     },
     {
       "name": "dashboard-appointments",
@@ -3959,7 +3959,7 @@
         "components/pages/dashboard-appointments/dashboard-appointments.tsx",
         "components/pages/dashboard-appointments/index.ts"
       ],
-      "hash": "2a55b98e6745438e"
+      "hash": "1277b77731d5385d"
     },
     {
       "name": "dashboard-cameras",
@@ -4002,7 +4002,7 @@
         "components/pages/dashboard-cameras/dashboard-cameras.tsx",
         "components/pages/dashboard-cameras/index.ts"
       ],
-      "hash": "645c9e0c500084a9"
+      "hash": "67c3582576ebc364"
     },
     {
       "name": "dashboard-company",
@@ -4050,7 +4050,7 @@
         "components/pages/dashboard-company/dashboard-company.tsx",
         "components/pages/dashboard-company/index.ts"
       ],
-      "hash": "085a7b3e90cb401c"
+      "hash": "fcf0341f4b780355"
     },
     {
       "name": "dashboard-employees",
@@ -4082,7 +4082,7 @@
         "components/pages/dashboard-employees/dashboard-employees.tsx",
         "components/pages/dashboard-employees/index.ts"
       ],
-      "hash": "e9caf46426386e74"
+      "hash": "4749a9cb574fcb27"
     },
     {
       "name": "dashboard-finance",
@@ -4119,7 +4119,7 @@
         "components/pages/dashboard-finance/dashboard-finance.tsx",
         "components/pages/dashboard-finance/index.ts"
       ],
-      "hash": "5d33e87328ad28b3"
+      "hash": "bbc1d90932bfde6a"
     },
     {
       "name": "dashboard-forecast",
@@ -4160,7 +4160,7 @@
         "components/pages/dashboard-forecast/dashboard-forecast.tsx",
         "components/pages/dashboard-forecast/index.ts"
       ],
-      "hash": "4b199b09fa3ee6ca"
+      "hash": "403dba3b9edba12b"
     },
     {
       "name": "dashboard-fuel",
@@ -4200,7 +4200,7 @@
         "components/pages/dashboard-fuel/dashboard-fuel.tsx",
         "components/pages/dashboard-fuel/index.ts"
       ],
-      "hash": "e59d984d675da036"
+      "hash": "9d84decad2a2ebc5"
     },
     {
       "name": "dashboard-legal",
@@ -4242,7 +4242,7 @@
         "components/pages/dashboard-legal/dashboard-legal.tsx",
         "components/pages/dashboard-legal/index.ts"
       ],
-      "hash": "f5b958c908f028ba"
+      "hash": "167401b7ed4e31b6"
     },
     {
       "name": "dashboard-metrics",
@@ -4284,7 +4284,7 @@
         "components/pages/dashboard-metrics/dashboard-metrics.tsx",
         "components/pages/dashboard-metrics/index.ts"
       ],
-      "hash": "0aa2a932f0e70f3f"
+      "hash": "e06183090ef08abc"
     },
     {
       "name": "dashboard-overview",
@@ -4319,7 +4319,7 @@
         "components/pages/dashboard-overview/dashboard-overview.tsx",
         "components/pages/dashboard-overview/index.ts"
       ],
-      "hash": "bb1879920501a90c"
+      "hash": "6f06e91c89401dfc"
     },
     {
       "name": "dashboard-performance",
@@ -4362,7 +4362,7 @@
         "components/pages/dashboard-performance/dashboard-performance.tsx",
         "components/pages/dashboard-performance/index.ts"
       ],
-      "hash": "1c5810c105eefe87"
+      "hash": "861b54f21d3c8248"
     },
     {
       "name": "dashboard-reports",
@@ -4399,7 +4399,7 @@
         "components/pages/dashboard-reports/dashboard-reports.tsx",
         "components/pages/dashboard-reports/index.ts"
       ],
-      "hash": "8d0275971a85441b"
+      "hash": "aa4ab219ad65ea27"
     },
     {
       "name": "dashboard-sales",
@@ -4438,7 +4438,7 @@
         "components/pages/dashboard-sales/dashboard-sales.tsx",
         "components/pages/dashboard-sales/index.ts"
       ],
-      "hash": "e6ec05ffed54a0c0"
+      "hash": "e4db8e5f283341cd"
     },
     {
       "name": "dashboard-team",
@@ -4482,7 +4482,7 @@
         "components/pages/dashboard-team/dashboard-team.tsx",
         "components/pages/dashboard-team/index.ts"
       ],
-      "hash": "42a8c3b5072409e3"
+      "hash": "ef6424702747d31f"
     },
     {
       "name": "data-grid",
@@ -5825,7 +5825,7 @@
         "components/sections/feature-section-1/index.ts",
         "components/sections/feature-section-1/tiles.tsx"
       ],
-      "hash": "3fced27ad6d6be50"
+      "hash": "2b4014ac75d3ef4c"
     },
     {
       "name": "feature-section-10",
@@ -5856,7 +5856,7 @@
         "components/sections/feature-section-10/feature-section-10.tsx",
         "components/sections/feature-section-10/index.ts"
       ],
-      "hash": "a09561bfa11d25ba"
+      "hash": "96be8eda9bc6322c"
     },
     {
       "name": "feature-section-11",
@@ -5930,7 +5930,7 @@
         "components/sections/feature-section-12/themes.ts",
         "components/sections/feature-section-12/variable-fan.tsx"
       ],
-      "hash": "2df188a64b7ce858"
+      "hash": "51b366d2eb2682eb"
     },
     {
       "name": "feature-section-13",
@@ -5982,7 +5982,7 @@
         "components/sections/feature-section-14/feature-section-14.tsx",
         "components/sections/feature-section-14/index.ts"
       ],
-      "hash": "b377f0b48a77b35f"
+      "hash": "1902ba3230b6bc79"
     },
     {
       "name": "feature-section-15",
@@ -6179,7 +6179,7 @@
         "components/sections/feature-section-21/index.ts",
         "components/sections/feature-section-21/screens.tsx"
       ],
-      "hash": "765d4ac58445ae77"
+      "hash": "57715ea606e199a8"
     },
     {
       "name": "feature-section-22",
@@ -6327,7 +6327,7 @@
         "components/sections/feature-section-26/landing.tsx",
         "components/sections/feature-section-26/stage.tsx"
       ],
-      "hash": "2bee125055c89a1d"
+      "hash": "5eb091dc10d1ca27"
     },
     {
       "name": "feature-section-27",
@@ -6366,7 +6366,7 @@
         "components/sections/feature-section-27/index.ts",
         "components/sections/feature-section-27/panels.tsx"
       ],
-      "hash": "fed04a4b5017438b"
+      "hash": "b3d77c4686a46132"
     },
     {
       "name": "feature-section-28",
@@ -6535,7 +6535,7 @@
         "components/sections/feature-section-7/index.ts",
         "components/sections/feature-section-7/specimens.tsx"
       ],
-      "hash": "bf9671afbb377b70"
+      "hash": "f85fa3c1ccf15f48"
     },
     {
       "name": "feature-section-8",
@@ -6596,7 +6596,7 @@
         "components/sections/feature-section-9/index.ts",
         "components/sections/feature-section-9/screens.tsx"
       ],
-      "hash": "acbdbe15a5bdd6e6"
+      "hash": "d0d16713f789f211"
     },
     {
       "name": "feedback-form",
@@ -6837,7 +6837,7 @@
         "components/pages/files-browser/files-browser.tsx",
         "components/pages/files-browser/index.ts"
       ],
-      "hash": "6f9aef1100637c2d"
+      "hash": "c90201b6e1720da3"
     },
     {
       "name": "files-preview",
@@ -6881,7 +6881,7 @@
         "components/pages/files-preview/files-preview.tsx",
         "components/pages/files-preview/index.ts"
       ],
-      "hash": "8b7125f8c55fdd4f"
+      "hash": "df43bb4bdba22eb7"
     },
     {
       "name": "fit-box",
@@ -7871,7 +7871,7 @@
         "components/sections/hero-section-1/logos.tsx",
         "components/sections/hero-section-1/video-dialog.tsx"
       ],
-      "hash": "1f64c2dabd05d229"
+      "hash": "bd47730994563471"
     },
     {
       "name": "hero-section-10",
@@ -7914,7 +7914,7 @@
         "components/sections/hero-section-11/hero-section-11.tsx",
         "components/sections/hero-section-11/index.ts"
       ],
-      "hash": "fe4118e0fe9e6948"
+      "hash": "2b1bf5997bce1a9d"
     },
     {
       "name": "hero-section-12",
@@ -8266,7 +8266,7 @@
         "components/sections/hero-section-4/hero-section-4.tsx",
         "components/sections/hero-section-4/index.ts"
       ],
-      "hash": "f36f20771edcf64f"
+      "hash": "d5a5b936e82b8583"
     },
     {
       "name": "hero-section-6",
@@ -8578,7 +8578,7 @@
         "components/pages/insights-brief/index.ts",
         "components/pages/insights-brief/insights-brief.tsx"
       ],
-      "hash": "6ab0ee51682cb048"
+      "hash": "42da1da1e6ed3f48"
     },
     {
       "name": "insights-decisions",
@@ -8615,7 +8615,7 @@
         "components/pages/insights-decisions/index.ts",
         "components/pages/insights-decisions/insights-decisions.tsx"
       ],
-      "hash": "ba66a63a3a3a4865"
+      "hash": "f869c9358c7c72ef"
     },
     {
       "name": "insights-operations",
@@ -8655,7 +8655,7 @@
         "components/pages/insights-operations/index.ts",
         "components/pages/insights-operations/insights-operations.tsx"
       ],
-      "hash": "6e4b35c041c504b3"
+      "hash": "301b2338215f7eff"
     },
     {
       "name": "integration-detail",
@@ -8698,7 +8698,7 @@
         "components/pages/integration-detail/index.ts",
         "components/pages/integration-detail/integration-detail.tsx"
       ],
-      "hash": "a374ab14351d8994"
+      "hash": "a73a80371ec8d6c6"
     },
     {
       "name": "integrations-directory",
@@ -8734,7 +8734,7 @@
         "components/pages/integrations-directory/integrations-directory.tsx",
         "components/pages/integrations-directory/logos.tsx"
       ],
-      "hash": "cc3f51e090869db3"
+      "hash": "f85ac5a677c606fc"
     },
     {
       "name": "integrations-section-1",
@@ -9170,7 +9170,7 @@
         "components/pages/mail-inbox/index.ts",
         "components/pages/mail-inbox/mail-inbox.tsx"
       ],
-      "hash": "de8757314d0859ef"
+      "hash": "758e0a3c0d1a57d5"
     },
     {
       "name": "manifesto-section-1",
@@ -9197,7 +9197,7 @@
         "components/sections/manifesto-section-1/index.ts",
         "components/sections/manifesto-section-1/manifesto-section-1.tsx"
       ],
-      "hash": "af6646e76645aebc"
+      "hash": "f3cc1cba4a9e8cce"
     },
     {
       "name": "map",
@@ -9930,7 +9930,7 @@
         "components/pages/onboarding-getting-started/index.ts",
         "components/pages/onboarding-getting-started/onboarding-getting-started.tsx"
       ],
-      "hash": "1c7e37bb706b3c51"
+      "hash": "766124482c5c13d3"
     },
     {
       "name": "order-summary",
@@ -10994,7 +10994,7 @@
         "components/pages/project-detail/index.ts",
         "components/pages/project-detail/project-detail.tsx"
       ],
-      "hash": "a42d140398cf82d3"
+      "hash": "f58d01cc3b1d107e"
     },
     {
       "name": "projects-list",
@@ -11037,7 +11037,7 @@
         "components/pages/projects-list/index.ts",
         "components/pages/projects-list/projects-list.tsx"
       ],
-      "hash": "a94648fd327c3e4b"
+      "hash": "d157cda4a273597d"
     },
     {
       "name": "promo-card",
@@ -11477,7 +11477,7 @@
         "components/ui/reactions/index.ts",
         "components/ui/reactions/reactions.tsx"
       ],
-      "hash": "60d538fea7f0a3cd"
+      "hash": "c93b1f4e4f586919"
     },
     {
       "name": "receipt",
@@ -11890,7 +11890,7 @@
         "components/pages/settings-account/settings-account.tsx",
         "components/pages/settings-account/settings-shell.tsx"
       ],
-      "hash": "b6282c4356b5cd32"
+      "hash": "4bcdaa0402c5f1fe"
     },
     {
       "name": "settings-form",
@@ -11962,7 +11962,7 @@
         "components/pages/settings-integrations/settings-integrations.tsx",
         "components/pages/settings-integrations/settings-shell.tsx"
       ],
-      "hash": "e606ed06bcf93ff7"
+      "hash": "b346c9a90e037fd1"
     },
     {
       "name": "settings-notifications",
@@ -12003,7 +12003,7 @@
         "components/pages/settings-notifications/settings-notifications.tsx",
         "components/pages/settings-notifications/settings-shell.tsx"
       ],
-      "hash": "07d84a5c0000dc3a"
+      "hash": "dd0ad59c02511de4"
     },
     {
       "name": "settings-security",
@@ -12045,7 +12045,7 @@
         "components/pages/settings-security/settings-security.tsx",
         "components/pages/settings-security/settings-shell.tsx"
       ],
-      "hash": "9b94a058d9a4a439"
+      "hash": "0a63b5ba1a572194"
     },
     {
       "name": "settings-team",
@@ -12090,7 +12090,7 @@
         "components/pages/settings-team/settings-shell.tsx",
         "components/pages/settings-team/settings-team.tsx"
       ],
-      "hash": "d24076c45f38fe04"
+      "hash": "a447e10383b55e5d"
     },
     {
       "name": "sheet",
@@ -12663,7 +12663,7 @@
         "components/sections/stats-section-10/index.ts",
         "components/sections/stats-section-10/stats-section-10.tsx"
       ],
-      "hash": "7c56f5ea0b56b29d"
+      "hash": "aba3d96b0387bffa"
     },
     {
       "name": "stats-section-11",
@@ -13432,7 +13432,7 @@
         "components/pages/tasks-board/tasks-board.tsx",
         "components/pages/tasks-board/use-board-drag.ts"
       ],
-      "hash": "3d116a31666911ce"
+      "hash": "2d484ae5c50b9ea1"
     },
     {
       "name": "tasks-kanban",
@@ -13468,7 +13468,7 @@
         "components/pages/tasks-kanban/tasks-kanban.tsx",
         "components/pages/tasks-kanban/use-kanban-drag.ts"
       ],
-      "hash": "61e98e28c0072d9b"
+      "hash": "53e60712f539bb85"
     },
     {
       "name": "team-member",
@@ -13535,7 +13535,7 @@
         "components/pages/team-member-profile/index.ts",
         "components/pages/team-member-profile/team-member-profile.tsx"
       ],
-      "hash": "000acd9f24ce530c"
+      "hash": "adbb578a8e4a958d"
     },
     {
       "name": "team-members",
@@ -13576,7 +13576,7 @@
         "components/pages/team-members/index.ts",
         "components/pages/team-members/team-members.tsx"
       ],
-      "hash": "449ce136ca88c5d4"
+      "hash": "c2ed4512b2471061"
     },
     {
       "name": "team-section-1",
@@ -13603,7 +13603,7 @@
         "components/sections/team-section-1/index.ts",
         "components/sections/team-section-1/team-section-1.tsx"
       ],
-      "hash": "732068c61ea179b9"
+      "hash": "e4926440a49bddc6"
     },
     {
       "name": "team-section-2",
@@ -13624,7 +13624,7 @@
         "components/sections/team-section-2/index.ts",
         "components/sections/team-section-2/team-section-2.tsx"
       ],
-      "hash": "2556ed4f094afaed"
+      "hash": "7e4ee4e43a63e91b"
     },
     {
       "name": "team-section-3",
@@ -13648,7 +13648,7 @@
         "components/sections/team-section-3/index.ts",
         "components/sections/team-section-3/team-section-3.tsx"
       ],
-      "hash": "e805713ab28e4bb3"
+      "hash": "bd784200c50e8bb0"
     },
     {
       "name": "team-section-4",
@@ -13671,7 +13671,7 @@
         "components/sections/team-section-4/index.ts",
         "components/sections/team-section-4/team-section-4.tsx"
       ],
-      "hash": "063a737dd752e392"
+      "hash": "eeb06f39990b10a0"
     },
     {
       "name": "team-section-5",
@@ -13698,7 +13698,7 @@
         "components/sections/team-section-5/index.ts",
         "components/sections/team-section-5/team-section-5.tsx"
       ],
-      "hash": "ead4a992f07785b1"
+      "hash": "9e137e54381171eb"
     },
     {
       "name": "team-section-6",
@@ -13721,7 +13721,7 @@
         "components/sections/team-section-6/index.ts",
         "components/sections/team-section-6/team-section-6.tsx"
       ],
-      "hash": "5210ffb181eaa01e"
+      "hash": "0d4f8f7a9917fabf"
     },
     {
       "name": "team-section-7",
@@ -13746,7 +13746,7 @@
         "components/sections/team-section-7/index.ts",
         "components/sections/team-section-7/team-section-7.tsx"
       ],
-      "hash": "7dc724779445e8fd"
+      "hash": "0861e91f866a9429"
     },
     {
       "name": "team-section-8",
@@ -13774,7 +13774,7 @@
         "components/sections/team-section-8/index.ts",
         "components/sections/team-section-8/team-section-8.tsx"
       ],
-      "hash": "0ba3e5560b9d3d36"
+      "hash": "f979b2651dd446a5"
     },
     {
       "name": "terminal",
@@ -13840,7 +13840,7 @@
         "components/sections/testimonials-section-1/index.ts",
         "components/sections/testimonials-section-1/testimonials-section-1.tsx"
       ],
-      "hash": "d774fe94ba2c73d2"
+      "hash": "e0878c5bb9b40518"
     },
     {
       "name": "testimonials-section-2",
@@ -13864,7 +13864,7 @@
         "components/sections/testimonials-section-2/index.ts",
         "components/sections/testimonials-section-2/testimonials-section-2.tsx"
       ],
-      "hash": "5940fbfd4b594dd4"
+      "hash": "198f63891284d4c4"
     },
     {
       "name": "testimonials-section-3",
@@ -13892,7 +13892,7 @@
         "components/sections/testimonials-section-3/logos.tsx",
         "components/sections/testimonials-section-3/testimonials-section-3.tsx"
       ],
-      "hash": "b56f64855bde6532"
+      "hash": "4686733cb5243807"
     },
     {
       "name": "testimonials-section-4",
@@ -13914,7 +13914,7 @@
         "components/sections/testimonials-section-4/index.ts",
         "components/sections/testimonials-section-4/testimonials-section-4.tsx"
       ],
-      "hash": "720364b2095bf31f"
+      "hash": "0da60ad3ad0b3f7c"
     },
     {
       "name": "testimonials-section-5",
@@ -13934,7 +13934,7 @@
         "components/sections/testimonials-section-5/index.ts",
         "components/sections/testimonials-section-5/testimonials-section-5.tsx"
       ],
-      "hash": "c1bf027abd066969"
+      "hash": "92f454eca9c11438"
     },
     {
       "name": "testimonials-section-6",
@@ -13966,7 +13966,7 @@
         "components/sections/testimonials-section-6/index.ts",
         "components/sections/testimonials-section-6/testimonials-section-6.tsx"
       ],
-      "hash": "988409c5d1bcf4d6"
+      "hash": "7de4f11e33082d0d"
     },
     {
       "name": "textarea",
@@ -14518,7 +14518,7 @@
         "components/pages/workflow-builder/workflow-runs.tsx",
         "components/pages/workflow-builder/workflow-step.tsx"
       ],
-      "hash": "aa19363776a99944"
+      "hash": "5626095a53ccb64d"
     },
     {
       "name": "workflow-canvas",

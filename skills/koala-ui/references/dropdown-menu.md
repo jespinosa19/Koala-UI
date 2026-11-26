@@ -13,9 +13,9 @@ Try it yourself. This one is live, and its code is right below.
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
     <DropdownMenuLabel className="flex flex-col gap-0.5">
-      <span>Alex Johnson</span>
+      <span>Remy Carraway</span>
       <span className="font-normal text-xs text-muted-foreground">
-        alex@example.com
+        remy@example.com
       </span>
     </DropdownMenuLabel>
     <DropdownMenuSeparator />

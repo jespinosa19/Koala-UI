@@ -132,8 +132,8 @@ The band earns its place when the body carries real content: a form, a list of p
   </DialogHeader>
   <div className="flex items-center gap-4">
     <Avatar size="lg">
-      <AvatarImage src="/sarah.jpg" alt="Sarah Chen" />
-      <AvatarFallback>SC</AvatarFallback>
+      <AvatarImage src="/sarah.jpg" alt="Audrey Liao" />
+      <AvatarFallback>AL</AvatarFallback>
     </Avatar>
     <div className="flex flex-col">
       <span className="text-sm font-medium">Profile photo</span>
@@ -143,17 +143,17 @@ The band earns its place when the body carries real content: a form, a list of p
   </div>
   <FormSection>
     <FieldRow>
-      <Field><FieldLabel>First name</FieldLabel><InputRoot><InputField defaultValue="Sarah" /></InputRoot></Field>
+      <Field><FieldLabel>First name</FieldLabel><InputRoot><InputField defaultValue="Audrey" /></InputRoot></Field>
       <Field><FieldLabel>Last name</FieldLabel><InputRoot><InputField defaultValue="Chen" /></InputRoot></Field>
     </FieldRow>
     <Field>
       <FieldLabel>Username</FieldLabel>
-      <InputRoot><InputPrefix><At /></InputPrefix><InputField defaultValue="sarahchen" /></InputRoot>
+      <InputRoot><InputPrefix><At /></InputPrefix><InputField defaultValue="audreyliao" /></InputRoot>
       <FieldHint>Visible to everyone in your workspace.</FieldHint>
     </Field>
     <Field>
       <FieldLabel>Email</FieldLabel>
-      <InputRoot><InputPrefix><EnvelopeSimple /></InputPrefix><InputField type="email" defaultValue="sarah@koala.com" /></InputRoot>
+      <InputRoot><InputPrefix><EnvelopeSimple /></InputPrefix><InputField type="email" defaultValue="audrey@koala.com" /></InputRoot>
     </Field>
   </FormSection>
   <DialogFooter>

@@ -283,12 +283,12 @@ A richer surface: compose an `Avatar` with identity and actions for a hover-card
   <PopoverContent className="w-72">
     <div className="flex items-center gap-3">
       <AvatarRoot size="lg">
-        <AvatarImage src="https://i.pravatar.cc/160?img=5" alt="Katie Park" />
-        <AvatarFallback>KP</AvatarFallback>
+        <AvatarImage src="https://i.pravatar.cc/160?img=5" alt="Molly Choi" />
+        <AvatarFallback>MC</AvatarFallback>
         <AvatarStatus variant="online" />
       </AvatarRoot>
       <div className="flex flex-col">
-        <span className="text-sm font-semibold text-foreground">Katie Park</span>
+        <span className="text-sm font-semibold text-foreground">Molly Choi</span>
         <span className="text-sm text-muted-foreground">@katiep</span>
       </div>
     </div>

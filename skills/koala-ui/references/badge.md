@@ -249,7 +249,7 @@ Set `pill` for fully rounded edges - pairs well with dot and icon badges.
 `BadgeAvatar` and `Flag` sit first and size to the badge, with the start padding tightened so the picture keeps an even margin.
 
 ```tsx
-<Badge pill><BadgeAvatar src="/elena.webp" /> Elena Ruiz</Badge>
+<Badge pill><BadgeAvatar src="/elena.webp" /> Lorena Cabrera</Badge>
 <Badge appearance="modern"><Flag code="ES" /> Spain</Badge>
 ```
 

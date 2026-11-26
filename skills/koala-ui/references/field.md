@@ -210,7 +210,7 @@ The Field root carries its state as data attributes, so you can style anything i
 <FieldRow>
   <Field>
     <FieldLabel>First name</FieldLabel>
-    <InputRoot><InputField placeholder="Ada" /></InputRoot>
+    <InputRoot><InputField placeholder="Odile" /></InputRoot>
   </Field>
   <Field>
     <FieldLabel>Last name</FieldLabel>
@@ -228,7 +228,7 @@ Wrap the fields in a [`Form`](https://www.koalaui.com/docs/components/form.md), 
   <FieldRow>
     <Field required>
       <FieldLabel>First name</FieldLabel>
-      <InputRoot><InputField placeholder="Ada" /></InputRoot>
+      <InputRoot><InputField placeholder="Odile" /></InputRoot>
     </Field>
     <Field required>
       <FieldLabel>Last name</FieldLabel>
@@ -315,7 +315,7 @@ Fields are rounded rectangles, not pills: sm 12, md 14 and lg 16, the same corne
         <FieldRow>
           <Field required>
             <FieldLabel>First name</FieldLabel>
-            <InputRoot><InputField placeholder="Ada" /></InputRoot>
+            <InputRoot><InputField placeholder="Odile" /></InputRoot>
           </Field>
           <Field required>
             <FieldLabel>Last name</FieldLabel>
