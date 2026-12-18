@@ -2,7 +2,7 @@
   <a href="https://www.koalaui.com">
     <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.png">
-    <img alt="Koala UI: React components that ship finished. Tailwind CSS v4 and Radix UI, three themes, and source you own." src="./.github/assets/banner-light.png" width="100%">
+    <img alt="Koala UI: a design system built for AI-powered products. React components on Tailwind CSS and Radix, with sections, pages and templates in step with Figma." src="./.github/assets/banner-light.png" width="100%">
     </picture>
   </a>
 </p>
