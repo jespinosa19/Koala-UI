@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
-import { CaretRight, Check } from "koala-icons"
+import { CaretRight, Check } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { DensityProvider, useDensity } from "@/lib/density"
 import { usePhoneSubmenuOffset } from "@/lib/phone-submenu"
 import { Kbd } from "@/components/ui/kbd"
 import { SwitchIndicator } from "@/components/ui/switch"
@@ -15,77 +14,55 @@ import { withHint, type DropdownMenuItemHintProps } from "@/components/ui/dropdo
 export const contextMenuVariants = tv({
   slots: {
     content: [
-      "z-50 min-w-[8rem] overflow-hidden rounded-lg bg-popover ring-1 ring-inset ring-border [--surface:var(--popover)]",
+      "z-50 min-w-56 overflow-hidden rounded-lg bg-popover p-1 ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
       "text-popover-foreground shadow-lg",
       "max-w-(--radix-context-menu-content-available-width) max-h-(--radix-context-menu-content-available-height) overflow-y-auto overscroll-contain",
       "origin-(--radix-popper-transform-origin)",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-      "duration-base ease-out",
+      "duration-quick ease-out",
     ],
     item: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     checkboxItem: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     radioItem: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     subTrigger: [
-      "group flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "group flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     subContent: [
-      "z-50 min-w-[8rem] overflow-hidden rounded-lg bg-popover ring-1 ring-inset ring-border [--surface:var(--popover)]",
+      "z-50 min-w-56 overflow-hidden rounded-lg bg-popover p-1 ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
       "text-popover-foreground shadow-lg",
       "origin-(--radix-popper-transform-origin)",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
       "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-      "duration-base ease-out",
+      "duration-quick ease-out",
     ],
     itemIndicator: "absolute right-2 flex size-4 items-center justify-center text-foreground",
-    label: "font-medium text-muted-foreground",
-    separator: "-mx-1.75 h-px bg-border",
+    label: "px-2 py-1 text-xs font-medium text-muted-foreground",
+    separator: "-mx-1.75 my-1 h-px bg-border",
     subCaret: "ml-auto size-4 text-muted-foreground",
   },
   variants: {
-    density: {
-      comfortable: {
-        content: "p-1",
-        item: "px-2 min-h-control-md py-1.5 rounded-md",
-        checkboxItem: "px-2 pr-8 min-h-control-md py-1.5 rounded-md",
-        radioItem: "px-2 pr-8 min-h-control-md py-1.5 rounded-md",
-        subTrigger: "px-2 min-h-control-md py-1.5 rounded-md",
-        subContent: "p-1",
-        label: "px-2 py-1.5 text-xs",
-        separator: "my-1.5",
-      },
-      compact: {
-        content: "p-1",
-        item: "px-2 min-h-control-sm py-1 rounded-md",
-        checkboxItem: "px-2 pr-8 min-h-control-sm py-1 rounded-md",
-        radioItem: "px-2 pr-8 min-h-control-sm py-1 rounded-md",
-        subTrigger: "px-2 min-h-control-sm py-1 rounded-md",
-        subContent: "p-1",
-        label: "px-2 py-1 text-xs",
-        separator: "my-1",
-      },
-    },
     variant: {
       default: {},
       destructive: {
@@ -97,14 +74,8 @@ export const contextMenuVariants = tv({
       switch: { checkboxItem: "pr-2" },
     },
   },
-  defaultVariants: { density: "comfortable", variant: "default", indicator: "check" },
+  defaultVariants: { variant: "default", indicator: "check" },
 })
-
-type ContextMenuDensityProps = Pick<VariantProps<typeof contextMenuVariants>, "density">
-
-function withDensity(density: ContextMenuDensityProps["density"], children: React.ReactNode) {
-  return density ? <DensityProvider density={density}>{children}</DensityProvider> : children
-}
 
 export const ContextMenu = ContextMenuPrimitive.Root
 export const ContextMenuTrigger = ContextMenuPrimitive.Trigger
@@ -113,19 +84,16 @@ export const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
 export const ContextMenuSub = ContextMenuPrimitive.Sub
 export const ContextMenuPortal = ContextMenuPrimitive.Portal
 
-export interface ContextMenuContentProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Content>,
-    ContextMenuDensityProps {}
+export type ContextMenuContentProps = React.ComponentProps<typeof ContextMenuPrimitive.Content>
 
 export function ContextMenuContent({
   className,
-  density,
   updatePositionStrategy = "always",
   collisionPadding = 8,
   children,
   ...props
 }: ContextMenuContentProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+  const slots = contextMenuVariants()
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
@@ -135,7 +103,7 @@ export function ContextMenuContent({
         className={slots.content({ className })}
         {...props}
       >
-        {withDensity(density, children)}
+        {children}
       </ContextMenuPrimitive.Content>
     </ContextMenuPrimitive.Portal>
   )
@@ -151,13 +119,12 @@ export interface ContextMenuItemProps
 export function ContextMenuItem({
   className,
   inset,
-  density,
   variant,
   tooltip,
   tooltipPlacement,
   ...props
 }: ContextMenuItemProps) {
-  const slots = contextMenuVariants({ density: useDensity(density), variant })
+  const slots = contextMenuVariants({ variant })
   return withHint(
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
@@ -181,13 +148,12 @@ export function ContextMenuCheckboxItem({
   className,
   children,
   checked,
-  density,
   variant = "check",
   closeOnSelect = variant !== "switch",
   onSelect,
   ...props
 }: ContextMenuCheckboxItemProps) {
-  const slots = contextMenuVariants({ density: useDensity(density), indicator: variant })
+  const slots = contextMenuVariants({ indicator: variant })
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
@@ -218,17 +184,14 @@ export function ContextMenuCheckboxItem({
   )
 }
 
-export interface ContextMenuRadioItemProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>,
-    ContextMenuDensityProps {}
+export type ContextMenuRadioItemProps = React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>
 
 export function ContextMenuRadioItem({
   className,
   children,
-  density,
   ...props
 }: ContextMenuRadioItemProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+  const slots = contextMenuVariants()
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
@@ -246,13 +209,12 @@ export function ContextMenuRadioItem({
 }
 
 export interface ContextMenuLabelProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Label>,
-    ContextMenuDensityProps {
+  extends React.ComponentProps<typeof ContextMenuPrimitive.Label> {
   inset?: boolean
 }
 
-export function ContextMenuLabel({ className, inset, density, ...props }: ContextMenuLabelProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+export function ContextMenuLabel({ className, inset, ...props }: ContextMenuLabelProps) {
+  const slots = contextMenuVariants()
   return (
     <ContextMenuPrimitive.Label
       data-slot="context-menu-label"
@@ -264,10 +226,9 @@ export function ContextMenuLabel({ className, inset, density, ...props }: Contex
 
 export function ContextMenuSeparator({
   className,
-  density,
   ...props
-}: React.ComponentProps<typeof ContextMenuPrimitive.Separator> & ContextMenuDensityProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+}: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
+  const slots = contextMenuVariants()
   return (
     <ContextMenuPrimitive.Separator
       data-slot="context-menu-separator"
@@ -289,8 +250,7 @@ export function ContextMenuShortcut({ className, ...props }: React.ComponentProp
 }
 
 export interface ContextMenuSubTriggerProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger>,
-    ContextMenuDensityProps {
+  extends React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> {
   inset?: boolean
 }
 
@@ -298,10 +258,9 @@ export function ContextMenuSubTrigger({
   className,
   inset,
   children,
-  density,
   ...props
 }: ContextMenuSubTriggerProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+  const slots = contextMenuVariants()
   return (
     <ContextMenuPrimitive.SubTrigger
       data-slot="context-menu-sub-trigger"
@@ -314,17 +273,14 @@ export function ContextMenuSubTrigger({
   )
 }
 
-export interface ContextMenuSubContentProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.SubContent>,
-    ContextMenuDensityProps {}
+export type ContextMenuSubContentProps = React.ComponentProps<typeof ContextMenuPrimitive.SubContent>
 
 export function ContextMenuSubContent({
   className,
-  density,
   children,
   ...props
 }: ContextMenuSubContentProps) {
-  const slots = contextMenuVariants({ density: useDensity(density) })
+  const slots = contextMenuVariants()
   const sideOffset = usePhoneSubmenuOffset()
   return (
     <ContextMenuPrimitive.SubContent
@@ -334,7 +290,7 @@ export function ContextMenuSubContent({
       className={slots.subContent({ className })}
       {...props}
     >
-      {withDensity(density, children)}
+      {children}
     </ContextMenuPrimitive.SubContent>
   )
 }

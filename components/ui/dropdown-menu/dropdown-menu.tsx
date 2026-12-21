@@ -2,108 +2,91 @@
 
 import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
-import { ArrowLeft, CaretRight, Check } from "koala-icons"
+import { ArrowLeft, CaretRight, Check } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { DensityProvider, useDensity } from "@/lib/density"
 import { duration, easing, prefersReducedMotion } from "@/lib/motion"
 import { Kbd } from "@/components/ui/kbd"
 import { SwitchIndicator } from "@/components/ui/switch"
 import { Tooltip, type TooltipProps } from "@/components/ui/tooltip"
 
+const DESCRIBED =
+  "has-[[data-slot=dropdown-menu-item-description]]:items-start has-[[data-slot=dropdown-menu-item-description]]:py-2.5 has-[[data-slot=dropdown-menu-item-description]]:[&>svg]:mt-0.5"
+
 export const dropdownMenuVariants = tv({
   slots: {
     content: [
-      "z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg bg-popover ring-1 ring-inset ring-border [--surface:var(--popover)]",
+      "z-50 min-w-56 overflow-x-hidden overflow-y-auto overscroll-contain scroll-fade-inside rounded-lg bg-popover p-1 ring-1 ring-inset ring-popover-edge [--surface:var(--popover)] [--scroll-fade-inset:--spacing(1)]",
       "max-w-(--radix-dropdown-menu-content-available-width) max-h-(--radix-dropdown-menu-content-available-height)",
-      "text-popover-foreground shadow-lg",
-      "transition-[opacity,translate] duration-base ease-out motion-reduce:transition-none",
-      "starting:opacity-0",
-      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
-      "data-[side=left]:starting:translate-x-2 data-[side=right]:starting:-translate-x-2",
-      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
-      "data-[side=bottom]:data-[state=closed]:-translate-y-2 data-[side=top]:data-[state=closed]:translate-y-2",
-      "data-[side=left]:data-[state=closed]:translate-x-2 data-[side=right]:data-[state=closed]:-translate-x-2",
+      "text-popover-foreground shadow-md",
+      "origin-(--radix-dropdown-menu-content-transform-origin)",
+      "transition-[opacity,scale,translate] duration-quick ease-out motion-reduce-fade",
+      "starting:opacity-0 starting:scale-96",
+      "data-[side=bottom]:starting:-translate-y-1 data-[side=top]:starting:translate-y-1",
+      "data-[side=left]:starting:translate-x-1 data-[side=right]:starting:-translate-x-1",
+      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:duration-fast data-[state=closed]:opacity-0 data-[state=closed]:scale-98",
     ],
     item: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
-      "has-[[data-slot=dropdown-menu-item-description]]:items-start has-[[data-slot=dropdown-menu-item-description]]:py-2.5 has-[[data-slot=dropdown-menu-item-description]]:font-medium dark:has-[[data-slot=dropdown-menu-item-description]]:font-normal",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
+      DESCRIBED,
     ],
     itemText: "flex min-w-0 flex-col gap-0.5",
     itemDescription: "text-sm font-normal text-pretty text-muted-foreground",
     checkboxItem: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
+      DESCRIBED,
     ],
     radioItem: [
-      "relative flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
+      DESCRIBED,
     ],
     subTrigger: [
-      "group flex cursor-pointer select-none items-center gap-2 text-sm font-normal outline-none",
+      "group flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     subContent: [
-      "z-50 min-w-[8rem] overflow-hidden rounded-lg bg-popover ring-1 ring-inset ring-border [--surface:var(--popover)]",
-      "text-popover-foreground shadow-lg",
-      "transition-[opacity,translate] duration-base ease-out motion-reduce:transition-none",
-      "starting:opacity-0",
-      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
-      "data-[side=left]:starting:translate-x-2 data-[side=right]:starting:-translate-x-2",
-      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
+      "z-50 min-w-56 overflow-x-hidden overflow-y-auto overscroll-contain scroll-fade-inside rounded-lg bg-popover p-1 ring-1 ring-inset ring-popover-edge [--surface:var(--popover)] [--scroll-fade-inset:--spacing(1)]",
+      "max-h-(--radix-dropdown-menu-content-available-height)",
+      "text-popover-foreground shadow-md",
+      "origin-(--radix-dropdown-menu-content-transform-origin)",
+      "transition-[opacity,scale,translate] duration-quick ease-out motion-reduce-fade",
+      "starting:opacity-0 starting:scale-96",
+      "data-[side=bottom]:starting:-translate-y-1 data-[side=top]:starting:translate-y-1",
+      "data-[side=left]:starting:translate-x-1 data-[side=right]:starting:-translate-x-1",
+      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:duration-fast data-[state=closed]:opacity-0 data-[state=closed]:scale-98",
     ],
     itemIndicator: "absolute right-2 flex size-4 items-center justify-center text-foreground",
     // A stacked label (name over email) is an identity header: its first line reads as ink at body size.
-    label: "font-medium text-muted-foreground [&>:first-child:not(:only-child)]:text-sm [&>:first-child:not(:only-child)]:text-foreground",
-    separator: "-mx-0.75 h-px bg-border",
+    label: "px-2 py-1 text-xs font-medium text-muted-foreground [&>:first-child:not(:only-child)]:text-sm [&>:first-child:not(:only-child)]:text-foreground",
+    separator: "-mx-1.25 my-1 h-px bg-border/60",
     subCaret: "ml-auto size-4 text-muted-foreground",
     navigationViewport: [
       "-mx-1 overflow-hidden px-1",
       "data-[ready]:transition-[height] data-[ready]:duration-base data-[ready]:ease-out",
-      "motion-reduce:transition-none",
+      "motion-reduce-fade",
     ],
   },
   variants: {
-    density: {
-      comfortable: {
-        content: "p-1",
-        item: "px-2 min-h-control-md py-1.5 rounded-md",
-        checkboxItem: "px-2 pr-8 min-h-control-md py-1.5 rounded-md",
-        radioItem: "px-2 pr-8 min-h-control-md py-1.5 rounded-md",
-        subTrigger: "px-2 min-h-control-md py-1.5 rounded-md",
-        subContent: "p-1",
-        label: "px-2 py-1.5 text-xs",
-        separator: "my-1.5",
-      },
-      compact: {
-        content: "p-1",
-        item: "px-2 min-h-control-sm py-1 rounded-md",
-        checkboxItem: "px-2 pr-8 min-h-control-sm py-1 rounded-md",
-        radioItem: "px-2 pr-8 min-h-control-sm py-1 rounded-md",
-        subTrigger: "px-2 min-h-control-sm py-1 rounded-md",
-        subContent: "p-1",
-        label: "px-2 py-1 text-xs",
-        separator: "my-1",
-      },
-    },
     variant: {
       default: {},
       destructive: {
-        item: "text-destructive focus:bg-destructive/10 focus:text-destructive [&>svg]:text-destructive",
+        item: "text-destructive focus:bg-destructive/10 focus:text-destructive-strong [&>svg]:text-destructive",
       },
     },
     indicator: {
@@ -111,14 +94,8 @@ export const dropdownMenuVariants = tv({
       switch: { checkboxItem: "pr-2" },
     },
   },
-  defaultVariants: { density: "comfortable", variant: "default", indicator: "check" },
+  defaultVariants: { variant: "default", indicator: "check" },
 })
-
-type DropdownMenuDensityProps = Pick<VariantProps<typeof dropdownMenuVariants>, "density">
-
-function withDensity(density: DropdownMenuDensityProps["density"], children: React.ReactNode) {
-  return density ? <DensityProvider density={density}>{children}</DensityProvider> : children
-}
 
 export const DropdownMenu = DropdownMenuPrimitive.Root
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
@@ -147,8 +124,7 @@ function isRtl(element: Element) {
 }
 
 export interface DropdownMenuContentProps
-  extends React.ComponentProps<typeof DropdownMenuPrimitive.Content>,
-    DropdownMenuDensityProps {
+  extends React.ComponentProps<typeof DropdownMenuPrimitive.Content> {
   container?: HTMLElement | null
   submenu?: "nested" | "navigation"
 }
@@ -166,7 +142,6 @@ export function DropdownMenuContent({
   className,
   sideOffset = 6,
   collisionPadding = 8,
-  density,
   container,
   submenu: submenuProp,
   children,
@@ -178,7 +153,7 @@ export function DropdownMenuContent({
   ref,
   ...props
 }: DropdownMenuContentProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   const phone = React.useSyncExternalStore(subscribePhone, isPhone, notPhone)
   const submenu = submenuProp ?? (phone ? "navigation" : "nested")
   const contentRef = React.useRef<HTMLDivElement | null>(null)
@@ -248,11 +223,11 @@ export function DropdownMenuContent({
         {navigation ? (
           <MenuNavigationContext.Provider value={navigation}>
             <MenuNavigationViewport className={slots.navigationViewport()} path={path} input={input}>
-              {withDensity(density, children)}
+              {children}
             </MenuNavigationViewport>
           </MenuNavigationContext.Provider>
         ) : (
-          withDensity(density, children)
+          children
         )}
       </DropdownMenuPrimitive.Content>
     </DropdownMenuPrimitive.Portal>
@@ -360,7 +335,7 @@ export function withHint(item: React.ReactElement, tooltip: React.ReactNode, pla
         {row.props.children}
         <span
           data-slot="dropdown-menu-item-hint"
-          className="hidden basis-full text-xs font-normal text-pretty text-muted-foreground [contain:inline-size] pointer-coarse:block in-[[data-slot=dropdown-menu-item]:has(>svg:first-child)]:pl-7 in-[[data-slot=context-menu-item]:has(>svg:first-child)]:pl-7"
+          className="hidden basis-full text-xs font-normal text-pretty text-muted-foreground [contain:inline-size] pointer-coarse:block in-[[data-slot=dropdown-menu-item]:has(>svg:first-child)]:pl-6 in-[[data-slot=context-menu-item]:has(>svg:first-child)]:pl-6"
         >
           {tooltip}
         </span>
@@ -384,13 +359,12 @@ export interface DropdownMenuItemProps
 export function DropdownMenuItem({
   className,
   inset,
-  density,
   variant,
   tooltip,
   tooltipPlacement,
   ...props
 }: DropdownMenuItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density), variant })
+  const slots = dropdownMenuVariants({ variant })
   if (useOffLayer()) return null
   return withHint(
     <DropdownMenuPrimitive.Item
@@ -432,7 +406,6 @@ export function DropdownMenuCheckboxItem({
   className,
   children,
   checked,
-  density,
   variant = "check",
   closeOnSelect = variant !== "switch",
   onSelect,
@@ -440,7 +413,7 @@ export function DropdownMenuCheckboxItem({
   tooltipPlacement,
   ...props
 }: DropdownMenuCheckboxItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density), indicator: variant })
+  const slots = dropdownMenuVariants({ indicator: variant })
   if (useOffLayer()) return null
   return withHint(
     <DropdownMenuPrimitive.CheckboxItem
@@ -476,18 +449,16 @@ export function DropdownMenuCheckboxItem({
 
 export interface DropdownMenuRadioItemProps
   extends React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>,
-    DropdownMenuDensityProps,
     DropdownMenuItemHintProps {}
 
 export function DropdownMenuRadioItem({
   className,
   children,
-  density,
   tooltip,
   tooltipPlacement,
   ...props
 }: DropdownMenuRadioItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   if (useOffLayer()) return null
   return withHint(
     <DropdownMenuPrimitive.RadioItem
@@ -508,18 +479,16 @@ export function DropdownMenuRadioItem({
 }
 
 export interface DropdownMenuLabelProps
-  extends React.ComponentProps<typeof DropdownMenuPrimitive.Label>,
-    DropdownMenuDensityProps {
+  extends React.ComponentProps<typeof DropdownMenuPrimitive.Label> {
   inset?: boolean
 }
 
 export function DropdownMenuLabel({
   className,
   inset,
-  density,
   ...props
 }: DropdownMenuLabelProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   if (useOffLayer()) return null
   return (
     <DropdownMenuPrimitive.Label
@@ -532,10 +501,9 @@ export function DropdownMenuLabel({
 
 export function DropdownMenuSeparator({
   className,
-  density,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Separator> & DropdownMenuDensityProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
+  const slots = dropdownMenuVariants()
   if (useOffLayer()) return null
   return (
     <DropdownMenuPrimitive.Separator
@@ -558,8 +526,7 @@ export function DropdownMenuShortcut({ className, ...props }: React.ComponentPro
 }
 
 export interface DropdownMenuSubTriggerProps
-  extends React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>,
-    DropdownMenuDensityProps {
+  extends React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> {
   inset?: boolean
 }
 
@@ -567,10 +534,9 @@ export function DropdownMenuSubTrigger({
   className,
   inset,
   children,
-  density,
   ...props
 }: DropdownMenuSubTriggerProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   const navigation = React.useContext(MenuNavigationContext)
   const sub = React.useContext(MenuSubContext)
   const offLayer = useOffLayer()
@@ -617,19 +583,17 @@ export function DropdownMenuSubTrigger({
 }
 
 export interface DropdownMenuSubContentProps
-  extends React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>,
-    DropdownMenuDensityProps {
+  extends React.ComponentProps<typeof DropdownMenuPrimitive.SubContent> {
   backLabel?: string
 }
 
 export function DropdownMenuSubContent({
   className,
-  density,
   backLabel = "Back",
   children,
   ...props
 }: DropdownMenuSubContentProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   const navigation = React.useContext(MenuNavigationContext)
   const sub = React.useContext(MenuSubContext)
 
@@ -651,7 +615,7 @@ export function DropdownMenuSubContent({
             {backLabel}
           </DropdownMenuPrimitive.Item>
         )}
-        {withDensity(density, children)}
+        {children}
       </MenuLayerContext.Provider>
     )
   }
@@ -663,7 +627,7 @@ export function DropdownMenuSubContent({
       className={slots.subContent({ className })}
       {...props}
     >
-      {withDensity(density, children)}
+      {children}
     </DropdownMenuPrimitive.SubContent>
   )
 }

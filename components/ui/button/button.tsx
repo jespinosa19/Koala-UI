@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Slot } from "radix-ui"
 
-import { useButtonSize, useTouch, type Density } from "@/lib/density"
+import { useButtonSize, useTouch } from "@/lib/surface"
 import { cn } from "@/lib/utils"
 import { type VariantProps } from "@/lib/tv"
 import { AnimatedLabel } from "@/components/ui/animated-label"
@@ -12,14 +12,13 @@ import { Tooltip, type TooltipProps } from "@/components/ui/tooltip/tooltip"
 
 declare const process: { env: { NODE_ENV?: string } }
 
-import { buttonVariants } from "./button-variants"
+import { buttonIconSides, buttonVariants } from "./button-variants"
 
 export { buttonVariants }
 
 export interface ButtonProps
   extends React.ComponentProps<"button">,
     VariantProps<typeof buttonVariants> {
-  density?: Density
   asChild?: boolean
   static?: boolean
   loading?: boolean
@@ -34,7 +33,6 @@ export function Button({
   size,
   iconOnly,
   tone,
-  density,
   asChild = false,
   static: isStatic = false,
   loading = false,
@@ -72,6 +70,7 @@ export function Button({
       data-slot="button"
       data-variant={variant ?? "primary"}
       data-icon-only={iconOnly || undefined}
+      {...buttonIconSides(children, { asChild, iconOnly: !!iconOnly })}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
       data-loading={isLoading || undefined}
@@ -79,7 +78,7 @@ export function Button({
         variant,
         tone,
         touch,
-        size: useButtonSize(size ?? undefined, density),
+        size: useButtonSize(size ?? undefined),
         iconOnly,
         className: cn(isStatic && "active:scale-100", isLoading && "relative", className),
       })}
@@ -105,7 +104,7 @@ export function Button({
   const tooltipContent = tooltip === false ? null : (tooltip ?? ariaLabel)
   if (iconOnly && !asChild && tooltipContent) {
     return (
-      <Tooltip auto content={tooltipContent} placement={tooltipPlacement ?? "top"}>
+      <Tooltip auto content={tooltipContent} placement={tooltipPlacement}>
         {button}
       </Tooltip>
     )

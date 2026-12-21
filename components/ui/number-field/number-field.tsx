@@ -3,11 +3,11 @@
 import * as React from "react"
 import { useLabels } from "@/lib/labels"
 import { createPortal } from "react-dom"
-import { ArrowsHorizontal, ArrowsVertical, Minus, Plus } from "koala-icons"
+import { ArrowsHorizontal, ArrowsVertical, Minus, Plus } from "@/lib/icons"
 
 import { tv } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
-import { useControlSize, type ControlSize } from "@/lib/density"
+import { useControlSize, type ControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import {
   InputRoot,
@@ -21,7 +21,7 @@ import {
 export const numberFieldVariants = tv({
   slots: {
     root: "flex w-full flex-col gap-1.5",
-    input: "tabular-nums",
+    input: "min-w-6 tabular-nums",
     button: [
       "active:scale-100 select-none touch-manipulation",
       "disabled:pointer-events-none disabled:opacity-40",
@@ -39,9 +39,9 @@ export const numberFieldVariants = tv({
   },
   variants: {
     size: {
-      sm: { button: "first:-ml-1.5 not-last:mr-0 [&_svg:not([class*='size-'])]:size-3" },
-      md: { button: "first:-ml-2 not-last:mr-0 [&_svg:not([class*='size-'])]:size-3.5" },
-      lg: { button: "first:-ml-2 not-last:mr-0 [&_svg:not([class*='size-'])]:size-4" },
+      sm: { button: "first:-ml-1.5 not-last:mr-0" },
+      md: { button: "first:-ml-2 not-last:mr-0" },
+      lg: { button: "first:-ml-2 not-last:mr-0" },
     },
     direction: {
       horizontal: { scrubArea: "cursor-ew-resize" },
@@ -368,9 +368,9 @@ function NumberField({
 
 export type NumberFieldGroupProps = InputRootProps
 
-function NumberFieldGroup({ size, density, disabled, ...props }: NumberFieldGroupProps) {
+function NumberFieldGroup({ size, disabled, ...props }: NumberFieldGroupProps) {
   const ctx = useNumberFieldContext("NumberFieldGroup")
-  const resolvedSize = useControlSize(size, density)
+  const resolvedSize = useControlSize(size)
   return (
     <NumberFieldGroupProvider size={resolvedSize}>
       <InputRoot

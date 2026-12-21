@@ -26,8 +26,8 @@ export const checkboxVariants = tv({
   },
   variants: {
     size: {
-      sm: { root: "size-3.5 rounded-[calc(var(--radius-sm)*0.5)]", icon: "size-2.5" },
-      md: { root: "size-4 rounded-[calc(var(--radius-sm)*0.6)]", icon: "size-3" },
+      sm: { root: "size-3.5 rounded-[calc(var(--radius-sm)*0.7)]", icon: "size-2.5" },
+      md: { root: "size-4 rounded-[calc(var(--radius-sm)*0.85)]", icon: "size-3" },
     },
   },
   defaultVariants: {

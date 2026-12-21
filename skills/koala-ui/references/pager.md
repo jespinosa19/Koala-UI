@@ -65,27 +65,6 @@ Each side is optional. Leave out the link that does not exist: on the first page
 </Pager>
 ```
 
-## Description
-
-Add a `description` to say what the next page is about, which suits blog posts and long guides. It wraps to two lines at most.
-
-```tsx
-<Pager>
-  <PagerItem
-    direction="previous"
-    href="/blog/writing-release-notes"
-    title="Writing release notes"
-    description="Group changes by who they affect, not by the order they shipped."
-  />
-  <PagerItem
-    direction="next"
-    href="/blog/versioning"
-    title="Versioning your API"
-    description="When a change needs a new major and how to retire the old one."
-  />
-</Pager>
-```
-
 ## With Next.js Link
 
 A `PagerItem` renders a plain `<a>` for an `href`. For client-side navigation and prefetching, pass `asChild` and give it your router's link as the only child. The card look, the arrow and `rel` move onto that link.
@@ -137,20 +116,19 @@ The `<nav>` landmark that lays out the two links: one column on narrow screens, 
 
 ### PagerItem
 
-One link, drawn as an interactive outline `Card`: a direction label, the page title and an optional description beside an arrow. Renders an `<a>` and forwards its props (`href`, `target`, `onClick`), or slots onto your own link with `asChild`.
+One link, drawn as an interactive outline `Card`: a direction label and the page title beside an arrow. Renders an `<a>` and forwards its props (`href`, `target`, `onClick`), or slots onto your own link with `asChild`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | direction* | "previous" \| "next" | - | Which way the link goes. Sets the arrow, the default label and `rel`, and places a `next` link in the right column, so it stays right when it is alone. |
 | title* | React.ReactNode | - | The title of the page the link goes to. |
-| description | React.ReactNode | - | A line under the title, clamped to two lines. |
 | label | React.ReactNode | "Previous page" \| "Next page" | The small line above the title. Falls back to `previousPage` / `nextPage` from the nearest `LabelsProvider`, then English. |
 | href | string | - | Where the link goes when it renders its own `<a>`. |
 | asChild | boolean | false | Merge onto the single child element instead, such as a Next.js `Link`. The child keeps its own props; the arrow and the text are rendered inside it. |
 
 | Data attribute | Description |
 | --- | --- |
-| data-slot | `"pager-item"` on the link; `"pager-arrow"`, `"pager-label"`, `"pager-title"` and `"pager-description"` on its parts. |
+| data-slot | `"pager-item"` on the link; `"pager-arrow"`, `"pager-label"` and `"pager-title"` on its parts. |
 | data-direction | `"previous"` or `"next"`. |
 
 ## FAQ
@@ -174,5 +152,5 @@ It is a `<nav>` landmark with a name, each link carries `rel="prev"` or `rel="ne
 - Components and helpers: `Pager`, `PagerItem`, `pagerVariants`
 - Types: `PagerProps`, `PagerItemProps`
 - Koala components it installs with it: `card`
-- Koala lib helpers it uses: `labels`, `tv`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `icons`, `labels`, `tv`
+- npm packages: `radix-ui`

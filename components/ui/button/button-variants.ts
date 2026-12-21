@@ -1,9 +1,24 @@
 import { tv } from "@/lib/tv"
+import * as React from "react"
 import { hitBox, hitCoarse, hitX } from "@/lib/hit-area"
+
+const isIcon = (node: React.ReactNode) =>
+  React.isValidElement(node) && node.type !== React.Fragment && (typeof node.type !== "string" || node.type === "svg")
+
+export function buttonIconSides(children: React.ReactNode, { asChild = false, iconOnly = false } = {}) {
+  if (iconOnly) return {}
+  const own = asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children.props.children : children
+  const nodes = React.Children.toArray(own)
+  if (nodes.length < 2) return {}
+  return {
+    "data-icon-start": isIcon(nodes[0]) || undefined,
+    "data-icon-end": isIcon(nodes[nodes.length - 1]) || undefined,
+  }
+}
 
 export const buttonVariants = tv({
   base: [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--button-radius,var(--button-corner))] text-sm font-medium",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap select-none [-webkit-touch-callout:none] rounded-[var(--button-radius,var(--button-corner))] text-sm font-medium",
     "transition duration-fast ease-out",
     "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -30,11 +45,12 @@ export const buttonVariants = tv({
       link: "text-primary underline-offset-4 hover:underline",
     },
     size: {
-      xs: "h-7 [--button-corner:calc(var(--radius)*0.625)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] gap-1 px-2 text-xs has-[>svg]:px-1.5 has-[>[data-slot=button-label]_svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-      sm: "h-control-sm [--button-corner:var(--radius-md)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] gap-1.5 px-3 has-[>svg]:px-2.5 has-[>[data-slot=button-label]_svg]:px-2.5",
-      md: "h-control-md [--button-corner:calc(var(--radius)*0.875)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-4 py-2 has-[>svg]:px-3 has-[>[data-slot=button-label]_svg]:px-3",
-      lg: "h-control-lg [--button-corner:var(--radius-lg)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-5 has-[>svg]:px-4 has-[>[data-slot=button-label]_svg]:px-4",
-      xl: "h-control-xl [--button-corner:calc(var(--radius)*1.125)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-6 text-base has-[>svg]:px-5 has-[>[data-slot=button-label]_svg]:px-5 [&_svg:not([class*='size-'])]:size-5",
+      "2xs": "h-5 [--button-corner:var(--radius-sm)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] gap-1 px-1.5 text-xs data-icon-start:ps-1 data-icon-end:pe-1 [&_svg:not([class*='size-'])]:size-3",
+      xs: "h-7 [--button-corner:calc(var(--radius)*0.6667)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-2 data-icon-start:ps-1.5 data-icon-end:pe-1.5",
+      sm: "h-control-sm [--button-corner:var(--radius-md)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-2.5 data-icon-start:ps-2 data-icon-end:pe-2",
+      md: "h-control-md [--button-corner:calc(var(--radius)*0.8333)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-3 data-icon-start:ps-2.5 data-icon-end:pe-2.5",
+      lg: "h-control-lg [--button-corner:calc(var(--radius)*0.9167)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-3.5 data-icon-start:ps-3 data-icon-end:pe-3",
+      xl: "h-control-xl [--button-corner:var(--radius-lg)] in-[form:not([data-slot=popover-content]_*)]:rounded-[var(--button-corner)] px-4 text-base data-icon-start:ps-3.5 data-icon-end:pe-3.5 [&_svg:not([class*='size-'])]:size-5",
     },
     iconOnly: {
       true: "",
@@ -57,14 +73,21 @@ export const buttonVariants = tv({
     { tone: "onInverse", variant: ["primary", "secondary", "neutral"], className: "bg-background text-foreground shadow-xs hover:bg-background/90" },
     { tone: "onInverse", variant: "outline", className: "border-background/25 bg-transparent text-background hover:bg-background/10 hover:text-background" },
     { tone: "onInverse", variant: "ghost", className: "text-background hover:bg-background/20 hover:text-background" },
-    { size: "xs", iconOnly: true, className: `w-7 gap-0 rounded-[calc(var(--radius)*0.625)] px-0 has-[>svg]:px-0 has-[>[data-slot=button-label]_svg]:px-0 ${hitBox}` },
-    { size: "sm", iconOnly: true, className: `w-control-sm gap-0 rounded-md px-0 has-[>svg]:px-0 has-[>[data-slot=button-label]_svg]:px-0 ${hitBox}` },
-    { size: "md", iconOnly: true, className: "w-control-md gap-0 rounded-[calc(var(--radius)*0.875)] px-0 has-[>svg]:px-0 has-[>[data-slot=button-label]_svg]:px-0 [&_svg:not([class*='size-'])]:size-5" },
-    { size: "lg", iconOnly: true, className: "w-control-lg gap-0 rounded-lg px-0 has-[>svg]:px-0 has-[>[data-slot=button-label]_svg]:px-0" },
-    { size: "xl", iconOnly: true, className: "w-control-xl gap-0 rounded-[calc(var(--radius)*1.125)] px-0 has-[>svg]:px-0 has-[>[data-slot=button-label]_svg]:px-0" },
+    { size: "2xs", iconOnly: true, className: `w-5 gap-0 rounded-[var(--radius-sm)] px-0 [&_svg:not([class*='size-'])]:size-3 ${hitBox}` },
+    { size: "xs", iconOnly: true, className: `w-7 gap-0 rounded-[calc(var(--radius)*0.6667)] px-0 [&_svg:not([class*='size-'])]:size-5 ${hitBox}` },
+    { size: "sm", iconOnly: true, className: `w-control-sm gap-0 rounded-[var(--radius-md)] px-0 [&_svg:not([class*='size-'])]:size-5 ${hitBox}` },
+    { size: "md", iconOnly: true, className: `w-control-md gap-0 rounded-[calc(var(--radius)*0.8333)] px-0 [&_svg:not([class*='size-'])]:size-5.5` },
+    { size: "lg", iconOnly: true, className: `w-control-lg gap-0 rounded-[calc(var(--radius)*0.9167)] px-0 [&_svg:not([class*='size-'])]:size-6` },
+    { size: "xl", iconOnly: true, className: `w-control-xl gap-0 rounded-[var(--radius-lg)] px-0 [&_svg:not([class*='size-'])]:size-6.5` },
 
-    { size: ["xs", "sm"], iconOnly: false, className: hitX },
+    { size: ["2xs", "xs", "sm"], iconOnly: false, className: hitX },
     { size: ["md", "lg"], className: hitCoarse },
+
+    { tone: "default", variant: ["outline", "ghost", "subtle"], className: "[&[aria-haspopup]]:aria-expanded:bg-accent [&[aria-haspopup]]:aria-expanded:text-accent-foreground" },
+    { tone: "onMedia", variant: "outline", className: "[&[aria-haspopup]]:aria-expanded:bg-white/10" },
+    { tone: "onMedia", variant: "ghost", className: "[&[aria-haspopup]]:aria-expanded:bg-white/20" },
+    { tone: "onInverse", variant: "outline", className: "[&[aria-haspopup]]:aria-expanded:bg-background/10" },
+    { tone: "onInverse", variant: "ghost", className: "[&[aria-haspopup]]:aria-expanded:bg-background/20" },
 
     { touch: true, tone: "default", variant: "primary", className: "active:bg-brand/90" },
     { touch: true, tone: "default", variant: "secondary", className: "active:bg-secondary/80" },

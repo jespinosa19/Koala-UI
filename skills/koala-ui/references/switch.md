@@ -66,15 +66,19 @@ const [enabled, setEnabled] = useState(true)
 The common shell: a label and description on the left, the switch trailing right. The whole row is the label, so the full width is the hit target.
 
 ```tsx
-<label htmlFor="notifications" className="flex items-start gap-3 p-4">
-  <BellSimple className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+<label htmlFor="notifications" className="flex items-start gap-2 p-4">
+  <span className="flex h-5 shrink-0 items-center">
+    <BellSimple className="size-4 text-muted-foreground" />
+  </span>
   <div className="flex flex-1 flex-col gap-0.5">
-    <span className="text-sm font-medium leading-none">Push notifications</span>
+    <span className="text-sm font-medium">Push notifications</span>
     <span className="text-sm text-muted-foreground">
       Get notified when someone mentions you or replies to a thread.
     </span>
   </div>
-  <Switch id="notifications" defaultChecked className="mt-0.5" />
+  <span className="flex h-5 items-center">
+    <Switch id="notifications" defaultChecked />
+  </span>
 </label>
 ```
 
@@ -93,6 +97,7 @@ The control, Radix `Switch.Root` rendering a `<button>` with its thumb inside. F
 | required | boolean | false | Marks the hidden form input as required. |
 | name | string | - | Name of the hidden input submitted with a form. |
 | value | string | "on" | Value submitted with a form when on. |
+| size | "sm" \| "md" | "md" | `sm` is a 28 by 16 track for dense rows and lists; the hit area stays 40px. |
 | static | boolean | false | Kept for compatibility; controls no longer scale on press. |
 
 | Data attribute | Description |
@@ -107,6 +112,7 @@ The switch's drawing without the control: an `aria-hidden` `<span>` for a row th
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | checked* | boolean | - | Which state to paint. |
+| size | "sm" \| "md" | "md" | Matches the Switch it stands in for. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -144,5 +150,5 @@ No. A transparent pseudo-element extends the vertical click area to 40px without
 
 - Components and helpers: `Switch`, `SwitchIndicator`, `switchVariants`
 - Types: `SwitchProps`, `SwitchIndicatorProps`
-- Koala lib helpers it uses: `field-context`, `hit-area`, `pulse`, `tv`, `utils`
+- Koala lib helpers it uses: `field-context`, `hit-area`, `tv`, `utils`
 - npm packages: `radix-ui`

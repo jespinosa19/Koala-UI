@@ -118,15 +118,6 @@ Set `showRowsPerPage` and wire `rowsPerPage` / `onRowsPerPageChange` to let user
 />
 ```
 
-## Density
-
-Like the rest of Koala, Pagination honors the `density` axis (prop or `DensityProvider`). The whole toolbar lands on one matched control height: a 40px row when comfortable, a 32px row when compact.
-
-```tsx
-<Pagination density="comfortable" page={page} pageCount={16} onPageChange={setPage} showGoTo />
-<Pagination density="compact" page={page} pageCount={16} onPageChange={setPage} showGoTo />
-```
-
 ## Custom layout
 
 For a bespoke arrangement, drop the `show*` toggles and compose the parts yourself inside `PaginationRoot`. Every part: `PaginationInfo`, `PaginationControls`, `PaginationGoTo`, `PaginationRowsPerPage`, reads the shared state from context.
@@ -154,7 +145,6 @@ The ready toolbar: `PaginationRoot` with a default layout gated by `show*` toggl
 | onRowsPerPageChange | (rows: number) => void | - | Called with the next rows-per-page value. |
 | rowsPerPageOptions | number[] | [10, 20, 30, 50] | The choices the rows select offers. |
 | disabled | boolean | false | Disables every control at once. |
-| density | "comfortable" \| "compact" | - | One matched control height: 40px comfortable, 32px compact. Inherits the nearest `DensityProvider` (compact with none). |
 | showInfo | boolean | true | The `Page X of Y` readout. |
 | showControls | boolean | true | The previous and next buttons. |
 | showGoTo | boolean | false | The go-to-page field. |
@@ -173,7 +163,6 @@ The state provider and `<nav aria-label="Pagination">`, for a custom layout of t
 | onRowsPerPageChange | (rows: number) => void | - | Called with the next rows-per-page value. |
 | rowsPerPageOptions | number[] | [10, 20, 30, 50] | The choices the rows select offers. |
 | disabled | boolean | false | Disables every control at once. |
-| density | "comfortable" \| "compact" | - | One matched control height: 40px comfortable, 32px compact. Inherits the nearest `DensityProvider` (compact with none). |
 
 ### PaginationInfo
 
@@ -185,7 +174,7 @@ The previous and next buttons with the cluster's spacing. Forwards native `<div>
 
 ### PaginationPrevButton
 
-The outline icon button to the previous page, disabled on the first. Forwards `Button` props but `size`, `variant` and `iconOnly`; `children` replace the caret.
+The ghost icon button to the previous page, disabled on the first. Forwards `Button` props but `size`, `variant` and `iconOnly`; `children` replace the caret.
 
 ### PaginationNextButton
 
@@ -229,10 +218,6 @@ Set `showRowsPerPage` and pass `rowsPerPage` with `onRowsPerPageChange`. Customi
 
 Yes. Drop the `show*` toggles and compose `PaginationInfo`, `PaginationControls`, `PaginationGoTo`, and `PaginationRowsPerPage` yourself inside `PaginationRoot`; every part reads the shared state from context.
 
-### Does Pagination respect density?
-
-Yes. The `density` prop (or a surrounding DensityProvider) lands the whole toolbar on one matched control height: a 40px row when comfortable and a 32px row when compact.
-
 ## Exports and dependencies
 
 `npx koalaui-cli@latest add pagination` writes `components/ui/pagination/`. Import from `@/components/ui/pagination`:
@@ -240,5 +225,4 @@ Yes. The `density` prop (or a surrounding DensityProvider) lands the whole toolb
 - Components and helpers: `Pagination`, `PaginationRoot`, `PaginationInfo`, `PaginationControls`, `PaginationPrevButton`, `PaginationNextButton`, `PaginationGoTo`, `PaginationRowsPerPage`, `paginationVariants`
 - Types: `PaginationProps`, `PaginationRootProps`, `PaginationInfoProps`, `PaginationNavButtonProps`, `PaginationControlsProps`, `PaginationGoToProps`, `PaginationRowsPerPageProps`
 - Koala components it installs with it: `button`, `input`, `select`
-- Koala lib helpers it uses: `create-context`, `density`, `labels`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `create-context`, `icons`, `labels`, `tv`

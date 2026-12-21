@@ -5,6 +5,7 @@ import { Avatar as AvatarPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { createContext } from "@/lib/create-context"
+import { firstGraphemes } from "@/lib/initials"
 import { tv, type VariantProps } from "@/lib/tv"
 
 export const avatarVariants = tv({
@@ -96,19 +97,6 @@ export interface AvatarFallbackProps
   maxInitials?: number
 }
 
-const segmenter = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null
-
-function firstGraphemes(text: string, count: number) {
-  if (!segmenter) return Array.from(text).slice(0, count).join("")
-  let out = ""
-  let taken = 0
-  for (const { segment } of segmenter.segment(text)) {
-    if (taken++ >= count) break
-    out += segment
-  }
-  return out
-}
-
 export function AvatarFallback({
   className,
   maxInitials,
@@ -159,6 +147,7 @@ export function AvatarStatus({
   return (
     <span
       data-slot="avatar-status"
+      role={props["aria-label"] || props["aria-labelledby"] ? "img" : undefined}
       className={cn(slots.status(), statusColor[variant], statusPosition[position], className)}
       {...props}
     />

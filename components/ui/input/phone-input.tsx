@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { Popover } from "radix-ui"
-import { CaretDown, Check, MagnifyingGlass } from "koala-icons"
+import { CaretDown, Check, MagnifyingGlass } from "@/lib/icons"
 
 import { tv } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { useControlSize } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import {
   InputRoot,
@@ -22,21 +22,29 @@ type FlagArtSet = Record<
   React.ComponentType<{ className?: string; preserveAspectRatio?: string }>
 >
 
-let flagArt: FlagArtSet | undefined
-let flagArtLoad: Promise<void> | undefined
+type FlagArtLoad = Promise<FlagArtSet> & { status?: string; value?: FlagArtSet }
 
-function loadFlagArt() {
-  flagArtLoad ??= import("country-flag-icons/react/3x2").then((flags) => {
-    flagArt = flags as unknown as FlagArtSet
-  })
+let flagArtLoad: FlagArtLoad | undefined
+
+function loadFlagArt(): Promise<FlagArtSet> {
+  if (!flagArtLoad) {
+    const load: FlagArtLoad = import("country-flag-icons/react/3x2").then(
+      (flags) => flags as unknown as FlagArtSet,
+    )
+    load.status = "pending"
+    load.then((art) => {
+      load.status = "fulfilled"
+      load.value = art
+    })
+    flagArtLoad = load
+  }
   return flagArtLoad
 }
 
 if (typeof window === "undefined") void loadFlagArt()
 
 function FlagArt({ code, className }: { code: string; className?: string }) {
-  if (!flagArt) React.use(loadFlagArt())
-  const Art = flagArt?.[code]
+  const Art = React.use(loadFlagArt())[code]
   return Art ? <Art className={className} preserveAspectRatio="xMidYMid slice" /> : null
 }
 
@@ -50,10 +58,10 @@ const phoneInputVariants = tv({
       "focus-visible:outline-none focus-visible:bg-accent focus-visible:text-foreground",
       "disabled:pointer-events-none",
     ],
-    caret: "size-3 shrink-0 caret-turn-fast group-data-[state=open]:rotate-180",
+    caret: "size-4 shrink-0 caret-turn-fast group-data-[state=open]:rotate-180",
     dial: "shrink-0 select-none tabular-nums text-muted-foreground",
     content: [
-      "z-50 w-72 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg [--surface:var(--popover)]",
+      "z-50 w-72 overflow-hidden origin-(--radix-popover-content-transform-origin) rounded-md bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
       "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
       "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
@@ -73,9 +81,9 @@ const phoneInputVariants = tv({
   },
   variants: {
     size: {
-      sm: { trigger: "-ml-2.5 pl-2.5 pr-2.5 text-xs", dial: "text-sm pointer-coarse:text-base" },
-      md: { trigger: "-ml-3 pl-3 pr-3 text-sm", dial: "text-sm pointer-coarse:text-base" },
-      lg: { trigger: "-ml-3.5 pl-3.5 pr-3.5 text-sm", dial: "text-sm pointer-coarse:text-base" },
+      sm: { trigger: "-ml-2 pl-2 pr-2 text-xs", dial: "text-sm pointer-coarse:text-base" },
+      md: { trigger: "-ml-2.5 pl-2.5 pr-2.5 text-sm", dial: "text-sm pointer-coarse:text-base" },
+      lg: { trigger: "-ml-3 pl-3 pr-3 text-sm", dial: "text-sm pointer-coarse:text-base" },
     },
   },
   defaultVariants: { size: "md" },
@@ -185,6 +193,7 @@ export function PhoneInput({
   const numberRef = React.useRef<HTMLInputElement>(null)
   const searchRef = React.useRef<HTMLInputElement>(null)
   const optionRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+  const listboxId = React.useId()
 
   const results = React.useMemo(() => {
     const q = query.trim().toLowerCase().replace(/^\+/, "")
@@ -259,6 +268,8 @@ export function PhoneInput({
                   placeholder="Search countries…"
                   value={query}
                   aria-label="Search countries"
+                  aria-controls={listboxId}
+                  aria-activedescendant={results[activeIndex] ? `${listboxId}-${results[activeIndex].iso2}` : undefined}
                   onChange={(e) => {
                     setQuery(e.target.value)
                     setActiveIndex(0)
@@ -268,7 +279,7 @@ export function PhoneInput({
               </InputRoot>
             </div>
 
-            <div role="listbox" aria-label="Countries" className={slots.list()}>
+            <div id={listboxId} role="listbox" aria-label="Countries" className={slots.list()}>
               {results.length === 0 ? (
                 <p className={slots.empty()}>No countries found.</p>
               ) : (
@@ -277,6 +288,7 @@ export function PhoneInput({
                   return (
                     <button
                       key={c.iso2}
+                      id={`${listboxId}-${c.iso2}`}
                       ref={(el) => {
                         optionRefs.current[i] = el
                       }}

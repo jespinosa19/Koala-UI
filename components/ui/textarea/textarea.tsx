@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Notches } from "koala-icons"
+import { Notches } from "@/lib/icons"
 import { tv, type VariantProps } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
-import { useControlSize, type Density } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 
 const textareaVariants = tv({
@@ -13,7 +13,7 @@ const textareaVariants = tv({
       "group/textarea relative flex flex-col w-full overflow-hidden",
       "rounded-lg border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:outline-none focus-within:border-focus focus-within:focus-ring",
+      "focus-within:outline-none focus-within:border-field-focus focus-within:focus-ring",
       "autofill-tint",
     ],
     field: [
@@ -95,7 +95,6 @@ const [TextareaProvider, useTextareaContext] =
 export interface TextareaRootProps
   extends React.ComponentPropsWithoutRef<"div"> {
   size?: Size
-  density?: Density
   resize?: Resize
   hasError?: boolean
   disabled?: boolean
@@ -103,7 +102,6 @@ export interface TextareaRootProps
 
 function TextareaRoot({
   size,
-  density,
   resize = "vertical",
   hasError,
   disabled,
@@ -115,7 +113,7 @@ function TextareaRoot({
   const field = useFieldContext()
   const resolvedError = hasError ?? field?.hasError ?? false
   const resolvedDisabled = disabled ?? field?.disabled ?? false
-  const resolvedSize = useControlSize(size, density)
+  const resolvedSize = useControlSize(size)
   const slots = textareaVariants({
     size: resolvedSize,
     resize,

@@ -141,7 +141,7 @@ For full control over the footer, compose it by hand. `TextareaFooter` is a slot
 
 ## Sizes
 
-Three sizes scale padding, text, and the minimum height: `sm`, `md` (the default outside a `Form` or compact density), and `lg`. Set `size` on `TextareaRoot`; every part picks it up from context.
+Three sizes scale padding, text, and the minimum height: `sm` (the default outside a `Form`), `md`, and `lg`. Set `size` on `TextareaRoot`; every part picks it up from context.
 
 ```tsx
 <TextareaRoot size="sm">
@@ -210,8 +210,7 @@ The bordered surface; shares size, error and disabled state with every part thro
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | "md" | Padding, text and minimum height. Unset, it follows a surrounding `Form`, then the ambient density (compact resolves to `sm`). |
-| density | "comfortable" \| "compact" | - | Picks the default `size` (compact to `sm`, comfortable to `md`); an explicit `size` wins. |
+| size | "sm" \| "md" \| "lg" | "md" | Padding, text and minimum height. Unset, it follows a surrounding `Form`, else it is `sm`. |
 | resize | "none" \| "vertical" \| "horizontal" \| "both" | "vertical" | The corner drag handle and the axis it resizes. `autoResize` on the field hides it. |
 | hasError | boolean | false | Destructive border and focus ring, and `aria-invalid` on the field. Inherited from a surrounding `Field` when omitted. |
 | disabled | boolean | false | Dims the root and disables the field. Inherited from a surrounding `Field` when omitted. |
@@ -305,5 +304,4 @@ On a touch screen, every size switches from 14px to 16px text, because iOS zooms
 - Components and helpers: `TextareaRoot`, `TextareaField`, `TextareaFooter`, `TextareaCount`, `TextareaLabel`, `TextareaHint`, `textareaVariants`
 - Types: `TextareaRootProps`, `TextareaFieldProps`, `TextareaFooterProps`, `TextareaCountProps`, `TextareaLabelProps`, `TextareaHintProps`
 - Koala components it installs with it: `label`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `create-context`, `field-context`, `icons`, `surface`, `tv`

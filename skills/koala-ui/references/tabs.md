@@ -78,7 +78,7 @@ import {
 
 ## Segmented (default)
 
-The iOS segmented control: a padded rounded-rect track with equal-width segments, and a hairline between resting segments that fades out beside the selected one.
+A padded grey track whose segments size to their labels. The selected one sits on a light thumb with a fine edge that slides between them, and no rules divide the resting ones.
 
 ```tsx
 <Tabs defaultValue="overview">
@@ -137,7 +137,7 @@ A pill trough with the thumb sliding inside it, sized to each label rather than 
 A row of separate outlined chips for a showcase switcher, where each tab is a destination with its own icon rather than a view of one panel. The active chip settles onto a muted fill, so there is no sliding indicator. Chips take a 16px label with a 20px muted glyph, and paint an opaque fill (the ground they sit on) so the rail can be pinned with `sticky` over the artwork it switches. To fold the rail onto two rows on a phone, pass `flex-wrap` to `TabsList`.
 
 ```tsx
-import { House, PencilSimple as PencilSimpleLine, Money } from "koala-icons"
+import { House, PencilSimple as PencilSimpleLine, Money } from "@/lib/icons"
 <Tabs defaultValue="home" variant="chip">
   <TabsList>
     <TabsTrigger value="home"><House />Home</TabsTrigger>
@@ -151,7 +151,7 @@ import { House, PencilSimple as PencilSimpleLine, Money } from "koala-icons"
 ## Icons
 
 ```tsx
-import { House, Pulse as ActivityIcon, GearSix as Gear } from "koala-icons"
+import { House, Pulse as ActivityIcon, GearSix as Gear } from "@/lib/icons"
 <Tabs defaultValue="overview">
   <TabsList>
     <TabsTrigger value="overview"><House />Overview</TabsTrigger>
@@ -167,7 +167,7 @@ import { House, Pulse as ActivityIcon, GearSix as Gear } from "koala-icons"
 With `collapse`, a tab at rest shows only its icon and the selected one opens its label beside it. Wrap the text in `TabsTriggerLabel`: the outgoing label closes while the incoming one opens on the same clock, so the chip seems to travel, and a click mid-way turns it around from where it is. The folded label stays in the button, so its name is still read out.
 
 ```tsx
-import { Code, Eye } from "koala-icons"
+import { Code, Eye } from "@/lib/icons"
 <Tabs defaultValue="preview" collapse>
   <TabsList>
     <TabsTrigger value="preview"><Eye /><TabsTriggerLabel>Preview</TabsTriggerLabel></TabsTrigger>
@@ -181,7 +181,7 @@ import { Code, Eye } from "koala-icons"
 `TabsTriggerIcon` lets the glyph mark the selection: the tab's own icon at rest, a filled check once it is the chosen one. Both stay mounted and cross-fade (opacity, scale and blur) on the trigger's state, so a quick switch back reverses mid-way instead of restarting. The check is the label's ink, not brand. Pass `activeIcon` for another mark. Use it where each tab opens its own view. To narrow one list or grid by category, reach for [Chip Group](https://www.koalaui.com/docs/components/chip-group.md), which has the same icon to check.
 
 ```tsx
-import { House, PencilSimple as PencilSimpleLine, Money } from "koala-icons"
+import { House, PencilSimple as PencilSimpleLine, Money } from "@/lib/icons"
 <Tabs defaultValue="home" variant="chip">
   <TabsList>
     <TabsTrigger value="home">
@@ -199,15 +199,6 @@ import { House, PencilSimple as PencilSimpleLine, Money } from "koala-icons"
   </TabsList>
   …
 </Tabs>
-```
-
-## Density
-
-Tabs ship at one tight size (a 14px label in a 28px-tall trigger). `density` tightens the pill chrome for application UI: a snugger container and tighter concentric radii. Set it per tabs or for a whole subtree with `DensityProvider` - see [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<Tabs density="comfortable" defaultValue="a">…</Tabs>
-<Tabs density="compact" defaultValue="a">…</Tabs>
 ```
 
 ## Overflow
@@ -245,7 +236,7 @@ Pass `orientation="vertical"` and the rail stands beside its panel instead of ab
 
 ## Panel height
 
-Radix unmounts the panel you leave and mounts the one you arrive at, so panels of different heights make the block below the tabs snap from one to the other while the new panel is still fading up: two gestures fighting over the same moment. Wrap them in `TabsPanels` and the block eases to the new panel's height instead, with the fade riding along as one movement. It is the same measured box the Dock morphs with (`useMorphBox`).
+Radix unmounts the panel you leave and mounts the one you arrive at, so panels of different heights make the block below the tabs snap from one to the other. Wrap them in `TabsPanels` and the block eases to the new panel's height instead, while the panel itself swaps at once. It is the same measured box the Dock morphs with (`useMorphBox`).
 It is opt-in because it clips, which is exactly what makes the reveal read as one object. A panel that has to paint outside its own box (a sticky header, a popover that is not portalled) should stay unwrapped, and so should one that can grow without a ceiling: past a certain height the ease stops reading as a gesture and turns back into a jump.
 
 ```tsx
@@ -283,19 +274,32 @@ const pathname = usePathname()
 </TabNav>
 ```
 
+## Ghost
+
+The navigation look without the rule and the bar under it. A link rests bare, shows a soft fill under the pointer, and the current one keeps that fill. Use it where a line would fight the edge it sits on, like a site bar or a toolbar.
+
+```tsx
+<TabNav aria-label="Settings" variant="ghost">
+  {areas.map((area) => (
+    <TabNavLink key={area.href} asChild active={pathname === area.href}>
+      <Link href={area.href}>{area.label}</Link>
+    </TabNavLink>
+  ))}
+</TabNav>
+```
+
 ## API reference
 
 ### Tabs
 
-The root, Radix `Tabs.Root`; shares the variant and density with every part. Forwards all Radix `Root` props; every part accepts `className`, merged last.
+The root, Radix `Tabs.Root`; shares the variant with every part. Forwards all Radix `Root` props; every part accepts `className`, merged last.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | defaultValue | string | - | The tab selected on mount, when uncontrolled. |
 | value | string | - | The selected tab, when controlled. |
 | onValueChange | (value: string) => void | - | Called when the selected tab changes. |
-| variant | "segmented" \| "pill" \| "folder" \| "line" \| "chip" | "segmented" (vertical: "pill") | iOS-style padded segmented control with equal-width segments, pill trough, filled tab over a sliding bar, bare sliding underline, or separate outlined chips with no indicator. |
-| density | "comfortable" \| "compact" | "compact" | Tightens the pill trough and the concentric radii; the label size stays. Falls back to the nearest `DensityProvider`. |
+| variant | "segmented" \| "pill" \| "folder" \| "ghost" \| "line" \| "chip" | "segmented" (vertical: "pill") | Padded segmented control with a sliding thumb, pill trough, filled tab over a sliding bar, filled tab with no bar or rule, bare sliding underline, or separate outlined chips with no indicator. |
 | collapse | boolean | false | Tabs at rest show only their icon; the selected one opens its `TabsTriggerLabel` beside it. The chip is painted on the trigger, and segments take their own width. |
 | orientation | "horizontal" \| "vertical" | "horizontal" | `vertical` stands the rail beside the panel, with up and down arrow keys. |
 | activationMode | "automatic" \| "manual" | "automatic" | Whether a tab is selected on focus or only on click and Enter. |
@@ -312,6 +316,7 @@ The row of triggers, Radix `Tabs.List`, with the sliding indicator inside. Scrol
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | loop | boolean | true | Whether arrow keys wrap from the last tab to the first. |
+| bleed | boolean | false | Runs the list, and the `line` rule under it, past the page's side padding to both edges of the pane, the way a full-bleed table does. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -356,7 +361,7 @@ Optional wrapper that eases its height to the incoming panel instead of snapping
 
 ### TabsContent
 
-One panel, Radix `Tabs.Content`; fades up when it becomes active. Forwards all Radix `Content` props.
+One panel, Radix `Tabs.Content`; it swaps in at once, with no entrance, because arrow keys switch panels. Forwards all Radix `Content` props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -374,8 +379,7 @@ A row of links that looks like a `TabsList`, for navigation between pages: a `<n
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | "line" \| "folder" \| "pill" \| "segmented" \| "chip" | "folder" | The same looks as `Tabs`; `folder` is the one for page navigation. |
-| density | "comfortable" \| "compact" | "compact" | As on `Tabs`. Falls back to the nearest `DensityProvider`. |
+| variant | "line" \| "folder" \| "ghost" \| "pill" \| "segmented" \| "chip" | "folder" | The same looks as `Tabs`; `folder` is the one for page navigation, `ghost` the same without the rule and bar. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -406,11 +410,11 @@ Each `TabsTrigger` and its matching `TabsContent` share the same `value` string,
 
 ### What is the difference between the pill, segmented, folder, line, and chip variants?
 
-`segmented` (the default) is the iOS control: a padded rounded-rect track, equal-width segments and hairlines between the resting ones. `pill` is a pill trough whose thumb sizes to each label, and the rail a vertical Tabs falls back to. `folder` keeps a pill background on the active tab plus a sliding bar on a bottom rule. `line` drops the container entirely and shows only the ink underline bar. `chip` is a row of separate outlined chips with no sliding indicator, where the active chip settles onto a muted fill; reach for it when each tab is a destination with its own icon, like a marketing page switcher.
+`segmented` (the default) is a padded grey track with segments sized to their labels and a light thumb with a fine edge sliding under the selected one. `pill` is a pill trough whose thumb sizes to each label, and the rail a vertical Tabs falls back to. `folder` keeps a pill background on the active tab plus a sliding bar on a bottom rule. `line` drops the container entirely and shows only the accent underline bar. `chip` is a row of separate outlined chips with no sliding indicator, where the active chip settles onto a muted fill; reach for it when each tab is a destination with its own icon, like a marketing page switcher.
 
 ### Can I change the size of the tabs?
 
-Tabs ship at a single tight size (a 14px label in a 28px-tall trigger), so the control stays consistent everywhere. To make the chrome snugger for dense application UI, use `density` (`comfortable` or `compact`), which tightens the container padding and concentric radii without changing the text size. Set it per Tabs or for a subtree via `DensityProvider`.
+Tabs ship at a single tight size (a 14px label in a 28px-tall trigger), so the control stays consistent everywhere.
 
 ### How does the active indicator slide?
 
@@ -434,5 +438,5 @@ Drop a Koala icon as a child of `TabsTrigger` alongside the label. The recipe al
 
 - Components and helpers: `Tabs`, `TabsList`, `TabsTrigger`, `TabsTriggerIcon`, `TabsTriggerLabel`, `TabsContent`, `TabsPanels`, `TabNav`, `TabNavLink`, `tabsVariants`
 - Types: `TabsProps`, `TabsTriggerProps`, `TabsTriggerIconProps`, `TabNavProps`, `TabNavLinkProps`
-- Koala lib helpers it uses: `create-context`, `density`, `hit-area`, `morph`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `hit-area`, `icons`, `morph`, `tv`, `utils`
+- npm packages: `radix-ui`

@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Eye, EyeSlash } from "koala-icons"
+import { Eye, EyeSlash } from "@/lib/icons"
 import { tv, type VariantProps } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
-import { useControlSize, type Density } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 
 const inputVariants = tv({
@@ -13,7 +13,7 @@ const inputVariants = tv({
       "flex items-center w-full overflow-hidden",
       "border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:outline-none focus-within:border-focus focus-within:focus-ring",
+      "focus-within:outline-none focus-within:border-field-focus focus-within:focus-ring",
       "autofill-tint",
     ],
     field: [
@@ -27,7 +27,7 @@ const inputVariants = tv({
       "flex shrink-0 items-center",
       "text-muted-foreground",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-      "[&_svg:not([class*='size-'])]:size-4",
+      "[&_svg:not([class*='size-'])]:size-4 pointer-coarse:[&_svg:not([class*='size-'])]:size-5",
     ],
     floating: "relative flex min-w-0 flex-1 self-stretch",
     floatingField: [
@@ -45,13 +45,15 @@ const inputVariants = tv({
       "peer-focus:scale-[0.8] peer-[:not(:placeholder-shown)]:scale-[0.8] peer-autofill:scale-[0.8]",
     ],
     prefixLabel: [
-      "flex shrink-0 items-center self-stretch",
-      "border-r border-input bg-[var(--surface,var(--background))] text-muted-foreground",
-      "whitespace-nowrap select-none font-medium",
+      "flex shrink-0 items-center self-stretch -mr-1.5 has-[svg]:mr-0",
+      "text-sm pointer-coarse:text-base text-muted-foreground",
+      "whitespace-nowrap select-none",
+      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     ],
     suffixButton: [
       "flex shrink-0 cursor-pointer items-center justify-center",
       "text-muted-foreground hover:text-foreground hover:bg-accent",
+      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:[&_svg:not([class*='size-'])]:size-5",
       "transition-[color,background-color,scale] duration-fast ease-out",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
     ],
@@ -66,35 +68,28 @@ const inputVariants = tv({
           "[&:not(:focus-within)]:hover:border-input",
           "[&:not(:focus-within)]:hover:bg-[var(--surface,var(--background))]",
         ],
-        prefixLabel: "border-transparent bg-transparent",
       },
     },
     size: {
       sm: {
-        root: "h-control-sm rounded-md gap-1.5 px-2.5 has-[>[data-slot=input-field]:first-child]:pl-3 has-[>[data-slot=input-floating]]:h-11 has-[>[data-slot=input-floating]:first-child]:pl-3",
+        root: "h-control-sm rounded-md gap-1.5 px-2 has-[>[data-slot=input-field]:first-child]:pl-2.5 has-[>[data-slot=input-prefix-label]:first-child]:pl-2.5 has-[>[data-slot=input-floating]]:h-11 has-[>[data-slot=input-floating]:first-child]:pl-2.5",
         field: "py-0 text-sm pointer-coarse:text-base",
-        adornment: "[&_svg:not([class*='size-'])]:size-[15px]",
         floatingField: "pt-3.5 text-sm pointer-coarse:text-base",
         floatingLabel: "text-sm peer-focus:-translate-y-[calc(50%+0.5625rem)] peer-[:not(:placeholder-shown)]:-translate-y-[calc(50%+0.5625rem)] peer-autofill:-translate-y-[calc(50%+0.5625rem)]",
-        prefixLabel: "-ml-2.5 pl-2.5 pr-2.5 text-xs",
         suffixButton: "size-6 -mr-1.5 rounded-sm pointer-coarse:h-auto pointer-coarse:w-10 pointer-coarse:self-stretch pointer-coarse:-mr-2.5 pointer-coarse:not-last:mr-0",
       },
       md: {
-        root: "h-control-md rounded-[calc(var(--radius)*0.875)] gap-2 px-3 has-[>[data-slot=input-field]:first-child]:pl-3.5 has-[>[data-slot=input-floating]]:h-12 has-[>[data-slot=input-floating]:first-child]:pl-3.5",
+        root: "h-control-md rounded-[calc(var(--radius)*0.8333)] gap-1.5 px-2.5 has-[>[data-slot=input-field]:first-child]:pl-3 has-[>[data-slot=input-prefix-label]:first-child]:pl-3 has-[>[data-slot=input-floating]]:h-12 has-[>[data-slot=input-floating]:first-child]:pl-3",
         field: "py-0 text-sm pointer-coarse:text-base",
-        adornment: "[&_svg:not([class*='size-'])]:size-4",
         floatingField: "pt-4 text-sm pointer-coarse:text-base",
         floatingLabel: "text-sm peer-focus:-translate-y-[calc(50%+0.625rem)] peer-[:not(:placeholder-shown)]:-translate-y-[calc(50%+0.625rem)] peer-autofill:-translate-y-[calc(50%+0.625rem)]",
-        prefixLabel: "-ml-3 pl-3 pr-3 text-sm",
         suffixButton: "size-7 -mr-2 rounded-[calc(var(--radius)*0.625)] pointer-coarse:h-auto pointer-coarse:w-10 pointer-coarse:self-stretch pointer-coarse:-mr-3 pointer-coarse:not-last:mr-0",
       },
       lg: {
-        root: "h-control-lg rounded-lg gap-2 px-3.5 has-[>[data-slot=input-field]:first-child]:pl-4 has-[>[data-slot=input-floating]]:h-14 has-[>[data-slot=input-floating]:first-child]:pl-4",
+        root: "h-control-lg rounded-[calc(var(--radius)*0.9167)] gap-1.5 px-3 has-[>[data-slot=input-field]:first-child]:pl-3.5 has-[>[data-slot=input-prefix-label]:first-child]:pl-3.5 has-[>[data-slot=input-floating]]:h-14 has-[>[data-slot=input-floating]:first-child]:pl-3.5",
         field: "py-0 text-sm pointer-coarse:text-base",
-        adornment: "[&_svg:not([class*='size-'])]:size-[18px]",
         floatingField: "pt-5 text-base",
         floatingLabel: "text-base peer-focus:-translate-y-[calc(50%+0.75rem)] peer-[:not(:placeholder-shown)]:-translate-y-[calc(50%+0.75rem)] peer-autofill:-translate-y-[calc(50%+0.75rem)]",
-        prefixLabel: "-ml-3.5 pl-3.5 pr-3.5 text-sm",
         suffixButton: "size-8 -mr-2 rounded-md pointer-coarse:h-auto pointer-coarse:w-10 pointer-coarse:self-stretch pointer-coarse:-mr-3.5 pointer-coarse:not-last:mr-0",
       },
     },
@@ -137,7 +132,6 @@ export interface InputRootProps extends React.ComponentPropsWithoutRef<"div"> {
   variant?: Variant
   hasError?: boolean
   disabled?: boolean
-  density?: Density
 }
 
 function InputRoot({
@@ -145,7 +139,6 @@ function InputRoot({
   variant = "default",
   hasError,
   disabled,
-  density,
   className,
   children,
   ...props
@@ -153,7 +146,7 @@ function InputRoot({
   const field = useFieldContext()
   const resolvedError = hasError ?? field?.hasError ?? false
   const resolvedDisabled = disabled ?? field?.disabled ?? false
-  const resolvedSize = useControlSize(size, density)
+  const resolvedSize = useControlSize(size)
   const slots = inputVariants({
     size: resolvedSize,
     variant,
@@ -307,7 +300,6 @@ export interface PasswordInputProps extends InputFieldProps {
   size?: Size
   variant?: Variant
   hasError?: boolean
-  density?: Density
 }
 
 function PasswordInput({
@@ -316,7 +308,6 @@ function PasswordInput({
   variant,
   hasError,
   disabled,
-  density,
   className,
   ...fieldProps
 }: PasswordInputProps) {
@@ -328,7 +319,6 @@ function PasswordInput({
       variant={variant}
       hasError={hasError}
       disabled={disabled}
-      density={density}
       className={rootClassName}
     >
       <InputField

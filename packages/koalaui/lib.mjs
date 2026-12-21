@@ -538,3 +538,73 @@ export function chunk(list, size) {
 export const normalize = (s) => s.replace(/\r\n/g, "\n")
 /** @param {string} s */
 export const sha = (s) => createHash("sha256").update(normalize(s)).digest("hex").slice(0, 16)
+
+/**
+ * The starter files `add app-shell --scaffold` writes into a Next.js app: the frame once in the
+ * (app) route group's layout, the navigation beside it, and a first page that uses AppShellPage.
+ * The page lives at /dashboard so it never collides with the site's own app/page.tsx.
+ * @returns {Record<string, string>}
+ */
+export function appShellScaffold() {
+  return {
+    "app/(app)/nav.tsx": `import { ChartLineUp, GearSix, SquaresFour, Tray, Users } from "koala-icons"
+
+import type { AppShellNavGroup, AppShellUser } from "@/components/ui/app-shell"
+
+export const NAV: AppShellNavGroup[] = [
+  {
+    items: [
+      { label: "Dashboard", icon: <SquaresFour weight="bold" />, href: "/dashboard" },
+      { label: "Analytics", icon: <ChartLineUp weight="bold" />, href: "/analytics" },
+      { label: "Inbox", icon: <Tray weight="bold" />, href: "/inbox" },
+    ],
+  },
+  {
+    label: "Workspace",
+    items: [
+      { label: "Team", icon: <Users weight="bold" />, href: "/team" },
+      { label: "Settings", icon: <GearSix weight="bold" />, href: "/settings" },
+    ],
+  },
+]
+
+export const USER: AppShellUser = {
+  name: "Your name",
+  menu: [{ label: "Profile", href: "/settings" }, "separator", { label: "Sign out" }],
+}
+`,
+    "app/(app)/layout.tsx": `"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
+import { AppShell } from "@/components/ui/app-shell"
+
+import { NAV, USER } from "./nav"
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AppShell workspace={{ name: "Your app" }} nav={NAV} user={USER} active={usePathname()} linkComponent={Link}>
+      {children}
+    </AppShell>
+  )
+}
+`,
+    "app/(app)/dashboard/page.tsx": `import { AppShellPage } from "@/components/ui/app-shell"
+import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderHeading } from "@/components/ui/layout"
+
+export default function DashboardPage() {
+  return (
+    <AppShellPage breadcrumbs={[{ label: "Dashboard" }]}>
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderHeading>Dashboard</PageHeaderHeading>
+          <PageHeaderDescription>Every screen under app/(app) opens inside the shell.</PageHeaderDescription>
+        </PageHeaderContent>
+      </PageHeader>
+    </AppShellPage>
+  )
+}
+`,
+  }
+}

@@ -175,15 +175,6 @@ Pair each `StepperTitle` with a `StepperDescription` in a vertical stack. Vertic
 </Stepper>
 ```
 
-## Density
-
-Density retunes the indicator size, connector geometry, and text, without touching color or radius. `comfortable` suits onboarding; `compact` fits dense app UI and dialogs.
-
-```tsx
-<Stepper defaultValue={2} density="comfortable">…</Stepper>
-<Stepper defaultValue={2} density="compact">…</Stepper>
-```
-
 ## Loading & disabled
 
 Set `loading` on the active step while it validates or submits: its bar pulses (on circles the number turns into a spinner). Mark unreachable steps `disabled` to block selection and mute them.
@@ -198,12 +189,12 @@ Set `loading` on the active step while it validates or submits: its bar pulses (
 
 ## In a dialog
 
-The headline use case. Reach for `DialogStepper` (from `@/components/ui/dialog`). Place it first, above the title: the bars name each screen, so the bodies need no heading of their own, and it inherits the dialog's density. Put the step bodies in `StepperPanels` with the same `value`: the dialog grows or shrinks to each step and the body slides in from the side you moved. Cancel turns into Back after the first step, the last step names its action, and a final panel confirms the result before the dialog closes.
+The headline use case. Reach for `DialogStepper` (from `@/components/ui/dialog`). Place it first, above the title: the bars name each screen, so the bodies need no heading of their own, and it inherits the dialog's sizing. Put the step bodies in `StepperPanels` with the same `value`: the dialog grows or shrinks to each step and the body slides in from the side you moved. Cancel turns into Back after the first step, the last step names its action, and a final panel confirms the result before the dialog closes.
 
 ```tsx
 const [step, setStep] = React.useState(1)
 
-<DialogContent size="md" density="compact">
+<DialogContent size="md">
   <DialogStepper value={step} onValueChange={setStep}>
     {WIZARD.map((title, i) => (
       <StepperItem key={title} step={i + 1} disabled={i + 1 > step}>
@@ -226,7 +217,7 @@ const [step, setStep] = React.useState(1)
     </StepperPanels>
 
     <DialogFooter className="sm:justify-between">
-      <Button type="button" variant="ghost" swapKey={step === 1 ? "cancel" : "back"}>
+      <Button type="button" variant="outline" swapKey={step === 1 ? "cancel" : "back"}>
         {step === 1 ? "Cancel" : "Back"}
       </Button>
       <Button type="submit" swapKey={label}>{label}</Button>
@@ -248,7 +239,6 @@ The root: holds the active step and renders a `<div role="group">`. Forwards all
 | onValueChange | (step: number) => void | - | Fires when a `StepperTrigger` selects its step. |
 | variant | "outline" \| "solid" \| "bars" | "bars" | `bars` draws each step as a progress bar over its label, horizontal only (a vertical stepper falls back to `outline`); `outline` is a ringed circle with a halo on the active step; `solid` fills every state flat. |
 | orientation | "horizontal" \| "vertical" | "horizontal" | A row with the label under each circle, or a column with the label beside it. |
-| density | "comfortable" \| "compact" | - | Indicator size (28 or 24px) and text tier. Inherits the nearest `DensityProvider` when omitted. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -256,7 +246,7 @@ The root: holds the active step and renders a `<div role="group">`. Forwards all
 
 | CSS variable | Description |
 | --- | --- |
-| --step-size | The indicator diameter, set per density (`1.75rem` or `1.5rem`); every connector offset derives from it. |
+| --step-size | The indicator diameter (`1.5rem`); every connector offset derives from it. |
 
 ### StepperItem
 
@@ -340,7 +330,7 @@ Only for navigable steppers. `StepperTrigger` is the clickable region that selec
 
 ### How do I put a stepper in a dialog?
 
-Reach for `DialogStepper` from `@/components/ui/dialog` and place it first, above the title. It draws bars by default and inherits the dialog's density, so you only drive its `value` from the dialog's own step state. Wrap the step bodies in `StepperPanels` with the same `value` so the dialog's height follows each step instead of jumping.
+Reach for `DialogStepper` from `@/components/ui/dialog` and place it first, above the title. It draws bars by default and follows the dialog's sizing, so you only drive its `value` from the dialog's own step state. Wrap the step bodies in `StepperPanels` with the same `value` so the dialog's height follows each step instead of jumping.
 
 ### Why do my fields come back empty when I go Back?
 
@@ -353,5 +343,5 @@ A `StepperPanel` unmounts when its step is not on show, so uncontrolled inputs l
 - Components and helpers: `Stepper`, `StepperItem`, `StepperTrigger`, `StepperIndicator`, `StepperTitle`, `StepperDescription`, `StepperSeparator`, `StepperPanels`, `StepperPanel`, `stepperVariants`
 - Types: `StepperProps`, `StepperItemProps`, `StepperTriggerProps`, `StepperPanelsProps`, `StepperPanelProps`
 - Koala components it installs with it: `spinner`
-- Koala lib helpers it uses: `create-context`, `density`, `hit-area`, `morph`, `motion`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `hit-area`, `icons`, `morph`, `motion`, `tv`, `utils`
+- npm packages: `radix-ui`

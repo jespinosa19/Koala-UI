@@ -3,10 +3,9 @@
 import * as React from "react"
 import { Toggle as TogglePrimitive } from "radix-ui"
 
-import { useButtonSize } from "@/lib/density"
+import { useButtonSize } from "@/lib/surface"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitBox, hitCoarse, hitY } from "@/lib/hit-area"
-import { usePulse } from "@/lib/pulse"
 
 export const toggleItemBase = [
   "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--button-radius,var(--button-corner))] border border-input bg-[var(--surface,var(--background))] font-medium text-muted-foreground",
@@ -18,7 +17,7 @@ export const toggleItemBase = [
 ]
 
 const glyph =
-  "col-start-1 row-start-1 flex items-center justify-center transition-[opacity,scale,filter] duration-base ease-out motion-reduce:transition-none"
+  "col-start-1 row-start-1 flex items-center justify-center transition-[opacity,scale,filter] duration-base ease-out motion-reduce-fade"
 
 export const toggleVariants = tv({
   slots: {
@@ -49,9 +48,9 @@ export const toggleVariants = tv({
       },
     },
     size: {
-      sm: { root: "h-control-sm [--button-corner:var(--radius-md)] px-3 text-sm has-[>svg]:px-2.5 has-[>[data-slot=toggle-icon]]:px-2.5" },
-      md: { root: `h-control-md [--button-corner:calc(var(--radius)*0.875)] px-4 text-sm has-[>svg]:px-3 has-[>[data-slot=toggle-icon]]:px-3 ${hitCoarse}` },
-      lg: { root: `h-control-lg [--button-corner:var(--radius-lg)] px-5 text-sm has-[>svg]:px-4 has-[>[data-slot=toggle-icon]]:px-4 ${hitCoarse}` },
+      sm: { root: "h-control-sm [--button-corner:var(--radius-md)] px-2.5 text-sm has-[>svg]:px-2 has-[>[data-slot=toggle-icon]]:px-2" },
+      md: { root: `h-control-md [--button-corner:calc(var(--radius)*0.8333)] px-3 text-sm has-[>svg]:px-2.5 has-[>[data-slot=toggle-icon]]:px-2.5 ${hitCoarse}` },
+      lg: { root: `h-control-lg [--button-corner:calc(var(--radius)*0.9167)] px-3.5 text-sm has-[>svg]:px-3 has-[>[data-slot=toggle-icon]]:px-3 ${hitCoarse}` },
       xl: { root: "h-control-xl [--button-corner:calc(var(--radius)*1.125)] px-6 text-base has-[>svg]:px-5 has-[>[data-slot=toggle-icon]]:px-5 [&_svg:not([class*='size-'])]:size-5" },
     },
     iconOnly: {
@@ -61,10 +60,10 @@ export const toggleVariants = tv({
   },
   compoundVariants: [
     { size: "sm", iconOnly: false, className: { root: hitY } },
-    { size: "sm", iconOnly: true, className: { root: `w-control-sm ${hitBox}` } },
-    { size: "md", iconOnly: true, className: { root: "w-control-md" } },
-    { size: "lg", iconOnly: true, className: { root: "w-control-lg" } },
-    { size: "xl", iconOnly: true, className: { root: "w-control-xl" } },
+    { size: "sm", iconOnly: true, className: { root: `w-control-sm [&_svg:not([class*='size-'])]:size-4.5 ${hitBox}` } },
+    { size: "md", iconOnly: true, className: { root: "w-control-md [&_svg:not([class*='size-'])]:size-5" } },
+    { size: "lg", iconOnly: true, className: { root: "w-control-lg [&_svg:not([class*='size-'])]:size-5.5" } },
+    { size: "xl", iconOnly: true, className: { root: "w-control-xl [&_svg:not([class*='size-'])]:size-6" } },
   ],
   defaultVariants: { variant: "outline", size: "md", iconOnly: false },
 })
@@ -75,20 +74,16 @@ export interface ToggleProps
 
 export function Toggle({ className, variant, size, iconOnly, onPressedChange, asChild, children, ...props }: ToggleProps) {
   const resolved = useButtonSize(size)
-  const { root } = toggleVariants({ variant, size: resolved === "xs" ? "sm" : resolved, iconOnly })
-  const [pulse, firePulse] = usePulse({ slot: "toggle-pulse", edge: variant === "ghost" ? "flush" : "border" })
+  const { root } = toggleVariants({ variant, size: resolved === "xs" || resolved === "2xs" ? "sm" : resolved, iconOnly })
   return (
     <TogglePrimitive.Root
       data-slot="toggle"
       className={root({ className })}
-      onPressedChange={(next) => {
-        if (next) firePulse()
-        onPressedChange?.(next)
-      }}
+      onPressedChange={onPressedChange}
       asChild={asChild}
       {...props}
     >
-      {asChild ? children : <>{children}{pulse}</>}
+      {children}
     </TogglePrimitive.Root>
   )
 }

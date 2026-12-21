@@ -146,7 +146,7 @@ Use `BreadcrumbEllipsis` inside a `BreadcrumbItem` to indicate hidden ancestors 
 Make the collapsed segment interactive: drop a [DropdownMenu](https://www.koalaui.com/docs/components/dropdown-menu.md) into the `BreadcrumbItem` so the ellipsis opens a menu of the hidden ancestors - full keyboard navigation and focus management come from the underlying Radix primitive. The dots sit in a container that reveals its surface on hover and while open, so the collapsed crumb reads as a tappable control, with a 40px tap target.
 
 ```tsx
-import { DotsThree } from "koala-icons"
+import { DotsThree } from "@/lib/icons"
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
 } from "@/components/ui/dropdown-menu"
@@ -303,7 +303,7 @@ Use `BreadcrumbEllipsis` as a static indicator that ancestors are hidden when th
 
 ### The links look short but feel easy to tap. How is the hit area handled?
 
-`BreadcrumbLink` and `BreadcrumbEllipsis` keep a tight visual footprint but extend their tap target to about 40px with an inert `before` pseudo-element, so small crumbs stay comfortable to click without changing the layout.
+`BreadcrumbLink` and `BreadcrumbEllipsis` keep a tight visual footprint but extend their tap target to about 40px with an inert `before` pseudo-element, so small crumbs stay easy to click without changing the layout.
 
 ## Exports and dependencies
 
@@ -311,5 +311,5 @@ Use `BreadcrumbEllipsis` as a static indicator that ancestors are hidden when th
 
 - Components and helpers: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`
 - Types: `BreadcrumbLinkProps`
-- Koala lib helpers it uses: `hit-area`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `hit-area`, `icons`, `utils`
+- npm packages: `radix-ui`

@@ -153,8 +153,7 @@ A `<select>` in a positioned frame with the caret. Every `<select>` prop but `mu
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`). |
-| density | "comfortable" \| "compact" | - | Only picks the default `size` (`compact` is `sm`, `comfortable` is `md`). |
+| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) and is `sm` otherwise. |
 
 ### NativeSelectOption
 
@@ -192,5 +191,4 @@ On the frame around the select, so `w-56` or `flex-1` sizes the control and move
 
 - Components and helpers: `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup`, `nativeSelectVariants`
 - Types: `NativeSelectProps`
-- Koala lib helpers it uses: `density`, `field-context`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `field-context`, `icons`, `surface`, `tv`

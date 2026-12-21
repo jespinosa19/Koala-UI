@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { useInView } from "@/lib/in-view"
+import { stagger } from "@/lib/motion"
 
 export interface StaggerProps extends React.ComponentProps<"div"> {
   step?: number
@@ -12,7 +13,7 @@ export interface StaggerProps extends React.ComponentProps<"div"> {
 }
 
 export function Stagger({
-  step = 70,
+  step = stagger.product,
   blur = false,
   inView = false,
   ref,
@@ -57,7 +58,7 @@ export function Stagger({
         }
         return React.cloneElement(child, {
           className: cn(entrance, child.props.className),
-          style: { animationDelay: `${index * step}ms`, ...child.props.style },
+          style: { animationDelay: `${Math.min(index, stagger.cap) * step}ms`, ...child.props.style },
         })
       })}
     </div>

@@ -14,7 +14,7 @@ A surface that groups related content. The reference multi-part component: one t
     Billed annually. Cancel anytime from settings.
   </CardContent>
   <CardFooter className="gap-2">
-    <Button variant="ghost">Learn more</Button>
+    <Button variant="outline">Learn more</Button>
     <Button>Upgrade</Button>
   </CardFooter>
 </Card>
@@ -93,7 +93,7 @@ import {
     Billed annually. Cancel anytime from settings.
   </CardContent>
   <CardFooter className="gap-2">
-    <Button variant="ghost">Maybe later</Button>
+    <Button variant="outline">Maybe later</Button>
     <Button>Upgrade</Button>
   </CardFooter>
 </Card>
@@ -111,15 +111,6 @@ Card is the other shape: two props, and everything else is composition. Turn a *
 <Card variant="default">…</Card>
 <Card variant="outline">…</Card>
 <Card variant="elevated">…</Card>
-```
-
-## Density
-
-`density` flows from the root through context to every part’s padding and the title scale. `compact` is the Koala default (16px padding & gaps, 1rem title); `comfortable` is the spacious alternative for marketing layouts. Set it per-card or for a whole subtree with `DensityProvider` - see [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<Card>…</Card>
-<Card density="comfortable">…</Card>
 ```
 
 ## Media
@@ -143,7 +134,7 @@ Card is the other shape: two props, and everything else is composition. Turn a *
   </CardFooter>
 </Card>
 
-<Card className="w-full max-w-xs" density="comfortable">
+<Card className="w-full max-w-xs">
   <CardHeader>
     <CardTitle>Mountain retreat</CardTitle>
     <CardDescription>Media can close the card too.</CardDescription>
@@ -197,47 +188,17 @@ A wide action (a period switch, a select) leaves the title a sliver of room on a
 
 ## Dashboard widget
 
-A dashboard widget is a Card, not a component of its own. `CardTitle` names it, `CardDescription` carries the figure or the period, `CardAction` holds the control that changes it (a segmented period switch, a Select, a legend or a menu), and `CardContent` holds the body: a [Chart](https://www.koalaui.com/docs/components/chart.md), an [ActivityFeed](https://www.koalaui.com/docs/components/activity-feed.md) or a list. `CardFooter` closes it with a way to see more. Not every block on a dashboard needs a box: a [StatGroup](https://www.koalaui.com/docs/components/stat.md), a [Ranking](https://www.koalaui.com/docs/components/ranking.md) and a [DataTable](https://www.koalaui.com/docs/components/data-table.md) bring their own header and sit straight on the sheet.
-
-```tsx
-<Card>
-  <CardHeader>
-    <CardTitle>Revenue</CardTitle>
-    <CardDescription className="tabular-nums">$179,400 · last 30 days</CardDescription>
-    <CardAction wrap="narrow">
-      <ToggleGroup type="single" variant="segmented" size="sm" value={period} onValueChange={setPeriod} aria-label="Period">
-        <ToggleGroupItem value="7d">7d</ToggleGroupItem>
-        <ToggleGroupItem value="30d">30d</ToggleGroupItem>
-        <ToggleGroupItem value="12m">12m</ToggleGroupItem>
-      </ToggleGroup>
-    </CardAction>
-  </CardHeader>
-  <CardContent>
-    <Chart data={rows} index="at" config={config} className="h-56">
-      <ChartGrid />
-      <ChartYAxis tickFormatter={usdK} />
-      <ChartArea dataKey="revenue" />
-      <ChartLine dataKey="revenue" markEnd />
-      <ChartXAxis />
-      <ChartTooltip />
-    </Chart>
-  </CardContent>
-  <CardFooter>
-    <Button variant="outline" size="sm">View report</Button>
-  </CardFooter>
-</Card>
-```
+A tile on a dashboard is a [Widget](https://www.koalaui.com/docs/components/widget.md), not a Card. A widget has a fixed anatomy every tile on the board shares (icon and title, figure with trend and range, a data body, an empty state) and a size in the `WidgetGrid`. Card stays the frame for everything else: a form, a plan, a profile, a group of settings.
 
 ## API reference
 
 ### Card
 
-The root, a flex column whose density flows to every part. Forwards all native `<div>` props. Every part accepts `className`, merged last.
+The root, a flex column that shares its padding with every part. Forwards all native `<div>` props. Every part accepts `className`, merged last.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | variant | "default" \| "outline" \| "elevated" | "default" | A hairline-shadow contour, a bare border, or a filled card on a large shadow (the only one with a fill). |
-| density | "comfortable" \| "compact" | "compact" | Padding and gaps (16px or 24px) and the title size. Falls back to the nearest `DensityProvider`. |
 | interactive | boolean | false | Pointer, a hover lift that follows the variant, and a focus ring, for a card that is itself a link or button. |
 | asChild | boolean | false | Renders the card onto its single child (Radix Slot), such as an `<a>`. |
 
@@ -271,11 +232,11 @@ The header's top-right slot, for a button or control. Forwards all native `<div>
 
 ### CardContent
 
-The body, padded to the density. Forwards all native `<div>` props.
+The body, padded to match the card. Forwards all native `<div>` props.
 
 ### CardFooter
 
-A row for actions, padded to the density. Forwards all native `<div>` props.
+A row for actions, padded to match the card. Forwards all native `<div>` props.
 
 ### CardMedia
 
@@ -297,7 +258,7 @@ Pass wrap="narrow" on CardAction. Once the card header is under 24rem the action
 
 ### Is there a Widget component for dashboards?
 
-No, on purpose: a widget is a Card. CardHeader with CardTitle, CardDescription and a CardAction for the period switch or menu, CardContent for the chart or feed, CardFooter for the link to more. A second component with the same parts would only make you choose between two names. KPI bands, rankings and data tables bring their own headers and sit on the page without a card.
+Yes: Widget. A tile on a dashboard always has the same parts (icon and title, figure, trend, range, a data body, an empty state) and a size in a WidgetGrid, so it is its own component rather than a Card dressed up each time. Use Card for framed content that is not a dashboard tile.
 
 ### Can I truncate the description to one line?
 
@@ -315,13 +276,9 @@ Koala treats a fill as elevation. In the light theme the card token and the page
 
 Yes. Inputs, Selects and the other surface-aware controls paint the surface their container declares. Default and outline declare none, so the controls take whatever is behind the card, the same as the card itself. Elevated declares the card surface, so its controls blend with its fill.
 
-### Why does my Card render tighter than I expected?
+### How does the padding reach every part?
 
-Card defaults to density="compact" (16px padding and gaps, 1rem title), unlike most marketing surfaces. Pass density="comfortable" on the card, or wrap a subtree in DensityProvider, for the more spacious layout.
-
-### How does density reach every part?
-
-The root computes the tv slots once from the resolved density and shares them through React Context, so CardHeader, CardContent, and CardFooter all read the same padding and the title scales with it. There is no prop drilling or child cloning.
+The root computes the tv slots once and shares them through React Context, so CardHeader, CardContent, and CardFooter all read the same padding. There is no prop drilling or child cloning.
 
 ### Why doesn't the image in CardMedia touch the card's edges?
 
@@ -337,5 +294,5 @@ Yes. Pass asChild on Card to render its styles onto your own element via Radix S
 
 - Components and helpers: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `CardMedia`, `cardVariants`
 - Types: `CardProps`, `CardActionProps`
-- Koala lib helpers it uses: `create-context`, `density`, `tv`
+- Koala lib helpers it uses: `create-context`, `surface`, `tv`
 - npm packages: `radix-ui`

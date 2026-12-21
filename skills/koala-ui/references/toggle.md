@@ -142,7 +142,7 @@ A `<button>` that stays pressed, with `aria-pressed`. Forwards all Radix Toggle 
 | --- | --- | --- | --- |
 | variant | "outline" \| "ghost" | "outline" | `outline` is the Toggle Group pill (ink border and halo when pressed); `ghost` is bare and fills with the accent chip. |
 | size | "sm" \| "md" \| "lg" \| "xl" | "md" | 32, 36, 40 or 44px tall, the Button scale; `sm` grows its hit target to 40px without growing the visual. Without a prop it follows `ControlSizeProvider`. |
-| iconOnly | boolean | false | Squares the control around one 16px glyph. Name it with `aria-label`. |
+| iconOnly | boolean | false | Squares the control around one glyph, sized like an icon-only Button. Name it with `aria-label`. |
 | pressed | boolean | - | The controlled pressed state. |
 | defaultPressed | boolean | false | The initial pressed state when uncontrolled. |
 | onPressedChange | (pressed: boolean) => void | - | Called when the pressed state changes. |
@@ -191,5 +191,5 @@ Yes. Under `prefers-reduced-motion` the two glyphs swap without the transition.
 
 - Components and helpers: `Toggle`, `ToggleIcon`, `toggleVariants`, `toggleItemBase`
 - Types: `ToggleProps`, `ToggleIconProps`
-- Koala lib helpers it uses: `density`, `hit-area`, `pulse`, `tv`
+- Koala lib helpers it uses: `hit-area`, `surface`, `tv`
 - npm packages: `radix-ui`

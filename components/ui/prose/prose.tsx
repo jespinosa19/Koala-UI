@@ -10,7 +10,7 @@ export const proseVariants = tv({
     "[&>:is(h1,h2)]:mt-(--prose-h2) [&>:is(h3,h4)]:mt-(--prose-h3) [&>:is(h1,h2,h3,h4)+*]:mt-(--prose-after-heading)",
     "[&>:is(figure,pre,table,hr,blockquote,video,iframe,[data-slot=code-snippet],[data-slot=table-container])]:mt-(--prose-media) [&>:is(figure,pre,table,hr,blockquote,video,iframe,[data-slot=code-snippet],[data-slot=table-container])+*]:mt-(--prose-media)",
     "[&_:is(h1,h2,h3,h4)]:scroll-mt-24 [&_:is(h1,h2,h3,h4)]:font-semibold [&_:is(h1,h2,h3,h4)]:text-balance [&_:is(h1,h2,h3,h4)]:text-foreground",
-    "[&_:is(h1,h2,h3)]:font-heading [&_:is(h1,h2,h3)]:tracking-tight [&_h1]:font-bold",
+    "[&_:is(h1,h2,h3)]:font-heading [&_h1]:font-bold",
     "[&_h4]:font-sans",
     "[&_:is(strong,b)]:font-semibold [&_:is(strong,b)]:text-foreground",
     "[&_a:not([class])]:cursor-pointer [&_a:not([class])]:rounded-xs [&_a:not([class])]:font-medium [&_a:not([class])]:underline [&_a:not([class])]:decoration-border [&_a:not([class])]:underline-offset-4 [&_a:not([class])]:box-decoration-clone [&_a:not([class])]:outline-none",

@@ -6,7 +6,7 @@ import { tv, type VariantProps } from "@/lib/tv"
 
 export const animatedLabelVariants = tv({
   slots: {
-    root: "relative inline-flex items-center [gap:inherit] motion-safe:transition-[width] motion-safe:duration-base motion-safe:ease-out",
+    root: "relative inline-flex items-center [gap:inherit] data-[direction=down]:[--roll-dir:-1] motion-safe:transition-[width] motion-safe:duration-base motion-safe:ease-out",
     incoming: "inline-flex shrink-0 items-center whitespace-pre [gap:inherit]",
     outgoing: "label-swap-out absolute inset-0 flex items-center [gap:inherit] opacity-0",
     snapshot: "inline-flex w-max shrink-0 items-center whitespace-pre [gap:inherit]",
@@ -27,10 +27,12 @@ export interface AnimatedLabelProps
   extends React.ComponentProps<"span">,
     VariantProps<typeof animatedLabelVariants> {
   swapKey: React.Key
+  direction?: "up" | "down"
 }
 
 export function AnimatedLabel({
   swapKey,
+  direction = "up",
   align,
   className,
   children,
@@ -77,7 +79,13 @@ export function AnimatedLabel({
   }, [state.seq])
 
   return (
-    <span ref={rootRef} data-slot="animated-label" className={slots.root({ className })} {...props}>
+    <span
+      ref={rootRef}
+      data-slot="animated-label"
+      data-direction={direction}
+      className={slots.root({ className })}
+      {...props}
+    >
       <span
         key={`in-${state.seq}`}
         className={slots.incoming({ className: state.seq > 0 ? "label-swap-in" : undefined })}

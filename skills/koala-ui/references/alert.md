@@ -76,7 +76,7 @@ Five semantic variants. Each keeps a neutral surface (`border-border` on `bg-bac
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Success</AlertTitle>
-    <AlertDescription>The operation completed successfully.</AlertDescription>
+    <AlertDescription>Changes saved and published.</AlertDescription>
   </AlertContent>
 </Alert>
 <Alert variant="warning">
@@ -90,7 +90,7 @@ Five semantic variants. Each keeps a neutral surface (`border-border` on `bg-bac
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Error</AlertTitle>
-    <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+    <AlertDescription>Changes not saved. Check your connection and try again.</AlertDescription>
   </AlertContent>
 </Alert>
 ```
@@ -156,7 +156,7 @@ Use `AlertActions` inside `AlertContent` to add a row of action buttons below th
       You have unsaved changes that will be lost if you leave.
     </AlertDescription>
     <AlertActions>
-      <Button variant="ghost">Discard</Button>
+      <Button variant="outline">Discard</Button>
       <Button>Save changes</Button>
     </AlertActions>
   </AlertContent>
@@ -280,5 +280,4 @@ Yes. The root renders with `role="alert"`, so assistive tech announces the conte
 
 - Components and helpers: `Alert`, `AlertIcon`, `AlertContent`, `AlertTitle`, `AlertDescription`, `AlertActions`, `alertVariants`
 - Types: `AlertProps`
-- Koala lib helpers it uses: `create-context`, `density`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `create-context`, `icons`, `surface`, `tv`

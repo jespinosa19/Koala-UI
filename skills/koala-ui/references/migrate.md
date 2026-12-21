@@ -103,7 +103,7 @@ Blockers: Tailwind 3 to 4
 Primary #0f766e, radius 12px, Inter
 
 ## Structure
-Point of sale on a touch screen: density compact, controls size lg
+Point of sale on a touch screen: TouchProvider around the sell screen
 Regions: top nav, open tickets, product grid, ticket panel
 Problems: 8 top-level items, clock-in and messages mixed with sales, cart scrolls away
 Proposal: Sell, Tickets, Customers, Inventory, Till; the rest under the profile menu
@@ -194,8 +194,7 @@ With the pieces in place, build the approved structure, one screen at a time. Wh
 | Phone navigation | `LayoutMobileBar`, `LayoutMobileSidebar` | Drawer behind a menu Button. |
 
 - **Lose nothing.** Every feature stays reachable, with its permission checks and badge counts. When a URL changes, the old one redirects to the new one, so bookmarks keep working.
-- **Set the density once.** `compact` for an app shell, `comfortable` for a marketing page, with a `DensityProvider` around the subtree. See [Density](https://www.koalaui.com/docs/foundations/density.md).
-- **Size for the hand.** Density tunes spacing, not control height. On a touch screen, pass `size="lg"` to the controls people hit all day.
+- **Size for the hand.** On a till, a kitchen screen or a kiosk, wrap the screen in a `TouchProvider` and every control grows to the touch ladder. See [Touch](https://www.koalaui.com/docs/foundations/touch.md).
 - **Keep the language.** Components say a few words on their own, such as Close or Next. In an app that is not in English, set them once with [Translations](https://www.koalaui.com/docs/foundations/translations.md), then check every screen for English left behind.
 - **Keep what scrolls.** A column that scrolled alone still does, and the action that was always in view stays in view. Check it at the smallest screen the product supports.
 

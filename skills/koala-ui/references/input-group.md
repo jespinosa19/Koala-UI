@@ -199,8 +199,7 @@ The shell that joins several controls into one bordered row, `role="group"`. Ren
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | Shell height (32, 36 or 40px), imposed on every segment inside. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`; `comfortable` is `md`). |
-| density | "comfortable" \| "compact" | - | Only picks the default `size` (`compact` is `sm`, `comfortable` is `md`). An explicit `size` wins. |
+| size | "sm" \| "md" \| "lg" | - | Shell height (32, 36 or 40px), imposed on every segment inside. Unset, it comes from a container (`Form` imposes `lg`), otherwise it is `sm`. |
 | hasError | boolean | - | Destructive border and ring. Inherited from a surrounding `Field` when unset. |
 | disabled | boolean | - | Dims and locks the shell. Inherited from a surrounding `Field`; also disable the inner control for form semantics. |
 
@@ -234,7 +233,7 @@ The group owns the single border, radius, focus ring, and background. Each known
 
 ### How do I keep every segment - and the detached button - the same height?
 
-Height comes from one shared scale: Button, Input, InputGroup, and Select all map size sm/md/lg to 32/36/40px. The group imposes its size on every segment inside, so set it once on the group and give the detached Button the same size (e.g. size="lg"): no height overrides. Density never changes a control's height; it only sets the DEFAULT size when you don't pass one (compact, the default, -> sm; comfortable -> md). A bare Button stays md everywhere, so pass the same size to the group and the Button. The flex row's items-stretch is the final guarantee.
+Height comes from one shared scale: Button, Input, InputGroup, and Select all map size sm/md/lg to 32/36/40px. The group imposes its size on every segment inside, so set it once on the group and give the detached Button the same size (e.g. size="lg"): no height overrides. Unset, a control falls back to sm. A bare Button stays md everywhere, so pass the same size to the group and the Button. The flex row's items-stretch is the final guarantee.
 
 ### Does it wire up to Field?
 
@@ -246,4 +245,4 @@ Yes. Like InputRoot, InputGroup reads the Field context, so hasError and disable
 
 - Components and helpers: `InputGroup`, `InputGroupAddon`, `inputGroupVariants`
 - Types: `InputGroupProps`, `InputGroupAddonProps`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `tv`
+- Koala lib helpers it uses: `create-context`, `field-context`, `surface`, `tv`

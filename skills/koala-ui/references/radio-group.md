@@ -7,7 +7,7 @@ A set of mutually exclusive options where exactly one can be selected, built on 
 Try it yourself. This one is live, and its code is right below.
 
 ```tsx
-<RadioGroup defaultValue="Pro" className="w-56">
+<RadioGroup defaultValue="Pro">
   {["Starter", "Pro", "Enterprise"].map((plan) => (
     <label key={plan} htmlFor={plan} className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
       <RadioGroupItem id={plan} value={plan} />
@@ -102,12 +102,12 @@ Disable a single `RadioGroupItem` and roving focus skips it, or disable the whol
 
 ## With descriptions
 
-Give each option a line of supporting text with `RadioCardDescription`. The whole card is the radio, so the entire surface is the hit target: selected, it takes an ink border and pops its icon, exactly like the plan picker below.
+Give each option a line of supporting text with `RadioCardDescription`. The whole card is the radio, so the entire surface is the hit target: selected, it takes the accent ring and pops its icon, exactly like the plan picker below.
 
 ```tsx
 import { RadioGroup, RadioCard, RadioCardTitle, RadioCardDescription } from "@/components/ui/radio-group"
 import { FieldGroup, FieldGroupLabel } from "@/components/ui/field"
-import { Package, Truck, AirplaneTilt } from "koala-icons"
+import { Package, Truck, AirplaneTilt } from "@/lib/icons"
 const SHIPPING = [
   { value: "standard", icon: <Package />, title: "Standard", hint: "4–6 business days. Free." },
   { value: "express", icon: <Truck />, title: "Express", hint: "2–3 business days. $9." },
@@ -129,12 +129,12 @@ const SHIPPING = [
 
 ## Cards
 
-Reach for `RadioCard` when each option deserves an icon and a line of supporting text, the affordance behind a plan, theme or payment-method picker. The card *is* the radio, so keyboard and focus come for free; selected, it takes an ink border while the flooded dot tweens in. Reached by keyboard, it takes the same grey stroke and ring as a focused input.
+Reach for `RadioCard` when each option deserves an icon and a line of supporting text, the affordance behind a plan, theme or payment-method picker. The card *is* the radio, so keyboard and focus come for free. Hover darkens the edge; selected, it takes the accent selected ring, a 1.5px edge with no halo, while the flooded dot tweens in. Reached by keyboard, it takes the accent focus outline.
 
 ```tsx
 import { RadioGroup, RadioCard, RadioCardTitle, RadioCardDescription } from "@/components/ui/radio-group"
 import { FieldGroup, FieldGroupLabel } from "@/components/ui/field"
-import { Rocket, Crown, Buildings } from "koala-icons"
+import { Rocket, Crown, Buildings } from "@/lib/icons"
 const PLANS = [
   { value: "starter", icon: <Rocket />, title: "Starter", hint: "$0 / month. For side projects and prototypes." },
   { value: "pro", icon: <Crown />, title: "Pro", hint: "$59 / month. For growing teams that ship." },
@@ -161,7 +161,7 @@ const PLANS = [
 ```tsx
 import { RadioGroup, RadioCard, RadioCardTitle } from "@/components/ui/radio-group"
 import { FieldGroup, FieldGroupLabel } from "@/components/ui/field"
-import { User, Buildings, CreditCard, Wallet } from "koala-icons"
+import { User, Buildings, CreditCard, Wallet } from "@/lib/icons"
 {/* One-line options: title-only, in a two-up grid. sm centers + sets the title to medium. */}
 <FieldGroup>
   <FieldGroupLabel>Billing type</FieldGroupLabel>
@@ -189,9 +189,29 @@ import { User, Buildings, CreditCard, Wallet } from "koala-icons"
 </FieldGroup>
 ```
 
+## Stacked with an action
+
+`layout="stack"` puts the icon above the title, the shape of a template or workspace picker. Pass an `action` glyph and it takes the dot's place in the corner, hidden at rest and shown on hover, keyboard focus and once the card is picked.
+
+```tsx
+import { FileText, Kanban, ChartBar, Plus } from "@/lib/icons"
+import { RadioGroup, RadioCard, RadioCardTitle, RadioCardDescription } from "@/components/ui/radio-group"
+
+<RadioGroup defaultValue="board">
+  <RadioCard value="doc" layout="stack" icon={<FileText />} action={<Plus />}>
+    <RadioCardTitle>Document</RadioCardTitle>
+    <RadioCardDescription>A blank page for notes, specs and briefs.</RadioCardDescription>
+  </RadioCard>
+  <RadioCard value="board" layout="stack" icon={<Kanban />} action={<Plus />}>
+    <RadioCardTitle>Board</RadioCardTitle>
+    <RadioCardDescription>Columns and cards to move work forward.</RadioCardDescription>
+  </RadioCard>
+</RadioGroup>
+```
+
 ## Swatches
 
-`RadioSwatch` dresses a radio as a colour chip, the picker on a product page. The chip is filled with its `color` (any CSS colour: a product's colour is data, not a theme role), keeps a hairline edge so a pale colour never dissolves into the page, and takes a fine ink ring, cut off the chip by a gap in the ground's own colour, when chosen. The ring is ink rather than brand on purpose: the chip's colour is the content, so a brand ring would add a colour the product doesn't have. Keyboard focus is a separate grey outline outside it, so focus and selection never look alike. It has no visible text, so `label` is required: it is the name a screen reader announces. Show the chosen name in the legend for everyone else, and lay the group out as a row.
+`RadioSwatch` dresses a radio as a colour chip, the picker on a product page. The chip is filled with its `color` (any CSS colour: a product's colour is data, not a theme role), keeps a hairline edge so a pale colour never dissolves into the page, and takes a fine ring in its own colour, cut off the chip by a gap in the ground's own colour, when chosen; on hover it only lifts slightly. The ring repeats the chip rather than adding ink or brand: the chip's colour is the content. Keyboard focus is a separate accent outline outside it, so focus and selection never look alike. It has no visible text, so `label` is required: it is the name a screen reader announces. Show the chosen name in the legend for everyone else, and lay the group out as a row.
 
 ```tsx
 import { RadioGroup, RadioSwatch } from "@/components/ui/radio-group"
@@ -208,7 +228,7 @@ const colorways = [
 const [value, setValue] = useState("sage")
 const name = colorways.find((c) => c.value === value)?.label
 
-<FieldGroup className="w-full max-w-xs">
+<FieldGroup className="w-fit">
   <FieldGroupLabel>
     Color <span className="ml-1 font-normal text-muted-foreground">{name}</span>
   </FieldGroupLabel>
@@ -241,14 +261,14 @@ Swatches follow the group's `size`: `sm` is 24px for a product card or a filter,
 Pass `value` and `onValueChange` to own the selection. The group lays out horizontally here with a `grid-flow-col` override on `className`.
 
 ```tsx
-const [value, setValue] = useState("comfortable")
+const [value, setValue] = useState("grid")
 
 <FieldGroup className="w-auto text-center">
-  <FieldGroupLabel className="justify-center">Density</FieldGroupLabel>
+  <FieldGroupLabel className="justify-center">View</FieldGroupLabel>
   <RadioGroup value={value} onValueChange={setValue} className="grid-flow-col gap-5">
-    {["comfortable", "compact"].map((option) => (
-      <label key={option} htmlFor={`d-${option}`} className="flex cursor-pointer items-center gap-2.5 text-sm font-medium capitalize">
-        <RadioGroupItem id={`d-${option}`} value={option} />
+    {["grid", "list"].map((option) => (
+      <label key={option} htmlFor={`view-${option}`} className="flex cursor-pointer items-center gap-2.5 text-sm font-medium capitalize">
+        <RadioGroupItem id={`view-${option}`} value={option} />
         {option}
       </label>
     ))}
@@ -317,6 +337,8 @@ A whole selectable card that is the radio itself, with a trailing circle mirrori
 | value* | string | - | The value this card selects. |
 | icon | React.ReactNode | - | Optional leading glyph, muted until the card is selected, then full ink. |
 | size | "sm" \| "md" | "md" | Set per card, not inherited from the group. `md` top-aligns a title and description; `sm` is a tighter, vertically centered one-line option. |
+| layout | "row" \| "stack" | "row" | `row` puts the icon beside the text; `stack` puts it above the title, with the dot or action in the top corner. |
+| action | React.ReactNode | - | Optional corner glyph that replaces the dot. Hidden at rest, shown on hover, keyboard focus and when selected. Decorative: the card stays the one control. |
 | disabled | boolean | false | Disables this card. |
 
 | Data attribute | Description |
@@ -352,7 +374,7 @@ It is built on Radix RadioGroup, so arrow keys move roving focus and select. Dis
 
 ### How do I make the whole option card highlight when selected, without JavaScript?
 
-Reach for `RadioCard` (same import): it dresses a RadioGroupItem as a full selectable card with an optional `icon`, plus `RadioCardTitle` and `RadioCardDescription`. The card itself is the radio, so the whole surface is the hit target and it takes an ink border when selected, no JavaScript. See the Cards example above.
+Reach for `RadioCard` (same import): it dresses a RadioGroupItem as a full selectable card with an optional `icon`, plus `RadioCardTitle` and `RadioCardDescription`. The card itself is the radio, so the whole surface is the hit target and it takes the accent selected ring (a 1.5px accent edge, no halo) when selected, no JavaScript. See the Cards example above.
 
 ### How do I build a colour picker for a product?
 
@@ -368,5 +390,5 @@ Both. Use `defaultValue` to let it manage its own selection, or pass `value` wit
 
 - Components and helpers: `RadioGroup`, `RadioGroupItem`, `RadioSwatch`, `RadioCard`, `RadioCardTitle`, `RadioCardDescription`, `radioGroupVariants`, `radioCardVariants`
 - Types: `RadioGroupProps`, `RadioGroupItemProps`, `RadioSwatchProps`, `RadioCardProps`
-- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `pulse`, `tv`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `tv`
 - npm packages: `radix-ui`

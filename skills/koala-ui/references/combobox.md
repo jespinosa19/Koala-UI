@@ -327,8 +327,7 @@ Root. Owns the value, the typed text and the open state. Renders no DOM of its o
 | itemToString | (value: string) => string | - | Label shown for a value seeded from outside, before the list has rendered. |
 | autoHighlight | boolean | true | Highlight the first match while typing, so Enter picks it. |
 | openOnInputClick | boolean | true | Open the list when the field is clicked. |
-| size | "sm" \| "md" \| "lg" | - | Field height, shared with Input, Select and Button (32, 36, 40px). Defaults from density. |
-| density | "comfortable" \| "compact" | - | Row spacing in the list. Also picks the default `size`. |
+| size | "sm" \| "md" \| "lg" | - | Field height, shared with Input, Select and Button (32, 36, 40px). Unset, it follows the size a container imposes, then the domain: `sm` in application UI, `md` in marketing. |
 | open | boolean | - | Controlled open state of the list. |
 | defaultOpen | boolean | false | Open state on mount when uncontrolled. |
 | onOpenChange | (open: boolean) => void | - | Called when the list opens or closes. |
@@ -347,8 +346,7 @@ Root for free text. The field's text is the value; picking a row fills it in. Ta
 | onValueChange | (value: string) => void | - | Called on every keystroke and pick. |
 | autoHighlight | boolean | false | Off by default, so Enter keeps what was typed. |
 | openOnInputClick | boolean | false | Opens on typing only, by default. |
-| size | "sm" \| "md" \| "lg" | - | Field height, shared with Input, Select and Button (32, 36, 40px). Defaults from density. |
-| density | "comfortable" \| "compact" | - | Row spacing in the list. Also picks the default `size`. |
+| size | "sm" \| "md" \| "lg" | - | Field height, shared with Input, Select and Button (32, 36, 40px). Unset, it follows the size a container imposes, then the domain: `sm` in application UI, `md` in marketing. |
 | open | boolean | - | Controlled open state of the list. |
 | defaultOpen | boolean | false | Open state on mount when uncontrolled. |
 | onOpenChange | (open: boolean) => void | - | Called when the list opens or closes. |
@@ -363,6 +361,7 @@ The canonical Input with `role="combobox"`, a clear button and a chevron. Other 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | prefix | ReactNode | - | A leading glyph: a search icon, the picked option's flag. |
+| end | ReactNode | - | A control at the end of the field, after the clear button: a compact menu that sets how the typed value is used, like the permission a share field invites with. |
 | showClear | boolean | true | Show the clear button while the field holds text. |
 | showTrigger | boolean | true (Combobox), false (Autocomplete) | Show the chevron that opens the list. |
 | className | string | - | Styles the field's frame. |
@@ -422,7 +421,7 @@ A hairline between groups. Hidden while filtering.
 
 ### ComboboxEmpty
 
-Shown only while the list has no rows. Defaults to "No results found."
+Shown only while the list has no rows. Defaults to "No results"
 
 ### ComboboxStatus
 
@@ -461,5 +460,5 @@ It follows the WAI-ARIA combobox pattern: the input has `role="combobox"`, `aria
 - Components and helpers: `Combobox`, `Autocomplete`, `ComboboxInput`, `ComboboxContent`, `ComboboxItem`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxSeparator`, `ComboboxEmpty`, `ComboboxStatus`, `comboboxVariants`
 - Types: `ComboboxProps`, `AutocompleteProps`, `ComboboxInputProps`, `ComboboxContentProps`, `ComboboxItemProps`, `ComboboxStatusProps`, `ComboboxFilter`
 - Koala components it installs with it: `highlight-match`, `input`, `select`, `spinner`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `listbox`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `field-context`, `icons`, `listbox`, `surface`, `tv`, `utils`
+- npm packages: `radix-ui`

@@ -161,19 +161,6 @@ The rows are Dropdown Menu's: a checked row or the chosen radio carries the ink 
 </MenubarMenu>
 ```
 
-## Density
-
-The menus follow the density around the bar: 36px rows when comfortable, 32px when compact. React context crosses the portal the menus open in, so one `DensityProvider` around the bar sets every menu in it. The edge inset and the corners stay put at either density.
-
-```tsx
-<DensityProvider density="comfortable">
-  <Menubar>…</Menubar>
-</DensityProvider>
-<DensityProvider density="compact">
-  <Menubar>…</Menubar>
-</DensityProvider>
-```
-
 ## Keyboard
 
 The whole bar is one tab stop. Left and Right move between menus, Down or Enter opens one, and once a menu is open, Left and Right (or the pointer) open its neighbours instead, the way an application menu behaves. Escape closes the menu and puts focus back on its trigger. Shortcuts are display only: bind the keys yourself.
@@ -221,7 +208,6 @@ The menu panel, portalled to the body and built from Dropdown Menu's recipe. For
 | alignOffset | number | -2 | Puts the rows' text on the trigger's text line. |
 | sideOffset | number | 8 | Gap from the trigger, clearing the band's padding. |
 | collisionPadding | number | 8 | Keeps the panel off the viewport edge. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -242,7 +228,6 @@ A command row. Forwards Radix `Menubar.Item` props (`onSelect`, `disabled`, `tex
 | --- | --- | --- | --- |
 | variant | "default" \| "destructive" | "default" | `destructive` turns the whole row red, icon included. |
 | inset | boolean | false | Indents the text to line up with icon-bearing rows. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -258,7 +243,6 @@ A toggle row. Forwards Radix `Menubar.CheckboxItem` props (`checked`, `onChecked
 | --- | --- | --- | --- |
 | variant | "check" \| "switch" | "check" | `check` is the ink check; `switch` is a mini Switch, for a setting that applies the moment it flips. |
 | closeOnSelect | boolean | - | Closes the menu on toggle. Defaults to `true` for `check` and `false` for `switch`. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -282,7 +266,6 @@ One exclusive choice inside a `MenubarRadioGroup`, sharing the checkbox row's in
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | value* | string | - | The value the group reports. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -296,15 +279,10 @@ A non-interactive heading over a run of rows. Forwards Radix `Menubar.Label` pro
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | inset | boolean | false | Indents the text to line up with icon-bearing rows. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 ### MenubarSeparator
 
 A hairline between groups of rows. Forwards Radix `Menubar.Separator` props.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 ### MenubarShortcut
 
@@ -331,7 +309,6 @@ The row that opens a submenu, with a trailing caret. Forwards Radix `Menubar.Sub
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | inset | boolean | false | Indents the text to line up with icon-bearing rows. |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -341,10 +318,6 @@ The row that opens a submenu, with a trailing caret. Forwards Radix `Menubar.Sub
 ### MenubarSubContent
 
 The submenu panel, portalled to the body. Forwards Radix `Menubar.SubContent` props.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | - | Row height (36 or 32px). Inherits the nearest `DensityProvider` when unset. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -380,5 +353,5 @@ No, `MenubarShortcut` only shows the keys. Bind them where your app handles keyb
 - Components and helpers: `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarGroup`, `MenubarSub`, `MenubarSubTrigger`, `MenubarSubContent`, `MenubarPortal`, `menubarVariants`
 - Types: `MenubarProps`, `MenubarContentProps`, `MenubarItemProps`, `MenubarCheckboxItemProps`, `MenubarRadioItemProps`, `MenubarLabelProps`, `MenubarSubTriggerProps`
 - Koala components it installs with it: `dropdown-menu`, `kbd`, `switch`
-- Koala lib helpers it uses: `density`, `hit-area`, `phone-submenu`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `hit-area`, `icons`, `phone-submenu`, `tv`, `utils`
+- npm packages: `radix-ui`

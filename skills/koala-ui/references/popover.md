@@ -137,14 +137,6 @@ Control placement along the trigger with `align` (`start` · `center` · `end`) 
 <PopoverContent align="end">…</PopoverContent>
 ```
 
-## Density
-
-`density` tunes the content padding: `compact` for dense application UI. It also cascades from a surrounding `DensityProvider`.
-
-```tsx
-<PopoverContent density="compact">…</PopoverContent>
-```
-
 ## Open on hover
 
 Set `openOnHover` on the trigger (or the root, for every trigger). It opens after `delay` and stays open while the pointer crosses into the panel and rests in it. A click pins it open, and touch and keyboard keep the click behaviour.
@@ -154,7 +146,7 @@ Set `openOnHover` on the trigger (or the root, for every trigger). It opens afte
   <PopoverTrigger asChild openOnHover delay={200}>
     <Button variant="outline">Notifications</Button>
   </PopoverTrigger>
-  <PopoverContent className="w-80" density="compact">
+  <PopoverContent className="w-80">
     <PopoverTitle>Notifications</PopoverTitle>
     {/* the list */}
   </PopoverContent>
@@ -293,7 +285,7 @@ A richer surface: compose an `Avatar` with identity and actions for a hover-card
       </div>
     </div>
     <div className="flex gap-2">
-      <Button variant="ghost" size="sm" className="flex-1">Message</Button>
+      <Button variant="outline" size="sm" className="flex-1">Message</Button>
       <Button size="sm" className="flex-1">Follow</Button>
     </div>
   </PopoverContent>
@@ -302,7 +294,7 @@ A richer surface: compose an `Avatar` with identity and actions for a hover-card
 
 ## Media and footer
 
-`PopoverMedia` frames a picture or video 8px in from the panel's edges, first or last, with corners concentric to the panel's (16px outside, 8px on the picture). `PopoverFooter` closes the panel with a muted well on the same inset, where a divider line would otherwise go; its text lands back on the copy's line. At `compact` both sit 4px in, with 12px corners.
+`PopoverMedia` frames a picture or video 4px in from the panel's edges, first or last, with corners concentric to the panel's (16px outside, 12px on the picture). `PopoverFooter` closes the panel with a muted well on the same inset, where a divider line would otherwise go; its text lands back on the copy's line.
 
 ```tsx
 <PopoverContent className="w-80">
@@ -310,7 +302,7 @@ A richer surface: compose an `Avatar` with identity and actions for a hover-card
     <img src="…" alt="A style guide spread" />
   </PopoverMedia>
   <div className="mt-3 flex flex-col gap-1.5">
-    <PopoverTitle>Density comes to every form</PopoverTitle>
+    <PopoverTitle>One size for every form</PopoverTitle>
     <PopoverDescription>One size prop across fields, selects and buttons…</PopoverDescription>
   </div>
   <PopoverFooter className="justify-between">
@@ -441,7 +433,6 @@ The floating panel, portalled to the body. Forwards every Radix `Popover.Content
 | sideOffset | number | 8 | The gap to the trigger, in pixels. |
 | align | "start" \| "center" \| "end" | "center" | Alignment along the trigger. |
 | collisionPadding | number | 8 | The room kept from the viewport edge. |
-| density | "comfortable" \| "compact" | "comfortable" | The padding: 16px or 12px. Inherits from a `DensityProvider`. |
 | showArrow | boolean | false | Render a small pointer toward the trigger. |
 
 | Data attribute | Description |
@@ -453,7 +444,7 @@ The floating panel, portalled to the body. Forwards every Radix `Popover.Content
 | CSS variable | Description |
 | --- | --- |
 | --surface | The panel colour, read by nested controls so they blend with it. |
-| --popover-padding | The density padding, which the viewport moves onto its contents. |
+| --popover-padding | The content padding, which the viewport moves onto its contents. |
 | --popover-inset-radius | The corner of inset media and footer, concentric with the panel. |
 | --radix-popover-content-transform-origin | The trigger side the panel grows from. |
 
@@ -522,10 +513,6 @@ PopoverContent exposes `--surface: var(--popover)`, so nested controls like Inpu
 
 Pass `align` (start, center, end), `side`, and `sideOffset`, all forwarded to Radix with collision-aware repositioning. Set `showArrow` to render a small arrow pointing at the trigger.
 
-### How does density affect the popover?
-
-The `density` prop tunes the content padding: `comfortable` is `p-4` and `compact` is `p-3`, and with it how far `PopoverMedia` and `PopoverFooter` sit in from the edge (8px or 4px, with the matching concentric radius). It also cascades from a surrounding DensityProvider.
-
 ### Should I use openOnHover or a HoverCard?
 
 A HoverCard previews where a link goes: it never takes focus and never opens on touch. Use `openOnHover` when the panel is still a dialog you can reach by click or keyboard, like a notifications list or a row's details.
@@ -544,5 +531,5 @@ No, they are optional structured-content helpers for consistent typography. Popo
 
 - Components and helpers: `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverViewport`, `PopoverTitle`, `PopoverDescription`, `PopoverMedia`, `PopoverFooter`, `PopoverCloseButton`, `createPopoverHandle`, `popoverVariants`
 - Types: `PopoverProps`, `PopoverTriggerProps`, `PopoverContentProps`, `PopoverViewportProps`, `PopoverHandle`, `PopoverOpenChangeDetails`, `PopoverOpenChangeReason`
-- Koala lib helpers it uses: `controllable`, `density`, `tv`
+- Koala lib helpers it uses: `controllable`, `surface`, `tv`
 - npm packages: `radix-ui`

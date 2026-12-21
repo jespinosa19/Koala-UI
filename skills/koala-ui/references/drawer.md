@@ -204,7 +204,7 @@ A right-side panel is the desktop home for an edit form; it keeps the underlying
       </div>
     </DrawerBody>
     <DrawerFooter>
-      <DrawerClose asChild><Button type="button" variant="ghost">Cancel</Button></DrawerClose>
+      <DrawerClose asChild><Button type="button" variant="outline">Cancel</Button></DrawerClose>
       <DrawerClose asChild><Button type="submit">Save changes</Button></DrawerClose>
     </DrawerFooter>
   </form>
@@ -223,7 +223,7 @@ For a form you can't afford to lose, pass `confirmClose` your dirty flag. While 
   <DrawerContent side="right" confirmClose={dirty}>
     {/* header + fields */}
     <DrawerFooter>
-      <DrawerClose asChild><Button variant="ghost">Cancel</Button></DrawerClose>
+      <DrawerClose asChild><Button variant="outline">Cancel</Button></DrawerClose>
       <Button type="submit">Create ticket</Button>
     </DrawerFooter>
   </DrawerContent>
@@ -262,14 +262,6 @@ A left drawer makes a compact, off-canvas navigation menu for small screens. The
 <DrawerContent side="right" size="md">…</DrawerContent>  {/* default */}
 <DrawerContent side="right" size="lg">…</DrawerContent>
 <DrawerContent side="bottom" size="lg">…</DrawerContent>  {/* caps height */}
-```
-
-## Density
-
-Drawers are `compact` unless a `DensityProvider` or `density="comfortable"` opens them up: 24px padding and an 18px title instead of 16px and 16px. The content re-provides its density to the header, body and footer so every part stays in sync. Best driven once via `DensityProvider`. See [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<DrawerContent side="right" density="comfortable">…</DrawerContent>
 ```
 
 ## Inside a container
@@ -316,13 +308,12 @@ Opens the drawer, Radix `Dialog.Trigger`. Renders a `<button>` and forwards all 
 
 ### DrawerContent
 
-The panel, Radix `Dialog.Content` portalled to the body with its own scrim; forwards all its props. Re-provides its density to every part inside.
+The panel, Radix `Dialog.Content` portalled to the body with its own scrim; forwards all its props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | side | "top" \| "right" \| "bottom" \| "left" | "right" | The edge it slides from. Top and bottom are sheets with a grab handle; left and right are floating panels, inset from the viewport edges. |
 | size | "sm" \| "md" \| "lg" \| "xl" | "md" | Caps the width of a side panel (`max-w-sm` to `max-w-xl`) or the height of a sheet (40 to 92dvh). |
-| density | "comfortable" \| "compact" | "compact" | 24px padding with an 18px title, or 16px with a 16px title. Falls back to the nearest `DensityProvider`. |
 | swipeToClose | boolean | true | Drag the handle or header toward the edge to dismiss: past about 45% of the panel, or on a flick. |
 | floating | boolean | true | Left and right panels sit 8px (12px from `sm`) off the top, bottom and edge, fully rounded with a shadow. `false` docks them flush and full height. |
 | confirmClose | boolean \| { title, description, confirmLabel, cancelLabel } | false | Guard the drawer: the scrim, Escape, the ✕, a swipe and `DrawerClose` open a discard confirmation instead of closing. Pass your dirty flag. Copy defaults to `LabelsProvider`. |
@@ -446,9 +437,9 @@ DrawerContent forwards Radix's `onOpenAutoFocus`, so call `e.preventDefault()` a
 
 Wrap your pages in `DrawerNav` with a `defaultView`, give each page a `DrawerView` keyed by `view`, then drill in with a `DrawerNavTrigger` and pop with a `DrawerNavBack`. Only the active view renders, it enters with a horizontal push, the sheet height animates to fit, and the stack resets when the drawer closes.
 
-### What is the difference between the size and density props?
+### What does the size prop control?
 
-`size` caps the panel's cross-axis extent: the width of left and right panels and the height of top and bottom sheets, across four steps (`sm`, `md` default, `lg`, `xl`). `density` sets padding and the title size instead (`compact` by default, `comfortable` for roomier marketing surfaces) and re-provides itself to the header, body, and footer; drive it once via DensityProvider.
+`size` caps the panel's cross-axis extent: the width of left and right panels and the height of top and bottom sheets, across four steps (`sm`, `md` default, `lg`, `xl`).
 
 ## Exports and dependencies
 
@@ -457,5 +448,5 @@ Wrap your pages in `DrawerNav` with a `defaultView`, give each page a `DrawerVie
 - Components and helpers: `Drawer`, `DrawerTrigger`, `DrawerClose`, `DrawerContent`, `DrawerHeader`, `DrawerBody`, `DrawerFooter`, `DrawerTitle`, `DrawerDescription`, `DrawerNav`, `DrawerView`, `DrawerNavTrigger`, `DrawerNavBack`, `useDrawerNav`, `drawerVariants`
 - Types: `DrawerSide`, `DrawerContentProps`, `DrawerCloseProps`, `DrawerConfirmClose`, `DrawerNavProps`, `DrawerViewProps`, `DrawerNavTriggerProps`, `DrawerNavBackProps`
 - Koala components it installs with it: `button`, `dialog`
-- Koala lib helpers it uses: `create-context`, `density`, `focus-return`, `gesture`, `hit-area`, `labels`, `motion`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `focus-return`, `gesture`, `hit-area`, `icons`, `labels`, `motion`, `surface`, `tv`, `utils`
+- npm packages: `radix-ui`

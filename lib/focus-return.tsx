@@ -80,6 +80,16 @@ function resolveOpener(element: Element | null): Element | null {
   return doc.body
 }
 
+const FLOATING_LAYER_SELECTOR =
+  '[data-radix-popper-content-wrapper] > [data-state="open"]:is([role="dialog"], [role="listbox"], [role="menu"])'
+
+function hasOpenLayerAbove(content: EventTarget | null) {
+  if (!(content instanceof Element)) return false
+  return Array.from(content.ownerDocument.querySelectorAll(FLOATING_LAYER_SELECTOR)).some(
+    (layer) => !content.contains(layer),
+  )
+}
+
 export function useFocusReturn({ onCloseAutoFocus, onPointerDownOutside }: UseFocusReturnOptions = {}) {
   const opener = React.useRef<Element | null>(null)
   const dismissedOutside = React.useRef(false)
@@ -109,6 +119,7 @@ export function useFocusReturn({ onCloseAutoFocus, onPointerDownOutside }: UseFo
   const handlePointerDownOutside = React.useCallback(
     (event: CustomEvent<{ originalEvent: PointerEvent }>) => {
       onPointerDownOutside?.(event)
+      if (!event.defaultPrevented && hasOpenLayerAbove(event.target)) event.preventDefault()
       if (!event.defaultPrevented && document.body.style.pointerEvents !== "none") {
         dismissedOutside.current = true
       }

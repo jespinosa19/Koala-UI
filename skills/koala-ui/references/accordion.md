@@ -94,6 +94,9 @@ Off that axis sits `pill`, the one variant where a closed row does *not* span th
 {/* card: one container, shared dividers */}
 <Accordion type="single" collapsible variant="card">…</Accordion>
 
+{/* ghost: no rules, a pill on hover; the open question takes the ink, the rest step back */}
+<Accordion type="single" collapsible variant="ghost">…</Accordion>
+
 {/* separated: each item is its own card */}
 <Accordion type="single" collapsible variant="separated">…</Accordion>
 
@@ -116,14 +119,6 @@ Radix drives expansion. `type="single"` keeps one row open at a time. Add `colla
 </Accordion>
 ```
 
-## Density
-
-Like Card and Dialog, Accordion honors Koala's density axis. `compact` is the default, tight row height and inset for dense application UI; `comfortable` opens it up for marketing pages. Set it per-instance or once via a `DensityProvider`.
-
-```tsx
-<Accordion type="single" collapsible variant="card" density="compact">…</Accordion>
-```
-
 ## Icon position
 
 `iconPosition` controls where the caret sits. `trailing` (the default) pins it to the right edge of the row; `leading` moves it ahead of the label for a help-center / knowledge-base look. The caret still flips on open and keeps its ARIA wiring either way.
@@ -138,11 +133,14 @@ Like Card and Dialog, Accordion honors Koala's density axis. `compact` is the de
 
 ## Marker
 
-`marker` picks the disclosure mark. `caret` (the default) is a chevron that flips a full 180°; `plus` is the FAQ / help-centre mark, a plus that turns 45° into a cross. It is the same glyph and the same turn `GalleryAccordion` uses, so the library has one disclosure mark rather than two idioms for the same gesture. Both ride the shared `caret-turn` beat, so glyph and height tween move together, and both stay neutral in every state: the motion is the feedback, not a color change.
+`marker` picks the disclosure mark. `caret` (the default) is a chevron that flips a full 180°; `caret-right` (the FAQs default) points at the question and turns 90° down to the answer it opens; `plus` (the default on `pill`) is the FAQ / help-centre mark, a plus whose upright stroke turns 90° and lies on the other, so open reads as a minus. All three ride the shared `caret-turn` beat, so glyph and height tween move together, and all stay neutral in every state: the motion is the feedback, not a color change.
 
 ```tsx
 {/* caret: a chevron that flips 180° (default) */}
 <Accordion type="single" collapsible variant="card" marker="caret">…</Accordion>
+
+{/* caret-right: points right, turns 90° down (FAQs default) */}
+<Accordion type="single" collapsible variant="card" marker="caret-right">…</Accordion>
 
 {/* plus: a plus that turns 45° into a cross */}
 <Accordion type="single" collapsible variant="card" marker="plus">…</Accordion>
@@ -150,7 +148,7 @@ Like Card and Dialog, Accordion honors Koala's density axis. `compact` is the de
 
 ## Size
 
-`size` is the type scale, orthogonal to density (which only moves spacing). `md` (the default) leaves the row to density; `lg` is the landing-page FAQ, where each question reads as a heading: an 18px semibold question on a taller row, a 16px answer and a 20px mark. `Faqs` sets it for every list inside with its own `size`.
+`size` is the type scale. `md` (the default) is the compact app row; `lg` is the landing-page FAQ, where each question reads as a heading: an 18px medium question on a taller row, a 16px answer and a 20px mark. `Faqs` sets it for every list inside with its own `size`.
 
 ```tsx
 <Accordion type="single" collapsible variant="minimal" marker="plus" size="lg">…</Accordion>
@@ -169,10 +167,9 @@ The root, over Radix `Accordion.Root`: forwards all its props (`disabled`, `orie
 | value | string \| string[] | - | The open row (or rows, an array with `type="multiple"`), controlled. |
 | defaultValue | string \| string[] | - | The row or rows open on first render, uncontrolled. |
 | onValueChange | (value: string \| string[]) => void | - | Called when a row opens or closes. |
-| variant | "minimal" \| "card" \| "separated" \| "pill" \| "board" | "minimal" | The chrome: a hairline list, one contour, one card per item, chips that flood open, or a grid of tiles. |
-| density | "comfortable" \| "compact" | "compact" | Row height and content inset. Falls back to the nearest `DensityProvider`, then `compact`. |
-| size | "md" \| "lg" | "md" | The type scale. `lg` is the landing-page FAQ: an 18px semibold question over a 16px answer. |
-| marker | "caret" \| "plus" | "caret" | The disclosure mark: a chevron that flips 180°, or a plus that turns 45° into an ✕. |
+| variant | "minimal" \| "ghost" \| "card" \| "separated" \| "pill" \| "board" | "minimal" | The chrome: a hairline list, a ghost list (no rules, a pill on hover, the open question in the ink and the rest stepping back), one contour, one card per item, chips that flood open, or a grid of tiles. |
+| size | "md" \| "lg" | "md" | The type scale. `lg` is the landing-page FAQ: an 18px medium question over a 16px answer. |
+| marker | "caret" \| "caret-right" \| "plus" | "caret" ("plus" on pill) | The disclosure mark: a chevron that flips 180°, a chevron that points right and turns 90° down (the FAQs default), or a plus whose upright stroke lies down into a minus. |
 | iconPosition | "trailing" \| "leading" | "trailing" | Puts the mark after or before the question, in DOM order, so focus and reading order follow. |
 
 | Data attribute | Description |
@@ -249,10 +246,6 @@ Use `type="multiple"` when several sections can be relevant at once, like an FAQ
 
 No. Accordion is built on Radix Accordion, so arrow-key navigation between triggers, Home/End, Space/Enter to toggle, and the heading/region ARIA wiring are all handled. The disclosure mark on each `AccordionTrigger` (a caret by default, or a plus with `marker="plus"`) is marked aria-hidden and turns on open via data-state.
 
-### How do I change the density of the accordion?
-
-`compact` is the default with no `DensityProvider` above it, and `density="comfortable"` opens up the row height and content inset. You can set it per instance or once for a subtree via a `DensityProvider`, and the contained variants adjust their horizontal inset to match.
-
 ### Why does my row not show a height animation when it opens?
 
 The open/close tween relies on Radix's `--radix-accordion-content-height` variable feeding the accordion-down/up keyframes, so keep your body inside `AccordionContent` rather than restyling the wrapper. Padding lives on an inner div (where `className` lands), so add spacing through `AccordionContent` rather than restyling the animated wrapper.
@@ -263,5 +256,5 @@ The open/close tween relies on Radix's `--radix-accordion-content-height` variab
 
 - Components and helpers: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`, `accordionVariants`
 - Types: `AccordionProps`
-- Koala lib helpers it uses: `create-context`, `density`, `disclosure`, `tv`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `disclosure`, `glide`, `icons`, `tv`, `utils`
+- npm packages: `radix-ui`

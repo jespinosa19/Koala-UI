@@ -59,6 +59,27 @@ Pin a size when there is no host rule to follow: `sm` 14px, `md` 16px, `lg` 20px
 <Spinner size="xl" />
 ```
 
+## Variants
+
+`ring` is the default and the one every component uses. Pick another when the wait has a character: `dots` for an agent thinking, `pulse` for something live, `steps` for a job in stages, `trace` over a card or thumbnail, and `wave` for audio. Size, color and accessibility work the same for all of them.
+
+```tsx
+<Spinner size="lg" />
+<Spinner size="lg" variant="dots" />
+<Spinner size="lg" variant="pulse" />
+<Spinner size="lg" variant="steps" />
+<Spinner size="lg" variant="trace" />
+<Spinner size="lg" variant="wave" />
+```
+
+```tsx
+<Button variant="outline"><Spinner variant="dots" aria-hidden /> Thinking</Button>
+<Badge variant="secondary"><Spinner variant="pulse" aria-hidden /> Live</Badge>
+<p className="flex items-center gap-2 text-sm text-muted-foreground">
+  <Spinner variant="wave" aria-hidden /> Transcribing
+</p>
+```
+
 ## Color
 
 The ring is `currentColor`, so it is whatever text color it sits in. Set it with a text utility, never a fill.
@@ -90,6 +111,7 @@ The loading glyph: a Koala `CircleNotch`, turning. Forwards all icon props excep
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| variant | "ring" \| "dots" \| "pulse" \| "steps" \| "trace" \| "wave" | "ring" | The glyph. `ring` turns; `dots` bounce in turn, for thinking; `pulse` spreads rings from a dot, for live work; `steps` lights four segments in turn; `trace` runs a dash round a rounded square, for cards and thumbnails; `wave` lifts five bars, for audio and activity. |
 | size | "sm" \| "md" \| "lg" \| "xl" | - | Pins the glyph at 14, 16, 20 or 40px. Omit it to let the host size the glyph (`1em` outside any host). |
 | label | string | "Loading" | Accessible name while the spinner is announced as `role="status"`. Ignored under `aria-hidden`. |
 | aria-hidden | boolean | - | Drops the `status` role and the name, for a host that already announces the busy state. |
@@ -110,7 +132,7 @@ Inside a component, don't: the host already gives it the right box. Anywhere els
 
 ### What happens with reduced motion?
 
-The ring stops turning (`motion-reduce:animate-none`) and stays visible. A still partial ring still reads as work in progress, so nothing else needs to change.
+The ring stops turning (`motion-reduce:animate-none`) and stays visible. A still partial ring still reads as work in progress, so nothing else needs to change. The other variants hold still the same way: three dots, a dot in a ring, a full segmented ring, a dash on its square, five bars.
 
 ## Exports and dependencies
 

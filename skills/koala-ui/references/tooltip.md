@@ -2,7 +2,7 @@
 
 # Tooltip
 
-A small hint shown on hover or focus. Positioning, hover-intent and a11y come from Tippy.js in headless mode - Koala owns the bubble's markup, styled with our tokens. The one component built on a non-Radix primitive.
+A small hint shown on hover or focus. Koala owns all of it: the positioning, hover intent, a11y and the bubble, styled with our tokens, with no dependency.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -22,12 +22,12 @@ npx koalaui-cli@latest init
 npx koalaui-cli@latest add tooltip
 ```
 
-Manual: run `npm install tippy.js`, then copy the source into `components/ui/tooltip/` and adjust the import paths to your project. Components pull `cn` from `lib/utils`, the `tv` wrapper from `lib/tv`, and (for multi-part components) `createContext` from `lib/create-context`.
+Manual: run `npm install radix-ui tailwind-variants tailwind-merge`, then copy the source into `components/ui/tooltip/` and adjust the import paths to your project. Components pull `cn` from `lib/utils`, the `tv` wrapper from `lib/tv`, and (for multi-part components) `createContext` from `lib/create-context`.
 
 ## Usage
 
 ```tsx title="usage.tsx"
-import { FloppyDisk } from "koala-icons"
+import { FloppyDisk } from "@/lib/icons"
 import { Button } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
 
@@ -88,7 +88,7 @@ import {
 
 ## Variants
 
-`variant` sets the content shape. `text` (the default) is a short label on an inverted chip, the page's ink as its ground, so it reads at a glance and never passes for a card. Switch to `graph` when the content is a multi-line card (a title plus stats, a picture, a route): it moves onto the popover surface with Popover's border and shadow, drops the centering for a left-aligned block and adds `8px 12px` padding so the rows aren't cramped against the edge.
+`variant` sets the content shape. `text` (the default) is a short label on a chip that is white on light themes and a step lighter than the page on dark ones, with a hairline edge, so it lifts off the page and never passes for a card. Switch to `graph` when the content is a multi-line card (a title plus stats, a picture, a route): same ground, a border and a deeper shadow, and it drops the centering for a left-aligned block and adds `8px 12px` padding so the rows aren't cramped against the edge.
 
 ```tsx
 // Short label - the default
@@ -97,6 +97,7 @@ import {
 // Rich data card - left-aligned, roomier padding
 <Tooltip
   variant="graph"
+  placement="right"
   content={
     <div className="space-y-0.5">
       <div className="font-medium text-popover-foreground">Trail Runner GTX</div>
@@ -178,7 +179,7 @@ The graph variant grows as far as a preview card: a picture, a mark, a title wit
 
 ## Placement
 
-`placement` takes any Tippy placement (each also accepts a `-start` / `-end` suffix). The bubble grows out of the edge nearest the trigger.
+`placement` takes any side (each also accepts a `-start` / `-end` suffix). The bubble grows out of the edge nearest the trigger.
 
 The bubble is positioned `fixed`, so one that lands past the edge of the screen is clipped there instead of widening the page: a phone never scrolls sideways because of a tooltip. While it is up it follows its trigger when the trigger moves (a drawer sliding in, a row that grows), rather than staying where the trigger was when it opened.
 
@@ -205,12 +206,11 @@ The bubble is positioned `fixed`, so one that lands past the edge of the screen 
 
 ## Interactive
 
-`interactive` keeps the tooltip open while the pointer is over it, so it can hold a link or action. Tune the hover-intent with `delay` (`[open, close]` in ms).
+`interactive` keeps the tooltip open while the pointer is over it, so it can hold a link or action. It waits 80ms before closing so the pointer can travel into the bubble; change that with `closeDelay`.
 
 ```tsx
 <Tooltip
   interactive
-  delay={[150, 80]}
   content={<>Read the <a href="/docs" className="underline">docs</a></>}
 >
   <Button variant="outline" iconOnly aria-label="More info">
@@ -221,7 +221,7 @@ The bubble is positioned `fixed`, so one that lands past the edge of the screen 
 
 ## Controlled
 
-Pass `open` to drive the bubble yourself: the hover and focus triggers switch off, and it shows exactly while `open` is true. Use it for a hint that answers an action rather than a hover, like a copy confirmation.
+Pass `open` to drive the bubble yourself: the hover and focus triggers switch off, and it shows exactly while `open` is true. Use it for a hint that answers an action rather than a hover, like a copy confirmation. The example keeps its bubble open with `static` so you can read it; click the button and it answers.
 
 ```tsx
 const [copied, setCopied] = React.useState(false)
@@ -235,7 +235,7 @@ const [copied, setCopied] = React.useState(false)
 
 ## Anchored to a point
 
-Some things have no element to hang a tooltip on: a pin drawn on a map, a point on a chart, whatever sits under the cursor on a canvas. Give the tooltip an `anchor` instead of a child, the point in viewport coordinates (or a box, with `width` and `height`), and drive `open` from your own hover logic. Moving the anchor re-positions the open bubble without re-mounting it, and the bubble takes no pointer events, so it never steals the pointer it follows.
+Some things have no element to hang a tooltip on: a pin drawn on a map, a point on a chart, whatever sits under the cursor on a canvas. Give the tooltip an `anchor` instead of a child, the point in viewport coordinates (or a box, with `width` and `height`), and drive `open` from your own hover logic. Moving the anchor re-positions the open bubble without re-mounting it, and the bubble takes no pointer events, so it never steals the pointer it follows. The example holds one pin's card open in the canvas; move the pointer near another pin and the card follows it.
 
 ```tsx
 const [hover, setHover] = React.useState<{ pin: Pin; x: number; y: number } | null>(null)
@@ -251,9 +251,27 @@ const [hover, setHover] = React.useState<{ pin: Pin; x: number; y: number } | nu
 </div>
 ```
 
+## Static
+
+`static` shows the bubble open beside its trigger, with no hover: the tooltip and its trigger become one inline box that reserves the bubble's room on the side it opens to, so a card, a preview or a review board never clips it. The examples on this page use it, except the ones about hover itself. It is for showing a tooltip, not for a hint people meet in the product: there, leave it to hover and focus.
+
+```tsx
+<Tooltip static content="Save changes">
+  <Button iconOnly aria-label="Save changes">
+    <FloppyDisk />
+  </Button>
+</Tooltip>
+
+<Tooltip static variant="graph" placement="right" content={<CapacityCard />}>
+  <Button variant="outline" iconOnly aria-label="Day capacity">
+    <Clock />
+  </Button>
+</Tooltip>
+```
+
 ## Group
 
-Wrap a set of tooltips in `TooltipGroup` to share a single bubble that *glides* from trigger to trigger - a Tippy singleton under the hood. Instead of each tooltip fading out and then in with its own delay, the bubble repositions instantly with a CSS `transform` transition. Use this for toolbars, avatar stacks, or any dense row of labeled controls.
+Wrap a set of tooltips in `TooltipGroup` to set their defaults once (variant, offset, touch, timing) for a toolbar, an avatar stack or any dense row of labelled controls. The first tooltip waits and grows in; moving to a neighbour opens it at once and at rest, so scanning the row reads as one surface.
 
 ```tsx
 import { Tooltip, TooltipGroup } from "@/components/ui/tooltip"
@@ -284,7 +302,7 @@ import { Tooltip, TooltipGroup } from "@/components/ui/tooltip"
 </TooltipGroup>
 ```
 
-The `delay` and `offset` props on individual `Tooltip`s inside a group are ignored: set them once on `TooltipGroup`. A tooltip that sets its own `variant`, `interactive` or `open` stays out of the group and works on its own.
+A prop set on a single `Tooltip` wins over the group's, and a group nested in another refines it.
 
 ## Around an icon-only Button
 
@@ -313,7 +331,7 @@ Building a component that adds a hint of its own? Pass `auto` to that Tooltip an
 
 ## On form inputs
 
-Wrap an `InputSuffixButton` in a `Tooltip` to surface field hints - password rules, format requirements, contextual help - without cluttering the label. Place the button directly inside `InputRoot` (not inside `InputSuffix`, which is `aria-hidden`) so keyboard users can reach it.
+Wrap an `InputSuffixButton` in a `Tooltip` to surface field hints - password rules, format requirements, contextual help - without cluttering the label. Place the button directly inside `InputRoot` (not inside `InputSuffix`, which is `aria-hidden`) so keyboard users can reach it. The help button does nothing else, so pass `touch` to let a tap show the hint and `hideOnClick={false}` so a click doesn't dismiss the hint it came for.
 
 ```tsx
 <div className="w-72 space-y-4">
@@ -321,7 +339,11 @@ Wrap an `InputSuffixButton` in a `Tooltip` to surface field hints - password rul
     <label className="text-sm font-medium">API key</label>
     <InputRoot>
       <InputField placeholder="sk-…" />
-      <Tooltip content="Your secret key - never share this publicly">
+      <Tooltip
+        content="Your secret key, never share it publicly"
+        hideOnClick={false}
+        touch
+      >
         <InputSuffixButton aria-label="API key help">
           <Question />
         </InputSuffixButton>
@@ -334,7 +356,8 @@ Wrap an `InputSuffixButton` in a `Tooltip` to surface field hints - password rul
       <InputField placeholder="https://…" />
       <Tooltip
         content="Must be HTTPS and return 200 within 5 s"
-        placement="right"
+        hideOnClick={false}
+        touch
       >
         <InputSuffixButton aria-label="Webhook URL requirements">
           <Info />
@@ -347,7 +370,7 @@ Wrap an `InputSuffixButton` in a `Tooltip` to surface field hints - password rul
 
 ## Inside a dialog
 
-Tippy appends its bubble to `document.body`, so tooltips always render above the dialog's stacking context - no extra `z-index` or portal config required. A small icon next to a form label is the most common pattern.
+The bubble mounts on `document.body`, so tooltips always render above the dialog's stacking context - no extra `z-index` or portal config required. A small icon next to a form label is the most common pattern.
 
 Focus opens a tooltip only when it is keyboard focus. A dialog or drawer opened with a click or a tap moves focus onto its first control by script, and that shows no bubble; opened from the keyboard, the focused control shows its hint like any other. To drop focus hints altogether, as the help icons below do, pass `trigger="mouseenter"`.
 
@@ -406,7 +429,7 @@ Focus opens a tooltip only when it is keyboard focus. A dialog or drawer opened 
       </div>
       <DialogFooter>
         <DialogClose asChild>
-          <Button type="button" variant="ghost">Cancel</Button>
+          <Button type="button" variant="outline">Cancel</Button>
         </DialogClose>
         <Button type="submit">Create webhook</Button>
       </DialogFooter>
@@ -417,7 +440,7 @@ Focus opens a tooltip only when it is keyboard focus. A dialog or drawer opened 
 
 ## Keyboard shortcut hint
 
-Include a `Kbd` in `content` to pair an action name with its shortcut. On the inverted chip the key is built from the chip's own ink, so the same `Kbd` reads on both variants. Combine with `TooltipGroup` on a toolbar so the bubble glides between buttons instead of re-fading.
+Include a `Kbd` in `content` to pair an action name with its shortcut. The chip shares the page's polarity, so the same `Kbd` reads on both variants as it does anywhere else. Wrap a toolbar in `TooltipGroup`: after the first hint, the next button's shortcut shows at once.
 
 ```tsx
 <TooltipGroup>
@@ -425,7 +448,7 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. On the in
     <Tooltip
       placement="bottom"
       content={
-        <>New file <Kbd size="sm" className="ml-1">⌘N</Kbd></>
+        <>New file <Kbd size="sm">⌘N</Kbd></>
       }
     >
       <Button variant="ghost" iconOnly aria-label="New file">
@@ -435,7 +458,7 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. On the in
     <Tooltip
       placement="bottom"
       content={
-        <>Search <Kbd size="sm" className="ml-1">⌘K</Kbd></>
+        <>Search <Kbd size="sm">⌘K</Kbd></>
       }
     >
       <Button variant="ghost" iconOnly aria-label="Search">
@@ -445,7 +468,7 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. On the in
     <Tooltip
       placement="bottom"
       content={
-        <>Settings <Kbd size="sm" className="ml-1">⌘,</Kbd></>
+        <>Settings <Kbd size="sm">⌘,</Kbd></>
       }
     >
       <Button variant="ghost" iconOnly aria-label="Settings">
@@ -456,40 +479,22 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. On the in
 </TooltipGroup>
 ```
 
-## Transitions
+## How it appears
 
-Both transition styles are interruptible CSS transitions - never keyframe animations - so re-hovering mid-exit retargets smoothly without resetting from the beginning.
-
-### Shift-away (standalone)
-
-The standalone `Tooltip` uses a shift-away effect: on exit the bubble scales to 95 % and slides a few pixels away from the trigger. The direction is derived from `data-placement` (stamped at mount from Popper.js), so the bubble always retreats toward its origin edge regardless of the configured placement.
+The first tooltip earns its place: it waits 300ms, then grows in from 90% to full size in 160ms on `ease-out`, while it fades in. It scales from the point on its edge that faces the trigger, in line with the trigger's centre: a tooltip that opens to the right grows out of its left edge, one above grows out of its bottom edge. It leaves faster than it came, in 120ms, on opacity alone.
 
 ```tsx
-<Tooltip content="Shift-away on exit" placement="top">
-  <Button variant="outline" iconOnly aria-label="Info">
-    <Info />
-  </Button>
-</Tooltip>
+<Tooltip content="Grows from the right" placement="left">…</Tooltip>
+<Tooltip content="Grows from the bottom" placement="top">…</Tooltip>
+<Tooltip content="Grows from the top" placement="bottom">…</Tooltip>
+<Tooltip content="Grows from the left" placement="right">…</Tooltip>
 ```
 
-```tsx title="tooltip.tsx - default transition classes"
-// Opacity + scale (95→100) + directional slide driven by data-placement
-"data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100"
-"data-[state=hidden]:scale-95 data-[state=visible]:scale-100"
+### Warm, then instant
 
-// Retreats toward the nearest trigger edge on exit:
-"data-[placement^=top]:data-[state=hidden]:-translate-y-1"
-"data-[placement^=bottom]:data-[state=hidden]:translate-y-1"
-"data-[placement^=left]:data-[state=hidden]:-translate-x-1"
-"data-[placement^=right]:data-[state=hidden]:translate-x-1"
-```
-
-### Glide (singleton / group)
-
-Inside a `TooltipGroup` the shared bubble uses the `singleton` transition variant: opacity-only on the bubble element (no scale, so it doesn’t shrink between consecutive triggers). Spatial motion is handled entirely by Tippy’s `moveTransition` - a single `transform` transition that drives the positional glide.
+Once a tooltip has opened the page is warm: every other tooltip, in the same row or not, opens with no wait and no entrance, and the one it replaces goes in the same frame. The page cools 300ms after the last tooltip closed. Keyboard focus is always warm, so tabbing through a toolbar never waits. Under reduced motion the entrance is a 120ms fade with no scale.
 
 ```tsx
-// Hover slowly between the buttons to see the glide
 <TooltipGroup>
   <ButtonGroup attached={false}>
     <Tooltip content="Edit"><Button …><PencilSimple /></Button></Tooltip>
@@ -499,51 +504,22 @@ Inside a `TooltipGroup` the shared bubble uses the `singleton` transition varian
 </TooltipGroup>
 ```
 
-```tsx title="tooltip.tsx - singleton transition + moveTransition"
-// Bubble: opacity-only (no scale jitter as it glides between triggers)
-"data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100"
-"scale-100"  // fixed - spatial motion is not on the bubble element
+### Controlling it
 
-// Positional glide - set on the Tippy singleton source:
-moveTransition="transform var(--duration-base) var(--ease-out)"
-```
+Set the timing once with `TooltipProvider` at the app root, refine it for a region with `TooltipGroup`, or on one tooltip. The animation itself stays on the motion tokens.
 
-### Base transition (shared)
+```tsx title="timing.tsx"
+<TooltipProvider delay={300} skipDelay={300}>
+  <App />
+</TooltipProvider>
 
-Both variants extend the same base transition declaration. Only specific properties are named - never `transition: all` - so unrelated properties (like `background-color`) aren’t accidentally caught and the browser can composite the animation on the GPU.
-
-```tsx title="tooltip.tsx - base transition"
-// Tailwind class: "transition duration-fast ease-out"
-// Expands to:
-//   transition-property: opacity, transform, scale, filter;
-//   transition-duration: var(--duration-fast); /* 160 ms */
-//   transition-timing-function: var(--ease-out); /* cubic-bezier(0.23, 1, 0.32, 1) */
-```
-
-## Speed & delay
-
-The bubble always animates at `duration-fast` (160 ms) - fast enough not to block the user, slow enough to feel intentional rather than a jump cut. The three motion tokens side by side:
-
-The easing curve - for both the bubble animation and the singleton glide - is `ease-out`: an aggressive initial velocity that decelerates sharply. It reads as snappy without being harsh, and is the right curve for any short UI enter/exit:
-
-Hover-intent is separate from animation speed and is controlled by the `delay` prop - an `[open, close]` tuple in ms. Animation speed stays at 160 ms regardless.
-
-```tsx title="delay examples"
-// Default - 150 ms open intent, instant close
-<Tooltip delay={[150, 0]} content="…">…</Tooltip>
-
-// Interactive - give the user time to reach the bubble before it closes
-<Tooltip interactive delay={[150, 80]} content={<a href="…">Link</a>}>…</Tooltip>
-
-// Instant open (kiosk / touch UI with no hover ambiguity)
-<Tooltip delay={0} content="…">…</Tooltip>
-
-// Group - delay is set once and shared by all children. The 200 ms close delay is the grace
-// period that lets the pointer reach the next trigger while the bubble is still up.
-<TooltipGroup delay={[150, 200]}>
-  <Tooltip content="Save">…</Tooltip>
-  <Tooltip content="Copy">…</Tooltip>
+<TooltipGroup delay={150}>
+  <Toolbar />
 </TooltipGroup>
+
+<Tooltip delay={600} content="Archive">…</Tooltip>
+<Tooltip instant content="Copied">…</Tooltip>
+<Tooltip interactive closeDelay={120} content={<a href="…">Docs</a>}>…</Tooltip>
 ```
 
 ## On touch screens
@@ -569,46 +545,63 @@ Pass `touch` where the tap does nothing else, like a bar in a chart or a control
 
 ### Tooltip
 
-A hint on hover and keyboard focus, built on Tippy.js in headless mode (the documented exception to Radix first). It renders no wrapper: the bubble is a `role="tooltip"` element mounted on the body (or the full-screen element). Every part accepts `className`, merged last; here it lands on the bubble.
+A hint on hover and keyboard focus, on Koala's own positioning engine, with no dependency. It renders no wrapper: the bubble is a `role="tooltip"` element mounted on the body (or the full-screen element). Every part accepts `className`, merged last; here it lands on the bubble.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | content* | ReactNode | - | The bubble's contents: a label, a label plus a glyph, or the graph parts below. |
 | children | ReactElement | - | The trigger: a single element that forwards its `ref` to a DOM node. Optional only with `anchor`. |
-| variant | "text" \| "graph" | "text" | `text` is the inverted one-line chip; `graph` is the left-aligned popover card for multi-line data. Inside a `TooltipGroup`, a different variant from the group's keeps this tooltip out of the group. |
-| placement | Placement | "top" | Tippy placement: `top`, `right`, `bottom`, `left`, each with `-start` or `-end`, or `auto`. |
-| delay | number \| [number, number] | [150, 0] | Hover intent in ms, `[open, close]` or one number for both. Ignored inside a group. |
-| offset | [number, number] | [0, 6] | `[skidding, distance]` from the trigger in px. Ignored inside a group. |
-| interactive | boolean | false | Keeps the bubble open while the pointer is over it, for a single link. Keeps this tooltip out of a group. |
+| variant | "text" \| "graph" | "text" | `text` is the one-line chip; `graph` is the left-aligned card for multi-line data. Both are white on light themes and, on dark ones, a step lighter than the page. Falls back to the enclosing `TooltipGroup`'s. |
+| placement | Placement | "top" | `top`, `right`, `bottom`, `left`, each with `-start` or `-end`, or `auto`. The bubble grows from the side that faces the trigger. |
+| delay | number | 300 | How long the first tooltip waits before it opens, in ms. Once one has opened (the page is warm) this tooltip opens at once regardless. Falls back to the group's, then the provider's. |
+| closeDelay | number | 0 | Wait before closing, in ms. `80` when `interactive`, so the pointer can travel into the bubble. |
+| instant | boolean | false | Opens with no wait and no entrance, warm or not. |
+| offset | [number, number] | [0, 6] | `[skidding, distance]` from the trigger in px. Falls back to the group's. |
+| interactive | boolean | false | Keeps the bubble open while the pointer is over it, for a single link. |
 | trigger | string | "mouseenter focus" | Space-separated events that open it. Focus opens it only when it is keyboard focus; pass `"mouseenter"` to drop focus hints. |
 | hideOnClick | boolean | true | Whether clicking the trigger hides it. Pass `false` for a toggle whose label changes on click. |
-| open | boolean | - | Controlled visibility. Setting it switches the trigger events off and keeps this tooltip out of a group; with `anchor` it defaults to `true`. |
+| open | boolean | - | Controlled visibility. Setting it switches the trigger events off; with `anchor` it defaults to `true`. A controlled tooltip plays the entrance each time it opens and never closes another one. |
 | anchor | { x: number; y: number; width?: number; height?: number } | - | Hangs the bubble on a point or box in viewport coordinates instead of `children` (a map pin, a chart point). Moving it re-positions the open bubble. |
+| static | boolean | false | Shows the bubble open beside its trigger, in the layout, with no hover, portal or positioning engine: for docs, specimens and design reviews. The pair is one inline box that reserves the bubble's room along `placement` (so a container never clips it) and lets it overhang the trigger across it. `open` still applies (defaults to `true`) and plays the entrance when it turns on; `offset` and the `-start`/`-end` alignments are kept. |
 | disabled | boolean | false | Keeps the tooltip from showing, inside a group too. |
 | touch | boolean \| "hold" | false | Whether a touch opens it. Off by default, so a tap that runs an action leaves nothing behind. `true` opens on tap, for a trigger whose tap does nothing else (a chart datum, a locked control); `"hold"` opens on a long press and closes on release. Decided per input, so a tablet with a trackpad still gets hover. |
 
 | Data attribute | Description |
 | --- | --- |
-| data-state | `visible` or `hidden` on the bubble; drives the enter and exit transition. |
-| data-placement | The resolved placement on the bubble; sets the transform origin. |
+| data-slot | `tooltip` on the bubble, and `tooltip-static` on the box a `static` tooltip wraps around its trigger and bubble. |
+| data-state | `hidden`, `visible` or `exit` on the bubble; drives the entrance (scale and opacity) and the exit (opacity). |
+| data-motion | `instant` while the bubble is placed with no transition: a warm open, or the frame before a cold entrance. |
+| data-placement | The resolved placement on the bubble. |
 | data-variant | `text` or `graph` on the bubble, so nested parts (a `Kbd`) can adapt. |
 
 | CSS variable | Description |
 | --- | --- |
-| --surface | Set on the bubble to its own ground (`--foreground` for `text`, `--popover` for `graph`) so nested controls blend with it. |
+| --surface | Set on the bubble to its own ground (`--tooltip` on both variants) so nested controls blend with it. |
+| --tooltip-origin | Set on the bubble at each cold open: the point on its edge facing the trigger, in line with the trigger's centre. The entrance scales from there. |
 
-### TooltipGroup
+### TooltipProvider
 
-Shares one bubble across the `Tooltip`s inside it, so it glides from trigger to trigger (a Tippy singleton). Each child keeps its own `content`, `placement`, `trigger` and `hideOnClick`; the rest is set here. A child with its own `variant`, `interactive` or `open` stays standalone, and a group nested in another of the same variant joins it. Renders no element.
+Sets the timing for every tooltip under it, usually once at the app root. Optional: without it the defaults below apply. Renders no element.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | "text" \| "graph" | "text" | Shape of the shared bubble. |
-| delay | number \| [number, number] | [150, 200] | Hover intent shared by the group. The 200ms close is the grace period that lets the pointer reach the next trigger. |
+| delay | number | 300 | How long the first tooltip waits before it grows in, in ms. |
+| skipDelay | number | 300 | How long after the last tooltip closed the next one still opens at once and at rest, in ms. |
+
+### TooltipGroup
+
+Defaults for the `Tooltip`s inside it: a child's own prop wins, and a group nested in another refines it. Each tooltip keeps its own bubble; warmth already makes neighbours open at once. Renders no element.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| variant | "text" \| "graph" | "text" | Bubble shape for the children. |
+| delay | number | - | Overrides the provider's first-open wait for the children. |
+| skipDelay | number | - | Overrides the provider's skip window for the children. |
 | offset | [number, number] | [0, 6] | `[skidding, distance]` from each trigger in px. |
-| disabled | boolean | false | Keeps the shared bubble from showing. |
+| placement | Placement | "top" | Side the children's tooltips open to, unless a child sets its own. An icon rail passes the side away from its edge. |
+| disabled | boolean | false | Keeps the children's tooltips from showing. |
 | touch | boolean \| "hold" | false | Whether a touch opens the group's tooltips. A child's own `touch` wins. Charts and heatmaps pass `true`: tapping a bar inspects it. |
-| className | string | - | Classes merged onto the shared bubble. |
+| className | string | - | Classes merged onto each child's bubble, unless the child sets its own `variant` or `className`. |
 
 ### TooltipHeader
 
@@ -625,6 +618,10 @@ The bold title line. Forwards all native `<div>` props.
 ### TooltipDescription
 
 The muted line under the title. Forwards all native `<div>` props.
+
+### TooltipLink
+
+The one link a `graph` bubble may carry, on its own line under the text: the prose `Link` at 12px in foreground ink, underlined at rest and in the link color on hover. Takes every `Link` prop except `variant`.
 
 ### TooltipValue
 
@@ -661,23 +658,27 @@ On purpose. A tap on a button runs it; opening a bubble too would do two things 
 
 ### Why is Tooltip the one component not built on Radix?
 
-Tooltip uses Tippy.js in headless mode for positioning, hover-intent, and a11y, because its placement and singleton glide behavior go beyond what the Radix primitive offers. Koala still owns the bubble markup, styled with our tokens, so this is a documented exception to the Radix-first rule.
+Its warm-up, its entrance from the trigger's edge, its sticky following and its mount point (full screen, modal dialogs) go beyond what the Radix primitive offers, so Tooltip runs on Koala's own engine: placement with flip and shift, hover intent, keyboard-only focus, Escape, touch and `aria-describedby`, with no dependency. It is the documented exception to the Radix-first rule.
 
 ### When should I use variant="graph" instead of the default?
 
-Use `graph` whenever `content` is more than a single short line - a title plus a couple of stat rows, like the data card shown over a chart bar. It left-aligns the block and adds 8px/12px padding so the rows breathe; the default `text` variant centers a single label with tight padding, which looks cramped around multi-line content. Inside a `TooltipGroup` the shared bubble has one shape, so set `variant` on the group, not the individual tooltips.
+Use `graph` whenever `content` is more than a single short line - a title plus a couple of stat rows, like the data card shown over a chart bar. It left-aligns the block and adds 8px/12px padding so the rows breathe; the default `text` variant centers a single label with tight padding, which looks cramped around multi-line content. Inside a `TooltipGroup` of graph tooltips, set `variant` once on the group.
 
 ### How do I keep a tooltip open so I can click a link inside it?
 
-Pass `interactive`, which keeps the bubble open while the pointer is over it. Pair it with a `delay` like `[150, 80]` so the close delay gives the user time to travel from the trigger to the bubble before it dismisses.
+Pass `interactive`, which keeps the bubble open while the pointer is over it. It already waits 80ms before closing so the pointer can travel from the trigger into the bubble; `closeDelay` changes that.
 
 ### What is TooltipGroup for?
 
-Wrap several `Tooltip`s in `TooltipGroup` to share one bubble that glides from trigger to trigger (a Tippy singleton) instead of each fading out and in. Use it for toolbars, avatar stacks, or any dense row of labeled controls.
+It sets defaults (variant, offset, touch, delay, skipDelay, className) once for a toolbar, an avatar stack or any dense row of labelled controls. Neighbours already open at once because the page is warm after the first tooltip.
 
-### Why are my per-tooltip delay and offset being ignored?
+### Why does the second tooltip open with no wait and no animation?
 
-Inside a `TooltipGroup` the `delay` and `offset` on individual `Tooltip`s are ignored because one shared bubble can have only one timing and distance. Set `delay` and `offset` once on the `TooltipGroup` instead.
+On purpose. After one tooltip has opened, the page stays warm until 300ms after the last one closed, and every tooltip opened in that window appears at once and at rest. Scanning a toolbar then reads as one surface instead of a row of waits. Set the window with `skipDelay` on `TooltipProvider` or `TooltipGroup`.
+
+### How do I change how fast tooltips open?
+
+Wrap the app in `TooltipProvider` with `delay` (the first open, 300ms by default) and `skipDelay` (the warm window, 300ms). A `TooltipGroup` or a single `Tooltip` can override `delay`, and `instant` drops the wait and the entrance for one tooltip. The entrance and exit themselves follow the motion tokens.
 
 ### Does a tooltip pop open when a dialog auto-focuses its button?
 
@@ -697,13 +698,13 @@ Give it an `anchor`, the point in viewport coordinates (or a box with `width` an
 
 ### Do I need to manage z-index to show a tooltip above a dialog?
 
-No. Tippy appends the bubble to `document.body`, so it renders above the dialog stacking context with no extra `z-index` or portal configuration. While an element is full screen (a video player, a file preview) the bubble goes into that element instead, because the browser paints nothing outside it over the screen.
+No. The bubble mounts on `document.body`, so it renders above the dialog stacking context with no extra `z-index` or portal configuration. While an element is full screen (a video player, a file preview) the bubble goes into that element instead, because the browser paints nothing outside it over the screen.
 
 ## Exports and dependencies
 
 `npx koalaui-cli@latest add tooltip` writes `components/ui/tooltip/`. Import from `@/components/ui/tooltip`:
 
-- Components and helpers: `Tooltip`, `TooltipGroup`, `TooltipHeader`, `TooltipHeaderText`, `TooltipTitle`, `TooltipDescription`, `TooltipValue`, `TooltipSeparator`, `TooltipSection`, `TooltipStat`, `tooltipVariants`, `tooltipGraphVariants`
-- Types: `TooltipAnchor`, `TooltipProps`, `TooltipTouch`, `TooltipGroupProps`, `TooltipTone`, `TooltipSectionProps`, `TooltipStatProps`
-- Koala lib helpers it uses: `tv`
-- npm packages: `tippy.js`
+- Components and helpers: `Tooltip`, `TooltipGroup`, `TooltipProvider`, `TooltipHeader`, `TooltipHeaderText`, `TooltipTitle`, `TooltipDescription`, `TooltipLink`, `TooltipValue`, `TooltipSeparator`, `TooltipSection`, `TooltipStat`, `tooltipVariants`, `tooltipGraphVariants`, `tooltipStaticVariants`
+- Types: `TooltipAnchor`, `TooltipProps`, `TooltipTouch`, `TooltipPlacement`, `TooltipOffset`, `TooltipGroupProps`, `TooltipProviderProps`, `TooltipTone`, `TooltipSectionProps`, `TooltipStatProps`, `TooltipLinkProps`
+- Koala components it installs with it: `link`
+- Koala lib helpers it uses: `motion`, `tv`

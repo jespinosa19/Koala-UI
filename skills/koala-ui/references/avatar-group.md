@@ -2,10 +2,10 @@
 
 # Avatar Group
 
-An overlapping stack of avatars with built-in overflow. Cap how many show and the rest fold into a +N chip. The group owns the overlap, the ring separation and the hover lift; the children stay plain Avatars.
+An overlapping stack of avatars with built-in overflow. Cap how many show and the rest fold into a +N chip. The group owns the overlap, the ring separation and the hover, where the face under the pointer comes in front of the one it overlaps; the children stay plain Avatars.
 
 ```tsx
-<AvatarGroup size="md" max={4} total={9}>
+<AvatarGroup size="md" max={4} total={9} overflowNames={hiddenNames}>
   {team.map(({ img, name }) => (
     <Tooltip key={img} content={name}>
       <Avatar size="md">
@@ -88,25 +88,13 @@ With no image the avatar shows its initials. Inside a group, give each fallback 
 <AvatarGroup total={9}>{avatars}</AvatarGroup> {/* no max: show all */}
 ```
 
-## Custom overflow
+## Hidden names
 
-Take over the chip with `renderOverflow`, which receives the overflow count. Return any node: here the chip is a [Tooltip](https://www.koalaui.com/docs/components/tooltip.md) that names the people the stack hides, riding the same shared bubble as the avatars.
+Hover or focus the `+N` chip and it lists everyone it hides, in the same gliding bubble as the faces. Avatars cut by `max` bring their names along from their Tooltip; for people you never render, pass their names in `overflowNames`. The list shows up to twelve and counts the rest. To make the chip do something else, return your own node from `renderOverflow`.
 
 ```tsx
-<AvatarGroup
-  size="md"
-  max={4}
-  total={9}
-  renderOverflow={(overflow) => (
-    <Tooltip content={<NamesList names={hidden} />}>
-      <Avatar size="md" tabIndex={0}>
-        <AvatarFallback maxInitials={4} className="tabular-nums">
-          {`+${overflow}`}
-        </AvatarFallback>
-      </Avatar>
-    </Tooltip>
-  )}
->
+// Five people are never rendered: the chip reads +5 and lists them on hover.
+<AvatarGroup size="md" max={4} total={9} overflowNames={hiddenNames}>
   {avatars}
 </AvatarGroup>
 ```
@@ -115,24 +103,25 @@ Take over the chip with `renderOverflow`, which receives the overflow count. Ret
 
 ### AvatarGroup
 
-A `<div>` that stacks its `Avatar` children with overlap, a background ring and a hover lift, then appends the `+N` chip. Children share one gliding tooltip (a `TooltipGroup`). Forwards all native `<div>` props; accepts `className`, merged last.
+A `<div>` that stacks its `Avatar` children with overlap, a background ring and a hover that brings one face in front of the stack, then appends the `+N` chip. Children share one gliding tooltip (a `TooltipGroup`). Forwards all native `<div>` props; accepts `className`, merged last.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | "md" | Sizes the overlap and the `+N` chip. Pass the same value you set on the children. |
 | max | number | - | Caps the visible avatars; the rest fold into the `+N` chip. |
 | total | number | - | The real count when it exceeds the rendered avatars (a server count), so `+N` reflects it. |
-| renderOverflow | (overflow: number) => React.ReactNode | - | Replaces the default chip, e.g. with a Tooltip that names the hidden people. |
+| overflowNames | React.ReactNode[] | - | Names of people counted by `total` but never rendered. On hover or focus the `+N` chip lists them after the avatars `max` hid, up to twelve, then counts the rest. |
+| renderOverflow | (overflow: number) => React.ReactNode | - | Replaces the default chip and its list with your own node. |
 
 ## FAQ
 
 ### When should I reach for AvatarGroup instead of laying out Avatars myself?
 
-Use AvatarGroup whenever you stack collaborators: it owns the overlap, the `ring-background` separation, and the hover lift, and adds a `+N` overflow chip via `max`. Hand-rolling those classes on each Avatar drifts the moment the recipe changes, which is exactly what this component prevents.
+Use AvatarGroup whenever you stack collaborators: it owns the overlap, the `ring-background` separation, and the hover (the face under the pointer comes in front of its neighbour), and adds a `+N` overflow chip via `max`. Hand-rolling those classes on each Avatar drifts the moment the recipe changes, which is exactly what this component prevents.
 
 ### Does AvatarGroup style my avatars for me?
 
-It adds the ring, overlap, and hover lift to each child through descendant utilities, so you don't repeat `ring-2 ring-background` per Avatar. The avatars keep their own `size`, `shape`, `color`, image, and fallback. Only the default `+N` chip is rendered by the group.
+It adds the ring, overlap, and hover to each child through descendant utilities, so you don't repeat `ring-2 ring-background` per Avatar. The avatars keep their own `size`, `shape`, `color`, image, and fallback. Only the default `+N` chip is rendered by the group.
 
 ### What is the difference between max and total?
 
@@ -140,11 +129,11 @@ It adds the ring, overlap, and hover lift to each child through descendant utili
 
 ### How do I name each person on hover?
 
-Wrap each Avatar in a Tooltip. Tooltip clones its trigger and portals the bubble out, so the Avatar stays the direct child of the group and the overlap and ring still apply. For the hidden people, pass `renderOverflow` and put the names in a single Tooltip on the chip.
+Wrap each Avatar in a Tooltip. Tooltip clones its trigger and portals the bubble out, so the Avatar stays the direct child of the group and the overlap and ring still apply. The `+N` chip lists the hidden people on its own: avatars cut by `max` lend it their Tooltip names, and `overflowNames` covers the ones you never render.
 
 ### Why does one tooltip slide across the stack instead of each avatar opening its own?
 
-AvatarGroup wraps its children in a `TooltipGroup` (a Tippy singleton, no extra DOM), the same way Toolbar does. Every Tooltip in the stack, the overflow chip's included, registers with it, so one bubble glides from face to face as the pointer crosses the cluster. Because the bubble is shared, per-tooltip `variant`, `delay`, `offset`, `interactive` and `open` are ignored inside the group.
+AvatarGroup wraps its children in a `TooltipGroup` (no extra DOM), the same way Toolbar does. Every Tooltip in the stack, the overflow chip's included, registers with it, so one bubble glides from face to face as the pointer crosses the cluster. Because the bubble is shared, per-tooltip `variant`, `delay`, `offset`, `interactive` and `open` are ignored inside the group.
 
 ### Why is the size prop on the group as well as the avatars?
 
@@ -157,4 +146,4 @@ The group needs a size to render the `+N` chip and to pick the overlap amount, s
 - Components and helpers: `AvatarGroup`, `avatarGroupVariants`
 - Types: `AvatarGroupProps`
 - Koala components it installs with it: `avatar`, `tooltip`
-- Koala lib helpers it uses: `tv`
+- Koala lib helpers it uses: `labels`, `tv`

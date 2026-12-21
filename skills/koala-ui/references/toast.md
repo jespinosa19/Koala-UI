@@ -51,7 +51,7 @@ import { toast, useToast } from "@/components/ui/toast"
 // Imperative: works anywhere (Server Action results, event handlers, outside React)
 toast("File saved.")
 toast.success("Uploaded.")
-toast.error("Something went wrong.")
+toast.error("Changes not saved. Check your connection and try again.")
 toast.warning("Disk space low.")
 toast.info("Version 2.4 available.")
 
@@ -59,7 +59,7 @@ toast.info("Version 2.4 available.")
 toast.promise(saveChanges(), {
   loading: "Saving…",
   success: "Saved.",
-  error: "Couldn't save.",
+  error: "Changes not saved. Try again.",
 })
 
 // Beside the element that raised it, instead of the stack
@@ -81,16 +81,16 @@ function MyComponent() {
 Five semantic variants: `default`, `success`, `warning`, `destructive`, and `info`. Every toast is the same neutral elevated card (border + shadow); the status colour is carried by the icon, so the variants stay calm and never fight the page. The buttons fire the real thing.
 
 ```tsx
-toast("Changes saved successfully.")
+toast("Changes saved.")
 toast.success("File uploaded.", { description: "profile-photo.png is ready." })
 toast.warning("Storage almost full.", { description: "You have 200 MB remaining." })
-toast.error("Upload failed.", { description: "The server returned a 413 error." })
+toast.error("File too large.", { description: "Upload a file under 10 MB." })
 toast.info("New version available.", { description: "Refresh the page to get v2.4.0." })
 ```
 
 ## Minimal
 
-`appearance: "minimal"` trims the card to one compact row: a smaller icon, a medium-weight title and the action inline on the right. The close button rests hidden and appears on hover or focus; swipe or Esc still dismiss it. Set it on a single toast, or on `<Toaster appearance="minimal" />` to make it the default for the whole app.
+`appearance: "minimal"` trims the card to a single 36px row with the action inline on the right. The close button rests hidden and appears on hover or focus; swipe or Esc still dismiss it. Set it on a single toast, or on `<Toaster appearance="minimal" />` to make it the default for the whole app.
 
 ```tsx
 toast("Changes saved.", { appearance: "minimal" })
@@ -153,7 +153,7 @@ toast.promise(saveChanges(), {
   loading: "Saving changes…",
   success: (count) => `Saved ${count} changes.`,
   error: {
-    title: "Couldn't save.",
+    title: "Changes not saved.",
     description: "You're offline. We'll retry when you reconnect.",
   },
 })
@@ -340,5 +340,5 @@ Stacking is handled by the Toaster: older toasts compress behind the newest at d
 - Components and helpers: `Toaster`, `toastVariants`, `toast`, `useToast`, `useToastStore`, `TOAST_DURATION`, `ANCHORED_TOAST_DURATION`
 - Types: `ToasterProps`, `ToastData`, `ToastOptions`, `ToastVariant`, `ToastAppearance`, `ToastAnchorRect`, `ToastPromiseMessages`, `ToastPromiseResult`
 - Koala components it installs with it: `animated-label`, `button`, `spinner`
-- Koala lib helpers it uses: `hit-area`, `motion`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `gesture`, `hit-area`, `icons`, `motion`, `tv`, `utils`
+- npm packages: `radix-ui`

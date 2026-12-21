@@ -2,28 +2,28 @@
 
 import * as React from "react"
 import { Select as SelectPrimitive } from "radix-ui"
-import { CaretDown, Check } from "koala-icons"
+import { CaretDown, Check } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitCoarse, hitY } from "@/lib/hit-area"
 import { cn } from "@/lib/utils"
-import { useDensity, useControlSize } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import { Tooltip, type TooltipProps } from "@/components/ui/tooltip"
 
 export const selectVariants = tv({
   slots: {
     trigger: [
-      "group flex w-full cursor-pointer items-center justify-between gap-2 border border-input",
+      "group flex w-full cursor-pointer items-center justify-between gap-1.5 border border-input",
       "bg-[var(--surface,var(--background))] px-3.5 text-sm pointer-coarse:text-base font-normal text-left text-foreground shadow-xs",
       "transition-[border-color,box-shadow,scale] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus-visible:border-focus focus-visible:focus-ring",
+      "outline-none focus-visible:border-field-focus focus-visible:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring aria-[invalid=true]:data-[state=open]:destructive-ring",
       "data-[placeholder]:font-normal data-[placeholder]:text-placeholder",
       "[&>span]:flex [&>span]:min-w-0 [&>span]:items-center [&>span]:gap-2 [&>span]:truncate",
-      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:[&_svg:not([class*='size-'])]:size-5 [&_[data-slot=agent-mascot]]:size-4 pointer-coarse:[&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       "[&>span_svg]:text-muted-foreground",
       "[&>svg]:text-muted-foreground",
     ],
@@ -35,28 +35,28 @@ export const selectVariants = tv({
     content: [
       "relative z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden",
       "pointer-coarse:has-[[data-slot=select-item-hint]]:min-w-[max(var(--radix-select-trigger-width),--spacing(56))]",
-      "rounded-lg border border-border bg-popover text-popover-foreground shadow-lg [--surface:var(--popover)]",
-      "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-      "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
-      "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-      "data-[side=bottom]:slide-out-to-top-2 data-[side=top]:slide-out-to-bottom-2",
-      "data-[state=open]:duration-fast data-[state=closed]:duration-[100ms] ease-out",
+      "origin-(--radix-select-content-transform-origin) rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
+      "transition-[opacity,scale,translate] duration-fast ease-out motion-reduce-fade",
+      "starting:opacity-0 starting:scale-95",
+      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
+      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
+      "data-[side=bottom]:data-[state=closed]:-translate-y-2 data-[side=top]:data-[state=closed]:translate-y-2",
     ],
     item: [
-      "relative flex w-full cursor-pointer select-none items-center gap-2 pl-2 pr-7",
+      "relative flex min-h-control-sm w-full cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] py-1 pl-2 pr-7",
       "text-sm font-normal outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-accent focus:text-accent-foreground",
       "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+      "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       "[&>span:last-child:not([data-slot=select-item-hint])]:flex [&>span:last-child:not([data-slot=select-item-hint])]:min-w-0 [&>span:last-child:not([data-slot=select-item-hint])]:items-center [&>span:last-child:not([data-slot=select-item-hint])]:gap-2",
       "[&>[data-slot=select-item-text]_svg]:text-muted-foreground [&>[data-slot=combobox-item-text]_svg]:text-muted-foreground",
     ],
     itemText: "flex min-w-0 items-center gap-2",
     itemIndicator: "absolute right-2 flex size-4 items-center justify-center text-foreground",
-    label: "px-2 font-medium text-muted-foreground",
-    separator: "-mx-0.75 h-px bg-border",
+    label: "px-2 py-1 text-xs font-medium text-muted-foreground",
+    separator: "-mx-0.75 my-1 h-px bg-border",
     scrollButton: "absolute inset-x-0 z-10 flex h-7 cursor-pointer items-center justify-center text-muted-foreground",
 
     searchValue: "-my-0.5 flex min-w-0 flex-1 items-center gap-2 truncate py-0.5 text-left",
@@ -70,34 +70,28 @@ export const selectVariants = tv({
   },
   variants: {
     size: {
-      sm: { trigger: `h-control-sm rounded-md px-3 ${hitY}` },
-      md: { trigger: `h-control-md rounded-[calc(var(--radius)*0.875)] ${hitCoarse}` },
-      lg: { trigger: `h-control-lg rounded-lg px-4 text-sm pointer-coarse:text-base ${hitCoarse}` },
+      sm: { trigger: `h-control-sm rounded-md px-2.5 ${hitY}` },
+      md: { trigger: `h-control-md rounded-[calc(var(--radius)*0.8333)] px-3 ${hitCoarse}` },
+      lg: { trigger: `h-control-lg rounded-[calc(var(--radius)*0.9167)] px-3.5 text-sm pointer-coarse:text-base ${hitCoarse}` },
+    },
+    variant: {
+      outline: {},
+      ghost: {
+        trigger: [
+          "h-7 w-auto justify-start gap-1.5 rounded-[calc(var(--radius)*0.6667)] border-transparent bg-transparent px-2 text-sm pointer-coarse:text-sm font-medium text-muted-foreground shadow-none",
+          "hover:border-transparent hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground",
+          "[&_svg:not([class*='size-'])]:size-3.5 pointer-coarse:[&_svg:not([class*='size-'])]:size-3.5",
+        ],
+        chevron: "size-3.5",
+      },
     },
     panel: {
-      floating: { trigger: "data-[state=open]:border-focus data-[state=open]:focus-ring" },
+      floating: { trigger: "data-[state=open]:border-field-focus data-[state=open]:focus-ring" },
       inline: {},
     },
-    density: {
-      comfortable: {
-        item: "min-h-control-md py-1.5 rounded-md",
-        label: "py-1.5 text-xs",
-        separator: "my-1.5",
-      },
-      compact: {
-        item: "min-h-control-sm py-1 rounded-md",
-        label: "py-1 text-xs",
-        separator: "my-1",
-      },
-    },
   },
-  defaultVariants: { size: "md", density: "comfortable", panel: "floating" },
+  defaultVariants: { size: "md", panel: "floating", variant: "outline" },
 })
-
-const viewportPadding: Record<"comfortable" | "compact", string> = {
-  comfortable: "p-1",
-  compact: "p-1",
-}
 
 export const Select = SelectPrimitive.Root
 export const SelectGroup = SelectPrimitive.Group
@@ -107,22 +101,23 @@ type SelectVariantProps = VariantProps<typeof selectVariants>
 
 export interface SelectTriggerProps
   extends React.ComponentProps<typeof SelectPrimitive.Trigger>,
-    Pick<SelectVariantProps, "size" | "density"> {}
+    Pick<SelectVariantProps, "size" | "variant"> {}
 
 export function SelectTrigger({
   className,
   children,
   size,
-  density,
+  variant,
   id,
   "aria-describedby": ariaDescribedBy,
   ...props
 }: SelectTriggerProps) {
-  const slots = selectVariants({ size: useControlSize(size, density) })
+  const slots = selectVariants({ size: useControlSize(size), variant, panel: variant === "ghost" ? "inline" : undefined })
   const field = useFieldContext()
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
+      data-variant={variant ?? "outline"}
       id={id ?? field?.id}
       aria-describedby={ariaDescribedBy ?? field?.describedBy}
       aria-invalid={field?.hasError || undefined}
@@ -137,26 +132,61 @@ export function SelectTrigger({
   )
 }
 
-export interface SelectContentProps
-  extends React.ComponentProps<typeof SelectPrimitive.Content>,
-    Pick<SelectVariantProps, "density"> {}
+export type SelectContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
 
 export function SelectContent({
   className,
   children,
   position = "popper",
   sideOffset = 6,
-  density,
+  onPointerDown,
+  onPointerUp,
+  onKeyDown,
+  onPointerDownOutside,
+  onCloseAutoFocus,
+  onFocus,
   ...props
 }: SelectContentProps) {
-  const d = useDensity(density)
-  const slots = selectVariants({ density: d })
+  const slots = selectVariants()
+  const input = React.useRef<"keyboard" | "pointer">("pointer")
+  const trigger = React.useRef<HTMLElement | null>(null)
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         data-slot="select-content"
         position={position}
         sideOffset={sideOffset}
+        onFocus={(event) => {
+          onFocus?.(event)
+          const id = event.currentTarget.id
+          if (!trigger.current?.isConnected && id) {
+            trigger.current = document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(id)}"]`)
+          }
+        }}
+        onPointerDown={(event) => {
+          input.current = "pointer"
+          onPointerDown?.(event)
+        }}
+        onPointerUp={(event) => {
+          input.current = "pointer"
+          onPointerUp?.(event)
+        }}
+        onKeyDown={(event) => {
+          input.current = "keyboard"
+          onKeyDown?.(event)
+        }}
+        onPointerDownOutside={(event) => {
+          input.current = "pointer"
+          onPointerDownOutside?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          const target = trigger.current
+          trigger.current = null
+          if (event.defaultPrevented || input.current === "keyboard" || !target?.isConnected) return
+          event.preventDefault()
+          target.focus({ preventScroll: true, focusVisible: false } as FocusOptions)
+        }}
         className={slots.content({
           className: cn(
             position === "popper" && "max-h-[min(20rem,var(--radix-select-content-available-height,20rem))]",
@@ -170,8 +200,7 @@ export function SelectContent({
         </SelectPrimitive.ScrollUpButton>
         <SelectPrimitive.Viewport
           className={cn(
-            "scroll-fade scroll-py-10",
-            viewportPadding[d],
+            "scroll-fade scroll-py-10 p-1",
             position === "popper" && "w-full min-w-[var(--radix-select-trigger-width)]",
           )}
         >
@@ -185,9 +214,7 @@ export function SelectContent({
   )
 }
 
-export interface SelectItemProps
-  extends React.ComponentProps<typeof SelectPrimitive.Item>,
-    Pick<SelectVariantProps, "density"> {
+export interface SelectItemProps extends React.ComponentProps<typeof SelectPrimitive.Item> {
   tooltip?: React.ReactNode
   tooltipPlacement?: TooltipProps["placement"]
 }
@@ -195,12 +222,11 @@ export interface SelectItemProps
 export function SelectItem({
   className,
   children,
-  density,
   tooltip,
   tooltipPlacement = "right",
   ...props
 }: SelectItemProps) {
-  const slots = selectVariants({ density: useDensity(density) })
+  const slots = selectVariants()
   const item = (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -238,10 +264,9 @@ export function SelectItem({
 
 export function SelectLabel({
   className,
-  density,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Label> & Pick<SelectVariantProps, "density">) {
-  const slots = selectVariants({ density: useDensity(density) })
+}: React.ComponentProps<typeof SelectPrimitive.Label>) {
+  const slots = selectVariants()
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
@@ -253,10 +278,9 @@ export function SelectLabel({
 
 export function SelectSeparator({
   className,
-  density,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Separator> & Pick<SelectVariantProps, "density">) {
-  const slots = selectVariants({ density: useDensity(density) })
+}: React.ComponentProps<typeof SelectPrimitive.Separator>) {
+  const slots = selectVariants()
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"

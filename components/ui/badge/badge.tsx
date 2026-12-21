@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { X } from "koala-icons"
+import { X } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -38,7 +38,7 @@ export const badgeVariants = tv({
       pink: "text-(--badge-ink) [--badge-tone:var(--pink)] [--badge-ink:var(--pink-strong)] [--badge-solid:var(--pink-solid)]",
       teal: "text-(--badge-ink) [--badge-tone:var(--teal)] [--badge-ink:var(--teal-strong)] [--badge-solid:var(--teal-solid)]",
       orange: "text-(--badge-ink) [--badge-tone:var(--orange)] [--badge-ink:var(--orange-strong)] [--badge-solid:var(--orange-solid)]",
-      overlay: "border-white/15 bg-black/45 text-white [--badge-tone:white]",
+      overlay: "border-white/15 bg-black/55 text-white [--badge-tone:white]",
       overlayLight: "border-white/25 bg-white/15 text-white backdrop-blur-md [--badge-tone:white]",
     },
     appearance: {
@@ -49,17 +49,17 @@ export const badgeVariants = tv({
     },
     size: {
       sm: [
-        "h-5 gap-1 px-1.5 text-xs [--badge-corner:calc(var(--radius)*0.375)] [&>svg:not([class*='size-'])]:size-3 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-3",
+        "h-5 gap-1 px-1.5 text-xs [--badge-corner:var(--radius-sm)] [&>svg:not([class*='size-'])]:size-3 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-3",
         "[&>[data-slot=badge-avatar]]:size-4 [&>[data-slot=flag]]:size-3",
         "[&>[data-slot=badge-count]]:-me-0.75 [&>[data-slot=badge-count]]:h-3.5 [&>[data-slot=badge-count]]:min-w-3.5",
       ],
       md: [
-        "h-6 gap-1.5 px-2 text-xs [--badge-corner:var(--radius-sm)] [&>svg:not([class*='size-'])]:size-3.5 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-3.5",
+        "h-6 gap-1.5 px-2 text-xs [--badge-corner:calc(var(--radius)*0.6667)] [&>svg:not([class*='size-'])]:size-3.5 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-3.5",
         "[&>[data-slot=badge-avatar]]:size-4.5 [&>[data-slot=flag]]:size-3.5",
         "[&>[data-slot=badge-count]]:-me-1 [&>[data-slot=badge-count]]:h-4 [&>[data-slot=badge-count]]:min-w-4",
       ],
       lg: [
-        "h-7 gap-1.5 px-2.5 text-sm [--badge-corner:var(--radius-md)] [&>svg:not([class*='size-'])]:size-4 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-4",
+        "h-7 gap-1.5 px-2.5 text-sm [--badge-corner:calc(var(--radius)*0.8333)] [&>svg:not([class*='size-'])]:size-4 [&>[data-slot=badge-icon]_svg:not([class*='size-'])]:size-4",
         "[&>[data-slot=badge-avatar]]:size-5 [&>[data-slot=badge-avatar]:first-child]:-ms-1.5 [&>[data-slot=flag]]:size-4",
         "[&>[data-slot=badge-count]]:-me-1.5 [&>[data-slot=badge-count]]:h-5 [&>[data-slot=badge-count]]:min-w-5",
       ],
@@ -73,7 +73,7 @@ export const badgeVariants = tv({
     paint: {
       soft: [
         "bg-(color:--badge-tint) text-(color:--badge-color)",
-        "supports-[color:color-mix(in_oklab,red,red)]:text-[color-mix(in_oklab,var(--badge-color),var(--foreground)_40%)]",
+        "supports-[color:color-mix(in_oklab,red,red)]:text-[color-mix(in_oklab,var(--badge-color),var(--foreground)_50%)]",
       ],
       solid: "bg-(color:--badge-color)",
       outline: "border-(color:--badge-color)",
@@ -103,7 +103,7 @@ export const badgeVariants = tv({
       dot: true,
       variant: TONED,
       appearance: ["soft", "surface"],
-      class: "border-input dark:border-input bg-transparent dark:bg-transparent [&>[data-slot=badge-label]]:text-foreground",
+      class: "border-input dark:border-input bg-transparent dark:bg-transparent text-foreground",
     },
     { dot: true, size: "sm", class: "ps-1" },
     { dot: true, size: "md", class: "ps-1.5" },
@@ -175,7 +175,8 @@ export function Badge({
   if (asChild) {
     return (
       <Slot.Root data-slot="badge" data-size={size ?? "md"} data-variant={variant ?? "default"} className={classes} style={colorStyle} {...colorProps} {...props}>
-        {children}
+        {dotSlot && <BadgeDot on={!!(dot || pulse)} pulse={pulse} size={size} />}
+        <Slot.Slottable>{children}</Slot.Slottable>
       </Slot.Root>
     )
   }
@@ -184,7 +185,7 @@ export function Badge({
     <span data-slot="badge" data-size={size ?? "md"} data-variant={variant ?? "default"} className={classes} style={colorStyle} {...colorProps} {...props}>
       {dotSlot && <BadgeDot on={!!(dot || pulse)} pulse={pulse} size={size} />}
       {dotSlot ? (
-        <span data-slot="badge-label" className="transition-colors duration-fast ease-out">
+        <span data-slot="badge-label" className="transition-colors duration-fast ease-out has-[>svg]:inline-flex has-[>svg]:items-center has-[>svg]:gap-[inherit] [&>svg]:shrink-0">
           {children}
         </span>
       ) : (
@@ -218,7 +219,7 @@ function BadgeDot({ on, pulse, size }: { on: boolean; pulse?: boolean; size: Bad
       data-slot="badge-dot"
       className={cn(
         "relative h-1.5 shrink-0 rounded-full bg-(--badge-tone)",
-        "transition-[width,margin,scale,opacity] duration-base ease-out motion-reduce:transition-none",
+        "transition-[width,margin,scale,opacity] duration-base ease-out motion-reduce-fade",
         on ? "w-1.5" : ["w-0 scale-0 opacity-0", size === "sm" ? "-me-1" : "-me-1.5"],
       )}
     >
@@ -251,6 +252,7 @@ export function BadgeCount({ className, ...props }: React.ComponentProps<"span">
       data-slot="badge-count"
       className={cn(
         "inline-grid shrink-0 place-items-center rounded-[calc(var(--badge-corner)-4px)] bg-current/12 px-1 text-xs leading-none tabular-nums",
+        "supports-[color:color-mix(in_oklab,red,red)]:text-[color-mix(in_oklab,currentColor,var(--foreground)_20%)]",
         className,
       )}
       {...props}

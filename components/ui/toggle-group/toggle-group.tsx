@@ -5,10 +5,9 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { createContext } from "@/lib/create-context"
 import { cn } from "@/lib/utils"
-import { useButtonSize } from "@/lib/density"
+import { useButtonSize } from "@/lib/surface"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitY } from "@/lib/hit-area"
-import { pulseOnTurnOn, usePulse } from "@/lib/pulse"
 import { toggleItemBase } from "@/components/ui/toggle"
 import { Tooltip, TooltipGroup, type TooltipProps } from "@/components/ui/tooltip/tooltip"
 
@@ -21,8 +20,8 @@ export const toggleGroupVariants = tv({
     root: "group/toggle-group inline-flex items-center gap-2",
     thumb: "pointer-events-none absolute left-0 top-0 z-0",
     thumbSurface: [
-      "block size-full rounded-[inherit] bg-thumb shadow-sm ring-1 ring-border",
-      "transition-[scale] duration-fast ease-out motion-reduce:transition-none",
+      "block size-full rounded-[inherit] bg-thumb shadow-xs ring-1 ring-border-soft",
+      "transition-[scale] duration-fast ease-out motion-reduce-fade",
     ],
     item: [
       ...toggleItemBase,
@@ -39,9 +38,9 @@ export const toggleGroupVariants = tv({
           "z-10 border-transparent bg-transparent",
           "data-[state=off]:hover:bg-transparent data-[state=off]:hover:text-foreground",
           "data-[state=on]:border-transparent data-[state=on]:text-foreground",
-          "data-[state=on]:ring-0 data-[state=on]:ring-border",
+          "data-[state=on]:ring-0 data-[state=on]:ring-border-soft",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:bg-thumb",
-          "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-sm",
+          "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-xs",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:ring-1",
         ],
       },
@@ -54,9 +53,9 @@ export const toggleGroupVariants = tv({
       },
     },
     size: {
-      sm: { root: "[--button-corner:var(--radius-md)]", item: `h-control-sm px-3 text-sm has-[>svg]:px-2.5 ${hitX}` },
-      md: { root: "[--button-corner:calc(var(--radius)*0.875)]", item: `h-control-md px-4 text-sm has-[>svg]:px-3 ${hitX}` },
-      lg: { root: "[--button-corner:var(--radius-lg)]", item: `h-control-lg px-5 text-sm has-[>svg]:px-4 ${hitX}` },
+      sm: { root: "[--button-corner:var(--radius-md)]", item: `h-control-sm px-2.5 text-sm has-[>svg]:px-2 ${hitX}` },
+      md: { root: "[--button-corner:calc(var(--radius)*0.8333)]", item: `h-control-md px-3 text-sm has-[>svg]:px-2.5 ${hitX}` },
+      lg: { root: "[--button-corner:calc(var(--radius)*0.9167)]", item: `h-control-lg px-3.5 text-sm has-[>svg]:px-3 ${hitX}` },
       xl: { root: "[--button-corner:calc(var(--radius)*1.125)]", item: "h-control-xl px-6 text-base has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5" },
     },
     iconOnly: {
@@ -65,10 +64,10 @@ export const toggleGroupVariants = tv({
     },
   },
   compoundVariants: [
-    { size: "sm", iconOnly: true, className: { item: "w-control-sm px-0 has-[>svg]:px-0" } },
-    { size: "md", iconOnly: true, className: { item: "w-control-md px-0 has-[>svg]:px-0" } },
-    { size: "lg", iconOnly: true, className: { item: "w-control-lg px-0 has-[>svg]:px-0" } },
-    { size: "xl", iconOnly: true, className: { item: "w-control-xl px-0 has-[>svg]:px-0" } },
+    { size: "sm", iconOnly: true, className: { item: "w-control-sm px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5" } },
+    { size: "md", iconOnly: true, className: { item: "w-control-md px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5" } },
+    { size: "lg", iconOnly: true, className: { item: "w-control-lg px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5.5" } },
+    { size: "xl", iconOnly: true, className: { item: "w-control-xl px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-6" } },
     {
       variant: "segmented",
       className: {
@@ -76,14 +75,14 @@ export const toggleGroupVariants = tv({
         thumb: "rounded-[var(--button-radius,var(--button-corner))]",
       },
     },
-    { variant: "segmented", size: "sm", className: { item: "h-[calc(var(--spacing-control-sm)-0.25rem)] px-2.5 has-[>svg]:px-2" } },
+    { variant: "segmented", size: "sm", className: { root: "[--button-corner:var(--radius-sm)]", item: "h-[calc(var(--spacing-control-sm)-0.25rem)] px-2.5 has-[>svg]:px-2" } },
     { variant: "segmented", size: "md", className: { item: "h-[calc(var(--spacing-control-md)-0.25rem)] px-3 has-[>svg]:px-2.5" } },
     { variant: "segmented", size: "lg", className: { item: "h-[calc(var(--spacing-control-lg)-0.25rem)] px-4 has-[>svg]:px-3" } },
     { variant: "segmented", size: "xl", className: { item: "h-[calc(var(--spacing-control-xl)-0.25rem)] px-5 has-[>svg]:px-4" } },
-    { variant: "segmented", size: "sm", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-sm)-0.25rem)] px-0 has-[>svg]:px-0" } },
-    { variant: "segmented", size: "md", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-md)-0.25rem)] px-0 has-[>svg]:px-0" } },
-    { variant: "segmented", size: "lg", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-lg)-0.25rem)] px-0 has-[>svg]:px-0" } },
-    { variant: "segmented", size: "xl", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-xl)-0.25rem)] px-0 has-[>svg]:px-0" } },
+    { variant: "segmented", size: "sm", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-sm)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4" } },
+    { variant: "segmented", size: "md", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-md)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5" } },
+    { variant: "segmented", size: "lg", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-lg)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5" } },
+    { variant: "segmented", size: "xl", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-xl)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5.5" } },
   ],
   defaultVariants: {
     variant: "outline",
@@ -141,7 +140,7 @@ export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.
 
 export function ToggleGroup({ className, size, variant, children, ref, ...props }: ToggleGroupProps) {
   const resolved = useButtonSize(size)
-  const slots = toggleGroupVariants({ size: resolved === "xs" ? "sm" : resolved, variant })
+  const slots = toggleGroupVariants({ size: resolved === "xs" || resolved === "2xs" ? "sm" : resolved, variant })
   const segmented = variant === "segmented"
   const rootRef = React.useRef<HTMLDivElement>(null)
   const { style, ready, animate } = useSelectedThumb(rootRef, segmented)
@@ -167,7 +166,7 @@ export function ToggleGroup({ className, size, variant, children, ref, ...props 
               slots.thumb(),
               ready ? "opacity-100" : "opacity-0",
               animate &&
-                "transition-[transform,width,height,opacity] duration-base ease-out motion-reduce:transition-none",
+                "transition-[transform,width,height,opacity] duration-base ease-out motion-reduce-fade",
             )}
             style={style}
           >
@@ -194,13 +193,10 @@ export function ToggleGroupItem({
   iconOnly = false,
   tooltip,
   tooltipPlacement,
-  onClick,
   asChild,
   ...props
 }: ToggleGroupItemProps) {
-  const { slots, variant } = useToggleGroupContext("ToggleGroupItem")
-  const [pulse, firePulse] = usePulse({ slot: "toggle-group-pulse" })
-  const pulses = !asChild && (variant ?? "outline") === "outline"
+  const { slots } = useToggleGroupContext("ToggleGroupItem")
 
   const ariaLabel = props["aria-label"]
   const ariaLabelledby = props["aria-labelledby"]
@@ -220,7 +216,6 @@ export function ToggleGroupItem({
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={slots.item({ iconOnly, className })}
-      onClick={pulses ? pulseOnTurnOn(firePulse, onClick) : onClick}
       asChild={asChild}
       {...props}
       aria-label={name}
@@ -234,7 +229,6 @@ export function ToggleGroupItem({
         />
       ) : null}
       {children}
-      {pulses ? pulse : null}
     </ToggleGroupPrimitive.Item>
   )
 

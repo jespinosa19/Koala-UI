@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { CaretUp, CaretDown, Minus, Plus } from "koala-icons"
+import { CaretUp, CaretDown, Minus, Plus } from "@/lib/icons"
 
 import { tv } from "@/lib/tv"
-import { useControlSize } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useLabels } from "@/lib/labels"
 import { useFieldContext } from "@/lib/field-context"
 import {

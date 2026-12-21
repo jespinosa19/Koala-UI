@@ -5,10 +5,15 @@
 A keyboard key indicator for documenting shortcuts. Renders a native <kbd>; the default variant is a flat gray chip (no border, no shadow) that re-themes everywhere. Compose combos by placing several side by side.
 
 ```tsx
-<Kbd><Command /></Kbd>
-<Kbd>K</Kbd>
-<Kbd variant="outline">Esc</Kbd>
-<Kbd variant="solid">⏎ Enter</Kbd>
+<span className="inline-flex items-center gap-1">
+  <Kbd><Command /></Kbd>
+  <Kbd>K</Kbd>
+</span>
+<span className="inline-flex items-center gap-1">
+  <Kbd><Command /></Kbd>
+  <Kbd><KeyEnter /></Kbd>
+</span>
+<Kbd>Esc</Kbd>
 ```
 
 ## Installation
@@ -48,9 +53,9 @@ export function Example() {
 ## Sizes
 
 ```tsx
-<Kbd size="sm">⇧</Kbd>
-<Kbd size="md">⇧</Kbd>
-<Kbd size="lg">⇧</Kbd>
+<Kbd size="sm"><ArrowFatUp /></Kbd>
+<Kbd size="md"><ArrowFatUp /></Kbd>
+<Kbd size="lg"><ArrowFatUp /></Kbd>
 ```
 
 ## Combinations
@@ -60,7 +65,7 @@ Kbd is a single key by design. Build a shortcut by placing several side by side 
 ```tsx
 <span className="inline-flex items-center gap-1">
   <Kbd><Command /></Kbd>
-  <Kbd><ArrowUp /></Kbd>
+  <Kbd><ArrowFatUp /></Kbd>
   <Kbd>P</Kbd>
 </span>
 <span className="inline-flex items-center gap-1">
@@ -69,12 +74,26 @@ Kbd is a single key by design. Build a shortcut by placing several side by side 
 </span>
 ```
 
+## Special keys
+
+Modifiers and special keys are drawn as icons, never as Unicode glyphs, which fall back to whatever font has them and land thinner or off-centre. Type the glyph (`⌘K`, `↵`,`⌫`) and Kbd swaps it for its icon and reads its name to screen readers, so menu shortcuts get it too. Letters and names like Esc stay as text.
+
+```tsx
+<Kbd><Command /></Kbd>
+<Kbd><ArrowFatUp /></Kbd>
+<Kbd><Option /></Kbd>
+<Kbd><CaretUp /></Kbd>
+<Kbd><KeyEnter /></Kbd>
+<Kbd><Backspace /></Kbd>
+<Kbd><ArrowLineRight /></Kbd>
+```
+
 ## Inline
 
 Drop a key straight into running text. At `size="sm"` the gray chip sits inside the line height without pushing the lines apart.
 
 ```tsx
-<p>Press <Kbd size="sm">⌘</Kbd>{" "}
+<p>Press <Kbd size="sm"><Command /></Kbd>{" "}
 <Kbd size="sm">K</Kbd> to open the command menu.</p>
 ```
 
@@ -122,5 +141,5 @@ Yes. It uses semantic tokens only: the default fill is `bg-foreground/8`, a tran
 
 - Components and helpers: `Kbd`, `kbdVariants`
 - Types: `KbdProps`
-- Koala lib helpers it uses: `tv`
+- Koala lib helpers it uses: `icons`, `tv`
 - npm packages: `radix-ui`

@@ -2,11 +2,11 @@
 
 # Code Snippet
 
-A polished code block: rounded surface, optional window chrome, copy-on-hover, line numbers and token-driven highlighting. A small, dependency-free tokenizer covers TS/TSX, JSON, shell and CSS; plug in Shiki for every other language, in your theme's colors.
+A quiet code block: one soft well, the file name resting in its corner and turning into Copy on hover, line numbers and near-monochrome highlighting. A small, dependency-free tokenizer covers TS/TSX, JSON, shell and CSS; plug in Shiki for every other language, in your theme's colors.
 
 ```tsx title="call-to-action.tsx"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "koala-icons"
+import { ArrowRight } from "@/lib/icons"
 export function CallToAction() {
   // The label is the affordance; the icon just clarifies it.
   return (
@@ -75,12 +75,45 @@ npm install shiki
 ```
 
 ```ts title="lib/shiki-highlighter.ts"
-import { createCssVariablesTheme, createHighlighterCore, type HighlighterCore } from "shiki/core"
+import { createCssVariablesTheme, createHighlighterCore, type HighlighterCore, type LanguageRegistration } from "shiki/core"
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
-import { bundledLanguages } from "shiki/langs"
 
 import type { CodeHighlighter, CodeToken, CodeTokenType } from "@/lib/code-highlighter"
 
+type Grammar = () => Promise<{ default: LanguageRegistration[] }>
+
+const LANGUAGES: Record<string, Grammar> = {
+  tsx: () => import("@shikijs/langs/tsx"),
+  ts: () => import("@shikijs/langs/typescript"),
+  typescript: () => import("@shikijs/langs/typescript"),
+  jsx: () => import("@shikijs/langs/jsx"),
+  js: () => import("@shikijs/langs/javascript"),
+  javascript: () => import("@shikijs/langs/javascript"),
+  json: () => import("@shikijs/langs/json"),
+  jsonc: () => import("@shikijs/langs/jsonc"),
+  bash: () => import("@shikijs/langs/bash"),
+  sh: () => import("@shikijs/langs/bash"),
+  shell: () => import("@shikijs/langs/bash"),
+  zsh: () => import("@shikijs/langs/bash"),
+  css: () => import("@shikijs/langs/css"),
+  scss: () => import("@shikijs/langs/scss"),
+  html: () => import("@shikijs/langs/html"),
+  xml: () => import("@shikijs/langs/xml"),
+  md: () => import("@shikijs/langs/markdown"),
+  markdown: () => import("@shikijs/langs/markdown"),
+  mdx: () => import("@shikijs/langs/mdx"),
+  yaml: () => import("@shikijs/langs/yaml"),
+  yml: () => import("@shikijs/langs/yaml"),
+  toml: () => import("@shikijs/langs/toml"),
+  sql: () => import("@shikijs/langs/sql"),
+  python: () => import("@shikijs/langs/python"),
+  py: () => import("@shikijs/langs/python"),
+  go: () => import("@shikijs/langs/go"),
+  rust: () => import("@shikijs/langs/rust"),
+  diff: () => import("@shikijs/langs/diff"),
+  graphql: () => import("@shikijs/langs/graphql"),
+  dotenv: () => import("@shikijs/langs/dotenv"),
+}
 const theme = createCssVariablesTheme({ name: "koala", variablePrefix: "--shiki-" })
 
 const ROLE: Record<string, CodeTokenType> = {
@@ -104,7 +137,7 @@ function highlighter() {
 }
 
 export const shikiHighlighter: CodeHighlighter = async (code, lang) => {
-  const load = bundledLanguages[lang as keyof typeof bundledLanguages]
+  const load = Object.hasOwn(LANGUAGES, lang) ? LANGUAGES[lang] : undefined
   if (!load) return null
   const shiki = await highlighter()
   if (!shiki.getLoadedLanguages().includes(lang)) {
@@ -132,9 +165,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-## Window chrome
+## File name
 
-A `filename` adds the header with a language chip; `dots` adds macOS-style window dots. With either, the snippet wears the inset look: the header sits on a tinted frame and the code is a sheet set 8px into it, its corners concentric with the frame's. Omit both for a chromeless block.
+A `filename` rests faint in the top corner, inside the well, and rolls into Copy when the pointer comes over the block. Without one the block shows only Copy, on hover. Below 480px the name steps aside so it never cuts into the first line. In a reply with no file, `showLang` rests the language there instead.
 
 ```tsx title="button.tsx"
 export function Button() {
@@ -148,13 +181,7 @@ export function Button() {
 }
 ```
 
-When the snippet is already a sheet inside another frame (a preview's Code tab), a second frame would double the chrome. Pass `inset={false}` and the header becomes a strip across the one surface instead.
-
-```tsx title="button.tsx"
-export function Button() {
-  return <button className="btn">Click me</button>
-}
-```
+Under a toolbar that already copies (a preview's code panel), pass `copyable={false}` and the block keeps only its code.
 
 ## Terminal sessions
 
@@ -254,7 +281,7 @@ export async function getSession() {
 
 ## Collapsible
 
-Long listings get noisy. Set `collapsible` to clamp the block to `collapsedHeight` (320px by default): the last lines dissolve into a bottom fade and a *Show more* toggle expands it to full height, animated. The toggle only appears once the content actually overflows the clamp, measured from the DOM, so short blocks are left untouched.
+Long listings get noisy. Set `collapsible` to clamp the block to `collapsedHeight` (320px by default): the last lines dissolve into a bottom fade and *Show N more lines* under the block expands it to full height, animated. The toggle only appears once the content actually overflows the clamp, measured from the DOM, so short blocks are left untouched.
 
 ```tsx title="members-table.tsx"
 import * as React from "react"
@@ -296,44 +323,33 @@ export function MembersTable({ data }: { data: Member[] }) {
 }
 ```
 
-## Density
-
-Like other Koala surfaces, Code Snippet honors `density`. `compact` (the default) suits dense app UI; `comfortable` opens up the padding for docs and marketing. Density retunes spacing only, never radius or color.
-
-```tsx title="comfortable.tsx"
-const theme = "moonlight"
-```
-
-```tsx title="compact.tsx"
-const theme = "moonlight"
-```
-
 ## API reference
 
 ### CodeSnippet
 
-A highlighted, copyable code block with a copy button on hover. Forwards native `<div>` props except `children`; accepts `className`, merged last onto the root.
+A highlighted, copyable code block whose file name turns into Copy on hover. Forwards native `<div>` props except `children`; accepts `className`, merged last onto the root.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | code* | string | - | The source to render and copy. |
-| lang | string | "tsx" | The language and the header chip. TSX, TS, JS, JSON, CSS and shell are built in; a shell listing with `$` prompts reads as a session. Any other language needs a `CodeHighlighterProvider`, or reads as plain text; `text` is always plain. |
-| filename | string | - | A filename chip in the header (and turns the header on). |
-| dots | boolean | false | macOS-style window dots in the header (and turns the header on). |
-| inset | boolean | true | With a header: a tinted frame with the code set 8px in as a sheet. `false` makes it a strip across one surface. |
+| lang | string | "tsx" | The language. TSX, TS, JS, JSON, CSS and shell are built in; a shell listing with `$` prompts reads as a session. Any other language needs a `CodeHighlighterProvider`, or reads as plain text; `text` is always plain. |
+| filename | string | - | Rests faint in the top corner and rolls into Copy on hover; Copy alone below 480px. |
+| showLang | boolean | false | With no filename, rests the language in that corner instead. |
+| copyable | boolean | true | `false` drops the copy action, for a block under a toolbar that already copies. |
 | showLineNumbers | boolean \| "split" | false | A tabular line-number gutter. `"split"` gives a diff two columns, the old number and the new one. |
 | startLine | number | 1 | The first gutter number, for an excerpt (the new file's, when split); `diff` counts lines from it. |
 | oldStartLine | number | startLine | The first line's number in the old file, for a split gutter. |
 | diff | { added?: number[]; removed?: number[] } | - | Lines marked by their position from `startLine`: a tinted band and gutter bar, announced as Added or Removed. |
+| highlightLines | number[] | - | Lines counted like `diff` that take a neutral muted band, fading in and out, with nothing announced: point at the line an edit elsewhere just changed. A diff mark wins over it. |
 | foldUnchanged | boolean \| number | false | Fold long runs of unchanged lines into a row that opens them in place. `true` keeps three lines of context beside each change. |
 | collapsible | boolean | false | Clamps a long listing behind Show more / Show less, once it overflows. |
 | collapsedHeight | number | 320 | The clamped height in px. |
 | wrap | boolean | false | Folds long lines instead of scrolling sideways: for a prompt or prose, not shaped code. |
-| density | "comfortable" \| "compact" | "compact" | Padding only. Falls back to the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
 | data-diff | `"added"` or `"removed"` on a marked line and its gutter cell. |
+| data-highlight | Present on a line listed in `highlightLines`. |
 
 ### CodeHighlighterProvider
 
@@ -357,13 +373,13 @@ Only if you provide it. Code Snippet never imports Shiki; the adapter does, and 
 
 Yes. A highlighter is a function (code, lang) that returns lines of { type, value } tokens, or a promise of them, or null for a language it does not know. The type is one of Koala's syntax roles: keyword, string, comment, function, number, tag, attribute or punctuation.
 
-### How do I get the window chrome header?
+### Where does the file name go?
 
-Pass a filename to add the header with a language chip, and add the dots prop for macOS-style window dots. The header sits on a tinted frame with the code inset 8px as a sheet. Omit both for a chromeless block.
+Pass filename and it rests faint in the top corner, inside the block, turning into Copy on hover. There is no header or language chip; below 480px the name steps aside and only Copy remains.
 
-### Why does my snippet show a frame inside a frame?
+### How do I hide the copy action?
 
-It is already a sheet of another frame, like a preview's Code tab. Pass inset={false} and the header becomes a strip across the one surface instead of a second frame.
+Pass copyable={false}, for a block under a toolbar that already copies it, like a preview's code panel.
 
 ### How do I show a command and its output?
 
@@ -371,7 +387,7 @@ Use lang="bash" and start each command line with "$ ". Lines without the prompt 
 
 ### Will the syntax colors follow my theme?
 
-Yes. Highlighting is driven by syntax tokens (CSS variables), so the code re-themes across all three palettes rather than using fixed colors. Density retunes spacing only, never radius or color.
+Yes. Highlighting is driven by syntax tokens (CSS variables), so the code re-themes across all three palettes rather than using fixed colors.
 
 ### How do I add a line-number gutter?
 
@@ -383,7 +399,7 @@ Yes. Pass diff with the added and removed line numbers, and startLine when the s
 
 ### How do I collapse a long code block?
 
-Set collapsible to clamp the block to collapsedHeight (320px by default). The last lines fade into the surface and a Show more / Show less toggle expands it to full height. The toggle only shows up once the content actually overflows the clamp, so short blocks stay untouched.
+Set collapsible to clamp the block to collapsedHeight (320px by default). The last lines fade into the surface and Show N more lines under it expands it to full height. The toggle only shows up once the content actually overflows the clamp, so short blocks stay untouched.
 
 ### There are two CodeSnippets in Koala. Which import do I use?
 
@@ -400,5 +416,4 @@ Yes. The block shows a copy-on-hover control that copies the exact code string y
 - Components and helpers: `CodeSnippet`, `codeSnippetVariants`
 - Types: `CodeSnippetProps`
 - Koala components it installs with it: `animated-label`, `button`
-- Koala lib helpers it uses: `code-highlighter`, `density`, `labels`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `code-highlighter`, `icons`, `labels`, `tv`

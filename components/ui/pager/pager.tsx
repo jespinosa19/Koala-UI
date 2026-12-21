@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { ArrowLeft, ArrowRight } from "koala-icons"
+import { ArrowLeft, ArrowRight } from "@/lib/icons"
 
 import { Card } from "@/components/ui/card"
 import { useLabels } from "@/lib/labels"
@@ -14,13 +14,12 @@ export const pagerVariants = tv({
     item: "group min-h-10 min-w-0 flex-row items-center gap-3 px-4 py-4 no-underline",
     arrow: [
       "size-4 shrink-0 text-muted-foreground",
-      "transition-[translate,color] duration-fast ease-out motion-reduce:transition-none",
+      "transition-[translate,color] duration-fast ease-out motion-reduce-fade",
       "group-hover:text-foreground",
     ],
     body: "flex min-w-0 flex-1 flex-col gap-0.5",
     label: "text-xs text-muted-foreground",
     title: "truncate text-sm font-medium text-foreground",
-    description: "line-clamp-2 text-sm text-pretty text-muted-foreground",
   },
   variants: {
     direction: {
@@ -57,7 +56,6 @@ export function Pager({ className, "aria-label": ariaLabel, ...props }: PagerPro
 export interface PagerItemProps extends Omit<React.ComponentProps<"a">, "title"> {
   direction: "previous" | "next"
   title: React.ReactNode
-  description?: React.ReactNode
   label?: React.ReactNode
   asChild?: boolean
 }
@@ -65,7 +63,6 @@ export interface PagerItemProps extends Omit<React.ComponentProps<"a">, "title">
 export function PagerItem({
   direction,
   title,
-  description,
   label,
   asChild = false,
   className,
@@ -79,7 +76,7 @@ export function PagerItem({
   const Comp = asChild ? Slot.Root : "a"
 
   return (
-    <Card variant="outline" interactive density="compact" asChild className={slots.item({ className })}>
+    <Card variant="outline" interactive asChild className={slots.item({ className })}>
       <Comp data-slot="pager-item" data-direction={direction} rel={isNext ? "next" : "prev"} {...props}>
         <Arrow aria-hidden weight="bold" data-slot="pager-arrow" className={slots.arrow()} />
         <span data-slot="pager-body" className={slots.body()}>
@@ -89,11 +86,6 @@ export function PagerItem({
           <span data-slot="pager-title" className={slots.title()}>
             {title}
           </span>
-          {description ? (
-            <span data-slot="pager-description" className={slots.description()}>
-              {description}
-            </span>
-          ) : null}
         </span>
         {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : null}
       </Comp>

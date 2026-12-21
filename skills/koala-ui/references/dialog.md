@@ -23,7 +23,7 @@ Every pattern below is its own block: a live preview in a device frame you can r
     </DialogHeader>
     <DialogFooter>
       <DialogClose asChild>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
       </DialogClose>
       <Button>Save changes</Button>
     </DialogFooter>
@@ -50,7 +50,7 @@ import {
   Dialog, DialogTrigger, DialogContent, DialogIcon, DialogHeader,
   DialogFooter, DialogTitle, DialogDescription, DialogClose,
 } from "@/components/ui/dialog"
-import { UserCircle } from "koala-icons"
+import { UserCircle } from "@/lib/icons"
 import { Button } from "@/components/ui/button"
 
 export function Example() {
@@ -69,7 +69,7 @@ export function Example() {
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
           <Button>Save changes</Button>
         </DialogFooter>
@@ -116,7 +116,7 @@ Pass `bordered` to `DialogHeader` for a header band: the icon and title share on
   </DialogHeader>
   <DialogDescription>Visible to everyone in your workspace.</DialogDescription>
   <DialogFooter>
-    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
     <Button>Save changes</Button>
   </DialogFooter>
 </DialogContent>
@@ -157,7 +157,7 @@ The band earns its place when the body carries real content: a form, a list of p
     </Field>
   </FormSection>
   <DialogFooter>
-    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
     <Button>Save changes</Button>
   </DialogFooter>
 </DialogContent>
@@ -217,7 +217,7 @@ The band earns its place when the body carries real content: a form, a list of p
     ))}
   </ul>
   <DialogFooter>
-    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+    <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
     <Button>Save preferences</Button>
   </DialogFooter>
 </DialogContent>
@@ -225,25 +225,23 @@ The band earns its place when the body carries real content: a form, a list of p
 
 ## Confirmation
 
-A destructive confirmation: no header close button (`showClose={false}`) forces an explicit choice, and the leading icon is tinted red.
+A destructive confirmation takes `variant="alert"`: a 440px sheet (320px at `size="sm"`) with an 18px title, the body in secondary ink and a ruled footer of 28px actions. There is no close button, so the choice is explicit, and the scrim is lighter.
 
 ```tsx
 <Dialog>
   <DialogTrigger asChild>
-    <Button variant="destructive">Delete account</Button>
+    <Button variant="destructive">Delete 3 contacts</Button>
   </DialogTrigger>
-  <DialogContent size="sm" showClose={false}>
-    {/* Tint the leading icon red for a destructive action */}
-    <DialogIcon className="text-destructive"><Trash /></DialogIcon>
+  <DialogContent variant="alert">
     <DialogHeader>
-      <DialogTitle>Delete account?</DialogTitle>
+      <DialogTitle>Delete 3 contacts?</DialogTitle>
       <DialogDescription>
-        All your data goes with it. This can't be undone.
+        Their notes, tasks and email history go with them. You can't undo this.
       </DialogDescription>
     </DialogHeader>
     <DialogFooter>
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
-      <DialogClose asChild><Button variant="destructive">Delete</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="destructive">Delete 3 contacts</Button></DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>
@@ -260,13 +258,16 @@ function InviteDialog() {
   const [email, setEmail] = React.useState("")
   const [nameError, setNameError] = React.useState("")
   const [emailError, setEmailError] = React.useState("")
+  const [sending, setSending] = React.useState(false)
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (!name.trim()) { setNameError("Name is required."); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setEmailError("Enter a valid email address."); return
     }
-    // submit…
+    setSending(true)
+    await sendInvite({ name, email })
+    setSending(false)
   }
 
   return (
@@ -306,32 +307,15 @@ function InviteDialog() {
           </FormSection>
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="ghost">Cancel</Button>
+              <Button type="button" variant="outline" disabled={sending}>Cancel</Button>
             </DialogClose>
-            <Button type="submit">Send invite</Button>
+            <Button type="submit" loading={sending}>Send invite</Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
   )
 }
-```
-
-## Compact density
-
-Dialogs are `compact` unless a `DensityProvider` or `density="comfortable"` opens them up (20px padding instead of 16px, wider gaps, a larger icon). The content re-provides its density to the header, body and footer so every part stays in sync. Best driven once via `DensityProvider`; see [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<DialogContent density="compact" size="sm">
-  <DialogIcon><Rows /></DialogIcon>
-  <DialogHeader>
-    <DialogTitle>Compact dialog</DialogTitle>
-    <DialogDescription>Tighter padding for dense app UI.</DialogDescription>
-  </DialogHeader>
-  <DialogFooter>
-    <DialogClose asChild><Button>Got it</Button></DialogClose>
-  </DialogFooter>
-</DialogContent>
 ```
 
 ## Scrollable body
@@ -350,7 +334,7 @@ For tall content (terms, changelogs, long forms) put the middle in a `DialogBody
     {/* …long content… */}
   </DialogBody>
   <DialogFooter>
-    <DialogClose asChild><Button variant="ghost">Decline</Button></DialogClose>
+    <DialogClose asChild><Button variant="outline">Decline</Button></DialogClose>
     <DialogClose asChild><Button>Accept</Button></DialogClose>
   </DialogFooter>
 </DialogContent>
@@ -381,18 +365,18 @@ Open a dialog from inside another and the one underneath steps back: it scales t
       <DialogDescription>Koala Web and its 12 environments will be removed.</DialogDescription>
     </DialogHeader>
     <DialogFooter>
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
       {/* Opened from inside the first dialog: that one steps back on its own */}
       <Dialog>
-        <DialogTrigger asChild><Button variant="destructive">Delete</Button></DialogTrigger>
-        <DialogContent size="sm">
+        <DialogTrigger asChild><Button variant="destructive">Delete Koala Web</Button></DialogTrigger>
+        <DialogContent variant="alert" size="sm">
           <DialogHeader>
-            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogTitle>Delete Koala Web and its 12 environments?</DialogTitle>
             <DialogDescription>This can't be undone.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose asChild><Button variant="ghost">Keep project</Button></DialogClose>
-            <DialogClose asChild><Button variant="destructive">Delete forever</Button></DialogClose>
+            <DialogClose asChild><Button variant="outline">Keep project</Button></DialogClose>
+            <DialogClose asChild><Button variant="destructive">Delete project</Button></DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -435,6 +419,56 @@ A leading `DialogIcon` above composed [Input](https://www.koalaui.com/docs/compo
 </DialogContent>
 ```
 
+## Share with access
+
+Who can open a document and what they can do with it. Invite people with Can edit, Can comment or Can view picked inside the invite field, change or remove each person from their row, and set general access for the workspace or anyone with the link. It is the dialog behind Share in the [Document workspace](https://www.koalaui.com/app/pages/documents/documents-page-1).
+
+```tsx
+<Dialog open={open} onOpenChange={setOpen}>
+  <DialogContent className="sm:max-w-lg">
+    <DialogHeader>
+      <DialogTitle>Share Q1 launch plan</DialogTitle>
+      <DialogDescription>Choose who can open this page and what they can do.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>
+      <Autocomplete>
+        <ComboboxInput
+          placeholder="Name or email"
+          end={<RoleMenu value={role} onValueChange={setRole} />}
+        />
+        <ComboboxContent>{/* workspace people */}</ComboboxContent>
+      </Autocomplete>
+      <List variant="plain">
+        {members.map((m) => (
+          <ListItem key={m.id}>
+            <ListItemMedia><AvatarRoot size="xs">{/* ... */}</AvatarRoot></ListItemMedia>
+            <ListItemContent><ListItemTitle>{m.name}</ListItemTitle></ListItemContent>
+            <ListItemMeta>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild><Button variant="ghost" size="xs">Can edit</Button></DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuRadioGroup value={m.role}>
+                    <DropdownMenuRadioItem value="edit">Can edit</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="comment">Can comment</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="view">Can view</DropdownMenuRadioItem>
+                  </DropdownMenuRadioGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive">Remove</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </ListItemMeta>
+          </ListItem>
+        ))}
+      </List>
+    </DialogBody>
+    <DialogFooter className="sm:justify-between">
+      <Button variant="outline">Copy link</Button>
+      <DialogClose asChild><Button variant="outline">Done</Button></DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
 ## Feedback
 
 A rating prompt: a single-select [ToggleGroup](https://www.koalaui.com/docs/components/toggle-group.md) for the score and a [Textarea](https://www.koalaui.com/docs/components/textarea.md) with a live character count. The primary action stays disabled until a score is picked, and the split footer carries a help link on the left.
@@ -469,7 +503,7 @@ const [rating, setRating] = React.useState("")
   <DialogFooter className="sm:items-center sm:justify-between">
     {/* help link on the left */}
     <div className="flex flex-col-reverse gap-2 sm:flex-row">
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
       <DialogClose asChild><Button disabled={!rating}>Submit</Button></DialogClose>
     </div>
   </DialogFooter>
@@ -525,7 +559,7 @@ const rated = score > 0
     </div>
 
     <DialogFooter>
-      <DialogClose asChild><Button variant="ghost">Not now</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Not now</Button></DialogClose>
       <DialogClose asChild><Button disabled={!rated}>Submit</Button></DialogClose>
     </DialogFooter>
   </DialogContent>
@@ -559,7 +593,7 @@ const [code, setCode] = React.useState("")
   <DialogFooter className="sm:items-center sm:justify-between">
     {/* help link on the left */}
     <div className="flex flex-col-reverse gap-2 sm:flex-row">
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
       <DialogClose asChild><Button disabled={code.length < 6}>Verify</Button></DialogClose>
     </div>
   </DialogFooter>
@@ -601,7 +635,7 @@ const THEMES = [
   <DialogFooter className="sm:items-center sm:justify-between">
     {/* help link on the left */}
     <div className="flex flex-col-reverse gap-2 sm:flex-row">
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
       <DialogClose asChild><Button>Apply</Button></DialogClose>
     </div>
   </DialogFooter>
@@ -610,7 +644,7 @@ const THEMES = [
 
 ## Announcement
 
-A leading `DialogIcon`, a hero media band, and a split footer: a helper on the left with actions on the right via `className="sm:justify-between"` (the footer's top divider is on by default).
+A leading `DialogIcon`, a hero media band, and a split footer: a helper on the left with actions on the right via `className="sm:justify-between"`.
 
 ```tsx
 <DialogContent>
@@ -628,13 +662,13 @@ A leading `DialogIcon`, a hero media band, and a split footer: a helper on the l
     Enjoy a seamless experience on the go with our mobile-friendly dashboard.
   </p>
 
-  {/* Split footer: helper left, actions right (top divider is the default) */}
+  {/* Split footer: helper left, actions right */}
   <DialogFooter className="sm:items-center sm:justify-between">
     <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
       <Info className="size-4" /> Need some help?
     </span>
     <div className="flex flex-col-reverse gap-2 sm:flex-row">
-      <Button variant="ghost">Not now</Button>
+      <Button variant="outline">Not now</Button>
       <Button>Get the app</Button>
     </div>
   </DialogFooter>
@@ -650,11 +684,11 @@ const STEPS = ["Details", "Members", "Review"]
 const [step, setStep] = React.useState(1)
 const isLast = step === STEPS.length
 
-<DialogContent size="md" density="compact">
+<DialogContent size="md">
   {/* Progress bars above the title: the step labels name each screen, so the bodies need no heading. */}
   <DialogStepper variant="bars" value={step} onValueChange={setStep}>
     {STEPS.map((title, i) => (
-      <StepperItem key={title} step={i + 1} disabled={i + 1 > step} loading={submitting && i + 1 === step}>
+      <StepperItem key={title} step={i + 1} disabled={i + 1 > step}>
         <StepperTrigger>
           <StepperIndicator />
           <StepperTitle>{title}</StepperTitle>
@@ -679,7 +713,7 @@ const isLast = step === STEPS.length
 
     <DialogFooter className="flex-row">
       {/* Same two slots on every step: labels roll, nothing moves. */}
-      <Button type="button" variant="ghost" swapKey={step === 1 ? "cancel" : "back"}
+      <Button type="button" variant="outline" swapKey={step === 1 ? "cancel" : "back"}
         onClick={() => (step === 1 ? close() : setStep((s) => s - 1))}>
         {step === 1 ? "Cancel" : "Back"}
       </Button>
@@ -792,11 +826,20 @@ Behavior that needs a real trigger, so this one stays interactive. Use a control
 
 const [open, setOpen] = React.useState(false)
 const [discardOpen, setDiscardOpen] = React.useState(false)
+const [saving, setSaving] = React.useState(false)
 const isDirty = title.trim().length > 0 || body.trim().length > 0
 
 function attemptClose() {
+  if (saving) return
   if (isDirty) setDiscardOpen(true)
   else setOpen(false)
+}
+
+async function save() {
+  setSaving(true)
+  await publishPost({ title, body })
+  setSaving(false)
+  setOpen(false)
 }
 
 {/* Main dialog */}
@@ -811,8 +854,8 @@ function attemptClose() {
     <form className="contents" onSubmit={(e) => { e.preventDefault(); save() }}>
       {/* form fields */}
       <DialogFooter>
-        <Button type="button" variant="ghost" onClick={attemptClose}>Cancel</Button>
-        <Button type="submit">Publish</Button>
+        <Button type="button" variant="outline" disabled={saving} onClick={attemptClose}>Cancel</Button>
+        <Button type="submit" loading={saving}>Publish</Button>
       </DialogFooter>
     </form>
   </DialogContent>
@@ -820,7 +863,7 @@ function attemptClose() {
 
 {/* Discard confirmation */}
 <Dialog open={discardOpen} onOpenChange={setDiscardOpen}>
-  <DialogContent size="sm" showClose={false}>
+  <DialogContent variant="alert" size="sm">
     <DialogHeader>
       <DialogTitle>Discard changes?</DialogTitle>
       <DialogDescription>
@@ -828,7 +871,7 @@ function attemptClose() {
       </DialogDescription>
     </DialogHeader>
     <DialogFooter>
-      <Button variant="ghost" onClick={() => setDiscardOpen(false)}>Keep editing</Button>
+      <Button variant="outline" onClick={() => setDiscardOpen(false)}>Keep editing</Button>
       <Button variant="destructive" onClick={confirmDiscard}>Discard changes</Button>
     </DialogFooter>
   </DialogContent>
@@ -868,7 +911,7 @@ const [open, setOpen] = React.useState(false)
       </DialogDescription>
     </DialogHeader>
     <DialogFooter>
-      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
       <DialogClose asChild><Button>Schedule</Button></DialogClose>
     </DialogFooter>
   </DialogContent>
@@ -902,14 +945,14 @@ Opens the dialog, Radix `Dialog.Trigger`. Renders a `<button>` and forwards all 
 
 ### DialogContent
 
-The modal, Radix `Dialog.Content` portalled to the body with its own scrim and a centering wrapper; forwards all its props. Re-provides its density to every part inside.
+The modal, Radix `Dialog.Content` portalled to the body with its own scrim and a centering wrapper; forwards all its props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | size | "sm" \| "md" \| "lg" \| "xl" \| "media" | "md" | Max width: 384px, 30rem, 672px, 896px, or a 16:9 video frame with no padding. A ceiling, not a fixed width. |
-| density | "comfortable" \| "compact" | "compact" | Padding and gaps: 20px or 16px. Falls back to the nearest `DensityProvider`. |
 | mobile | "sheet" \| "center" | "sheet" | Below `sm`, dock to the bottom edge as a sheet, or keep floating mid-screen. |
-| showClose | boolean | true | Render the built-in top-right close button. |
+| variant | "default" \| "alert" | "default" | `alert` is the confirmation shape: 440px (320px at `sm`), 12px corner, an 18px title and secondary body inset 16px, a ruled footer with 8px padding and 28px actions, a 25% scrim and no close button. |
+| showClose | boolean | true | Render the built-in top-right close button. Defaults to `false` on `variant="alert"`. |
 | closeLabel | string | "Close" | Accessible label of the built-in close button. |
 | onOpenAutoFocus | (event: Event) => void | - | Called as focus moves in on open; `preventDefault()` and focus your first field instead. |
 | onCloseAutoFocus | (event: Event) => void | - | Called as focus returns to the trigger on close; `preventDefault()` to send it elsewhere. |
@@ -920,6 +963,7 @@ The modal, Radix `Dialog.Content` portalled to the body with its own scrim and a
 | Data attribute | Description |
 | --- | --- |
 | data-state | `"open"` or `"closed"`, on the content and on the scrim. |
+| data-variant | `"default"` or `"alert"`, on the content. |
 | data-stacked | On the scrim, while another dialog is open beneath it: the lighter second wash. |
 
 | CSS variable | Description |
@@ -929,7 +973,7 @@ The modal, Radix `Dialog.Content` portalled to the body with its own scrim and a
 
 ### DialogIcon
 
-An optional muted leading icon above the title, sized by density (24px or 20px). Forwards all native `<div>` props.
+An optional muted leading icon above the title, 20px. Forwards all native `<div>` props.
 
 ### DialogHeader
 
@@ -953,13 +997,12 @@ Muted supporting copy, Radix `Dialog.Description` (a `<p>`), announced after the
 
 ### DialogStepper
 
-A `Stepper` for wizard dialogs. With `variant="bars"` it sits above the title as a row of progress bars and leaves room for the close button; the other variants go full-bleed right after the header. It inherits the dialog's density and takes every `Stepper` prop (`value`, `defaultValue`, `onValueChange`, `variant`).
+A `Stepper` for wizard dialogs. With `variant="bars"` it sits above the title as a row of progress bars and leaves room for the close button; the other variants go full-bleed right after the header. It takes every `Stepper` prop (`value`, `defaultValue`, `onValueChange`, `variant`).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | bordered | boolean | true, false for bars | Full-bleed divider beneath the stepper. |
 | orientation | "horizontal" \| "vertical" | "horizontal" | Layout of the steps. |
-| density | "comfortable" \| "compact" | "compact" | Falls back to the dialog's density. |
 
 ### DialogBody
 
@@ -971,7 +1014,7 @@ The action row: stacked and reversed on mobile, right-aligned from `sm`. Forward
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| bordered | boolean | true | Full-bleed top divider with a 12px band flush to the dialog's bottom edge; `false` lets the footer sit below the body. |
+| bordered | boolean | true | The Tactile tray: flush to the dialog's edges with a hairline above and a 12px band. Under Koala a footer has no divider either way; `false` opts out of the tray. |
 
 ### DialogClose
 
@@ -991,9 +1034,9 @@ Use Dialog for a focused, blocking task that needs a focus trap and scrim, like 
 
 size sets the max width only (sm is max-w-sm, md is 30rem/480px by default, lg is max-w-2xl, xl is max-w-4xl); md is the width nearly every dialog should use, and the others are for when one genuinely needs less or more. The dialog still shrinks to fit narrow viewports, so it is a ceiling, not a fixed width. Height always hugs the content; for long bodies put the middle in a DialogBody, which caps the dialog to the viewport and scrolls on its own.
 
-### Does the footer have a divider by default, and how do I turn it off?
+### Does the footer have a divider?
 
-Yes. DialogFooter carries a full-bleed top divider by default (a 12px action band flush to the dialog's edges), the canonical dialog look. Pass bordered={false} for a borderless footer that just sits below the body, and add className='sm:justify-between' when you want a helper on the left with the actions on the right.
+It depends on the concept. Under Koala the footer has no divider: the actions sit below the body in the dialog's own padding. Under Tactile it becomes a tray flush to the dialog's edges, with a hairline above and a 12px band around the actions. A dialog with a bordered header keeps a matching divider over its footer in both. Pass bordered={false} to opt out of the tray, and add className='sm:justify-between' when you want a helper on the left with the actions on the right.
 
 ### How do I compose the named parts, and why import them instead of using dot notation?
 
@@ -1022,5 +1065,5 @@ By default those dismissals are uncontrolled, so wire a controlled open and onOp
 - Components and helpers: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogContent`, `DialogIcon`, `DialogHeader`, `DialogStepper`, `DialogBody`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `dialogVariants`, `useDialogStack`
 - Types: `DialogContentProps`, `DialogFooterProps`, `DialogHeaderProps`, `DialogStepperProps`
 - Koala components it installs with it: `stepper`
-- Koala lib helpers it uses: `density`, `focus-return`, `hit-area`, `labels`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `focus-return`, `hit-area`, `icons`, `labels`, `surface`, `tv`, `utils`
+- npm packages: `radix-ui`

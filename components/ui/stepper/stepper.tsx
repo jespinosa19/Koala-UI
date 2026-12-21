@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { Check } from "koala-icons"
+import { Check } from "@/lib/icons"
 
 import { createContext } from "@/lib/create-context"
 import { Spinner } from "@/components/ui/spinner"
-import { useDensity } from "@/lib/density"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitBox } from "@/lib/hit-area"
@@ -15,7 +14,7 @@ import { useMorphBox } from "@/lib/morph"
 
 export const stepperVariants = tv({
   slots: {
-    root: "flex",
+    root: "flex [--step-size:1.5rem]",
     item: "group/step relative flex",
     trigger: [
       "group/trigger inline-flex outline-none cursor-pointer",
@@ -27,11 +26,11 @@ export const stepperVariants = tv({
       "border-2 border-border bg-background font-medium text-muted-foreground",
       "transition duration-fast ease-out",
       "group-focus-visible/trigger:outline-2 group-focus-visible/trigger:outline-offset-2 group-focus-visible/trigger:outline-focus",
-      "group-data-[state=active]/step:border-primary group-data-[state=active]/step:text-primary group-data-[state=active]/step:ring-4 group-data-[state=active]/step:ring-primary/10",
+      "group-data-[state=active]/step:border-primary group-data-[state=active]/step:text-primary",
       "group-data-[state=completed]/step:border-primary group-data-[state=completed]/step:bg-primary group-data-[state=completed]/step:text-primary-foreground",
       "group-data-[disabled]/step:opacity-50",
       hitBox,
-      "[&_svg]:shrink-0",
+      "text-xs [&_svg]:size-3.5 [&_svg]:shrink-0",
     ],
     // The resting glyph and the check share one cell and trade places by morphing (scale, opacity
     // and blur keyed off the item's state), so completing a step transforms the indicator instead
@@ -45,17 +44,17 @@ export const stepperVariants = tv({
       "group-data-[state=completed]/step:scale-100 group-data-[state=completed]/step:opacity-100 group-data-[state=completed]/step:blur-[0px]",
     ],
     title:
-      "font-medium text-muted-foreground transition-colors duration-fast ease-out group-data-[state=active]/step:text-foreground group-data-[state=completed]/step:text-foreground",
-    description: "text-pretty text-muted-foreground",
+      "text-xs font-medium text-muted-foreground transition-colors duration-fast ease-out group-data-[state=active]/step:text-foreground group-data-[state=completed]/step:text-foreground",
+    description: "text-xs text-pretty text-muted-foreground",
     separator: "absolute overflow-hidden bg-border",
     // The connector fills on the same settle curve and duration as StepperPanels' height tween,
     // so in a wizard the progress line and the resizing body arrive as one move.
     separatorFill:
-      "block size-full bg-primary transition-transform duration-slow ease-drawer motion-reduce:transition-none",
+      "block size-full bg-primary transition-transform duration-slow ease-drawer motion-reduce-fade",
     panels: [
       "relative overflow-hidden supports-[overflow:clip]:overflow-clip [overflow-clip-margin:3px]",
       "data-[ready]:transition-[height] data-[ready]:duration-slow data-[ready]:ease-drawer",
-      "motion-reduce:transition-none",
+      "motion-reduce-fade",
     ],
     panel: "outline-none",
   },
@@ -76,25 +75,22 @@ export const stepperVariants = tv({
           "h-1 w-full overflow-hidden rounded-full border-0 ring-0",
           "bg-[color-mix(in_oklab,var(--foreground)_6%,transparent)] [&>*]:hidden",
           "after:absolute after:inset-0 after:origin-left after:scale-x-0 after:rounded-full after:bg-foreground after:content-['']",
-          "after:transition-transform after:duration-slow after:ease-drawer motion-reduce:after:transition-none",
+          "after:transition-transform after:duration-slow after:ease-drawer motion-reduce:after:transition-[opacity,color,background-color,border-color] motion-reduce:after:duration-reduced motion-reduce:after:ease-linear",
           "group-data-[state=active]/step:border-0 group-data-[state=active]/step:ring-0 group-data-[state=active]/step:after:scale-x-100",
           "group-data-[state=completed]/step:border-0 group-data-[state=completed]/step:bg-[color-mix(in_oklab,var(--foreground)_6%,transparent)] group-data-[state=completed]/step:after:scale-x-100",
           "group-data-[loading]/step:after:animate-pulse",
           "group-focus-visible/trigger:outline-offset-4",
         ],
-        title: [
-          "truncate text-muted-foreground/60",
-          "group-data-[state=completed]/step:text-muted-foreground",
-        ],
+        title: "truncate text-muted-foreground",
         separator: "hidden",
       },
     },
     orientation: {
       horizontal: {
-        item: "min-w-0 flex-1 flex-col items-center",
-        trigger: "flex-col items-center gap-2 text-center",
+        item: "min-w-0 flex-1 flex-col items-start",
+        trigger: "flex-col items-start gap-2 text-left",
         separator:
-          "top-[calc(var(--step-size)/2)] left-[calc(50%+var(--step-size)/2)] h-0.5 w-[calc(100%-var(--step-size))] -translate-y-1/2 rounded-full",
+          "top-[calc(var(--step-size)/2)] left-[calc(var(--step-size)+0.5rem)] right-2 h-0.5 -translate-y-1/2 rounded-full",
         separatorFill: "origin-left scale-x-0 group-data-[state=completed]/step:scale-x-100",
       },
       vertical: {
@@ -107,20 +103,6 @@ export const stepperVariants = tv({
         separatorFill: "origin-top scale-y-0 group-data-[state=completed]/step:scale-y-100",
       },
     },
-    density: {
-      comfortable: {
-        root: "[--step-size:1.75rem]",
-        indicator: "text-sm [&_svg]:size-4",
-        title: "text-sm",
-        description: "text-xs",
-      },
-      compact: {
-        root: "[--step-size:1.5rem]",
-        indicator: "text-xs [&_svg]:size-3.5",
-        title: "text-xs",
-        description: "text-xs",
-      },
-    },
   },
   compoundVariants: [
     {
@@ -128,11 +110,15 @@ export const stepperVariants = tv({
       orientation: "horizontal",
       class: { item: "items-stretch", trigger: "items-stretch text-left" },
     },
+    {
+      variant: ["outline", "solid"],
+      orientation: "horizontal",
+      class: { item: "last:flex-none" },
+    },
   ],
   defaultVariants: {
     variant: "bars",
     orientation: "horizontal",
-    density: "comfortable",
   },
 })
 
@@ -165,7 +151,6 @@ export function Stepper({
   className,
   variant,
   orientation,
-  density,
   value,
   defaultValue = 1,
   onValueChange,
@@ -173,7 +158,7 @@ export function Stepper({
 }: StepperProps) {
   // Bars is the default, but it is horizontal only: a vertical stepper falls back to circles.
   const resolvedVariant = variant ?? (orientation === "vertical" ? "outline" : "bars")
-  const slots = stepperVariants({ variant: resolvedVariant, orientation, density: useDensity(density) })
+  const slots = stepperVariants({ variant: resolvedVariant, orientation })
 
   const [internalStep, setInternalStep] = React.useState(defaultValue)
   const isControlled = value !== undefined

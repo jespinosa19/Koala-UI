@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
-import { useControlSize, ControlSizeProvider, type Density } from "@/lib/density"
+import { useControlSize, ControlSizeProvider } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 
 export const inputGroupVariants = tv({
@@ -13,7 +13,7 @@ export const inputGroupVariants = tv({
       "flex w-full items-stretch overflow-hidden",
       "border border-input bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
-      "focus-within:border-focus focus-within:focus-ring",
+      "focus-within:border-field-focus focus-within:focus-ring",
 
       "[&_[data-slot=input-root]]:h-auto [&_[data-slot=input-root]]:min-w-0 [&_[data-slot=input-root]]:w-auto [&_[data-slot=input-root]]:flex-1",
       "[&_[data-slot=input-root]]:rounded-none [&_[data-slot=input-root]]:border-0 [&_[data-slot=input-root]]:bg-transparent",
@@ -32,22 +32,22 @@ export const inputGroupVariants = tv({
       "flex shrink-0 items-center self-stretch",
       "bg-[var(--surface,var(--background))] text-muted-foreground",
       "select-none whitespace-nowrap font-medium",
-      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:[&_svg:not([class*='size-'])]:size-5",
     ],
   },
   variants: {
     size: {
       sm: {
         root: "h-control-sm rounded-md text-sm",
-        addon: "gap-1 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-[15px]",
+        addon: "gap-1 px-2.5 text-xs",
       },
       md: {
-        root: "h-control-md rounded-[calc(var(--radius)*0.875)] text-sm",
+        root: "h-control-md rounded-[calc(var(--radius)*0.8333)] text-sm",
         addon: "gap-1.5 px-3 text-sm",
       },
       lg: {
-        root: "h-control-lg rounded-lg text-sm pointer-coarse:text-base",
-        addon: "gap-1.5 px-3.5 text-sm [&_svg:not([class*='size-'])]:size-[18px]",
+        root: "h-control-lg rounded-[calc(var(--radius)*0.9167)] text-sm pointer-coarse:text-base",
+        addon: "gap-1.5 px-3.5 text-sm",
       },
     },
     hasError: {
@@ -81,14 +81,12 @@ const [InputGroupProvider, useInputGroupContext] =
 
 export interface InputGroupProps extends React.ComponentProps<"div"> {
   size?: Size
-  density?: Density
   hasError?: boolean
   disabled?: boolean
 }
 
 function InputGroup({
   size,
-  density,
   hasError,
   disabled,
   className,
@@ -98,7 +96,7 @@ function InputGroup({
   const field = useFieldContext()
   const resolvedError = hasError ?? field?.hasError ?? false
   const resolvedDisabled = disabled ?? field?.disabled ?? false
-  const resolvedSize = useControlSize(size, density)
+  const resolvedSize = useControlSize(size)
   const slots = inputGroupVariants({
     size: resolvedSize,
     hasError: resolvedError,

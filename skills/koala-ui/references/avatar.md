@@ -193,7 +193,7 @@ It scales with the avatar and takes the same `position` prop as the status dot, 
 
 ## Stack
 
-`AvatarGroup` stacks collaborators into one cluster. It owns the overlap, the `ring-background` separation, and the hover lift, so the children stay plain `Avatar`s with no per-instance ring or z-index. Cap the visible count with `max` and the rest collapse into a `+N` chip; pass `total` when the real count exceeds the avatars you render. Match the group's `size` to its children; the overlap tightens as the box grows.
+`AvatarGroup` stacks collaborators into one cluster. It owns the overlap, the `ring-background` separation, and the hover that brings a face forward, so the children stay plain `Avatar`s with no per-instance ring or z-index. Cap the visible count with `max` and the rest collapse into a `+N` chip; pass `total` when the real count exceeds the avatars you render. Match the group's `size` to its children; the overlap tightens as the box grows.
 
 ```tsx
 <AvatarGroup size="md" max={4} total={9}>
@@ -227,7 +227,7 @@ Common patterns where avatars appear in product UI - combined with other compone
   </div>
   <Badge variant="info" size="sm" dot>Admin</Badge>
   <div className="flex w-full gap-2">
-    <Button size="sm" variant="ghost" className="flex-1">Message</Button>
+    <Button size="sm" variant="outline" className="flex-1">Message</Button>
     <Button size="sm" className="flex-1">Follow</Button>
   </div>
 </div>
@@ -366,7 +366,7 @@ Set `size` and `shape` once on the `Avatar` root and they flow to every part thr
 
 ### How do I build an overlapping avatar stack?
 
-Wrap the avatars in `AvatarGroup`. It owns the overlap, the `ring-background` separation, and the hover lift, so the children stay plain `Avatar`s. Cap the visible count with `max` and the rest collapse into a `+N` chip; pass `total` when more people exist than you render, and `renderOverflow` to replace the chip with a Tooltip that names them. Set the group's `size` to match the children.
+Wrap the avatars in `AvatarGroup`. It owns the overlap, the `ring-background` separation, and the hover that brings a face forward, so the children stay plain `Avatar`s. Cap the visible count with `max` and the rest collapse into a `+N` chip; pass `total` when more people exist than you render, and `renderOverflow` to replace the chip with a Tooltip that names them. Set the group's `size` to match the children.
 
 ## Exports and dependencies
 
@@ -374,5 +374,5 @@ Wrap the avatars in `AvatarGroup`. It owns the overlap, the `ring-background` se
 
 - Components and helpers: `Avatar`, `AvatarRoot`, `AvatarImage`, `AvatarFallback`, `AvatarStatus`, `AvatarBadge`, `avatarVariants`
 - Types: `AvatarProps`, `AvatarFallbackProps`, `AvatarStatusProps`, `AvatarBadgeProps`
-- Koala lib helpers it uses: `create-context`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `initials`, `tv`, `utils`
 - npm packages: `radix-ui`

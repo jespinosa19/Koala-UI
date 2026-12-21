@@ -53,7 +53,7 @@ A good report lets us see the bug in under a minute:
 - **What happened and what you expected.** One or two sentences each.
 - **The smallest code that shows it.** A component and the props you passed, or a link to a
   StackBlitz or CodeSandbox.
-- **Where.** Browser and OS, theme (light, dark or moonlight), density, and the
+- **Where.** Browser and OS, theme (light, dark or moonlight) and the
   `koalaui-cli` version from your `koala.json`.
 - **A screenshot or a short recording** for anything visual or about motion.
 
@@ -106,7 +106,7 @@ request; the theme provider that `init` installs switches them.
 
 ```
 components/ui/<name>/     one folder per component: <name>.tsx and index.ts
-lib/                      tv, cn, density, motion and the other helpers
+lib/                      tv, cn, surface, motion and the other helpers
 registry/koala.css        the design tokens (colors, radius, shadows, motion)
 registry.json             the catalog the CLI reads
 packages/koalaui/         the CLI

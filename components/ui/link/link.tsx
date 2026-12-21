@@ -6,9 +6,9 @@ import { Slot } from "radix-ui"
 import { tv, type VariantProps } from "@/lib/tv"
 
 const standalone = [
-  "inline-flex items-center gap-1",
+  "inline-flex items-center gap-1 font-medium",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-  "[&_svg]:transition-[opacity,translate,filter] [&_svg]:duration-base [&_svg]:ease-out motion-reduce:[&_svg]:transition-none",
+  "[&_svg]:transition-[opacity,translate,filter] [&_svg]:duration-base [&_svg]:ease-out motion-reduce:[&_svg]:transition-[opacity,color,background-color,border-color] motion-reduce:[&_svg]:duration-reduced motion-reduce:[&_svg]:ease-linear",
   "[&_svg]:-translate-x-1 [&_svg]:opacity-0 [&_svg]:blur-[2px]",
   "[&:hover_svg]:translate-x-0 [&:hover_svg]:opacity-100 [&:hover_svg]:blur-[0px]",
   "[&:focus-visible_svg]:translate-x-0 [&:focus-visible_svg]:opacity-100 [&:focus-visible_svg]:blur-[0px]",
@@ -25,9 +25,9 @@ export const linkVariants = tv({
       default: [...standalone, "text-foreground hover:text-foreground/80"],
       muted: [...standalone, "text-muted-foreground hover:text-foreground"],
       prose: [
-        "inline font-medium underline decoration-border",
-        "duration-fast",
-        "hover:text-link hover:decoration-link",
+        "inline font-medium underline decoration-foreground/25 decoration-1 underline-offset-[0.3em]",
+        "transition-[color,text-decoration-color,text-underline-offset] motion-reduce:transition-colors",
+        "hover:text-link hover:decoration-link hover:underline-offset-[0.18em]",
         "focus-visible:ring-offset-0",
         "box-decoration-clone",
       ],

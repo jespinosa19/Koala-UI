@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
-import { CaretDown, Check, MagnifyingGlass } from "koala-icons"
+import { CaretDown, Check, MagnifyingGlass } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { type VariantProps } from "@/lib/tv"
-import { useControlSize, useDensity, type Density } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import { createContext } from "@/lib/create-context"
 import { useActiveDescendant, type ActiveDescendant } from "@/lib/listbox"
@@ -39,7 +39,6 @@ const [SelectSearchProvider, useSelectSearchContext] = createContext<{
   setQuery: (query: string) => void
   filter: SelectSearchFilter
   inline: boolean
-  density: Density
   slots: SelectSlots
   disabled: boolean
   inputId: string
@@ -79,15 +78,12 @@ export function SelectSearch({
   highlightMatches = true,
   name,
   size,
-  density,
   disabled,
   className,
   children,
 }: SelectSearchProps) {
-  const d = useDensity(density)
   const slots = selectVariants({
-    size: useControlSize(size, density),
-    density: d,
+    size: useControlSize(size),
     panel: inline ? "inline" : "floating",
   })
   const field = useFieldContext()
@@ -101,7 +97,8 @@ export function SelectSearch({
   const isOpen = isOpenControlled ? open : internalOpen
 
   const [query, setQuery] = React.useState("")
-  const [label, setLabel] = React.useState<React.ReactNode>(null)
+  const [picked, setPicked] = React.useState<{ value: string; label: React.ReactNode } | null>(null)
+  const label = picked && picked.value === selected ? picked.label : null
 
   const reactId = React.useId()
   const inputId = `${reactId}-input`
@@ -122,7 +119,7 @@ export function SelectSearch({
   const select = React.useCallback(
     (next: string, nextLabel: React.ReactNode) => {
       if (!isControlled) setInternalValue(next)
-      setLabel(nextLabel)
+      setPicked({ value: next, label: nextLabel })
       onValueChange?.(next)
       if (!inline) setOpen(false)
     },
@@ -149,7 +146,6 @@ export function SelectSearch({
       setQuery={setQuery}
       filter={filter}
       inline={inline}
-      density={d}
       slots={slots}
       disabled={disabled ?? field?.disabled ?? false}
       inputId={inputId}
@@ -527,7 +523,7 @@ export function SelectSearchSeparator({ className, ...props }: React.ComponentPr
 
 export function SelectSearchEmpty({
   className,
-  children = "No results found.",
+  children = "No results",
   ...props
 }: React.ComponentProps<"div">) {
   const { slots } = useSelectSearchContext("SelectSearchEmpty")

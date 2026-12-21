@@ -120,12 +120,21 @@ project like any other; read its source there.
   calls to action. Buttons are text-first: add an icon only when it clarifies the action.
 - **Back links are buttons.** "All products", "Back to blog", "Settings" above a detail page is
   a ghost `Button` (`variant="ghost" size="sm" asChild` around the `Link`) with a leading
-  `ArrowLeft` from `koala-icons` as a child, plus a negative start margin so the label lines up
+  `ArrowLeft` from `@/lib/icons` as a child, plus a negative start margin so the label lines up
   with the content edge (`-ms-2.5`, the padding of `sm` with an icon). Never plain text with a
   typed `←`, `&larr;` or `<` in front: that has no hit area, no hover fill and no focus ring. A
   real trail of two or more levels is [Breadcrumb](references/breadcrumb.md).
-- **Icons** are Koala Icons (`koala-icons`), safe in Server and Client Components alike; one
-  outline weight, and `weight="fill"` is for selected and status glyphs only.
+- **Row actions: one inline, then dots.** A table or list row shows at most one inline action
+  (the one used most, usually View or Open) and puts everything else in a `DotsThreeVertical`
+  dropdown. Never Edit + View + dots side by side.
+- **Column hierarchy.** Every table names its principal column, the text that says what the row
+  is (subject, reason, name), and gives it the width: `meta.width: "grow"` on a DataTable column,
+  `width="grow"` on a Table head and its cells. Progress bars and sparklines get a short fixed
+  width (`"sm"`), badges, dates and actions `"fit"`. Order columns by importance and drop the
+  least important first on narrow tables with `hideBelow` (`"sm" | "md" | "lg"`, measured on the
+  table). Never let a bar take the room the principal text needs.
+- **Icons** come from `@/lib/icons` (Phosphor bold while Koala Icons is paused), safe in Server and Client Components alike; one
+  weight, bold by default, and `weight="fill"` is for selected and status glyphs only.
 - **Interactive elements** get `cursor-pointer`, a visible `focus-visible` state, and a hit area
   of at least 40px: use `hitX`, `hitBox` or `hitY` from `@/lib/hit-area`.
 - **Numbers that change** (counters, prices, timers) get `tabular-nums`.
@@ -190,17 +199,17 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Alert](references/alert.md): An inline status banner for page-level messages, validation summaries, and contextual feedback. Five semantic variants, optional icon, actions, and a dismiss button.
 - [Animated Label](references/animated-label.md): Text that rolls when it changes state: the outgoing label lifts out while the incoming one rises from below, and the box eases between the two widths. The prose sibling of Animated Number: Next to Done, Weak to Strong.
 - [Avatar](references/avatar.md): Represents a user with an image, initials fallback, and optional presence status. Multi-part over Radix Avatar; size and shape flow to every part through Context.
-- [Avatar Group](references/avatar-group.md): An overlapping stack of avatars with built-in overflow. Cap how many show and the rest fold into a +N chip. The group owns the overlap, the ring separation and the hover lift; the children stay plain Avatars.
+- [Avatar Group](references/avatar-group.md): An overlapping stack of avatars with built-in overflow. Cap how many show and the rest fold into a +N chip. The group owns the overlap, the ring separation and the hover, where the face under the pointer comes in front of the one it overlaps; the children stay plain Avatars.
 - [Badge](references/badge.md): A compact label for status, counts, and categories. Single-element like Button; status variants are soft tints derived from semantic tokens, so they re-theme everywhere.
 - [Breadcrumb](references/breadcrumb.md): Shows the user's location within a site hierarchy. A multi-part navigation landmark built from semantic HTML with no shared state between parts.
 - [Button](references/button.md): Triggers an action or event. The reference single-element component: one tv recipe, Radix Slot for asChild, semantic tokens only.
-- [Button Group](references/button-group.md): A set of related buttons arranged as a visual unit. Supports attached (fused pill) and detached (spaced) layouts, with shared variant, size, and density propagated via context.
+- [Button Group](references/button-group.md): A set of related buttons arranged as a visual unit. Supports attached (fused pill) and detached (spaced) layouts, with shared variant and size propagated via context.
 - [Card](references/card.md): A surface that groups related content. The reference multi-part component: one tv recipe with slots, shared variants flowing to every part through React Context.
 - [Checkbox](references/checkbox.md): A control for a binary or tri-state choice, built on Radix Checkbox. Supports the indeterminate state a “select all” needs. It's the same control the DataTable uses for row selection.
-- [Code Snippet](references/code-snippet.md): A polished code block: rounded surface, optional window chrome, copy-on-hover, line numbers and token-driven highlighting. A small, dependency-free tokenizer covers TS/TSX, JSON, shell and CSS; plug in Shiki for every other language, in your theme's colors.
+- [Code Snippet](references/code-snippet.md): A quiet code block: one soft well, the file name resting in its corner and turning into Copy on hover, line numbers and near-monochrome highlighting. A small, dependency-free tokenizer covers TS/TSX, JSON, shell and CSS; plug in Shiki for every other language, in your theme's colors.
 - [Collapsible](references/collapsible.md): One region that opens under its trigger: show more, advanced settings, the log behind an error. No chrome of its own, a height tween on the system's motion tokens, and a mark that turns rather than swaps.
 - [Combobox](references/combobox.md): A text field that filters a list as you type. The field is Koala's Input and the list is Select's panel, so it sits beside both without a seam. Autocomplete is the free-text sibling.
-- [Context Menu](references/context-menu.md): The actions menu that opens where you right-click. Built on Radix ContextMenu for keyboard navigation and a11y; it shares its surface and density with Dropdown Menu, but anchors to the cursor.
+- [Context Menu](references/context-menu.md): The actions menu that opens where you right-click. Built on Radix ContextMenu for keyboard navigation and a11y; it shares its surface and rows with Dropdown Menu, but anchors to the cursor.
 - [Dialog](references/dialog.md): A modal window over the page. Built on Radix Dialog for focus trap, scroll lock, and a11y; styled with one tv slots recipe and animated with interruptible enter/exit.
 - [Divider](references/divider.md): A thin rule that separates content, optionally with a centered label. Smart by default: it collapses when it would be orphaned, so a dynamic list never leaves a rule at the edge or over an empty state.
 - [Drawer](references/drawer.md): A panel that slides in from any edge of the screen. Built on Radix Dialog for focus trap, scroll lock and a11y; side panels float inset from the edges, with a bottom-sheet grab handle, and swipe-to-dismiss.
@@ -237,7 +246,7 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Toggle](references/toggle.md): One control that stays pressed: bookmark, pin, mute, unread only. The single-item sibling of Toggle Group, sharing its paint and its heights, with a pressed glyph that fills in instead of blinking.
 - [Toggle Group](references/toggle-group.md): A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item carries the ink outline.
 - [Toggletip](references/toggletip.md): Extra information behind an info button that works on every input. A pointer that can hover gets it as a tooltip; a click or a tap pins it open; Escape or a tap outside closes it.
-- [Tooltip](references/tooltip.md): A small hint shown on hover or focus. Positioning, hover-intent and a11y come from Tippy.js in headless mode - Koala owns the bubble's markup, styled with our tokens. The one component built on a non-Radix primitive.
+- [Tooltip](references/tooltip.md): A small hint shown on hover or focus. Koala owns all of it: the positioning, hover intent, a11y and the bubble, styled with our tokens, with no dependency.
 <!-- components:end -->
 
 ## Pro components
@@ -262,6 +271,7 @@ the user the component is Pro instead of rebuilding it.
 - AI Panel (`ai-panel`)
 - Animated Number (`animated-number`)
 - Announcement (`announcement`)
+- App Shell (`app-shell`)
 - Approval (`approval`)
 - Artifact (`artifact`)
 - Attachments (`attachments`)
@@ -297,6 +307,7 @@ the user the component is Pro instead of rebuilding it.
 - Date Picker (`date-picker`)
 - Description List (`description-list`)
 - Dock (`dock`)
+- Document Card (`document-card`)
 - Document Chain (`document-chain`)
 - Document Editor (`document-editor`)
 - Document Fields (`document-fields`)
@@ -346,6 +357,7 @@ the user the component is Pro instead of rebuilding it.
 - Model Cost (`model-cost`)
 - Model Selector (`model-selector`)
 - Modifier Picker (`modifier-picker`)
+- Morph Icon (`morph-icon`)
 - Multi Select (`multi-select`)
 - Navbar (`navbar`)
 - Navigation Menu (`navigation-menu`)
@@ -369,13 +381,13 @@ the user the component is Pro instead of rebuilding it.
 - Product Carousel (`product-carousel`)
 - Promo Card (`promo-card`)
 - Prompt Input (`prompt-input`)
+- Property Panel (`property-panel`)
 - Push To Talk (`push-to-talk`)
 - Qr Code (`qr-code`)
 - Question (`question`)
 - Ranking (`ranking`)
 - Rating (`rating`)
 - Reactions (`reactions`)
-- Receipt (`receipt`)
 - Receipt Card (`receipt-card`)
 - Research (`research`)
 - Resizable (`resizable`)
@@ -414,5 +426,6 @@ the user the component is Pro instead of rebuilding it.
 - Voice Roster (`voice-roster`)
 - Waitlist Form (`waitlist-form`)
 - Weather Card (`weather-card`)
+- Widget (`widget`)
 - Workflow Canvas (`workflow-canvas`)
 <!-- pro:end -->

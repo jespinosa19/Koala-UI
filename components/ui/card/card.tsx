@@ -4,57 +4,41 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { createContext } from "@/lib/create-context"
-import { useDensity } from "@/lib/density"
+import { ContainerControlSize } from "@/lib/surface"
 import { inFlowFill, tv, type VariantProps } from "@/lib/tv"
 
 export const cardVariants = tv({
   slots: {
-    root: "flex flex-col rounded-xl text-card-foreground",
+    root: "flex flex-col gap-4 rounded-xl py-4 text-card-foreground",
     header: [
-      "grid auto-rows-min items-start gap-1.5 [&:has([data-slot=card-action])]:grid-cols-[1fr_auto]",
+      "grid auto-rows-min items-start gap-1.5 px-4 [&:has([data-slot=card-action])]:grid-cols-[1fr_auto]",
       "[&:has(>[data-slot=card-action][data-wrap=narrow])]:@container/card-header @max-sm/card-header:[&>*]:col-span-full",
+      "[&:not(:has([data-slot=card-description]))]:items-center",
+      "[&:not(:has([data-slot=card-description]))>[data-slot=card-action]]:row-span-1 [&:not(:has([data-slot=card-description]))>[data-slot=card-action]]:self-center",
     ],
-    title: "font-semibold leading-none",
+    title: "text-base font-semibold leading-none",
     description: "text-sm text-muted-foreground [:where(&)]:text-pretty",
     action:
       "col-start-2 row-span-2 row-start-1 self-start justify-self-end @max-sm/card-header:row-auto @max-sm/card-header:mt-2 @max-sm/card-header:justify-self-start",
-    content: "",
-    footer: "flex flex-wrap items-center",
+    content: "px-4 [--card-inset:calc(var(--spacing)*4)]",
+    footer: "flex flex-wrap items-center px-4",
     media: [
-      "relative mx-2 aspect-video overflow-hidden rounded-md bg-muted",
+      "relative mx-2 aspect-video overflow-hidden rounded-md bg-muted first:-mt-2 last:-mb-2",
       "[&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover",
       "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
     ],
   },
   variants: {
     variant: {
-      default: { root: ["shadow-xs ring-1 ring-edge", inFlowFill] },
-      outline: { root: ["shadow-none ring-1 ring-edge", inFlowFill] },
+      default: { root: ["shadow-container relative inner-edge", inFlowFill] },
+      outline: { root: ["shadow-none relative inner-edge", inFlowFill] },
       elevated: { root: "bg-card shadow-lg ring-1 ring-edge [--surface:var(--card)]" },
-    },
-    density: {
-      compact: {
-        root: "gap-4 py-4",
-        header: "px-4",
-        content: "px-4 [--card-inset:calc(var(--spacing)*4)]",
-        footer: "px-4",
-        title: "text-base",
-        media: "first:-mt-2 last:-mb-2",
-      },
-      comfortable: {
-        root: "gap-6 py-6",
-        header: "px-6",
-        content: "px-6 [--card-inset:calc(var(--spacing)*6)]",
-        footer: "px-6",
-        title: "text-lg",
-        media: "first:-mt-4 last:-mb-4",
-      },
     },
     interactive: {
       true: {
         root: [
           "cursor-pointer text-left outline-none",
-          "transition-[box-shadow] duration-fast ease-out motion-reduce:transition-none",
+          "transition-[box-shadow] duration-fast ease-out motion-reduce-fade",
           "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         ],
       },
@@ -62,13 +46,12 @@ export const cardVariants = tv({
     },
   },
   compoundVariants: [
-    { variant: "default", interactive: true, class: { root: "hover:shadow-md hover:ring-foreground/20" } },
-    { variant: "outline", interactive: true, class: { root: "hover:shadow-sm hover:ring-foreground/20" } },
+    { variant: "default", interactive: true, class: { root: "hover:shadow-md hover:inner-edge-foreground/20" } },
+    { variant: "outline", interactive: true, class: { root: "hover:shadow-sm hover:inner-edge-foreground/20" } },
     { variant: "elevated", interactive: true, class: { root: "hover:shadow-xl" } },
   ],
   defaultVariants: {
     variant: "default",
-    density: "compact",
     interactive: false,
   },
 })
@@ -85,12 +68,11 @@ export interface CardProps
 export function Card({
   className,
   variant,
-  density,
   interactive,
   asChild = false,
   ...props
 }: CardProps) {
-  const slots = cardVariants({ variant, density: useDensity(density), interactive })
+  const slots = cardVariants({ variant, interactive })
   const Comp = asChild ? Slot.Root : "div"
   return (
     <CardProvider slots={slots}>
@@ -137,9 +119,13 @@ export function CardContent({ className, ...props }: React.ComponentProps<"div">
   return <div data-slot="card-content" className={slots.content({ className })} {...props} />
 }
 
-export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+export function CardFooter({ className, children, ...props }: React.ComponentProps<"div">) {
   const { slots } = useCardContext("CardFooter")
-  return <div data-slot="card-footer" className={slots.footer({ className })} {...props} />
+  return (
+    <div data-slot="card-footer" className={slots.footer({ className })} {...props}>
+      <ContainerControlSize>{children}</ContainerControlSize>
+    </div>
+  )
 }
 
 export function CardMedia({ className, ...props }: React.ComponentProps<"div">) {

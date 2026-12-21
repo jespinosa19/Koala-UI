@@ -89,7 +89,7 @@ import {
   DropdownMenuShortcut,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { GearSix as Gear, SignOut, UserCircle } from "koala-icons"
+import { GearSix as Gear, SignOut, UserCircle } from "@/lib/icons"
 export function Example() {
   return (
     <DropdownMenu>
@@ -490,7 +490,6 @@ The menu surface, Radix `DropdownMenu.Content` portalled to the body (or to the 
 | collisionPadding | number | 0 | Distance in pixels kept from the viewport edge. |
 | loop | boolean | false | Arrow keys wrap from the last row to the first. |
 | container | HTMLElement \| null | - | Portal target. Defaults to the body, or the element that is full screen when the menu opens. |
-| density | "comfortable" \| "compact" | "compact" | Row height for every row inside, 36px or 32px. Unset, the rows follow the nearest `DensityProvider`. |
 | onCloseAutoFocus | (event: Event) => void | - | Called as focus returns to the trigger on close; `preventDefault()` to send it elsewhere. |
 | onEscapeKeyDown | (event: KeyboardEvent) => void | - | Called on Escape; in navigation mode Escape first steps back a layer. |
 | onInteractOutside | (event: Event) => void | - | Called on a pointer down or focus outside the menu; `preventDefault()` keeps it open. |
@@ -523,7 +522,6 @@ A row, Radix `DropdownMenu.Item` (a `<div role="menuitem">`); forwards all its p
 | asChild | boolean | false | Merge onto your own element, e.g. a `next/link`, keeping the row's styling and keys. |
 | tooltip | ReactNode | - | A hint beside the row on hover and keyboard focus, for a terse label that needs its trade-off. |
 | tooltipPlacement | TooltipPlacement | "right" | Where the hint opens. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -552,7 +550,6 @@ A toggle row, Radix `DropdownMenu.CheckboxItem` (`role="menuitemcheckbox"`); for
 | disabled | boolean | false | Dims the row and skips it in keyboard navigation. |
 | tooltip | ReactNode | - | A hint beside the row on hover and keyboard focus, for a terse label that needs its trade-off. |
 | tooltipPlacement | TooltipPlacement | "right" | Where the hint opens. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -579,7 +576,6 @@ One choice in a `DropdownMenuRadioGroup`, Radix `DropdownMenu.RadioItem`; shows 
 | disabled | boolean | false | Dims the row and skips it in keyboard navigation. |
 | tooltip | ReactNode | - | A hint beside the row on hover and keyboard focus, for a terse label that needs its trade-off. |
 | tooltipPlacement | TooltipPlacement | "right" | Where the hint opens. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -594,7 +590,6 @@ A muted caption over a run of rows, Radix `DropdownMenu.Label`; not focusable. U
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | inset | boolean | false | Indent to line up with icon-bearing rows. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 ### DropdownMenuGroup
 
@@ -603,10 +598,6 @@ Groups related rows (`role="group"`), Radix `DropdownMenu.Group`. Forwards all n
 ### DropdownMenuSeparator
 
 A hairline between groups that stops at the ring's inner edge, Radix `DropdownMenu.Separator`. Forwards all native `<div>` props.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 ### DropdownMenuShortcut
 
@@ -631,7 +622,6 @@ The row that opens a sub-menu, with a trailing caret; Radix `DropdownMenu.SubTri
 | inset | boolean | false | Indent the text to line up with icon-bearing siblings. |
 | disabled | boolean | false | Dims the row and skips it in keyboard navigation. |
 | textValue | string | - | Text used for typeahead. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -649,7 +639,6 @@ The sub-menu, Radix `DropdownMenu.SubContent`: a surface beside its row in neste
 | sideOffset | number | 0 | Gap in pixels between the row and the flyout. |
 | alignOffset | number | 0 | Shift in pixels along the row. |
 | loop | boolean | false | Arrow keys wrap from the last row to the first. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -691,9 +680,9 @@ Pass the `inset` prop to DropdownMenuItem (or DropdownMenuLabel and DropdownMenu
 
 Pass `variant="destructive"` to DropdownMenuItem. It colors the label red and, unlike the default muted leading icon, colors that icon red too so the whole row reads as one destructive unit; the hover background tints red to match. The check indicator on checkbox and radio items is never affected.
 
-### How do I change the menu's row height?
+### How tall are the rows?
 
-Rows are compact (32px) by default. For 36px rows, set `density="comfortable"` on DropdownMenuContent and every row inside follows, sub-menus included. Without it, rows follow the nearest DensityProvider, even through the portal. A row's own `density` still wins, for a one-off. The edge line and the concentric corners stay the same at either size.
+Rows are 32px, sub-menus included. The edge line sits 16px in and the corners stay concentric.
 
 ### Does the menu open over an element that is full screen?
 
@@ -714,5 +703,5 @@ Fly out (the default, `submenu="nested"`) when the menu is shallow and has room 
 - Components and helpers: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuRadioGroup`, `DropdownMenuSub`, `DropdownMenuPortal`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuItemText`, `DropdownMenuItemDescription`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `withHint`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `dropdownMenuVariants`
 - Types: `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuItemHintProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubProps`, `DropdownMenuSubTriggerProps`, `DropdownMenuSubContentProps`
 - Koala components it installs with it: `kbd`, `switch`, `tooltip`
-- Koala lib helpers it uses: `density`, `motion`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `icons`, `motion`, `tv`, `utils`
+- npm packages: `radix-ui`

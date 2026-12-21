@@ -25,18 +25,21 @@ export const twMergeConfig = {
   },
   extend: {
     theme: {
-      ease: ["drawer", "spring", "lift", "sine"],
+      ease: ["drawer", "spring", "lift", "sine", "settle", "smooth"],
       spacing: ["control-sm", "control-md", "control-lg", "control-xl"],
       "font-weight": ["numeral"],
       tracking: ["figure"],
+      text: ["ui"],
+      shadow: ["container"],
     },
     classGroups: {
       "font-family": [{ font: ["heading", "figure", isArbitraryFontFamily] }],
       rounded: [{ rounded: ["pill"] }],
-      "transition-duration": [{ duration: ["fast", "base", "slow"] }],
+      duration: [{ duration: ["fast", "base", "slow", "quick", "reduced"] }],
       "koala-animation-fill-mode": [{ "fill-mode": ["none", "forwards", "backwards", "both"] }],
       "font-size": ["section-heading"],
       "koala-ring": ["focus-ring", "destructive-ring"],
+      "koala-selected-ring": ["selected-ring"],
       "koala-caret": ["caret-turn", "caret-turn-fast"],
       "koala-eyebrow": ["eyebrow", "eyebrow-mono"],
       "koala-fade": [
@@ -69,6 +72,7 @@ export const twMergeConfig = {
       px: ["koala-conversation-gutter"],
       m: ["koala-conversation-gutter"],
       mx: ["koala-conversation-gutter"],
+      "koala-selected-ring": ["border-color", "shadow", "shadow-color", "ring-w", "ring-color", "koala-ring"],
     },
   },
 }

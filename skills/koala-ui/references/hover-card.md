@@ -100,7 +100,7 @@ The page behind a link. `HoverCardMedia` sets the picture 8px in from the card's
   </HoverCardMedia>
   <div className="mt-3 flex flex-col gap-1">
     <span className="text-xs font-medium text-muted-foreground">koalaui.com/changelog</span>
-    <HoverCardTitle>Koala 2.4: density comes to every form</HoverCardTitle>
+    <HoverCardTitle>Koala 2.4: one size scale for every form</HoverCardTitle>
     <HoverCardDescription>One size prop across fields, selects and buttons…</HoverCardDescription>
   </div>
 </HoverCardContent>
@@ -136,7 +136,7 @@ A reference in running text, opened into what it points at: the subject, the aut
 ```tsx
 <HoverCard openDelay={150}>
   <HoverCardTrigger asChild><Link href="#" variant="prose">Top</Link></HoverCardTrigger>
-  <HoverCardContent side="top" showArrow density="compact" className="w-56">
+  <HoverCardContent side="top" showArrow className="w-56">
     <HoverCardTitle>Opens top</HoverCardTitle>
     <HoverCardDescription>Collision-aware: it flips when there is no room on this side.</HoverCardDescription>
   </HoverCardContent>
@@ -188,7 +188,6 @@ The card, Radix `HoverCard.Content` portalled to the body; forwards all its prop
 | sideOffset | number | 8 | Gap in pixels between the trigger and the card. |
 | collisionPadding | number | 8 | Distance in pixels kept from the viewport edge. |
 | showArrow | boolean | false | Render a small pointer toward the trigger. |
-| density | "comfortable" \| "compact" | "compact" | Padding: 16px or 12px. Falls back to the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -248,5 +247,5 @@ It is built on Popover's recipe, extended rather than copied, so a change to the
 - Components and helpers: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `HoverCardTitle`, `HoverCardDescription`, `HoverCardMedia`, `HoverCardFooter`, `hoverCardVariants`
 - Types: `HoverCardContentProps`
 - Koala components it installs with it: `popover`
-- Koala lib helpers it uses: `create-context`, `density`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `tv`, `utils`
 - npm packages: `radix-ui`

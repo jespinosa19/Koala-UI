@@ -4,6 +4,26 @@ import * as React from "react"
 
 import type { AgentStatus } from "@/lib/agent"
 
+type EmptyLine = (copy: EmptyCopy) => string
+const fixed = (text: string): EmptyLine => () => text
+
+export interface EmptyCopy {
+  thing?: string
+  query?: string
+  filter?: string
+  hiddenCount?: number
+}
+
+export interface FieldConstraints {
+  type?: string
+  minLength?: string
+  maxLength?: string
+  min?: string
+  max?: string
+  step?: string
+  title?: string
+}
+
 export const defaultLabels = {
   close: "Close",
   delete: "Delete",
@@ -22,6 +42,8 @@ export const defaultLabels = {
   pagination: "Pagination",
   previousPage: "Previous page",
   nextPage: "Next page",
+  scrollBack: "Scroll back",
+  scrollForward: "Scroll forward",
   goToPage: "Go to page",
   rowsPerPage: "Rows per page",
   keypad: "Keypad",
@@ -44,12 +66,34 @@ export const defaultLabels = {
   selectedCount: (count: number) => `${count} selected`,
   clearSelection: "Clear selection",
   selectAll: "Select all",
-  listEmptyTitle: "Nothing here yet",
-  listEmptyDescription: "New items will show up here.",
-  listFilteredTitle: "No results",
-  listFilteredDescription: "Try a different search or clear the filters.",
-  listErrorTitle: "Couldn't load this list",
-  listErrorDescription: "Check your connection and try again.",
+  empty: {
+    empty: {
+      title: ({ thing = "items" }: EmptyCopy): string => `No ${thing} yet`,
+      description: ({ thing = "items" }: EmptyCopy): string => `New ${thing} show up here.`,
+    },
+    noResults: {
+      title: ({ query }: EmptyCopy): string => (query ? `No results for “${query}”` : "No results"),
+      description: fixed("Check the spelling or search more widely."),
+    },
+    filtered: {
+      title: ({ thing = "items", filter, hiddenCount }: EmptyCopy): string =>
+        hiddenCount ? `${hiddenCount} hidden by ${filter ?? "filters"}` : `No ${thing} match these filters`,
+      description: ({ hiddenCount }: EmptyCopy): string => (hiddenCount ? "Clear the filter to see them." : "Clear the filters to see everything."),
+    },
+    done: {
+      title: fixed("You're all caught up"),
+      description: ({ thing = "items" }: EmptyCopy): string => `New ${thing} show up here.`,
+    },
+    noAccess: {
+      title: ({ thing }: EmptyCopy): string => (thing ? `No access to ${thing}` : "You don't have access"),
+      description: fixed("Ask an owner to share it with you."),
+    },
+    error: {
+      title: ({ thing = "items" }: EmptyCopy): string => `Couldn't load ${thing}`,
+      description: fixed("Check your connection and try again."),
+    },
+  },
+  chartEmpty: "No data in this range",
   pages: "Pages",
   page: "Page",
   pageCount: (count: number) => `${count} ${count === 1 ? "page" : "pages"}`,
@@ -90,6 +134,34 @@ export const defaultLabels = {
     status === "working" ? "running" : status === "waiting" ? (count === 1 ? "needs you" : "need you") : status,
   agents: (count: number): string => (count === 1 ? "agent" : "agents"),
   retry: "Retry",
+  tryAgain: "Try again",
+  replyStopped: "This reply stopped before it finished. Try again.",
+  recordCollapse: "Collapse",
+  uploadFailed: "Couldn't upload. Remove it and try again.",
+  uploadFailedRetry: "Couldn't upload",
+  generationFailed: "Couldn't generate. Try again.",
+  invalidEmail: "Enter an email like name@example.com",
+  subscribeFailed: "Couldn't subscribe. Check your connection and try again.",
+  feedbackFailed: "Feedback not sent. Check your connection and try again.",
+  emailFailed: "Email not sent. Check your connection and try again.",
+  paymentFailed: "Payment didn't go through. Check your card details and try again.",
+  cardSaveFailed: "Card not saved. Check your card details and try again.",
+  waitlistFailed: "Couldn't join the waitlist. Check your connection and try again.",
+  saveFailed: "Changes not saved. Check your connection and try again.",
+  promoCodeInvalid: "This code isn't active. Check the spelling or try another code.",
+  fieldError: (failure: string | undefined, c: FieldConstraints): string => {
+    if (failure === "valueMissing") return "Fill out this field."
+    if (failure === "tooShort" && c.minLength) return `Use at least ${c.minLength} characters.`
+    if (failure === "tooLong" && c.maxLength) return `Use ${c.maxLength} characters or fewer.`
+    if (failure === "rangeUnderflow" && c.min) return `Enter ${c.min} or more.`
+    if (failure === "rangeOverflow" && c.max) return `Enter ${c.max} or less.`
+    if (failure === "stepMismatch" && c.step) return `Enter a value in steps of ${c.step}.`
+    if (failure === "patternMismatch") return c.title ? `Use this format: ${c.title}` : "Check the format and try again."
+    if (failure === "typeMismatch" && c.type === "email") return "Enter an email like name@example.com"
+    if (failure === "typeMismatch" && c.type === "url") return "Enter a full link, starting with https://"
+    if (failure === "badInput" && c.type === "number") return "Enter a number."
+    return "Check this value and try again."
+  },
   tags: "Tags",
   removeTag: (tag: string) => `Remove ${tag}`,
   invalidTag: "invalid",
@@ -118,6 +190,7 @@ export const defaultLabels = {
     leave: "Leave call",
     pin: "Pin",
     unpin: "Unpin",
+    options: "More options",
     muted: "Muted",
     speaking: "Speaking",
     handRaised: "Hand raised",
@@ -136,6 +209,7 @@ export const defaultLabels = {
   unsavedChanges: "Unsaved changes",
   loadMore: "Load more",
   loadingMore: "Loading more",
+  moreCount: (count: number) => `${count} more`,
   loadMoreEnd: "You've reached the end",
   loadMoreStatus: (shown: React.ReactNode, total?: React.ReactNode): React.ReactNode => (
     <>
@@ -275,6 +349,12 @@ export const defaultLabels = {
       floating: "Open floating",
       fullscreen: "Open full screen",
     },
+  },
+  appShell: {
+    back: "Back",
+    nothingSelected: "Nothing selected",
+    nothingSelectedHint: "Pick an item from the list to see it here.",
+    togglePanel: "Toggle panel",
   },
 }
 

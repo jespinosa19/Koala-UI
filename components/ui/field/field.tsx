@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { tv } from "@/lib/tv"
+import { useLabels, type Labels } from "@/lib/labels"
 import { prefersReducedMotion } from "@/lib/motion"
 import { FieldContextProvider } from "@/lib/field-context"
 import { FieldGroupContextProvider, useFieldGroupContext } from "@/lib/field-group-context"
@@ -73,21 +74,17 @@ function snapshotValidity(state: ValidityState): FieldValidity {
   return copy
 }
 
-const FALLBACK_MESSAGES: Partial<Record<FieldValidityKey, string>> = {
-  valueMissing: "Fill out this field.",
-  typeMismatch: "Enter a valid value.",
-  patternMismatch: "Match the requested format.",
-  tooShort: "This is too short.",
-  tooLong: "This is too long.",
-  rangeUnderflow: "This value is too low.",
-  rangeOverflow: "This value is too high.",
-  stepMismatch: "Enter a valid value.",
-  badInput: "Enter a valid value.",
-}
-
-function fallbackMessage(validity: FieldValidity) {
-  const key = VALIDITY_KEYS.find((k) => validity[k])
-  return (key && FALLBACK_MESSAGES[key]) || "Enter a valid value."
+function fallbackMessage(validity: FieldValidity, control: Element, fieldError: Labels["fieldError"]) {
+  const attr = (name: string) => control.getAttribute(name) ?? undefined
+  return fieldError(VALIDITY_KEYS.find((k) => validity[k]), {
+    type: attr("type"),
+    minLength: attr("minlength"),
+    maxLength: attr("maxlength"),
+    min: attr("min"),
+    max: attr("max"),
+    step: attr("step"),
+    title: attr("title"),
+  })
 }
 
 function isThenable<T>(value: unknown): value is PromiseLike<T> {
@@ -218,6 +215,7 @@ function Field({
     return () => setShownErrorIds((ids) => ids.filter((x) => x !== errorId))
   }, [])
 
+  const labels = useLabels()
   const [result, setResult] = React.useState<FieldResult>(PRISTINE)
   const [validating, setValidating] = React.useState(false)
   const [touched, setTouched] = React.useState(false)
@@ -258,7 +256,7 @@ function Field({
         setResult({
           validated: true,
           validity,
-          errors: [failing.validationMessage || fallbackMessage(validity)],
+          errors: [failing.validationMessage || fallbackMessage(validity, failing, labels.fieldError)],
         })
         return false
       }
@@ -285,7 +283,7 @@ function Field({
       return Promise.resolve(out).then(settle, () => settle(null))
     }
     return settle(out)
-  }, [disabled, nativeValidation, validate, form])
+  }, [disabled, nativeValidation, validate, form, labels.fieldError])
 
   const scheduleValidation = React.useCallback(() => {
     window.clearTimeout(debounceTimer.current)

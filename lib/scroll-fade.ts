@@ -26,12 +26,14 @@ export function scrollFadeDepths(el: HTMLElement): Record<Edge, number> {
   const reveal = revealDistance(el)
   const maxY = el.scrollHeight - el.clientHeight
   const maxX = el.scrollWidth - el.clientWidth
+  const revealY = el.classList.contains("scroll-fade") ? Math.min(reveal, maxY / 2) : reveal
+  const revealX = el.classList.contains("scroll-fade-x") ? Math.min(reveal, maxX / 2) : reveal
   const x = Math.abs(el.scrollLeft)
   return {
-    t: maxY > 1 ? clamp01(el.scrollTop / reveal) : 0,
-    b: maxY > 1 ? clamp01((maxY - el.scrollTop) / reveal) : 0,
-    l: maxX > 1 ? clamp01(x / reveal) : 0,
-    r: maxX > 1 ? clamp01((maxX - x) / reveal) : 0,
+    t: maxY > 1 ? clamp01(el.scrollTop / revealY) : 0,
+    b: maxY > 1 ? clamp01((maxY - el.scrollTop) / revealY) : 0,
+    l: maxX > 1 ? clamp01(x / revealX) : 0,
+    r: maxX > 1 ? clamp01((maxX - x) / revealX) : 0,
   }
 }
 

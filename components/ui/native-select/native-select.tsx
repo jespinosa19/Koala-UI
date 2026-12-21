@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { CaretDown } from "koala-icons"
+import { CaretDown } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
-import { useControlSize, type ControlSize, type Density } from "@/lib/density"
+import { useControlSize, type ControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 
 export const nativeSelectVariants = tv({
@@ -15,7 +15,7 @@ export const nativeSelectVariants = tv({
       "bg-[var(--surface,var(--background))] pl-3 text-sm pointer-coarse:text-base font-medium text-foreground shadow-xs",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus:border-focus focus:focus-ring",
+      "outline-none focus:border-field-focus focus:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus:destructive-ring",
       "has-[option[value='']:checked]:font-normal has-[option[value='']:checked]:text-muted-foreground",
@@ -29,9 +29,9 @@ export const nativeSelectVariants = tv({
   },
   variants: {
     size: {
-      sm: { field: "h-control-sm rounded-md pl-3 pr-8", icon: "right-2.75" },
-      md: { field: "h-control-md rounded-[calc(var(--radius)*0.875)] pr-9", icon: "right-3.25" },
-      lg: { field: "h-control-lg rounded-lg pl-4 pr-10", icon: "right-3.75" },
+      sm: { field: "h-control-sm rounded-md pl-2.5 pr-8", icon: "right-2.75" },
+      md: { field: "h-control-md rounded-[calc(var(--radius)*0.8333)] pl-3 pr-9", icon: "right-3.25" },
+      lg: { field: "h-control-lg rounded-[calc(var(--radius)*0.9167)] pl-3.5 pr-10", icon: "right-3.75" },
     },
   },
   defaultVariants: { size: "md" },
@@ -41,13 +41,11 @@ export interface NativeSelectProps
   extends Omit<React.ComponentProps<"select">, "size" | "multiple">,
     Omit<VariantProps<typeof nativeSelectVariants>, "size"> {
   size?: ControlSize
-  density?: Density
 }
 
 export function NativeSelect({
   className,
   size,
-  density,
   id,
   disabled,
   required,
@@ -56,7 +54,7 @@ export function NativeSelect({
   children,
   ...props
 }: NativeSelectProps) {
-  const slots = nativeSelectVariants({ size: useControlSize(size, density) })
+  const slots = nativeSelectVariants({ size: useControlSize(size) })
   const field = useFieldContext()
   return (
     <div data-slot="native-select" className={slots.root({ className })}>

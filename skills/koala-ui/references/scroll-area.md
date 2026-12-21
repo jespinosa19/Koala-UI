@@ -95,6 +95,20 @@ Give the root a height (`h-72`, `max-h-96`, or `flex-1 min-h-0` in a flex column
 </ScrollArea>
 ```
 
+## Arrows instead of a bar
+
+`arrows` trades the horizontal bar for two round arrows that show on hover or focus, each one only while there is more content on its side. Pair it with `fade` and `draggable` for a strip of cards: the fade says there is more, the arrows and the drag get you there. Each arrow pages most of a frame, smoothly unless reduced motion is on.
+
+```tsx
+<ScrollArea orientation="horizontal" fade draggable arrows className="max-w-lg rounded-lg shadow-xs ring-1 ring-edge">
+  <div className="flex w-max gap-2 p-2">
+    {photos.map((photo) => (
+      <figure key={photo.id} className="w-44 shrink-0">…</figure>
+    ))}
+  </div>
+</ScrollArea>
+```
+
 ## Both axes
 
 `orientation="both"` draws both bars and a corner where they meet, for content wider and taller than its frame: a year of figures, a schedule, a canvas.
@@ -102,7 +116,7 @@ Give the root a height (`h-72`, `max-h-96`, or `flex-1 min-h-0` in a flex column
 ```tsx
 <ScrollArea orientation="both" className="h-64 max-w-lg rounded-lg shadow-xs ring-1 ring-edge">
   <div className="px-4 py-1">
-    <Table density="compact" className="w-max">…</Table>
+    <Table className="w-max">…</Table>
   </div>
 </ScrollArea>
 ```
@@ -153,6 +167,8 @@ The root, viewport, bars and corner in one, over Radix `ScrollArea.Root`; give i
 | orientation | "vertical" \| "horizontal" \| "both" | "vertical" | Which way the content scrolls, and so which bars draw. A vertical-only area unwraps Radix's table box, so `truncate` works inside. |
 | fade | boolean | false | Fades the edge that still has content beyond it (the `scroll-fade` utility; vertical edges when `both`). |
 | draggable | boolean | false | Lets a mouse pull the content, with a glide on release. A press that barely moves is still a click; touch and pen scroll natively. |
+| arrows | boolean | false | Horizontal only. Hides the bar and shows back and forward arrows on hover or focus, each only while there is more content that way. Hidden on touch screens, where a swipe scrolls. |
+| focusable | boolean | false | Puts the scrolling element in the tab order with a focus ring, so a keyboard can scroll a region that holds no focusable content of its own, like a list of rows inside a widget. |
 | viewportRef | React.Ref<HTMLDivElement> | - | A ref to the scrolling element itself, to read `scrollTop` or call `scrollTo`. |
 | type | "hover" \| "scroll" \| "always" \| "auto" | "hover" | When the bar shows: while hovered, while scrolling, always, or whenever the content overflows. |
 | scrollHideDelay | number | 600 | Milliseconds before the bar fades after the pointer leaves or scrolling stops. |
@@ -193,5 +209,6 @@ Yes. The viewport is a native scroller: browsers let it take focus when nothing 
 
 - Components and helpers: `ScrollArea`, `scrollAreaVariants`
 - Types: `ScrollAreaProps`
-- Koala lib helpers it uses: `drag-scroll`, `scroll-fade`, `tv`, `utils`
+- Koala components it installs with it: `button`
+- Koala lib helpers it uses: `drag-scroll`, `icons`, `labels`, `scroll-fade`, `tv`, `utils`
 - npm packages: `radix-ui`

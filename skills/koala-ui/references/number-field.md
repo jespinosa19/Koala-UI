@@ -215,7 +215,7 @@ Inside a `Field`, the label, the description and the error state wire themselves
 
 ## Sizes
 
-The same three heights as Input: `sm` (32 px), `md` (36 px) and `lg` (40 px), set on `NumberFieldGroup`. Unset, it follows the container (a `Form` imposes `lg`) or the density (`sm` under compact, `md` under comfortable). The steppers scale with it.
+The same three heights as Input: `sm` (32 px), `md` (36 px) and `lg` (40 px), set on `NumberFieldGroup`. Unset, it follows the container (a `Form` imposes `lg`) and is `sm` otherwise. The steppers scale with it.
 
 ```tsx
 <NumberFieldGroup size="sm">…</NumberFieldGroup>
@@ -290,8 +290,7 @@ The field frame. It is an `InputRoot` and keeps its `input-root` slot, so every 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | 32, 36 or 40px. Unset, it follows the container, then the density. |
-| density | "compact" \| "comfortable" | - | Picks the default size: compact is `sm`, comfortable is `md`. |
+| size | "sm" \| "md" \| "lg" | - | 32, 36 or 40px. Unset, it follows the container, else `sm`. |
 | variant | "default" \| "inline" | "default" | `inline` hides the frame until hover. |
 | hasError | boolean | - | The destructive border and ring. Defaults to the Field's. |
 
@@ -349,5 +348,4 @@ With `name`, a hidden input submits the raw number (`1299.5`), never the formatt
 - Components and helpers: `NumberField`, `NumberFieldGroup`, `NumberFieldInput`, `NumberFieldIncrement`, `NumberFieldDecrement`, `NumberFieldScrubArea`, `NumberFieldScrubAreaCursor`, `numberFieldVariants`
 - Types: `NumberFieldProps`, `NumberFieldGroupProps`, `NumberFieldInputProps`, `NumberFieldStepperProps`, `NumberFieldScrubAreaProps`, `NumberFieldScrubAreaCursorProps`
 - Koala components it installs with it: `input`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `labels`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `create-context`, `field-context`, `icons`, `labels`, `surface`, `tv`

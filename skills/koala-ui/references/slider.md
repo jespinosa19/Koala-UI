@@ -69,9 +69,10 @@ import {
 
 ## Sizes
 
-Three sizes scale the track thickness and thumb diameter together: `sm`, `md` (default), and `lg`.
+Four sizes scale the track thickness and thumb diameter together: `xs`, `sm`, `md` (default), and `lg`.
 
 ```tsx
+<Slider size="xs" defaultValue={[50]} />
 <Slider size="sm" defaultValue={[50]} />
 <Slider size="md" defaultValue={[50]} />
 <Slider size="lg" defaultValue={[50]} />
@@ -249,7 +250,7 @@ import { SliderInput, SliderInputTrack, SliderInputValue } from "@/components/ui
 
 ## Slider input sizes
 
-`size` sets the height, the same scale as every form control: `sm` 32px, `md` 36px and `lg` 40px. Unsized, it follows density the way Input does. Typed text stays 14px at every size.
+`size` sets the height, the same scale as every form control: `sm` 32px, `md` 36px and `lg` 40px. Unsized, it follows a surrounding Form the way Input does. Typed text stays 14px at every size.
 
 ```tsx
 <SliderInput size="sm" defaultValue={50} aria-label="Size sm" />
@@ -422,7 +423,7 @@ A Radix Slider with its track, range and one thumb per value, all rendered for y
 | onValueChange | (value: number[]) => void | - | Fires on every change while dragging or stepping. |
 | min | number | 0 | The lowest value. |
 | max | number | 100 | The highest value. |
-| size | "sm" \| "md" \| "lg" | "md" | Track thickness and thumb size (a 16, 20 or 24px thumb). |
+| size | "xs" \| "sm" \| "md" \| "lg" | "md" | Track thickness and thumb size (a 14, 16, 20 or 24px thumb). `xs` is the quiet 2px line the Histogram Slider uses. |
 | variant | "default" \| "brand" \| "success" \| "warning" \| "destructive" | "brand" | Tints the range; the thumb stays white. Defaults to the accent. The value bubble stays neutral, and the focus ring stays grey. |
 | shape | "round" \| "square" | "round" | `square` squares the rail and gives the thumb a fader-cap look. |
 | tooltip | boolean | false | Shows a value bubble above each thumb on hover, keyboard focus and drag. It stays inside the track at both ends. |
@@ -452,7 +453,7 @@ The inspector slider root: holds one number and shares it with its parts. With n
 | max | number | 100 | The highest value. |
 | step | number | 1 | Snap increment for the track, the arrow keys and the scrub; also sets the displayed precision. |
 | disabled | boolean | - | Disables both halves. Inherits a surrounding `Field`'s disabled state. |
-| size | "sm" \| "md" \| "lg" | - | Row height, shared with Input (32, 36 or 40px). Unsized, it follows density: `sm` under compact, `md` under comfortable. |
+| size | "sm" \| "md" \| "lg" | - | Row height, shared with Input (32, 36 or 40px). Unsized, it follows a surrounding `Form`, else it is `sm`. |
 | variant | "default" \| "brand" | "default" | `brand` tints the fill and the pill with the accent. |
 | name | string | - | Form field name, submitted through Radix's hidden input on the track. |
 | formatValue | (value: number) => string | - | Text for a value: shown by the value part and announced by the thumb. Name discrete stops here. |
@@ -541,7 +542,7 @@ Use indexes as the value (`min={0} max={3}`) and name them with `formatValue` on
 
 ### How is accessibility handled, and what about the small thumb hit area?
 
-Radix Slider provides full arrow-key support and ARIA, so always pass an `aria-label`. The thumb also carries a centered 40x40 pseudo-element so the small visual still hits a comfortable drag target.
+Radix Slider provides full arrow-key support and ARIA, so always pass an `aria-label`. The thumb also carries a centered 40x40 pseudo-element so the small visual still hits an easy drag target.
 
 ## Exports and dependencies
 
@@ -550,5 +551,5 @@ Radix Slider provides full arrow-key support and ARIA, so always pass an `aria-l
 - Components and helpers: `Slider`, `sliderVariants`, `SliderInput`, `SliderInputValue`, `SliderInputTrack`, `SliderInputLabel`, `sliderInputVariants`
 - Types: `SliderProps`, `SliderInputProps`, `SliderInputValueProps`, `SliderInputTrackProps`, `SliderInputLabelProps`
 - Koala components it installs with it: `progress`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `motion`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `motion`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

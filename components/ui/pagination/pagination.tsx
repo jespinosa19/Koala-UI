@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import { useLabels } from "@/lib/labels"
-import { CaretLeft, CaretRight } from "koala-icons"
+import { CaretLeft, CaretRight } from "@/lib/icons"
 
 import { createContext } from "@/lib/create-context"
-import { useDensity, type Density } from "@/lib/density"
-import { tv, type VariantProps } from "@/lib/tv"
+import { tv } from "@/lib/tv"
 import { Button } from "@/components/ui/button"
 import { InputRoot, InputField } from "@/components/ui/input"
 import {
@@ -22,32 +21,15 @@ export const paginationVariants = tv({
     root: "flex flex-wrap items-center justify-between gap-x-6 gap-y-3",
     cluster: "flex items-center gap-2",
     controls: "flex items-center gap-0.5",
-    label: "text-muted-foreground whitespace-nowrap select-none",
-    info: "text-muted-foreground tabular-nums whitespace-nowrap select-none",
+    label: "text-sm text-muted-foreground whitespace-nowrap select-none pointer-coarse:text-base",
+    info: "text-sm text-muted-foreground tabular-nums whitespace-nowrap select-none pointer-coarse:text-base",
     current: "font-medium text-foreground",
     goToField:
       "w-14 text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
   },
-  variants: {
-    density: {
-      comfortable: { label: "text-sm", info: "text-sm" },
-      compact: { label: "text-xs", info: "text-xs" },
-    },
-  },
-  defaultVariants: { density: "compact" },
 })
 
 type PaginationSlots = ReturnType<typeof paginationVariants>
-
-type ControlSizes = {
-  button: "sm" | "lg"
-  input: "sm" | "lg"
-  select: Density
-}
-const controlSizes: Record<Density, ControlSizes> = {
-  comfortable: { button: "lg", input: "lg", select: "comfortable" },
-  compact: { button: "sm", input: "sm", select: "compact" },
-}
 
 type PaginationContextValue = {
   page: number
@@ -57,8 +39,6 @@ type PaginationContextValue = {
   onRowsPerPageChange?: (rows: number) => void
   rowsPerPageOptions: number[]
   disabled: boolean
-  density: Density
-  control: ControlSizes
   slots: PaginationSlots
 }
 
@@ -66,8 +46,7 @@ const [PaginationProvider, usePaginationContext] =
   createContext<PaginationContextValue>("Pagination")
 
 export interface PaginationRootProps
-  extends Omit<React.ComponentProps<"nav">, "onChange">,
-    VariantProps<typeof paginationVariants> {
+  extends Omit<React.ComponentProps<"nav">, "onChange"> {
   page: number
   pageCount: number
   onPageChange?: (page: number) => void
@@ -85,14 +64,12 @@ export function PaginationRoot({
   onRowsPerPageChange,
   rowsPerPageOptions = [10, 20, 30, 50],
   disabled = false,
-  density,
   className,
   children,
   ...props
 }: PaginationRootProps) {
   const labels = useLabels()
-  const d = useDensity(density)
-  const slots = paginationVariants({ density: d })
+  const slots = paginationVariants()
   const safeCount = Math.max(pageCount, 1)
 
   const setPage = React.useCallback(
@@ -112,8 +89,6 @@ export function PaginationRoot({
       onRowsPerPageChange={onRowsPerPageChange}
       rowsPerPageOptions={rowsPerPageOptions}
       disabled={disabled}
-      density={d}
-      control={controlSizes[d]}
       slots={slots}
     >
       <nav
@@ -161,13 +136,12 @@ export function PaginationPrevButton({
   ...props
 }: PaginationNavButtonProps) {
   const labels = useLabels()
-  const { setPage, page, disabled, control } = usePaginationContext("PaginationPrevButton")
+  const { setPage, page, disabled } = usePaginationContext("PaginationPrevButton")
   return (
     <Button
       type="button"
       data-slot="pagination-prev"
-      variant="outline"
-      size={control.button}
+      variant="ghost"
       iconOnly
       aria-label={labels.previousPage}
       disabled={disabled || page <= 1}
@@ -186,14 +160,12 @@ export function PaginationNextButton({
   ...props
 }: PaginationNavButtonProps) {
   const labels = useLabels()
-  const { setPage, page, pageCount, disabled, control } =
-    usePaginationContext("PaginationNextButton")
+  const { setPage, page, pageCount, disabled } = usePaginationContext("PaginationNextButton")
   return (
     <Button
       type="button"
       data-slot="pagination-next"
-      variant="outline"
-      size={control.button}
+      variant="ghost"
       iconOnly
       aria-label={labels.nextPage}
       disabled={disabled || page >= pageCount}
@@ -225,8 +197,7 @@ export interface PaginationGoToProps
 
 export function PaginationGoTo({ label = "Go to", className, ...props }: PaginationGoToProps) {
   const labels = useLabels()
-  const { slots, page, pageCount, setPage, disabled, control } =
-    usePaginationContext("PaginationGoTo")
+  const { slots, page, pageCount, setPage, disabled } = usePaginationContext("PaginationGoTo")
   const id = React.useId()
   const [value, setValue] = React.useState(String(page))
 
@@ -256,7 +227,7 @@ export function PaginationGoTo({ label = "Go to", className, ...props }: Paginat
           {label}
         </label>
       ) : null}
-      <InputRoot size={control.input} disabled={disabled} className="w-auto">
+      <InputRoot size="sm" disabled={disabled} className="w-auto">
         <InputField
           id={id}
           type="number"
@@ -290,7 +261,7 @@ export function PaginationRowsPerPage({
   ...props
 }: PaginationRowsPerPageProps) {
   const labels = useLabels()
-  const { slots, rowsPerPage, onRowsPerPageChange, rowsPerPageOptions, disabled, control } =
+  const { slots, rowsPerPage, onRowsPerPageChange, rowsPerPageOptions, disabled } =
     usePaginationContext("PaginationRowsPerPage")
   const id = React.useId()
 
@@ -312,15 +283,15 @@ export function PaginationRowsPerPage({
       >
         <SelectTrigger
           id={id}
-          density={control.select}
+          size="sm"
           aria-label={labels.rowsPerPage}
           className="w-auto gap-2 tabular-nums"
         >
           <SelectValue placeholder="Rows" />
         </SelectTrigger>
-        <SelectContent density={control.select} className="tabular-nums">
+        <SelectContent className="tabular-nums">
           {rowsPerPageOptions.map((opt) => (
-            <SelectItem key={opt} value={String(opt)} density={control.select}>
+            <SelectItem key={opt} value={String(opt)}>
               {opt}
             </SelectItem>
           ))}

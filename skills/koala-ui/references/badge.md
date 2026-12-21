@@ -297,7 +297,7 @@ A single `<span>` that labels a status, count or category. Forwards all native `
 | --- | --- | --- | --- |
 | variant | "default" \| "primary" \| "secondary" \| "outline" \| "success" \| "warning" \| "info" \| "destructive" \| "purple" \| "pink" \| "teal" \| "orange" \| "overlay" \| "overlayLight" | "default" | The fill: neutral, solid, outline, a soft status tint, a categorical hue, or a dark or light glass for media. |
 | appearance | "soft" \| "surface" \| "solid" \| "modern" | "soft" | How the tone is painted: a tint (the default), a tint with a hairline in the tone's ink, a solid fill (white ink, dark on amber and on dark themes), or a neutral surface where only the leading icon or dot takes the tone. |
-| size | "sm" \| "md" \| "lg" | "md" | Fixed heights of 20, 24 and 28px, matching Chip `xs`, `sm` and the step above. Sets padding, type, corner and icon size. |
+| size | "sm" \| "md" \| "lg" | "md" | Fixed heights of 20, 24 and 28px, matching Chip `xs`, `sm` and the step above. Sets padding, type, corner (6, 8 and 10px, a third of the height) and icon size. |
 | pill | boolean | false | Fully rounded ends. |
 | dot | boolean | - | A leading dot in the variant's tone; the fill gives way to a hairline. Passing a boolean (even `false`) keeps the slot mounted, so flipping it animates. |
 | pulse | boolean | - | Turns the dot on with a slow echo, for something live. Still under reduced motion. |
@@ -399,5 +399,5 @@ Yes. Every variant, including the categorical hues, derives from semantic tokens
 
 - Components and helpers: `Badge`, `BadgeAvatar`, `BadgeCount`, `badgeVariants`, `BadgeIcon`, `BadgeNumber`, `BadgeProgress`, `BadgeReveal`, `BadgeText`, `readableInk`
 - Types: `BadgeProps`, `BadgeAvatarProps`, `BadgeIconProps`, `BadgeNumberProps`, `BadgeProgressProps`, `BadgeRevealProps`, `BadgeTextProps`
-- Koala lib helpers it uses: `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `icons`, `tv`, `utils`
+- npm packages: `radix-ui`

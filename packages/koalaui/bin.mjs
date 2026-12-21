@@ -38,6 +38,7 @@ import { execFileSync, execSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 import {
+  appShellScaffold,
   ACCOUNT_URL,
   FONT_PACKAGES,
   FRAMEWORK_LABELS,
@@ -124,6 +125,7 @@ function parseArgs(argv) {
     api: null,
     dir: null,
     overwrite: false,
+    scaffold: false,
     force: false,
     install: true,
     save: true,
@@ -146,6 +148,7 @@ function parseArgs(argv) {
     else if (a === "--api") out.api = argv[++i]
     else if (a === "--dir") out.dir = argv[++i]
     else if (a === "--overwrite") out.overwrite = true
+    else if (a === "--scaffold") out.scaffold = true
     else if (a === "--force") out.force = true
     else if (a === "--no-install") out.install = false
     else if (a === "--no-save") out.save = false
@@ -874,6 +877,13 @@ async function cmdAdd(reg, opts) {
     if (item.files.some((p) => w.matches(p)) || manifest.items[item.name])
       recordInstall(manifest, item.name, item.hash || null, fetched[i], w)
   })
+
+  if (opts.scaffold) {
+    if (!resolved.has("app-shell")) warn(`--scaffold only applies to ${c.bold("app-shell")}; nothing scaffolded`)
+    else if (inspectProject(root).framework !== "next")
+      warn(`--scaffold writes a Next.js route group (app/(app)/layout.tsx); this project is not Next.js, so nothing was scaffolded`)
+    else for (const [target, content] of Object.entries(appShellScaffold())) w.write(target, content)
+  }
 
   reportWrites(w)
   saveManifest(root, manifest)
@@ -1988,6 +1998,7 @@ ${c.bold("Options")}
   --branch <b>       branch (default: ${DEFAULT_BRANCH})
   --token <t>        GitHub token (owner/dev PRO access)
   --overwrite        overwrite existing files
+  --scaffold         add app-shell: also write app/(app)/layout.tsx, nav.tsx and a dashboard page (Next.js)
   --force            update: also replace files you edited; mcp init: replace a changed entry
   --client <name>    mcp init: cursor or vscode
   --no-install       write files but don't run the package manager

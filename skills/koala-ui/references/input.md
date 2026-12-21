@@ -168,7 +168,7 @@ Use `InputSuffix` to place a decorative icon on the right - useful for status in
 
 ## Password
 
-`PasswordInput` is a convenience wrapper that manages the show/hide toggle internally. It renders `InputRoot` + `InputField` + `InputSuffixButton` with an Eye / EyeSlash icon from Koala Icons. Pass `rootClassName` to style the wrapper, and all other props go to the underlying `input` element.
+`PasswordInput` is a convenience wrapper that manages the show/hide toggle internally. It renders `InputRoot` + `InputField` + `InputSuffixButton` with an Eye / EyeSlash icon from Phosphor. Pass `rootClassName` to style the wrapper, and all other props go to the underlying `input` element.
 
 ```tsx
 <div className="flex flex-col gap-1.5">
@@ -228,7 +228,7 @@ The `layout="inline"` `NumberInput` **is** the `−` value `+` quantity stepper:
 
 ## Sizes
 
-Three sizes on a 4px grid - `sm` (32 px), `md` (36 px), and `lg` (40 px). Unset, it follows the container or the density (`sm` under the default compact). Set `size` on `InputRoot`; all parts pick it up from context.
+Three sizes on a 4px grid - `sm` (32 px), `md` (36 px), and `lg` (40 px). Unset, it follows the container, otherwise `sm`. Set `size` on `InputRoot`; all parts pick it up from context.
 
 ```tsx
 <div className="flex flex-col gap-1.5">
@@ -334,11 +334,10 @@ The bordered frame that owns size, error and disabled state and shares them with
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`; `comfortable` is `md`). |
+| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`), otherwise it is `sm`. |
 | variant | "default" \| "inline" | "default" | `inline` is chromeless at rest and shows its frame on hover and focus, for inline-edit fields. |
 | hasError | boolean | - | Destructive border and ring, and `aria-invalid` on the input. Inherited from a surrounding `Field` when unset. |
 | disabled | boolean | - | Dims and locks the frame and disables the input. Inherited from a surrounding `Field`. |
-| density | "comfortable" \| "compact" | - | Only picks the default `size`. An explicit `size` wins. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -398,10 +397,9 @@ A trailing icon button inside the frame (clear, copy). Renders a `<button type="
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`; `comfortable` is `md`). |
+| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`), otherwise it is `sm`. |
 | variant | "default" \| "inline" | "default" | As on `InputRoot`. |
 | hasError | boolean | - | Destructive border and ring, and `aria-invalid` on the input. Inherited from a surrounding `Field` when unset. |
-| density | "comfortable" \| "compact" | - | As on `InputRoot`. |
 | rootClassName | string | - | Merged onto the wrapping `InputRoot`; `className` goes to the `<input>`. |
 
 ### NumberInput
@@ -418,7 +416,7 @@ A numeric field with steppers and arrow-key increments. Other props go to the `<
 | step | number | 1 | Applied by the steppers and arrow keys. |
 | precision | number | - | Decimals a value keeps. Defaults to the decimals of `step`, so set it when quantities take decimals but the steppers move by whole units. |
 | layout | "stacked" \| "inline" | "stacked" | `stacked` carets on the right, or `inline` minus and plus flanking the field. |
-| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`; `comfortable` is `md`). |
+| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`), otherwise it is `sm`. |
 | hasError | boolean | - | Destructive border and ring, and `aria-invalid` on the input. Inherited from a surrounding `Field` when unset. |
 | static | boolean | - | Kept for compatibility; controls no longer scale on press. |
 | rootClassName | string | - | Merged onto the wrapping `InputRoot`; `className` goes to the `<input>`. |
@@ -437,7 +435,7 @@ A country picker with dial code and a national-number field. Other props go to t
 | onValueChange | (nationalNumber: string) => void | - | Called with the national number as typed. |
 | onChange | (payload: PhoneChangePayload) => void | - | Called on any change with `{ country, dialCode, nationalNumber, e164 }`. Store `e164`. |
 | placeholder | string | "Phone number" | The field's placeholder. |
-| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`) or density (`compact`, the default, is `sm`; `comfortable` is `md`). |
+| size | "sm" \| "md" \| "lg" | - | Height 32, 36 or 40px. Unset, it comes from a container (`Form` imposes `lg`), otherwise it is `sm`. |
 | hasError | boolean | - | Destructive border and ring, and `aria-invalid` on the input. Inherited from a surrounding `Field` when unset. |
 | rootClassName | string | - | Merged onto the wrapping `InputRoot`; `className` goes to the `<input>`. |
 
@@ -449,7 +447,7 @@ A country picker with dial code and a national-number field. Other props go to t
 
 ### Where do I set the size, and does it propagate to the parts?
 
-Set `size` on `InputRoot` (`sm`, `md` or `lg`). Unset, it follows the container (a `Form` imposes `lg`) or the density (`sm` under the default compact, `md` under comfortable). Every part reads it from context, so the prefix, suffix, and field all scale together.
+Set `size` on `InputRoot` (`sm`, `md` or `lg`). Unset, it follows the container (a `Form` imposes `lg`), otherwise `sm`. Every part reads it from context, so the prefix, suffix, and field all scale together.
 
 ### When should I use InputSuffix versus InputSuffixButton?
 
@@ -482,5 +480,5 @@ The frame takes a 6% ink wash over whatever surface it sits on, and the text kee
 - Components and helpers: `InputRoot`, `InputField`, `InputFloatingField`, `InputLabel`, `InputHint`, `InputPrefix`, `InputSuffix`, `InputPrefixLabel`, `InputSuffixButton`, `PasswordInput`, `inputVariants`, `NumberInput`, `PhoneInput`, `CountrySelect`, `COUNTRIES`, `COUNTRY_BY_ISO2`
 - Types: `InputRootProps`, `InputFieldProps`, `InputFloatingFieldProps`, `InputLabelProps`, `InputHintProps`, `InputPrefixProps`, `InputSuffixProps`, `InputPrefixLabelProps`, `InputSuffixButtonProps`, `PasswordInputProps`, `NumberInputProps`, `PhoneInputProps`, `PhoneChangePayload`, `CountrySelectProps`, `Country`
 - Koala components it installs with it: `label`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `labels`, `listbox`, `tv`, `utils`
-- npm packages: `country-flag-icons`, `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `icons`, `labels`, `listbox`, `surface`, `tv`, `utils`
+- npm packages: `country-flag-icons`, `radix-ui`

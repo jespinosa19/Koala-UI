@@ -15,19 +15,18 @@ Where the two meet and where they part. The sections below go through each diffe
 | Radix primitives | Yes | Yes |
 | Tailwind CSS v4 | Yes | Yes |
 | Variant recipes | `cva` | `tv`, with slots |
-| Icons | Lucide | Koala Icons |
+| Icons | Lucide | Phosphor |
 | **Theming** |  |  |
 | Themes<br>Light, dark and moonlight, where shadcn/ui ships light and dark. | 2 | 3 |
 | Accent colors<br>Switched with a class, no rebuild. | 1 | 8 |
-| Densities<br>Comfortable and compact, set once for a whole app shell. | 1 | 2 |
 | **Components** |  |  |
 | Data table, date picker, combobox<br>Components you configure. In shadcn/ui they are recipes you assemble. | No | Yes |
 | Rich text editor, file upload, AI chat | No | Yes |
 | Charts, carousel, drawer, calendar<br>shadcn/ui wraps Recharts, Embla, Vaul and react-day-picker. | Third-party | Built in |
 | **Beyond components** |  |  |
-| Sections<br>For marketing, app and store pages, in families: hero, feature, pricing, FAQ, checkout and more. | App blocks | 211 |
-| Page examples | No | 58 |
-| Templates | No | 9 |
+| Sections<br>For marketing, app and store pages, in families: hero, feature, pricing, FAQ, checkout and more. | App blocks | 242 |
+| Page examples | No | 126 |
+| Templates | No | 23 |
 | Updates that keep your edits<br>`update` replaces the files you did not touch and lists the ones you did. | No | Yes |
 | **License** |  |  |
 | Price<br>The 52 foundation components are free. The other components, every section, the page examples and the templates are Pro. | Free | Free and Pro |
@@ -46,8 +45,8 @@ Where the two meet and where they part. The sections below go through each diffe
 - **The brand leads.** `variant="primary"` is the brand color, where shadcn’s default button is near black. `neutral` is the black one.
 - **Fields have two parts.** `InputRoot` is the frame and `InputField` the input, so prefixes, suffixes and buttons sit inside one border. The same goes for `TextareaRoot` and `TextareaField`.
 - **Components, not recipes.** Data table, date picker, combobox (`SelectSearch`) and pagination ship as components you configure, not snippets you assemble.
-- **Fewer dependencies.** Charts, the carousel, the drawer and the calendar are Koala’s own: no Recharts, Embla, Vaul or react-day-picker. Icons are Koala Icons, our own set, not Lucide.
-- **Density and control size.** `size` is `sm` 32, `md` 36 and `lg` 40px on every control, and a `DensityProvider` tightens a whole app shell at once. See [Density](https://www.koalaui.com/docs/foundations/density.md).
+- **Fewer dependencies.** Charts, the carousel, the drawer and the calendar are Koala’s own: no Recharts, Embla, Vaul or react-day-picker. Icons are Phosphor, through one module, not Lucide.
+- **Control size.** `size` is `sm` 32, `md` 36 and `lg` 40px on every control, and a `TouchProvider` grows them all for tills and kiosks. See [Touch](https://www.koalaui.com/docs/foundations/touch.md).
 - **Its own CLI.** `koalaui-cli` records installs in `koala.json` instead of `components.json`, and `diff` and `update` bring upstream changes in without overwriting the files you edited. See [Installation](https://www.koalaui.com/docs/installation.md).
 
 ## Component map
@@ -82,7 +81,7 @@ Every shadcn/ui component and where it lands. A Koala name links to its docs pag
 | Empty | [Empty State](https://www.koalaui.com/docs/components/empty-state.md) | `Empty` → `EmptyState`<br>`EmptyMedia` → `EmptyStateMedia`<br>`EmptyTitle` → `EmptyStateTitle`<br>`EmptyDescription` → `EmptyStateDescription`<br>`EmptyContent` → `EmptyStateActions` |
 | Field | [Field](https://www.koalaui.com/docs/components/field.md) | `FieldDescription`, `FieldError` → `FieldHint`<br>`FieldSet` + `FieldLegend` → `FieldGroup`, `FieldGroupLabel`<br>An error is `hasError` on `Field`: it turns the hint into the message and sets `aria-invalid`. |
 | Form | [Form](https://www.koalaui.com/docs/components/form.md) | Not a react-hook-form wrapper: `Form` is a plain `<form>` that sets the rhythm and the control size, and `Field` wires the label and hint. Bring your own validation. |
-| Hover Card | [Hover Card](https://www.koalaui.com/docs/components/hover-card.md) | Same parts, plus `HoverCardTitle` and `HoverCardDescription`. The card is Popover's surface, with `showArrow` and `density`. |
+| Hover Card | [Hover Card](https://www.koalaui.com/docs/components/hover-card.md) | Same parts, plus `HoverCardTitle` and `HoverCardDescription`. The card is Popover's surface, with `showArrow`. |
 | Input | [Input](https://www.koalaui.com/docs/components/input.md) | `Input` → `InputRoot`, `InputField`<br>Two parts: `InputRoot` is the frame, `InputField` the `<input>`. Prefixes, suffixes, `PasswordInput`, `NumberInput` and `PhoneInput` included. |
 | Input Group | [Input Group](https://www.koalaui.com/docs/components/input-group.md) | `InputGroup` joins ordinary Koala controls (an input, a select, a button) into one frame; `InputGroupAddon` holds text or icons. |
 | Input OTP | [OTP Input](https://www.koalaui.com/docs/components/otp-input.md) | `InputOTP`, `InputOTPGroup`, `InputOTPSlot` → `OTPInput`<br>One component; the slots come from `length`. |
@@ -224,8 +223,8 @@ npx koalaui-cli@latest diff
 
 ## Why Koala
 
-- **More of the product, already built.** 220 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
-- **Sections, pages and templates.** 211 sections for marketing, app and store pages, in families (hero, feature, pricing, FAQ, checkout and more), 58 page examples and 9 templates, all of them Koala UI Pro.
+- **More of the product, already built.** 224 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
+- **Sections, pages and templates.** 242 sections for marketing, app and store pages, in families (hero, feature, pricing, FAQ, checkout and more), 126 page examples and 23 templates, all of them Koala UI Pro.
 - **Theming with range.** Three themes, eight accents and a radius knob from one layer of tokens: a re-skin is a class, not a fork.
 - **Two densities.** The same components set a spacious marketing page and a dense dashboard.
 - **Finish.** Every component goes through the same polish pass: 40px hit areas, concentric radii, tabular numbers, reduced-motion fallbacks and AA contrast in every theme.
@@ -247,4 +246,4 @@ Koala needs Tailwind CSS v4 and React 19. A shadcn project still on Tailwind v3 
 
 ### What happens to my Lucide icons?
 
-They are replaced by Koala Icons, and lucide-react is removed from package.json. Koala's components already draw Koala Icons.
+They are replaced by Phosphor icons from lib/icons.tsx, and lucide-react is removed from package.json. Koala's components already draw them.

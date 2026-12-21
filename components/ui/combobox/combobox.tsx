@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
-import { CaretDown, Check, X } from "koala-icons"
+import { CaretDown, Check, X } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { useDensity, type ControlSize, type Density } from "@/lib/density"
+import { type ControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import { createContext } from "@/lib/create-context"
 import { isPickKey, listMoveFor, useActiveDescendant, type ActiveDescendant } from "@/lib/listbox"
@@ -74,7 +74,6 @@ const [ComboboxProvider, useComboboxContext] = createContext<{
   name: string | undefined
   disabled: boolean
   size: ControlSize | undefined
-  density: Density
   slots: ReturnType<typeof selectVariants>
   parts: ReturnType<typeof comboboxVariants>
   listId: string
@@ -136,11 +135,9 @@ function ComboboxRoot({
   name,
   disabled,
   size,
-  density,
   children,
 }: RootProps) {
-  const d = useDensity(density)
-  const slots = selectVariants({ density: d })
+  const slots = selectVariants()
   const parts = comboboxVariants()
   const field = useFieldContext()
 
@@ -291,7 +288,6 @@ function ComboboxRoot({
       name={name}
       disabled={disabled ?? field?.disabled ?? false}
       size={size}
-      density={d}
       slots={slots}
       parts={parts}
       listId={listId}
@@ -320,6 +316,7 @@ export function Autocomplete(props: AutocompleteProps) {
 export interface ComboboxInputProps
   extends Omit<InputFieldProps, "value" | "defaultValue" | "onChange" | "prefix"> {
   prefix?: React.ReactNode
+  end?: React.ReactNode
   showClear?: boolean
   showTrigger?: boolean
   className?: string
@@ -328,6 +325,7 @@ export interface ComboboxInputProps
 
 export function ComboboxInput({
   prefix,
+  end,
   showClear = true,
   showTrigger,
   className,
@@ -383,7 +381,6 @@ export function ComboboxInput({
     <PopoverPrimitive.Anchor asChild>
       <InputRoot
         size={ctx.size}
-        density={ctx.density}
         disabled={disabled}
         data-slot="combobox"
         data-state={open ? "open" : "closed"}
@@ -438,6 +435,11 @@ export function ComboboxInput({
           >
             <CaretDown weight="bold" className={slots.chevron()} />
           </InputSuffixButton>
+        ) : null}
+        {end ? (
+          <span data-slot="combobox-end" className={cn("flex shrink-0 items-center self-stretch py-1", ctx.size === "sm" ? "-mr-1" : ctx.size === "lg" ? "-mr-2" : "-mr-1.5")}>
+            {end}
+          </span>
         ) : null}
       </InputRoot>
     </PopoverPrimitive.Anchor>
@@ -607,7 +609,7 @@ export function ComboboxSeparator({ className, ...props }: React.ComponentProps<
 
 export function ComboboxEmpty({
   className,
-  children = "No results found.",
+  children = "No results",
   ...props
 }: React.ComponentProps<"div">) {
   const { slots, parts } = useComboboxContext("ComboboxEmpty")

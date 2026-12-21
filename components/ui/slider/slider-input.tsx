@@ -6,7 +6,7 @@ import { Slider as SliderPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
-import { useControlSize, type ControlSize } from "@/lib/density"
+import { useControlSize, type ControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 
 export const sliderInputVariants = tv({
@@ -31,15 +31,15 @@ export const sliderInputVariants = tv({
     ],
     suffix: "shrink-0 select-none text-sm tabular-nums text-muted-foreground",
     track: [
-      "group/track relative flex min-w-0 flex-1 touch-none select-none items-center",
+      "group/track relative flex min-w-0 flex-1 touch-pan-y select-none items-center",
       "[--slider-input-pull-l:0px] [--slider-input-pull-r:0px]",
     ],
     rail: [
       "pointer-events-none absolute top-1/2 -translate-y-1/2",
       "left-[calc(var(--slider-input-pull-l)*-1)] right-[calc(var(--slider-input-pull-r)*-1)]",
       "overflow-hidden rounded-md bg-foreground/6",
-      "transition-[height,background-color,box-shadow,left,right] duration-base ease-out",
-      "group-data-[dragging]/track:transition-[height,background-color,box-shadow]",
+      "transition-[background-color,box-shadow,left,right] duration-base ease-out",
+      "group-data-[dragging]/track:transition-[background-color,box-shadow]",
       "group-hover/track:bg-foreground/8 group-active/track:bg-foreground/8",
     ],
     fill: [
@@ -58,8 +58,8 @@ export const sliderInputVariants = tv({
     thumb: [
       "group/thumb flex w-(--slider-input-thumb) items-center justify-center outline-none",
       "translate-x-[calc(var(--slider-input-pull-r)-var(--slider-input-pull-l))]",
-      "transition-[height,translate] duration-base ease-out",
-      "group-data-[dragging]/track:transition-[height]",
+      "transition-[translate] duration-base ease-out",
+      "group-data-[dragging]/track:transition-none",
     ],
     pill: [
       "h-full w-1 rounded-full",
@@ -105,7 +105,7 @@ export const sliderInputVariants = tv({
         rail: [
           "h-full",
           "group-has-[:focus-visible]/track:outline group-has-[:focus-visible]/track:outline-focus",
-          "group-has-[:focus-visible]/track:-outline-offset-1 group-has-[:focus-visible]/track:focus-ring",
+          "group-has-[:focus-visible]/track:-outline-offset-1",
         ],
         fill: "w-[calc(var(--slider-input-thumb)_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))] rounded-md",
         ticks:
@@ -119,24 +119,24 @@ export const sliderInputVariants = tv({
       field: false,
       size: "sm",
       class: {
-        rail: "h-4 group-hover/track:h-8 group-active/track:h-8 group-has-[:focus-visible]/track:h-8",
-        thumb: "h-2.5 group-hover/track:h-5 group-active/track:h-5 group-has-[:focus-visible]/track:h-5",
+        rail: "h-4",
+        thumb: "h-2.5",
       },
     },
     {
       field: false,
       size: "md",
       class: {
-        rail: "h-4.5 group-hover/track:h-9 group-active/track:h-9 group-has-[:focus-visible]/track:h-9",
-        thumb: "h-3 group-hover/track:h-5.5 group-active/track:h-5.5 group-has-[:focus-visible]/track:h-5.5",
+        rail: "h-4.5",
+        thumb: "h-3",
       },
     },
     {
       field: false,
       size: "lg",
       class: {
-        rail: "h-5 group-hover/track:h-10 group-active/track:h-10 group-has-[:focus-visible]/track:h-10",
-        thumb: "h-3.5 group-hover/track:h-6 group-active/track:h-6 group-has-[:focus-visible]/track:h-6",
+        rail: "h-5",
+        thumb: "h-3.5",
       },
     },
     { field: true, size: "sm", class: { track: "[--slider-input-thumb:calc(var(--spacing)*2.5)]", thumb: "h-3" } },
@@ -165,6 +165,7 @@ export const sliderInputVariants = tv({
       class: {
         fill: "bg-brand/12 group-hover/track:bg-brand/16 group-active/track:bg-brand/20",
         pill: "bg-brand",
+        label: "text-foreground",
       },
     },
   ],

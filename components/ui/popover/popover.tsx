@@ -3,24 +3,26 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive, Slot } from "radix-ui"
 
-import { tv, type VariantProps } from "@/lib/tv"
-import { useDensity } from "@/lib/density"
+import { tv } from "@/lib/tv"
+import { ContainerControlSize } from "@/lib/surface"
 import { useControllableState } from "@/lib/controllable"
 
 export const popoverVariants = tv({
   slots: {
     content: [
-      "z-50 w-72 rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border-soft ring-inset outline-none",
+      "z-50 w-72 rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-popover-edge ring-inset outline-none",
       "[--surface:var(--popover)]",
-      "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-      "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-      "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-      "data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2",
-      "data-[state=open]:duration-fast data-[state=closed]:duration-[100ms] ease-out",
+      "p-3 [--popover-inset-radius:var(--radius-md)] [--popover-padding:--spacing(3)]",
+      "origin-(--radix-popover-content-transform-origin)",
+      "transition-[opacity,scale,translate] duration-fast ease-out motion-reduce-fade",
+      "starting:opacity-0 starting:scale-95",
+      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
+      "data-[side=left]:starting:translate-x-2 data-[side=right]:starting:-translate-x-2",
+      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0 data-[state=closed]:scale-95",
       "has-[>[data-slot=popover-viewport]]:w-auto has-[>[data-slot=popover-viewport]]:p-0",
     ],
     arrow: "fill-popover",
-    title: "text-base font-semibold leading-none tracking-tight text-foreground",
+    title: "text-base font-semibold leading-none text-foreground",
     description: "text-sm text-muted-foreground",
     media: [
       "relative -mx-2 first:-mt-2 last:-mb-2 [&:has(+span:not([data-slot]):last-child)]:-mb-2 aspect-video overflow-hidden rounded-(--popover-inset-radius) bg-muted",
@@ -38,7 +40,7 @@ export const popoverVariants = tv({
     ],
     viewport: [
       "relative overflow-hidden rounded-[inherit]",
-      "transition-[width,height] duration-base ease-out data-instant:transition-none motion-reduce:transition-none",
+      "transition-[width,height] duration-base ease-out data-instant:transition-none motion-reduce-fade",
     ],
     viewportItem: [
       "absolute start-0 top-0 w-max max-w-(--radix-popover-content-available-width) p-(--popover-padding)",
@@ -52,13 +54,6 @@ export const popoverVariants = tv({
       "ease-out motion-reduce:animate-none data-[motion^=to-]:motion-reduce:hidden",
     ],
   },
-  variants: {
-    density: {
-      comfortable: { content: "p-4 [--popover-inset-radius:var(--radius-sm)] [--popover-padding:--spacing(4)]" },
-      compact: { content: "p-3 [--popover-inset-radius:var(--radius-md)] [--popover-padding:--spacing(3)]" },
-    },
-  },
-  defaultVariants: { density: "comfortable" },
 })
 
 export type PopoverOpenChangeReason =
@@ -466,8 +461,7 @@ export function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitiv
 export const PopoverClose = PopoverPrimitive.Close
 
 export interface PopoverContentProps<Payload = unknown>
-  extends Omit<React.ComponentProps<typeof PopoverPrimitive.Content>, "children">,
-    VariantProps<typeof popoverVariants> {
+  extends Omit<React.ComponentProps<typeof PopoverPrimitive.Content>, "children"> {
   showArrow?: boolean
   container?: HTMLElement | null
   children?: React.ReactNode | ((payload: Payload) => React.ReactNode)
@@ -478,7 +472,6 @@ export function PopoverContent<Payload = unknown>({
   align = "center",
   sideOffset = 8,
   collisionPadding = 8,
-  density,
   showArrow = false,
   container,
   children,
@@ -491,7 +484,7 @@ export function PopoverContent<Payload = unknown>({
   onFocus,
   ...props
 }: PopoverContentProps<Payload>) {
-  const slots = popoverVariants({ density: useDensity(density) })
+  const slots = popoverVariants()
   const root = React.useContext(PopoverRootContext)
   const contentRef = React.useRef<HTMLDivElement>(null)
   const interactedOutside = React.useRef(false)
@@ -558,7 +551,7 @@ export function PopoverContent<Payload = unknown>({
         className={slots.content({
           className: [
             "max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin)",
-            !showArrow && "max-h-(--radix-popover-content-available-height) overflow-y-auto overscroll-contain",
+            !showArrow && "max-h-(--radix-popover-content-available-height) overflow-x-clip overflow-y-auto overscroll-contain",
             className,
           ],
         })}
@@ -718,9 +711,13 @@ export function PopoverMedia({ className, ...props }: React.ComponentProps<"div"
   return <div data-slot="popover-media" className={media({ className })} {...props} />
 }
 
-export function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
+export function PopoverFooter({ className, children, ...props }: React.ComponentProps<"div">) {
   const { footer } = popoverVariants()
-  return <div data-slot="popover-footer" className={footer({ className })} {...props} />
+  return (
+    <div data-slot="popover-footer" className={footer({ className })} {...props}>
+      <ContainerControlSize>{children}</ContainerControlSize>
+    </div>
+  )
 }
 
 export function PopoverCloseButton({

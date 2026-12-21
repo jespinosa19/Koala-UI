@@ -19,7 +19,7 @@ Try it yourself. This one is live, and its code is right below.
       <List variant="plain">…</List>
     </SheetBody>
     <SheetFooter>
-      <Button variant="ghost" className="flex-1">Filters</Button>
+      <Button variant="outline" className="flex-1">Filters</Button>
       <Button className="flex-1">Directions</Button>
     </SheetFooter>
   </Sheet>
@@ -109,7 +109,7 @@ const [detent, setDetent] = React.useState<SheetDetent>("half")
 The floating card docks to the `left` (the default) or `right` edge, top to bottom with a margin all round. `size` picks its width on the same steps Drawer uses (`sm`, `md` by default, `lg`, `xl`); a width class of your own replaces it. A bottom sheet always spans the canvas.
 
 ```tsx
-<Sheet side="right" size="sm" density="compact">
+<Sheet side="right" size="sm">
   <SheetHandle />
   <SheetHeader>
     <SheetTitle>Layers</SheetTitle>
@@ -149,7 +149,6 @@ An absolute `<aside>` that measures its parent: at or above `breakpoint` it floa
 | breakpoint | number | 768 | Canvas width (px) at and above which the sheet floats. |
 | peekHeight | number | 176 | Height (px) of the `peek` detent: the header and a row or two. |
 | onInsetChange | (insets: SheetInsets) => void | - | Reports how much of the canvas the sheet covers per edge (`top`, `right`, `bottom`, `left`, in px), on every layout, detent or width change and every drag frame. |
-| density | "compact" \| "comfortable" | "compact" | Padding and title size of the parts. Falls back to the nearest `DensityProvider` and passes it on to the content. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -219,4 +218,4 @@ In `SheetFooter`. It is pinned to the sheet's bottom edge, which on a bottom she
 
 - Components and helpers: `Sheet`, `SheetHandle`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetBody`, `SheetFooter`, `useSheet`, `sheetVariants`
 - Types: `SheetProps`, `SheetHandleProps`, `SheetDetent`, `SheetLayout`, `SheetSide`, `SheetInsets`
-- Koala lib helpers it uses: `create-context`, `density`, `gesture`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `gesture`, `surface`, `tv`, `utils`

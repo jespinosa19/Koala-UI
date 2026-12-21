@@ -7,7 +7,7 @@ A dropdown for picking one value from a list. Built on Radix Select for keyboard
 Try it yourself. This one is live, and its code is right below.
 
 ```tsx
-import { Pizza, Hamburger, Fish, Egg, Coffee } from "koala-icons"
+import { Pizza, Hamburger, Fish, Egg, Coffee } from "@/lib/icons"
 <Select>
   <SelectTrigger className="w-56">
     <SelectValue placeholder="Select a dish" />
@@ -47,7 +47,7 @@ Manual: run `npm install radix-ui tailwind-variants tailwind-merge`, then copy t
 ## Usage
 
 ```tsx title="usage.tsx"
-import { Pizza, Hamburger } from "koala-icons"
+import { Pizza, Hamburger } from "@/lib/icons"
 import {
   Select, SelectTrigger, SelectValue, SelectContent,
   SelectItem, SelectGroup, SelectLabel, SelectSeparator,
@@ -105,7 +105,7 @@ import {
 Use `SelectGroup` and `SelectLabel` to group related options. Add `SelectSeparator` between groups for visual clarity.
 
 ```tsx
-import { Clock } from "koala-icons"
+import { Clock } from "@/lib/icons"
 <Select>
   <SelectTrigger className="w-64">
     <SelectValue placeholder="Select a timezone" />
@@ -142,7 +142,7 @@ import { Clock } from "koala-icons"
 When the options outgrow the available height the menu scrolls, and its top and bottom edges fade softly into the popover, the [scroll fade](https://www.koalaui.com/docs/foundations/scroll-fade.md) utility, so there’s a clear “more above / below” cue without a scrollbar. Open this and scroll: the leading edge stays crisp, the trailing edge dissolves, and a keyboard-focused row always lands clear of the fade. The list is capped at 20rem or the room left on screen, whichever is smaller, so on a phone it scrolls inside the panel instead of running off the viewport, and the arrows at either end sit over the fade rather than pushing the rows down.
 
 ```tsx
-import { MapPin } from "koala-icons"
+import { MapPin } from "@/lib/icons"
 const cities = ["Amsterdam", "Bangkok", "Berlin" /* … */]
 
 <Select>
@@ -164,7 +164,7 @@ const cities = ["Amsterdam", "Bangkok", "Berlin" /* … */]
 Past a couple of dozen options, scrolling stops being a way to find anything. `SelectSearch` is the same select with a search field in its panel: one value, the same trigger, the same rows and the same ink check, filtered as you type. Focus stays in the field the whole time, so typing never stops: arrows move the highlight, Enter commits the active row, Escape closes. Give each row a `textValue` (what the search reads, since `value` is an id) and `keywords` for the terms people actually type - here, a city finds its timezone. Rows that don’t match render nothing, so groups, separators and the empty state collapse on their own.
 
 ```tsx
-import { Clock } from "koala-icons"
+import { Clock } from "@/lib/icons"
 <SelectSearch>
   <SelectSearchTrigger className="w-80">
     <Clock />
@@ -248,7 +248,7 @@ const [country, setCountry] = useState("US")
 ## Disabled items
 
 ```tsx
-import { Gift, Lightning, Buildings } from "koala-icons"
+import { Gift, Lightning, Buildings } from "@/lib/icons"
 <Select>
   <SelectTrigger className="w-56">
     <SelectValue placeholder="Select a plan" />
@@ -272,7 +272,7 @@ import { Gift, Lightning, Buildings } from "koala-icons"
 Some labels are too terse to stand on their own. `High` and `Medium` say nothing about the trade-off behind them. Pass a `tooltip` to `SelectItem` to attach a hint that surfaces on hover and on keyboard focus, so the choice is informed without crowding the row. Use `tooltipPlacement` to change the side it grows toward (defaults to `right`). A touch screen has no hover and a tap picks the option, so there the hint shows as a muted second line under it.
 
 ```tsx
-import { Gauge, Lightning, Brain } from "koala-icons"
+import { Gauge, Lightning, Brain } from "@/lib/icons"
 <Select defaultValue="low">
   <SelectTrigger className="w-56">
     <SelectValue placeholder="Reasoning effort" />
@@ -294,23 +294,19 @@ import { Gauge, Lightning, Brain } from "koala-icons"
 </Select>
 ```
 
-## Density
+## Ghost trigger
 
-The trigger height comes from `size` on `SelectTrigger` - `sm`/`md`/`lg` map to 32/36/40px, the same scale as Button and Input, so a Select lines up with them at a shared size. `density` no longer sets the trigger height; it picks the *default* size when you do not pass one (compact → `sm`, comfortable → `md`) and tightens the dropdown menu rows. Pass `density` to `SelectContent` (or a parent `DensityProvider`) for the menu spacing.
+A period or a view picked in a header is not a form field. `variant="ghost"` drops the border and the fill for a small muted text trigger that takes the width of its value and shows its ground only on hover or while open, so it never outweighs the title beside it. Widget headers use it for their period.
 
 ```tsx
-import { Circle } from "koala-icons"
-<Select>
-  <SelectTrigger className="w-48" density="compact">
-    <SelectValue placeholder="Compact" />
+<Select value={period} onValueChange={setPeriod}>
+  <SelectTrigger variant="ghost" aria-label="Period">
+    <SelectValue />
   </SelectTrigger>
-  <SelectContent density="compact">
-    <SelectItem value="a">
-      <span className="flex items-center gap-2"><Circle /> Option A</span>
-    </SelectItem>
-    <SelectItem value="b">
-      <span className="flex items-center gap-2"><Circle /> Option B</span>
-    </SelectItem>
+  <SelectContent align="end" position="popper">
+    <SelectItem value="week">This week</SelectItem>
+    <SelectItem value="month">This month</SelectItem>
+    <SelectItem value="quarter">This quarter</SelectItem>
   </SelectContent>
 </Select>
 ```
@@ -343,8 +339,8 @@ The button that opens the list, on Radix `Select.Trigger` with a turning caret a
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | "sm" \| "md" \| "lg" | - | Height: 32, 36 or 40px, the scale Button and Input share. Without it, a `Form` imposes its size, else density picks `sm` (compact) or `md` (comfortable). |
-| density | "compact" \| "comfortable" | - | Picks the default `size` when none is passed: compact is `sm`, comfortable is `md`. |
+| size | "sm" \| "md" \| "lg" | - | Height: 32, 36 or 40px, the scale Button and Input share. Without it, a `Form` imposes its size, else it is `sm`. |
+| variant | "outline" \| "ghost" | "outline" | `ghost` drops the field chrome for a 28px text trigger, muted until hovered or open, sized to its value. For a secondary control in a header, like the period of a widget. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -370,7 +366,6 @@ The portalled list, on Radix `Select.Content`, with scroll arrows and a scroll f
 | sideOffset | number | 6 | Gap (px) between trigger and list, with `popper`. |
 | side | "top" \| "right" \| "bottom" \| "left" | "bottom" | Preferred side, with `popper`. |
 | align | "start" \| "center" \| "end" | "start" | Alignment against the trigger, with `popper`. |
-| density | "compact" \| "comfortable" | "compact" | Row height of the list. Falls back to the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -394,7 +389,6 @@ An option, on Radix `Select.Item`, with an ink check on the right; children are 
 | textValue | string | - | Text for type-ahead when the children are not plain text. |
 | tooltip | React.ReactNode | - | A hint shown on hover and keyboard focus, for terse labels. |
 | tooltipPlacement | TooltipProps["placement"] | "right" | The side the hint grows toward. |
-| density | "compact" \| "comfortable" | "compact" | Row height. Falls back to the nearest `DensityProvider`. |
 
 | Data attribute | Description |
 | --- | --- |
@@ -408,11 +402,11 @@ Radix `Select.Group` re-exported: groups related options under a `SelectLabel`.
 
 ### SelectLabel
 
-A muted group heading, on Radix `Select.Label`. Takes `density` like `SelectItem`.
+A muted group heading, on Radix `Select.Label`.
 
 ### SelectSeparator
 
-A hairline between groups, on Radix `Select.Separator`. Takes `density` like `SelectItem`.
+A hairline between groups, on Radix `Select.Separator`.
 
 ### SelectSearch
 
@@ -431,7 +425,6 @@ The searchable sibling, on Radix Popover and the same recipe: one value, a searc
 | name | string | - | Renders a hidden input so the value posts with a native form submit. |
 | disabled | boolean | - | Disables the trigger. Falls back to the enclosing `Field`'s disabled state. |
 | size | "sm" \| "md" \| "lg" | - | Trigger height, resolved like `SelectTrigger`'s. |
-| density | "compact" \| "comfortable" | "compact" | Row height and default trigger size. Falls back to the nearest `DensityProvider`. |
 
 ### SelectSearchTrigger
 
@@ -524,7 +517,7 @@ A hairline `role="separator"` between groups. Forwards all native `<div>` props.
 
 ### SelectSearchEmpty
 
-Shown only while the list holds no row. Its `children` default to `"No results found."`. Forwards all native `<div>` props.
+Shown only while the list holds no row. Its `children` default to `"No results"`. Forwards all native `<div>` props.
 
 ## FAQ
 
@@ -556,9 +549,9 @@ Wrap everything in `Select`, put `SelectValue` (with a `placeholder`) inside a `
 
 Pass a `tooltip` string to `SelectItem` to surface a hint on hover and on keyboard focus, useful for labels like High or Medium that say nothing about the trade-off. Use `tooltipPlacement` to change the side it grows toward (defaults to `right`).
 
-### How do I size the trigger, and where does density go?
+### How do I size the trigger?
 
-Trigger height comes from `size` on `SelectTrigger` (sm/md/lg = 32/36/40px, the same scale as Button and Input). `density` no longer sets the height - it picks the default size when you don't pass one (compact -> sm, comfortable -> md) and tightens the dropdown rows; pass it to `SelectContent` (or a parent `DensityProvider`) for the menu spacing. An explicit `size` always wins.
+Trigger height comes from `size` on `SelectTrigger` (sm/md/lg = 32/36/40px, the same scale as Button and Input). Without it, a surrounding `Form` sets the size, else the trigger is `sm`. An explicit `size` always wins.
 
 ### Is keyboard navigation and type-ahead handled for me?
 
@@ -575,5 +568,5 @@ Koala's convention is a leading Koala icon per option: wrap the icon and label i
 - Components and helpers: `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `selectVariants`, `SelectSearch`, `SelectSearchTrigger`, `SelectSearchValue`, `SelectSearchContent`, `SelectSearchInput`, `SelectSearchList`, `SelectSearchItem`, `SelectSearchGroup`, `SelectSearchLabel`, `SelectSearchSeparator`, `SelectSearchEmpty`
 - Types: `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `SelectSearchProps`, `SelectSearchTriggerProps`, `SelectSearchValueProps`, `SelectSearchContentProps`, `SelectSearchInputProps`, `SelectSearchListProps`, `SelectSearchItemProps`, `SelectSearchFilter`
 - Koala components it installs with it: `highlight-match`, `input`, `tooltip`
-- Koala lib helpers it uses: `create-context`, `density`, `field-context`, `hit-area`, `listbox`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `icons`, `listbox`, `surface`, `tv`, `utils`
+- npm packages: `radix-ui`

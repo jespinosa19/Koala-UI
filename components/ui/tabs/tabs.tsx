@@ -2,10 +2,9 @@
 
 import * as React from "react"
 import { Slot, Tabs as TabsPrimitive } from "radix-ui"
-import { CheckCircle } from "koala-icons"
+import { CheckCircle } from "@/lib/icons"
 
 import { createContext } from "@/lib/create-context"
-import { useDensity } from "@/lib/density"
 import { cn } from "@/lib/utils"
 import { morphBox, useMorphBox } from "@/lib/morph"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -23,7 +22,7 @@ export const tabsVariants = tv({
       "group/tabs-trigger relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap",
       "data-[orientation=vertical]:justify-start sm:data-[orientation=vertical]:whitespace-normal data-[orientation=vertical]:text-left",
       "h-7 px-2.5 text-sm",
-      "font-medium tracking-tight text-muted-foreground hover:text-foreground",
+      "font-medium text-body hover:text-foreground",
       "transition-colors duration-fast ease-out",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
       "disabled:pointer-events-none disabled:opacity-50",
@@ -33,8 +32,6 @@ export const tabsVariants = tv({
     ],
     content: [
       "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-1",
-      "duration-base ease-out",
     ],
     panels: "[&>[data-slot=tabs-content]]:ring-inset [&>[data-slot=tabs-content]]:ring-offset-0",
     indicator: "pointer-events-none absolute left-0 top-0 z-0",
@@ -43,11 +40,11 @@ export const tabsVariants = tv({
     labelInner: "",
     labelText: "",
     triggerIconIdle: [
-      "col-start-1 row-start-1 flex transition-[opacity,scale,filter] duration-base ease-out motion-reduce:transition-none",
+      "col-start-1 row-start-1 flex transition-[opacity,scale,filter] duration-base ease-out motion-reduce-fade",
       "group-data-[state=active]/tabs-trigger:scale-25 group-data-[state=active]/tabs-trigger:opacity-0 group-data-[state=active]/tabs-trigger:blur-xs",
     ],
     triggerIconActive: [
-      "col-start-1 row-start-1 flex transition-[opacity,scale,filter] duration-base ease-out motion-reduce:transition-none",
+      "col-start-1 row-start-1 flex transition-[opacity,scale,filter] duration-base ease-out motion-reduce-fade",
       "scale-25 opacity-0 blur-xs",
       "group-data-[state=active]/tabs-trigger:scale-100 group-data-[state=active]/tabs-trigger:opacity-100 group-data-[state=active]/tabs-trigger:blur-none",
     ],
@@ -57,52 +54,47 @@ export const tabsVariants = tv({
       pill: {
         list: "gap-1 bg-track",
         indicator: [
-          "bg-thumb shadow-sm ring-1 ring-border",
+          "bg-thumb shadow-xs ring-1 ring-border-soft",
           "[[data-orientation=vertical]_&]:bg-muted dark:[[data-orientation=vertical]_&]:bg-foreground/8",
           "[[data-orientation=vertical]_&]:shadow-none [[data-orientation=vertical]_&]:ring-0",
         ],
       },
       segmented: {
         list: "inline-grid grid-flow-col auto-cols-auto gap-0 bg-track data-[orientation=vertical]:grid-flow-row",
-        trigger: [
-          "px-3",
-          "after:absolute after:inset-y-1.5 after:left-0 after:w-px after:bg-border after:content-['']",
-          "after:transition-opacity after:duration-fast after:ease-out",
-          "data-[state=active]:after:opacity-0 [[data-state=active]+&]:after:opacity-0",
-          "[[data-slot=tabs-indicator]+&]:after:hidden data-[orientation=vertical]:after:hidden",
-        ],
-        indicator: "bg-thumb shadow-sm ring-1 ring-border",
+        trigger: "px-3",
+        indicator: "bg-thumb shadow-xs ring-1 ring-border-soft",
       },
       folder: {
         list: "gap-1 border-b border-border pb-2.5",
-        trigger: "data-[state=active]:bg-muted",
-        indicator: "rounded-full bg-primary",
+        trigger: "data-[state=active]:bg-accent",
+        indicator: "rounded-full bg-brand",
       },
       line: {
         list: "gap-1 border-b border-border pb-2.5",
-        indicator: "rounded-full bg-primary",
+        indicator: "rounded-full bg-brand",
+      },
+      ghost: {
+        list: "gap-1",
+        trigger: "rounded-sm hover:bg-nav-hover data-[state=active]:bg-accent",
+        indicator: "hidden",
       },
       chip: {
         list: "-mx-0.5 gap-2 px-0.5 py-1",
         trigger: [
           "h-9 rounded-pill border border-border px-3 text-base text-foreground shadow-xs has-[>svg]:pl-2.5 has-[>[data-slot=tabs-trigger-icon]]:pl-2.5",
           "bg-[var(--surface,var(--background))]",
-          "hover:border-foreground/20 hover:text-foreground data-[state=active]:bg-muted",
+          "hover:border-foreground/20 hover:text-foreground data-[state=active]:bg-accent",
           "[&_svg]:size-5 [&_svg]:text-muted-foreground data-[state=active]:[&_svg]:text-foreground",
         ],
         indicator: "hidden",
       },
-    },
-    density: {
-      comfortable: {},
-      compact: {},
     },
     collapse: {
       true: {
         trigger: [
           "gap-0 rounded-sm after:hidden",
           "transition-[background-color,box-shadow,color] duration-base ease-out",
-          "data-[state=active]:bg-thumb data-[state=active]:shadow-sm data-[state=active]:ring-1 data-[state=active]:ring-border",
+          "data-[state=active]:bg-thumb data-[state=active]:shadow-xs data-[state=active]:ring-1 data-[state=active]:ring-border-soft",
         ],
         list: "inline-flex",
         indicator: "hidden",
@@ -117,16 +109,21 @@ export const tabsVariants = tv({
       },
       false: {},
     },
+    bleed: {
+      true: {
+        list: "-mx-(--page-inset,0px) w-[calc(100%+var(--page-inset,0px)*2)] max-w-none self-stretch px-(--page-inset,0px)",
+      },
+      false: {},
+    },
   },
   compoundVariants: [
     {
       variant: ["pill", "segmented"],
-      className: { list: "[--button-corner:var(--radius-md)]", trigger: "h-[calc(var(--spacing-control-sm)-0.25rem)] rounded-[var(--button-radius,var(--button-corner))]", indicator: "rounded-[var(--button-radius,var(--button-corner))]" },
+      className: { list: "[--button-corner:var(--radius-sm)]", trigger: "h-[calc(var(--spacing-control-sm)-0.25rem)] rounded-[var(--button-radius,var(--button-corner))] text-muted-foreground", indicator: "rounded-[var(--button-radius,var(--button-corner))]" },
     },
-    { variant: ["pill", "segmented"], density: "comfortable", className: { list: "rounded-[calc(var(--button-radius,var(--button-corner))+var(--spacing))] p-1" } },
-    { variant: ["pill", "segmented"], density: "compact", className: { list: "rounded-[calc(var(--button-radius,var(--button-corner))+var(--spacing)*0.5)] p-0.5" } },
+    { variant: ["pill", "segmented"], className: { list: "rounded-[calc(var(--button-radius,var(--button-corner))+var(--spacing)*0.5)] p-0.5" } },
     {
-      variant: ["pill", "folder", "segmented"],
+      variant: ["pill", "folder", "ghost", "segmented"],
       className: {
         trigger: [
           "data-[orientation=horizontal]:has-[>[data-slot=badge]:last-child]:pe-0.75",
@@ -135,11 +132,9 @@ export const tabsVariants = tv({
       },
     },
     { variant: ["pill", "segmented"], className: { trigger: "data-[orientation=horizontal]:[&>[data-slot=badge]:last-child]:rounded-[calc(var(--button-radius,var(--button-corner))-var(--spacing)*0.75)]" } },
-    { variant: "folder", density: "comfortable", className: { trigger: "data-[orientation=horizontal]:[&>[data-slot=badge]:last-child]:rounded-[calc(var(--radius-md)-var(--spacing)*0.75)]" } },
-    { variant: "folder", density: "compact", className: { trigger: "data-[orientation=horizontal]:[&>[data-slot=badge]:last-child]:rounded-[calc(var(--radius-sm)-var(--spacing)*0.75)]" } },
+    { variant: ["folder", "ghost"], className: { trigger: "data-[orientation=horizontal]:[&>[data-slot=badge]:last-child]:rounded-[calc(var(--radius-sm)-var(--spacing)*0.75)]" } },
     { variant: "line", className: { trigger: "rounded-none" } },
-    { variant: "folder", density: "comfortable", className: { trigger: "rounded-md" } },
-    { variant: "folder", density: "compact", className: { trigger: "rounded-sm" } },
+    { variant: "folder", className: { trigger: "rounded-sm" } },
     {
       variant: "pill",
       className: {
@@ -151,7 +146,6 @@ export const tabsVariants = tv({
   ],
   defaultVariants: {
     variant: "segmented",
-    density: "compact",
   },
 })
 
@@ -161,6 +155,8 @@ type TabsVariant = NonNullable<VariantProps<typeof tabsVariants>["variant"]>
 const [TabsProvider, useTabsContext] = createContext<{
   slots: TabsSlots
   variant: TabsVariant
+  panels?: ReadonlySet<string>
+  registerPanel?: (value: string) => () => void
 }>("Tabs")
 
 function useActiveIndicator(
@@ -222,11 +218,21 @@ export interface TabsProps
   extends React.ComponentProps<typeof TabsPrimitive.Root>,
     VariantProps<typeof tabsVariants> {}
 
-export function Tabs({ className, variant: variantProp, density, collapse, orientation, ...props }: TabsProps) {
+export function Tabs({ className, variant: variantProp, collapse, orientation, ...props }: TabsProps) {
   const variant = variantProp ?? (orientation === "vertical" ? "pill" : "segmented")
-  const slots = tabsVariants({ variant, density: useDensity(density), collapse })
+  const slots = tabsVariants({ variant, collapse })
+  const [panels, setPanels] = React.useState<ReadonlySet<string>>(() => new Set())
+  const registerPanel = React.useCallback((value: string) => {
+    setPanels((prev) => new Set(prev).add(value))
+    return () =>
+      setPanels((prev) => {
+        const next = new Set(prev)
+        next.delete(value)
+        return next
+      })
+  }, [])
   return (
-    <TabsProvider slots={slots} variant={variant}>
+    <TabsProvider slots={slots} variant={variant} panels={panels} registerPanel={registerPanel}>
       <TabsPrimitive.Root
         data-slot="tabs"
         orientation={orientation}
@@ -237,7 +243,11 @@ export function Tabs({ className, variant: variantProp, density, collapse, orien
   )
 }
 
-export function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+export interface TabsListProps extends React.ComponentProps<typeof TabsPrimitive.List> {
+  bleed?: boolean
+}
+
+export function TabsList({ className, children, bleed = false, ...props }: TabsListProps) {
   const { slots, variant } = useTabsContext("Tabs.List")
   const listRef = React.useRef<HTMLDivElement>(null)
   const indicator = useActiveIndicator(listRef, variant)
@@ -246,7 +256,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
     <TabsPrimitive.List
       ref={listRef}
       data-slot="tabs-list"
-      className={slots.list({ className })}
+      className={slots.list({ bleed, className })}
       {...props}
     >
       <TabsIndicator slots={slots} {...indicator} />
@@ -263,7 +273,7 @@ function TabsIndicator({ slots, style, ready, animate }: { slots: TabsSlots } & 
       className={cn(
         slots.indicator(),
         ready ? "opacity-100" : "opacity-0",
-        animate && "transition-[transform,width,height] duration-base ease-out motion-reduce:transition-none",
+        animate && "transition-[transform,width,height] duration-fast ease-out motion-reduce-fade",
       )}
       style={style}
     />
@@ -288,11 +298,11 @@ function useRevealActive(listRef: React.RefObject<HTMLElement | null>) {
 
 export interface TabNavProps
   extends React.ComponentProps<"nav">,
-    Pick<VariantProps<typeof tabsVariants>, "variant" | "density"> {}
+    Pick<VariantProps<typeof tabsVariants>, "variant"> {}
 
-export function TabNav({ className, variant, density, ref, children, ...props }: TabNavProps) {
+export function TabNav({ className, variant, ref, children, ...props }: TabNavProps) {
   const resolved = variant ?? "folder"
-  const slots = tabsVariants({ variant: resolved, density: useDensity(density) })
+  const slots = tabsVariants({ variant: resolved })
   const listRef = React.useRef<HTMLElement | null>(null)
   const indicator = useActiveIndicator(listRef, resolved)
   useRevealActive(listRef)
@@ -343,11 +353,13 @@ export interface TabsTriggerProps
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function TabsTrigger({ className, static: _static, ...props }: TabsTriggerProps) {
-  const { slots } = useTabsContext("Tabs.Trigger")
+  const { slots, panels } = useTabsContext("Tabs.Trigger")
+  const orphan = panels !== undefined && !panels.has(props.value)
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={slots.trigger({ className })}
+      {...(orphan && { "aria-controls": undefined })}
       {...props}
     />
   )
@@ -406,8 +418,9 @@ function useHoldsFocusable<T extends HTMLElement>() {
 }
 
 export function TabsContent({ className, ref, tabIndex, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  const { slots } = useTabsContext("TabsContent")
+  const { slots, registerPanel } = useTabsContext("TabsContent")
   const [setNode, holdsFocusable] = useHoldsFocusable<HTMLDivElement>()
+  React.useEffect(() => registerPanel?.(props.value), [registerPanel, props.value])
   const setRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       setNode(node)

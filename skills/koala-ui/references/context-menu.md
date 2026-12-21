@@ -2,7 +2,7 @@
 
 # Context Menu
 
-The actions menu that opens where you right-click. Built on Radix ContextMenu for keyboard navigation and a11y; it shares its surface and density with Dropdown Menu, but anchors to the cursor.
+The actions menu that opens where you right-click. Built on Radix ContextMenu for keyboard navigation and a11y; it shares its surface and rows with Dropdown Menu, but anchors to the cursor.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -88,7 +88,7 @@ import {
   ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut,
 } from "@/components/ui/context-menu"
 import { Card } from "@/components/ui/card"
-import { Copy, PencilSimple, Trash } from "koala-icons"
+import { Copy, PencilSimple, Trash } from "@/lib/icons"
 export function Example() {
   return (
     <ContextMenu>
@@ -344,7 +344,6 @@ The menu, Radix `ContextMenu.Content` portalled to the body and anchored to the 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | "compact" | Row height for every row inside, 36px or 32px. Unset, the rows follow the nearest `DensityProvider`. |
 | updatePositionStrategy | "optimized" \| "always" | "always" | `always` re-anchors an open menu to each new right-click point; `optimized` only re-measures on scroll and resize. |
 | collisionPadding | number | 8 | Distance in pixels kept from the viewport edge; also shrinks the width the menu is capped at. |
 | alignOffset | number | 0 | Offset in pixels from the cursor along the alignment axis. |
@@ -368,13 +367,12 @@ The menu, Radix `ContextMenu.Content` portalled to the body and anchored to the 
 
 ### ContextMenuItem
 
-One action row, Radix `ContextMenu.Item`; forwards all its props. A leading Koala icon is muted and sized to 20px.
+One action row, Radix `ContextMenu.Item`; forwards all its props. A leading Koala icon is muted and sized to 16px.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | variant | "default" \| "destructive" | "default" | `destructive` colours the label, icon and highlight red. |
 | inset | boolean | false | Indent the label to line up with siblings that lead with an icon. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 | tooltip | React.ReactNode | - | A hint beside the row on hover and keyboard focus, for a terse label; on touch it shows as a muted second line. |
 | tooltipPlacement | TooltipProps["placement"] | "right" | Where the hint opens. |
 | disabled | boolean | false | Skip the row in keyboard navigation and ignore clicks. |
@@ -398,7 +396,6 @@ A toggle row, Radix `ContextMenu.CheckboxItem` (`menuitemcheckbox`); forwards al
 | onCheckedChange | (checked: boolean) => void | - | Called when the row is toggled. |
 | variant | "check" \| "switch" | "check" | How the state reads: the check, or a Switch drawing for a setting that applies the moment it flips. |
 | closeOnSelect | boolean | true | Close the menu when the row is toggled. Defaults to `false` for `variant="switch"`. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 | disabled | boolean | false | Skip the row and ignore clicks. |
 | onSelect | (event: Event) => void | - | Called when the row is chosen. |
 
@@ -424,7 +421,6 @@ One option in a radio group, Radix `ContextMenu.RadioItem` (`menuitemradio`); th
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | value* | string | - | The value this row selects. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 | disabled | boolean | false | Skip the row and ignore clicks. |
 | onSelect | (event: Event) => void | - | Called when the row is chosen; `preventDefault()` to keep the menu open. |
 
@@ -441,15 +437,10 @@ A small muted section heading, Radix `ContextMenu.Label`; not focusable. Forward
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | inset | boolean | false | Indent to line up with rows that lead with an icon. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 ### ContextMenuSeparator
 
 A hairline between sections, Radix `ContextMenu.Separator`, stopping at the menu's ring. Forwards all native `<div>` props.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 
 ### ContextMenuGroup
 
@@ -476,7 +467,6 @@ The row that opens a submenu, Radix `ContextMenu.SubTrigger`, with a caret on th
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | inset | boolean | false | Indent to line up with rows that lead with an icon. |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 | disabled | boolean | false | Skip the row and keep the submenu closed. |
 | textValue | string | - | Text used for typeahead when the row's content is not plain text. |
 
@@ -492,7 +482,6 @@ The nested menu, Radix `ContextMenu.SubContent`; same surface as the content, an
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| density | "comfortable" \| "compact" | "compact" | Row height, 36px or 32px. Falls back to the menu's `density`, then the nearest `DensityProvider`. |
 | sideOffset | number | 0 | Gap in pixels between the trigger row and the submenu. |
 | alignOffset | number | 0 | Offset in pixels along the alignment axis. |
 | collisionPadding | number | 0 | Distance in pixels kept from the viewport edge. |
@@ -538,9 +527,9 @@ No. ContextMenuShortcut is purely decorative right-aligned text rendered through
 
 Radix opens the menu on long-press, the platform convention for touch. Keep the right-click actions reachable another way too (a more-actions button) since not every user will discover the long-press gesture.
 
-### How do I change the menu's density?
+### How tall are the rows?
 
-Rows are `compact` (32px) by default. For 36px rows, set `density="comfortable"` on ContextMenuContent and every row inside follows, sub-menus included. Without it, rows follow the nearest DensityProvider. A row's own `density` still wins, for a one-off. Icons, labels, shortcuts and the check sit 16px from the edge at either size, and the corners stay concentric.
+Rows are 32px, sub-menus included. Icons, labels, shortcuts and the check sit 16px from the edge, and the corners stay concentric.
 
 ## Exports and dependencies
 
@@ -549,5 +538,5 @@ Rows are `compact` (32px) by default. For 36px rows, set `density="comfortable"`
 - Components and helpers: `ContextMenu`, `ContextMenuTrigger`, `ContextMenuGroup`, `ContextMenuRadioGroup`, `ContextMenuSub`, `ContextMenuPortal`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `contextMenuVariants`
 - Types: `ContextMenuContentProps`, `ContextMenuItemProps`, `ContextMenuCheckboxItemProps`, `ContextMenuRadioItemProps`, `ContextMenuLabelProps`, `ContextMenuSubTriggerProps`, `ContextMenuSubContentProps`
 - Koala components it installs with it: `dropdown-menu`, `kbd`, `switch`
-- Koala lib helpers it uses: `density`, `phone-submenu`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `icons`, `phone-submenu`, `tv`, `utils`
+- npm packages: `radix-ui`

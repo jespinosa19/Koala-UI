@@ -4,10 +4,10 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { createContext } from "@/lib/create-context"
-import { useButtonSize, type ControlSize, type Density } from "@/lib/density"
+import { useButtonSize, type ControlSize } from "@/lib/surface"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
-import { buttonVariants, type ButtonProps } from "@/components/ui/button"
+import { buttonIconSides, buttonVariants, type ButtonProps } from "@/components/ui/button"
 
 declare const process: { env: { NODE_ENV?: string } }
 
@@ -30,12 +30,10 @@ export const buttonGroupVariants = tv({
 
 type GroupVariant = NonNullable<ButtonProps["variant"]>
 type GroupSize = ControlSize | "xs"
-type GroupDensity = Density
 
 interface ButtonGroupContextValue {
   variant: GroupVariant
   size?: GroupSize
-  density?: GroupDensity
   attached: boolean
 }
 
@@ -47,14 +45,12 @@ export interface ButtonGroupProps
     VariantProps<typeof buttonGroupVariants> {
   variant?: GroupVariant
   size?: GroupSize
-  density?: GroupDensity
 }
 
 export function ButtonGroup({
   className,
   variant = "outline",
   size,
-  density,
   attached = true,
   children,
   ...props
@@ -63,7 +59,6 @@ export function ButtonGroup({
     <ButtonGroupProvider
       variant={variant}
       size={size}
-      density={density}
       attached={attached ?? true}
     >
       <div
@@ -81,7 +76,6 @@ export function ButtonGroup({
 export interface ButtonGroupItemProps extends React.ComponentProps<"button"> {
   variant?: GroupVariant
   size?: GroupSize
-  density?: GroupDensity
   iconOnly?: boolean
   asChild?: boolean
 }
@@ -90,7 +84,6 @@ export function ButtonGroupItem({
   className,
   variant,
   size,
-  density,
   iconOnly = false,
   asChild = false,
   ...props
@@ -115,13 +108,14 @@ export function ButtonGroupItem({
     }
   }, [iconOnly, asChild, ariaLabel, ariaLabelledby])
 
-  const buttonSize = useButtonSize(size ?? (density ? undefined : ctx.size), density ?? ctx.density)
-  const resolvedSize: GroupSize = buttonSize === "xl" ? "lg" : buttonSize
+  const buttonSize = useButtonSize(size ?? ctx.size)
+  const resolvedSize: GroupSize = buttonSize === "xl" ? "lg" : buttonSize === "2xs" ? "xs" : buttonSize
 
   return (
     <Comp
       data-slot="button-group-item"
       data-variant={variant ?? ctx.variant}
+      {...buttonIconSides(props.children, { asChild, iconOnly: !!iconOnly })}
       className={buttonVariants({
         variant: variant ?? ctx.variant,
         size: resolvedSize,

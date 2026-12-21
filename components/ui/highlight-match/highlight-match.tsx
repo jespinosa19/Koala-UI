@@ -15,7 +15,7 @@ export const highlightMatchVariants = tv({
   variants: {
     variant: {
       // Full ink, so a match in a muted row (a sidebar, a secondary line) still lifts out.
-      fill: "-mx-px rounded-sm bg-foreground/12 px-px text-foreground box-decoration-clone",
+      fill: "-mx-px rounded-xs bg-foreground/12 px-px text-foreground box-decoration-clone",
       weight: "bg-transparent font-semibold text-foreground",
     },
   },
@@ -48,11 +48,21 @@ export function matchRanges(text: string, query: string): Array<[number, number]
   origin.push(index)
 
   const ranges: Array<[number, number]> = []
+  const mark = (from: number, length: number) => {
+    const lastChar = origin[from + length - 1]
+    ranges.push([origin[from], lastChar + (text.codePointAt(lastChar)! > 0xffff ? 2 : 1)])
+  }
   for (const term of terms) {
     let from = folded.indexOf(term)
+    if (from === -1) {
+      const singular = term.length > 3 ? term.replace(/(es|s)$/, "") : term
+      if (singular === term) continue
+      const word = new RegExp(`(?<![\\p{L}\\p{N}])${singular.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "gu")
+      for (const found of folded.matchAll(word)) mark(found.index, singular.length)
+      continue
+    }
     while (from !== -1) {
-      const lastChar = origin[from + term.length - 1]
-      ranges.push([origin[from], lastChar + (text.codePointAt(lastChar)! > 0xffff ? 2 : 1)])
+      mark(from, term.length)
       from = folded.indexOf(term, from + term.length)
     }
   }

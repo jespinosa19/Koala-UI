@@ -5,7 +5,7 @@ export type MorphAxis = "both" | "height" | "width"
 export const morphBox = [
   "relative overflow-hidden",
   "data-[morph-ready]:transition-[width,height] data-[morph-ready]:duration-base data-[morph-ready]:ease-out",
-  "motion-reduce:transition-none",
+  "motion-reduce-fade",
 ]
 
 export interface MorphBox<T extends HTMLElement> {

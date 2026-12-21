@@ -20,6 +20,8 @@ export const labelsEs: Labels = {
   pagination: "Paginación",
   previousPage: "Página anterior",
   nextPage: "Página siguiente",
+  scrollBack: "Desplazar atrás",
+  scrollForward: "Desplazar adelante",
   goToPage: "Ir a la página",
   rowsPerPage: "Filas por página",
   keypad: "Teclado numérico",
@@ -42,12 +44,33 @@ export const labelsEs: Labels = {
   selectedCount: (count: number) => `${count} ${count === 1 ? "seleccionado" : "seleccionados"}`,
   clearSelection: "Quitar selección",
   selectAll: "Seleccionar todo",
-  listEmptyTitle: "Aún no hay nada",
-  listEmptyDescription: "Los nuevos elementos aparecerán aquí.",
-  listFilteredTitle: "Sin resultados",
-  listFilteredDescription: "Prueba otra búsqueda o quita los filtros.",
-  listErrorTitle: "No se ha podido cargar la lista",
-  listErrorDescription: "Revisa la conexión y vuelve a intentarlo.",
+  empty: {
+    empty: {
+      title: ({ thing = "elementos" }) => `Aún no hay ${thing}`,
+      description: () => "Aparecerán aquí en cuanto lleguen.",
+    },
+    noResults: {
+      title: ({ query }) => (query ? `Sin resultados para “${query}”` : "Sin resultados"),
+      description: () => "Revisa la ortografía o amplía la búsqueda.",
+    },
+    filtered: {
+      title: ({ filter, hiddenCount }) => (hiddenCount ? `${hiddenCount} ocultos por ${filter ?? "los filtros"}` : "Nada coincide con estos filtros"),
+      description: ({ hiddenCount }) => (hiddenCount ? "Quita el filtro para verlos." : "Quita los filtros para verlo todo."),
+    },
+    done: {
+      title: () => "Lo tienes todo al día",
+      description: () => "Lo nuevo aparecerá aquí.",
+    },
+    noAccess: {
+      title: ({ thing }) => (thing ? `Sin acceso a ${thing}` : "No tienes acceso"),
+      description: () => "Pide a un propietario que te lo comparta.",
+    },
+    error: {
+      title: ({ thing }) => (thing ? `Error al cargar ${thing}` : "No se ha podido cargar"),
+      description: () => "Revisa la conexión y vuelve a intentarlo.",
+    },
+  },
+  chartEmpty: "Sin datos en este periodo",
   pages: "Páginas",
   page: "Página",
   pageCount: (count) => `${count} ${count === 1 ? "página" : "páginas"}`,
@@ -95,6 +118,34 @@ export const labelsEs: Labels = {
   },
   agents: (count) => (count === 1 ? "agente" : "agentes"),
   retry: "Reintentar",
+  tryAgain: "Volver a intentarlo",
+  replyStopped: "Esta respuesta se cortó antes de terminar. Vuelve a intentarlo.",
+  recordCollapse: "Contraer",
+  uploadFailed: "No se ha podido subir. Quítalo y vuelve a intentarlo.",
+  uploadFailedRetry: "No se ha podido subir",
+  generationFailed: "No se ha podido generar. Vuelve a intentarlo.",
+  invalidEmail: "Escribe un correo como nombre@ejemplo.com",
+  subscribeFailed: "No se ha podido completar la suscripción. Revisa tu conexión y vuelve a intentarlo.",
+  feedbackFailed: "No se ha enviado tu opinión. Revisa tu conexión y vuelve a intentarlo.",
+  emailFailed: "No se ha enviado el correo. Revisa tu conexión y vuelve a intentarlo.",
+  paymentFailed: "No se ha podido hacer el pago. Revisa los datos de la tarjeta y vuelve a intentarlo.",
+  cardSaveFailed: "No se ha guardado la tarjeta. Revisa los datos de la tarjeta y vuelve a intentarlo.",
+  waitlistFailed: "No te hemos podido apuntar a la lista de espera. Revisa tu conexión y vuelve a intentarlo.",
+  saveFailed: "No se han guardado los cambios. Revisa tu conexión y vuelve a intentarlo.",
+  promoCodeInvalid: "Este código no está activo. Revisa cómo lo has escrito o prueba con otro.",
+  fieldError: (failure, c) => {
+    if (failure === "valueMissing") return "Rellena este campo."
+    if (failure === "tooShort" && c.minLength) return `Usa al menos ${c.minLength} caracteres.`
+    if (failure === "tooLong" && c.maxLength) return `Usa ${c.maxLength} caracteres como máximo.`
+    if (failure === "rangeUnderflow" && c.min) return `Escribe ${c.min} o más.`
+    if (failure === "rangeOverflow" && c.max) return `Escribe ${c.max} o menos.`
+    if (failure === "stepMismatch" && c.step) return `Escribe un valor en saltos de ${c.step}.`
+    if (failure === "patternMismatch") return c.title ? `Usa este formato: ${c.title}` : "Revisa el formato y vuelve a intentarlo."
+    if (failure === "typeMismatch" && c.type === "email") return "Escribe un correo como nombre@ejemplo.com"
+    if (failure === "typeMismatch" && c.type === "url") return "Escribe el enlace completo, empezando por https://"
+    if (failure === "badInput" && c.type === "number") return "Escribe un número."
+    return "Revisa este valor y vuelve a intentarlo."
+  },
   tags: "Etiquetas",
   removeTag: (tag) => `Quitar ${tag}`,
   invalidTag: "no válido",
@@ -124,6 +175,7 @@ export const labelsEs: Labels = {
     leave: "Salir de la llamada",
     pin: "Fijar",
     unpin: "Dejar de fijar",
+    options: "Más opciones",
     muted: "Silenciado",
     speaking: "Hablando",
     handRaised: "Mano levantada",
@@ -141,6 +193,7 @@ export const labelsEs: Labels = {
   },
   loadMore: "Cargar más",
   loadingMore: "Cargando más",
+  moreCount: (count) => `${count} más`,
   loadMoreEnd: "Has llegado al final",
   loadMoreStatus: (shown, total) =>
     createElement(Fragment, null, "Mostrando ", shown, total != null ? " de " : null, total ?? null),
@@ -276,5 +329,11 @@ export const labelsEs: Labels = {
       floating: "Abrir flotante",
       fullscreen: "Abrir a pantalla completa",
     },
+  },
+  appShell: {
+    back: "Volver",
+    nothingSelected: "Nada seleccionado",
+    nothingSelectedHint: "Elige un elemento de la lista para verlo aquí.",
+    togglePanel: "Mostrar u ocultar el panel",
   },
 }

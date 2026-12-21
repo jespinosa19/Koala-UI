@@ -67,7 +67,7 @@ The box is briefly a different width than the label it holds (that's the morph),
 
 ## How it works
 
-Two layers: the current label in normal flow, so it alone sizes the box, and a snapshot of the outgoing one taken out of flow on top of it, so it can leave without widening anything. Both run the `label-swap-*` keyframes at `--duration-base`, with the opacity front-loaded against the travel (solid by 45%) the same way the number roll does it: the two labels sit on top of each other, so a long half-visible cross-fade would read as one smeared word. The snapshot is `aria-hidden` and dropped as soon as its roll ends, so the accessible name flips straight to the new label.
+Two layers: the current label in normal flow, so it alone sizes the box, and a snapshot of the outgoing one taken out of flow on top of it, so it can leave without widening anything. Both run the `label-swap-*` keyframes at `--duration-base` (the outgoing one on the shorter `--duration-fast`), with the opacity front-loaded against the travel (solid by 45%) the same way the number roll does it: the two labels sit on top of each other, so a long half-visible cross-fade would read as one smeared word. The snapshot is `aria-hidden` and dropped as soon as its roll ends, so the accessible name flips straight to the new label.
 
 The width is the part CSS can't express on its own, so it's driven from a layout effect: pin the old label's width, hand over the new one, release back to `auto` once it lands. The start value is read off the snapshot rather than remembered, so it can't go stale, and interrupting a morph starts from the width that's on screen rather than the one it was heading for. The first paint never rolls, and under `prefers-reduced-motion` the label simply swaps.
 
@@ -80,6 +80,7 @@ One inline `<span>` whose layers are managed for you. Forwards all native `<span
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | swapKey* | React.Key | - | Identifies the label on screen. Change it in step with the children and the two roll past each other. |
+| direction | "up" \| "down" | "up" | Which way the swap travels. `down` brings the new label in from above: use it for the way back of a pair, such as Show less after Show more. |
 | align | "start" \| "center" \| "end" | "center" | The edge the label holds while the box eases between widths. Left-aligned copy wants `start`. |
 | children | React.ReactNode | - | The label currently on screen. |
 

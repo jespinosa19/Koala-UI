@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { DensityProvider, useDensity } from "@/lib/density"
+import { ContainerControlSize } from "@/lib/surface"
 import { createContext } from "@/lib/create-context"
 import { createVelocityTracker, project, rubberband, type VelocityTracker } from "@/lib/gesture"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -34,18 +34,18 @@ export const sheetVariants = tv({
       "data-[layout=bottom]:inset-x-0 data-[layout=bottom]:bottom-0 data-[layout=bottom]:w-auto data-[layout=bottom]:max-w-none",
       "data-[layout=bottom]:rounded-t-2xl data-[layout=bottom]:border-t",
       "data-[layout=bottom]:pb-[env(safe-area-inset-bottom)]",
-      "transition-[height,width] duration-base ease-drawer data-[dragging]:transition-none motion-reduce:transition-none",
+      "transition-[height,width] duration-base ease-drawer data-[dragging]:transition-none motion-reduce-fade",
     ],
     handle: [
-      "relative mx-auto h-1.5 w-12 shrink-0 cursor-grab touch-none rounded-full bg-border select-none active:cursor-grabbing",
+      "relative mx-auto mt-2 h-1.5 w-12 shrink-0 cursor-grab touch-none rounded-full bg-border select-none active:cursor-grabbing",
       "transition-colors duration-fast ease-out hover:bg-muted-foreground/40",
       "before:absolute before:-inset-x-6 before:-inset-y-[17px] before:content-['']",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-popover",
     ],
-    header: "flex shrink-0 flex-col",
-    body: "min-h-0 flex-1 overflow-y-auto overscroll-contain",
-    footer: "mt-auto flex shrink-0 items-center gap-2 [&>:only-child]:min-w-0 [&>:only-child]:flex-1",
-    title: "leading-none font-semibold tracking-tight text-pretty",
+    header: "flex shrink-0 flex-col gap-1 p-4 pb-3",
+    body: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1",
+    footer: "mt-auto flex shrink-0 items-center gap-2 p-4 pt-3 [&>:only-child]:min-w-0 [&>:only-child]:flex-1",
+    title: "text-base leading-tight font-semibold text-pretty",
     description: "text-sm text-pretty text-muted-foreground",
   },
   variants: {
@@ -59,15 +59,10 @@ export const sheetVariants = tv({
       lg: { root: "w-lg" },
       xl: { root: "w-xl" },
     },
-    density: {
-      comfortable: { handle: "mt-3", header: "gap-1.5 p-6 pb-4", body: "px-6 py-1", footer: "p-6 pt-4", title: "text-lg" },
-      compact: { handle: "mt-2", header: "gap-1 p-4 pb-3", body: "px-4 py-1", footer: "p-4 pt-3", title: "text-base" },
-    },
   },
   defaultVariants: {
     side: "left",
     size: "md",
-    density: "comfortable",
   },
 })
 
@@ -113,7 +108,6 @@ export function Sheet({
   children,
   side,
   size,
-  density,
   detent: detentProp,
   defaultDetent = "half",
   onDetentChange,
@@ -126,8 +120,7 @@ export function Sheet({
   ...props
 }: SheetProps) {
   const resolvedSide = side ?? "left"
-  const resolvedDensity = useDensity(density)
-  const slots = sheetVariants({ side: resolvedSide, size, density: resolvedDensity })
+  const slots = sheetVariants({ side: resolvedSide, size })
   const titleId = React.useId()
 
   const [root, setRoot] = React.useState<HTMLElement | null>(null)
@@ -285,9 +278,7 @@ export function Sheet({
       style={layout === "bottom" ? { height: visible, ...style } : style}
       {...props}
     >
-      <SheetProvider {...ctx}>
-        <DensityProvider density={resolvedDensity}>{children}</DensityProvider>
-      </SheetProvider>
+      <SheetProvider {...ctx}>{children}</SheetProvider>
     </aside>
   )
 }
@@ -390,7 +381,11 @@ export function SheetBody({ className, ...props }: React.ComponentProps<"div">) 
   return <div data-slot="sheet-body" className={slots.body({ className })} {...props} />
 }
 
-export function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+export function SheetFooter({ className, children, ...props }: React.ComponentProps<"div">) {
   const { slots } = useSheetContext("SheetFooter")
-  return <div data-slot="sheet-footer" className={slots.footer({ className })} {...props} />
+  return (
+    <div data-slot="sheet-footer" className={slots.footer({ className })} {...props}>
+      <ContainerControlSize>{children}</ContainerControlSize>
+    </div>
+  )
 }

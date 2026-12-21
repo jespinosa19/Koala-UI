@@ -2,7 +2,7 @@
 
 # Button Group
 
-A set of related buttons arranged as a visual unit. Supports attached (fused pill) and detached (spaced) layouts, with shared variant, size, and density propagated via context.
+A set of related buttons arranged as a visual unit. Supports attached (fused pill) and detached (spaced) layouts, with shared variant and size propagated via context.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -144,22 +144,6 @@ Inherits Button's sizes - `xs` (28px, for a toolbar of row actions in a dense ta
 </ButtonGroup>
 ```
 
-## Density
-
-With no `size`, `density` picks the height: compact is sm, comfortable is md. An explicit size still wins. Like a Button, the group ignores an ambient `DensityProvider` and stays md. See [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<ButtonGroup density="comfortable">
-  <ButtonGroupItem>Comfortable</ButtonGroupItem>
-  <ButtonGroupItem>Group</ButtonGroupItem>
-</ButtonGroup>
-
-<ButtonGroup density="compact">
-  <ButtonGroupItem>Compact</ButtonGroupItem>
-  <ButtonGroupItem>Group</ButtonGroupItem>
-</ButtonGroup>
-```
-
 ## Icon-only
 
 Set `iconOnly` on each item to collapse it to a square. Always pass an `aria-label` - Koala warns in development if one is missing.
@@ -223,8 +207,7 @@ A `<div role="group">` whose variant and size flow to every item. Forwards all n
 | --- | --- | --- | --- |
 | attached | boolean | true | Fuses the items into one pill: inner corners squared, neighbours sharing one stroke. `false` spaces them with a 4px gap. |
 | variant | "primary" \| "secondary" \| "neutral" \| "outline" \| "ghost" \| "overlay" \| "destructive" \| "destructiveGhost" \| "link" | "outline" | The Button variant every item takes. |
-| size | "xs" \| "sm" \| "md" \| "lg" | "md" | The height every item takes: 28, 32, 36 or 40px. Unset, it follows `density`, then the size a container imposes. |
-| density | "comfortable" \| "compact" | - | Picks the size when none is set: `compact` is sm, `comfortable` is md. An explicit `size` wins. |
+| size | "xs" \| "sm" \| "md" \| "lg" | "md" | The height every item takes: 28, 32, 36 or 40px. Unset, it follows the size a container imposes. |
 
 ### ButtonGroupItem
 
@@ -234,7 +217,6 @@ One button in the group. Forwards all native `<button>` props.
 | --- | --- | --- | --- |
 | variant | "primary" \| "secondary" \| "neutral" \| "outline" \| "ghost" \| "overlay" \| "destructive" \| "destructiveGhost" \| "link" | - | Overrides the group's variant for this item. |
 | size | "xs" \| "sm" \| "md" \| "lg" | - | Overrides the group's size for this item. |
-| density | "comfortable" \| "compact" | - | Overrides the group's density for this item; beats the group's `size` too. |
 | iconOnly | boolean | false | A square icon button. Pass `aria-label`; development warns without one. |
 | asChild | boolean | false | Renders its single child as the button (Radix Slot). |
 
@@ -242,7 +224,7 @@ One button in the group. Forwards all native `<button>` props.
 
 ### When should I use a ButtonGroup instead of separate Buttons?
 
-Use ButtonGroup when several related actions read as one unit, like a Day/Week/Month switch or a formatting toolbar. It shares variant, size, and density across items via context and, when attached, fuses them into a single pill. For unrelated actions, keep them as standalone Buttons.
+Use ButtonGroup when several related actions read as one unit, like a Day/Week/Month switch or a formatting toolbar. It shares variant and size across items via context and, when attached, fuses them into a single pill. For unrelated actions, keep them as standalone Buttons.
 
 ### What is the difference between attached and detached?
 
@@ -250,7 +232,7 @@ attached (the default) strips interior border radii and drops the left border of
 
 ### How do I set the variant or size for the whole group?
 
-Set variant, size, or density on the ButtonGroup and every ButtonGroupItem inherits it through context. The group defaults to variant="outline" and md items. Density picks the size only when none is set.
+Set variant or size on the ButtonGroup and every ButtonGroupItem inherits it through context. The group defaults to variant="outline" and md items.
 
 ### Can I override one item's variant?
 
@@ -267,5 +249,5 @@ Set iconOnly on the item to collapse it to a square, and always pass an `aria-la
 - Components and helpers: `ButtonGroup`, `ButtonGroupItem`, `buttonGroupVariants`
 - Types: `ButtonGroupProps`, `ButtonGroupItemProps`
 - Koala components it installs with it: `button`
-- Koala lib helpers it uses: `create-context`, `density`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

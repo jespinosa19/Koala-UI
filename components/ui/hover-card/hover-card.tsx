@@ -6,7 +6,6 @@ import { HoverCard as HoverCardPrimitive } from "radix-ui"
 import { tv } from "@/lib/tv"
 import { cn } from "@/lib/utils"
 import { createContext } from "@/lib/create-context"
-import { useDensity, type Density } from "@/lib/density"
 import { popoverVariants } from "@/components/ui/popover"
 
 export const hoverCardVariants = tv({
@@ -103,7 +102,6 @@ export function HoverCardTrigger({
 }
 
 export interface HoverCardContentProps extends React.ComponentProps<typeof HoverCardPrimitive.Content> {
-  density?: Density
   showArrow?: boolean
 }
 
@@ -112,12 +110,11 @@ export function HoverCardContent({
   align = "center",
   sideOffset = 8,
   collisionPadding = 8,
-  density,
   showArrow = false,
   children,
   ...props
 }: HoverCardContentProps) {
-  const slots = hoverCardVariants({ density: useDensity(density) })
+  const slots = hoverCardVariants()
   return (
     <HoverCardPrimitive.Portal>
       <HoverCardPrimitive.Content

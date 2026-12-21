@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import { Menubar as MenubarPrimitive } from "radix-ui"
-import { CaretRight, Check } from "koala-icons"
+import { CaretRight, Check } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { useDensity } from "@/lib/density"
 import { hitY } from "@/lib/hit-area"
 import { usePhoneSubmenuOffset } from "@/lib/phone-submenu"
 import { dropdownMenuVariants } from "@/components/ui/dropdown-menu"
@@ -54,9 +53,7 @@ export function MenubarTrigger({ className, ...props }: React.ComponentProps<typ
   return <MenubarPrimitive.Trigger data-slot="menubar-trigger" className={trigger({ className })} {...props} />
 }
 
-export interface MenubarContentProps
-  extends React.ComponentProps<typeof MenubarPrimitive.Content>,
-    Pick<VariantProps<typeof dropdownMenuVariants>, "density"> {}
+export type MenubarContentProps = React.ComponentProps<typeof MenubarPrimitive.Content>
 
 export function MenubarContent({
   className,
@@ -64,10 +61,9 @@ export function MenubarContent({
   alignOffset = -2,
   sideOffset = 8,
   collisionPadding = 8,
-  density,
   ...props
 }: MenubarContentProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+  const slots = dropdownMenuVariants()
   return (
     <MenubarPrimitive.Portal>
       <MenubarPrimitive.Content
@@ -90,12 +86,12 @@ export function MenubarContent({
 
 export interface MenubarItemProps
   extends React.ComponentProps<typeof MenubarPrimitive.Item>,
-    Pick<VariantProps<typeof dropdownMenuVariants>, "density" | "variant"> {
+    Pick<VariantProps<typeof dropdownMenuVariants>, "variant"> {
   inset?: boolean
 }
 
-export function MenubarItem({ className, inset, density, variant, ...props }: MenubarItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density), variant })
+export function MenubarItem({ className, inset, variant, ...props }: MenubarItemProps) {
+  const slots = dropdownMenuVariants({ variant })
   return (
     <MenubarPrimitive.Item
       data-slot="menubar-item"
@@ -117,13 +113,12 @@ export function MenubarCheckboxItem({
   className,
   children,
   checked,
-  density,
   variant = "check",
   closeOnSelect = variant !== "switch",
   onSelect,
   ...props
 }: MenubarCheckboxItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density), indicator: variant })
+  const slots = dropdownMenuVariants({ indicator: variant })
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
@@ -154,12 +149,10 @@ export function MenubarCheckboxItem({
   )
 }
 
-export interface MenubarRadioItemProps
-  extends React.ComponentProps<typeof MenubarPrimitive.RadioItem>,
-    Pick<VariantProps<typeof dropdownMenuVariants>, "density"> {}
+export type MenubarRadioItemProps = React.ComponentProps<typeof MenubarPrimitive.RadioItem>
 
-export function MenubarRadioItem({ className, children, density, ...props }: MenubarRadioItemProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+export function MenubarRadioItem({ className, children, ...props }: MenubarRadioItemProps) {
+  const slots = dropdownMenuVariants()
   return (
     <MenubarPrimitive.RadioItem data-slot="menubar-radio-item" className={slots.radioItem({ className })} {...props}>
       <span className={slots.itemIndicator()}>
@@ -172,14 +165,12 @@ export function MenubarRadioItem({ className, children, density, ...props }: Men
   )
 }
 
-export interface MenubarLabelProps
-  extends React.ComponentProps<typeof MenubarPrimitive.Label>,
-    Pick<VariantProps<typeof dropdownMenuVariants>, "density"> {
+export interface MenubarLabelProps extends React.ComponentProps<typeof MenubarPrimitive.Label> {
   inset?: boolean
 }
 
-export function MenubarLabel({ className, inset, density, ...props }: MenubarLabelProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+export function MenubarLabel({ className, inset, ...props }: MenubarLabelProps) {
+  const slots = dropdownMenuVariants()
   return (
     <MenubarPrimitive.Label
       data-slot="menubar-label"
@@ -189,12 +180,8 @@ export function MenubarLabel({ className, inset, density, ...props }: MenubarLab
   )
 }
 
-export function MenubarSeparator({
-  className,
-  density,
-  ...props
-}: React.ComponentProps<typeof MenubarPrimitive.Separator> & Pick<VariantProps<typeof dropdownMenuVariants>, "density">) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+export function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Separator>) {
+  const slots = dropdownMenuVariants()
   return <MenubarPrimitive.Separator data-slot="menubar-separator" className={slots.separator({ className })} {...props} />
 }
 
@@ -202,14 +189,12 @@ export function MenubarShortcut({ className, ...props }: React.ComponentProps<ty
   return <Kbd data-slot="menubar-shortcut" size="sm" className={cn("ml-auto", className)} {...props} />
 }
 
-export interface MenubarSubTriggerProps
-  extends React.ComponentProps<typeof MenubarPrimitive.SubTrigger>,
-    Pick<VariantProps<typeof dropdownMenuVariants>, "density"> {
+export interface MenubarSubTriggerProps extends React.ComponentProps<typeof MenubarPrimitive.SubTrigger> {
   inset?: boolean
 }
 
-export function MenubarSubTrigger({ className, inset, children, density, ...props }: MenubarSubTriggerProps) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+export function MenubarSubTrigger({ className, inset, children, ...props }: MenubarSubTriggerProps) {
+  const slots = dropdownMenuVariants()
   return (
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-trigger"
@@ -222,12 +207,8 @@ export function MenubarSubTrigger({ className, inset, children, density, ...prop
   )
 }
 
-export function MenubarSubContent({
-  className,
-  density,
-  ...props
-}: React.ComponentProps<typeof MenubarPrimitive.SubContent> & Pick<VariantProps<typeof dropdownMenuVariants>, "density">) {
-  const slots = dropdownMenuVariants({ density: useDensity(density) })
+export function MenubarSubContent({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
+  const slots = dropdownMenuVariants()
   const sideOffset = usePhoneSubmenuOffset()
   return (
     <MenubarPrimitive.Portal>

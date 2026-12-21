@@ -9,7 +9,7 @@ Triggers an action or event. The reference single-element component: one tv reci
   <Plus /> New project
 </Button>
 <Button variant="outline">Cancel</Button>
-<Button variant="ghost">Learn more</Button>
+<Button variant="outline">Learn more</Button>
 ```
 
 ## Installation
@@ -114,7 +114,7 @@ A button sitting on a dark band or over a photo has the wrong ground: the brand 
 
 ## Sizes
 
-Three control sizes on a 4px grid - `sm` (32px, the application default), `md` (36px, the marketing default), and `lg` (40px). The label stays `text-sm` across them; only height, padding, and the icon gap step up - so a larger button reads as the same control with more presence, not bigger text. Then `xl` (44px), the marketing CTA tier: the one step where the label grows to 16px and a glyph to 20px, because beside a 60-72px display title a 14px label reads as fine print. It is button-only (no form wants a 44px field), and a hero's CTA row imposes it by default. At the other end, `xs` (28px) is the dense-UI tier, covered below.
+Three control sizes on a 4px grid - `sm` (32px), `md` (36px, the marketing default), and `lg` (40px). The label stays `text-sm` across them; only height, padding, and the icon gap step up - so a larger button reads as the same control with more presence, not bigger text. Then `xl` (44px), the marketing CTA tier: the one step where the label grows to 16px and a glyph to 20px, because beside a 60-72px display title a 14px label reads as fine print. It is button-only (no form wants a 44px field), and a hero's CTA row imposes it by default. At the other end, `xs` (28px) is the dense-UI tier, covered below.
 
 ```tsx
 <Button size="xs">Extra small</Button>
@@ -126,7 +126,7 @@ Three control sizes on a 4px grid - `sm` (32px, the application default), `md` (
 
 ### Icon-only follows the size
 
-The glyph is set by the size, with or without a label: 14px at `xs`, 16px at `sm`, 20px at `md`. A sidebar toggle and the bell beside it match, and a lone glyph that should read larger steps up to `md` instead of a one-off icon class.
+A lone glyph fills a little over half its box: 16px at `xs`, 18px at `sm`, 20px at `md`, 22px at `lg` and 24px at `xl`, so it never floats in padding. A sidebar toggle and the bell beside it match, and a lone glyph that should read larger steps up to `lg` instead of a one-off icon class.
 
 ```tsx
 <Button size="sm" variant="ghost" iconOnly aria-label="Toggle sidebar">
@@ -139,15 +139,12 @@ The glyph is set by the size, with or without a label: 14px at `xs`, 16px at `sm
 
 ### Extra small, for dense UI
 
-`xs` is 28px tall: a table row's actions, the close on a floating card, a toolbar packed into a panel. The label drops to `text-xs` and a glyph to 14px so both keep their proportion to the smaller box, and with `iconOnly` it is a 28 by 28 square. The visual shrinks, the target does not: an invisible pseudo-element keeps the hit area at 40px (44px on touch), the same extender `sm` uses. Like `xl` it is button-only; a field under a container that imposes it resolves it to `sm`. It works with every variant and tone, and on a ButtonGroup.
+`xs` is 28px tall: a table row's actions, the close on a floating card, a toolbar packed into a panel. The label drops to `text-xs` and a glyph to 14px so both keep their proportion to the smaller box, and with `iconOnly` it is a 28 by 28 square around a 16px glyph. The visual shrinks, the target does not: an invisible pseudo-element keeps the hit area at 40px (44px on touch), the same extender `sm` uses. Like `xl` it is button-only; a field under a container that imposes it resolves it to `sm`. It works with every variant and tone, and on a ButtonGroup.
 
 ```tsx
 <div className="flex items-center gap-0.5">
   <Button size="xs" variant="ghost" iconOnly aria-label="Edit">
     <PencilSimple />
-  </Button>
-  <Button size="xs" variant="destructiveGhost" iconOnly aria-label="Delete">
-    <Trash />
   </Button>
   <Button size="xs" variant="ghost" iconOnly aria-label="More actions">
     <DotsThree />
@@ -165,7 +162,7 @@ The glyph is set by the size, with or without a label: 14px at `xs`, 16px at `sm
 
 ## Application and marketing
 
-The default size follows the domain. Application UI (dashboards, settings, app screens) uses `sm` (32px) by default, level with a compact Input, and only `xs` and `sm` in product. Marketing keeps `md` (36px) and up for its CTAs. Section, Hero, Footer, Banner and Gallery declare the marketing domain for you; wrap any other landing in `DomainProvider domain="marketing"`. A Layout resets it to application, so an app screen shown inside a landing stays at `sm`. The domain only picks the size: the corner comes from the concept and is the same on both.
+The default size follows the domain. Application UI (dashboards, settings, app screens) uses `xs` (28px) by default, and only `xs` and `sm` in product. Marketing keeps `md` (36px) and up for its CTAs. Section, Hero, Footer, Banner and Gallery declare the marketing domain for you; wrap any other landing in `DomainProvider domain="marketing"`. A Layout resets it to application, so an app screen shown inside a landing stays at `xs`. The domain only picks the size: the corner comes from the concept and is the same on both.
 
 ```tsx
 <Button>Save changes</Button>
@@ -173,15 +170,6 @@ The default size follows the domain. Application UI (dashboards, settings, app s
 <DomainProvider domain="marketing">
   <Button>Get started</Button>
 </DomainProvider>
-```
-
-## Density
-
-Height always comes from `size`, never from density. An unsized button takes its domain's default (`sm` in application UI, `md` in marketing) and ignores the `DensityProvider` around it. A `density` prop on the button itself still picks its default (the two below: comfortable md, compact sm), and a container that imposes a tier (InputGroup, a data-table toolbar, Form, hero actions) keeps its buttons level with the fields beside them. An explicit `size` always wins; a pseudo-element holds `xs` and `sm` at a hit target of ≥40px. See [Density](https://www.koalaui.com/docs/foundations/density.md).
-
-```tsx
-<Button density="comfortable">Comfortable</Button>
-<Button density="compact">Compact</Button>
 ```
 
 ## Icons
@@ -252,7 +240,7 @@ Anchoring the icon to the far edge while the label centers splits the two apart:
 
 ## Social buttons
 
-`SocialButton` is a sign-in button carrying a real brand logo - the authentic marks, not icon-style approximations. It wraps `Button`, so every size, density, the press scale, loading, and the icon-only tooltip all carry over. Pass a `provider` and it supplies the logo and the default *Continue with…* label.
+`SocialButton` is a sign-in button carrying a real brand logo - the authentic marks, not icon-style approximations. It wraps `Button`, so every size, the press scale, loading, and the icon-only tooltip all carry over. Pass a `provider` and it supplies the logo and the default *Continue with…* label.
 
 ```tsx
 <SocialButton provider="google" />
@@ -333,8 +321,7 @@ A single `<button>` (or its child with `asChild`). Forwards all native `<button>
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | variant | "primary" \| "secondary" \| "neutral" \| "outline" \| "ghost" \| "subtle" \| "overlay" \| "destructive" \| "destructiveGhost" \| "link" | "primary" | The fill. `primary` is the brand action; `subtle` is a ghost in the muted ink, for the secondary actions of a row; `destructive` is a soft red tint, `destructiveGhost` its chrome-less twin. |
-| size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | "sm" \| "md" | 28, 32, 36, 40 or 44px tall (xs is the dense-UI tier: row actions, a floating card's close). Unset, it follows `density`, then the container's tier, then the domain: `sm` in application UI, `md` under a marketing `DomainProvider`. |
-| density | "comfortable" \| "compact" | - | Picks the default `size` only (compact is `sm`, comfortable is `md`). A Button ignores an ambient `DensityProvider`. |
+| size | "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" | "xs" \| "md" | 20, 28, 32, 36, 40 or 44px tall (xs is the dense-UI tier: row actions, a floating card's close, and every action inside a dialog, card or widget footer in application UI; 2xs sits inside dense rows). Unset, it follows the container's tier, then the domain: `xs` in application UI, `md` under a marketing `DomainProvider`. |
 | iconOnly | boolean | false | A square that tracks the size, auto-wrapped in a Tooltip from `aria-label`. Warns in development without an accessible name. |
 | tone | "default" \| "onMedia" \| "onInverse" | "default" | Re-points fills and focus ring for a photo or dark scrim (`onMedia`, fixed white) or a `bg-foreground` band (`onInverse`). |
 | loading | boolean | false | A centered spinner, `aria-busy` and disabled, with the label's width kept. Ignored with `asChild`. |
@@ -372,8 +359,9 @@ A primary Button with a separate trailing DropdownMenu trigger. Button appearanc
 | menuAlign | "start" \| "center" \| "end" | "end" | Alignment of the menu relative to its trigger. |
 | menuClassName | string | - | Classes for the menu content, such as a fixed width. |
 | asChild | boolean | false | Render the primary action on its child, such as a Next.js Link. |
+| fullWidth | boolean | false | Stretch across its container; the primary action takes the room and the menu trigger keeps its size. |
 | variant | ButtonProps["variant"] | "primary" | Shared button appearance. |
-| size | ButtonProps["size"] | "sm" \| "md" | Shared button size; unset, it follows the domain like Button. |
+| size | ButtonProps["size"] | "xs" \| "md" | Shared button size; unset, it follows the domain like Button. |
 | disabled | boolean | false | Disables both segments. |
 
 ## FAQ
@@ -404,7 +392,7 @@ Radix Slot expects a single child, so a sibling spinner would break it. Under as
 
 ### Why doesn't a compact app shell shrink my buttons?
 
-It doesn't need to. In application UI an unsized Button is already sm (32px), level with a compact Input, so a DensityProvider has nothing to change; marketing surfaces (Section, Hero, Footer, Banner, Gallery or a DomainProvider domain="marketing") default to md (36px). Containers that impose a tier (InputGroup, a data-table toolbar, Form) still keep their buttons level with the fields beside them; use size="xs" for row actions in a dense table. A pseudo-element keeps the xs and sm hit targets at least 40px.
+It doesn't need to. In application UI an unsized Button is already xs (28px); marketing surfaces (Section, Hero, Footer, Banner, Gallery or a DomainProvider domain="marketing") default to md (36px). Containers that impose a tier (InputGroup, a data-table toolbar, Form) still keep their buttons level with the fields beside them; use size="xs" for row actions in a dense table. A pseudo-element keeps the xs and sm hit targets at least 40px.
 
 ### Why is the white chip's label black?
 
@@ -434,8 +422,8 @@ At least 44 by 44px. With a mouse every size meets 40px (xs and sm grow their ta
 
 `npx koalaui-cli@latest add button` writes `components/ui/button/`. Import from `@/components/ui/button`:
 
-- Components and helpers: `Button`, `SplitButton`, `buttonVariants`, `SocialButton`, `socialProviders`, `SOCIAL_PROVIDER_IDS`
+- Components and helpers: `Button`, `SplitButton`, `buttonIconSides`, `buttonVariants`, `SocialButton`, `socialProviders`, `SOCIAL_PROVIDER_IDS`
 - Types: `ButtonProps`, `SplitButtonProps`, `SocialButtonProps`, `SocialProvider`, `SocialMeta`
 - Koala components it installs with it: `animated-label`, `dropdown-menu`, `spinner`, `tooltip`
-- Koala lib helpers it uses: `density`, `hit-area`, `tv`, `utils`
-- npm packages: `koala-icons`, `radix-ui`
+- Koala lib helpers it uses: `hit-area`, `icons`, `surface`, `tv`, `utils`
+- npm packages: `radix-ui`

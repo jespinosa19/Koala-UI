@@ -43,6 +43,18 @@ import { Toggletip } from "@/components/ui/toggletip"
 <Toggletip content="...">
   <button />
 </Toggletip>
+
+<Toggletip
+  variant="properties"
+  content={
+    <>
+      <ToggletipTitle meta="..." />
+      <ToggletipProperties>
+        <ToggletipProperty label="..." />
+      </ToggletipProperties>
+    </>
+  }
+/>
 ```
 
 ## Tooltip or Toggletip
@@ -70,12 +82,36 @@ Touch has no hover, so a [Tooltip](https://www.koalaui.com/docs/components/toolt
 <Toggletip
   variant="graph"
   content={
-    <TooltipHeaderText>
-      <TooltipTitle>Day 30 retention</TooltipTitle>
-      <TooltipDescription>
-        Share of a signup cohort still active 30 days later. <a href="/docs/metrics">How it is measured</a>
-      </TooltipDescription>
-    </TooltipHeaderText>
+    <>
+      <TooltipHeaderText>
+        <TooltipTitle>Day 30 retention</TooltipTitle>
+        <TooltipDescription>Share of a signup cohort still active 30 days later.</TooltipDescription>
+      </TooltipHeaderText>
+      <TooltipLink href="/docs/metrics">How it is measured</TooltipLink>
+    </>
+  }
+/>
+```
+
+## Properties
+
+A few facts about a record behind its info button: an id, a priority, who changed it last. The surface is a small popover at the tooltip's 12px scale, with 24px rows and the labels in one column. Keep it to three or four rows; more belongs in a panel.
+
+```tsx
+<Toggletip
+  label="About Large purchases"
+  variant="properties"
+  side="bottom"
+  align="end"
+  content={
+    <>
+      <ToggletipTitle meta="R-2 · v1">Large purchases</ToggletipTitle>
+      <ToggletipProperties>
+        <ToggletipProperty icon={ListNumbers} label="Priority">2</ToggletipProperty>
+        <ToggletipProperty icon={ChartBar} label="30 days" hint="3.3%">4 of 123</ToggletipProperty>
+        <ToggletipProperty icon={PencilSimple} label="Edited" hint="21d">Marta Ibarra</ToggletipProperty>
+      </ToggletipProperties>
+    </>
   }
 />
 ```
@@ -115,7 +151,7 @@ An info button and the bubble it opens, built on Popover (Radix). The bubble loo
 | content* | ReactNode | - | What the bubble says. One or two sentences and at most one link: anything with buttons or a form is a Popover. |
 | children | ReactElement | - | A custom trigger, which must be a button (it receives the open state, `aria-expanded` and the handlers). Defaults to an info button. |
 | label | string | "More information" | Accessible name of the default info button. Name what it explains when there are several on screen. |
-| variant | "text" \| "graph" | "text" | `text` is the inverted chip of a text Tooltip; `graph` is the popover card, for a title plus a description. |
+| variant | "text" \| "graph" \| "properties" | "text" | `text` is the chip of a text Tooltip, white on light themes and a step lighter than the page on dark ones; `graph` is the card, for a title plus a description; `properties` is a small popover surface for a few facts about a record, built from `ToggletipTitle` and `ToggletipProperty`. |
 | size | "sm" \| "md" | "md" | The default button's glyph: `sm` (14px) inline with a label, `md` (16px) beside a title. Either way the target reaches 40px; `sm` grows sideways so it never covers the control under a label. |
 | side | "top" \| "right" \| "bottom" \| "left" | "top" | Preferred side; it flips when there is no room. |
 | align | "start" \| "center" \| "end" | "center" | Alignment against the trigger. |
@@ -127,11 +163,34 @@ An info button and the bubble it opens, built on Popover (Radix). The bubble loo
 | Data attribute | Description |
 | --- | --- |
 | data-state | `open` or `closed` on the trigger and the bubble. |
-| data-variant | `text` or `graph` on the bubble. |
+| data-variant | `text`, `graph` or `properties` on the bubble. |
 
 | CSS variable | Description |
 | --- | --- |
 | --surface | Set on the bubble to its own ground, as on Tooltip, so nested parts blend with it. |
+
+### ToggletipTitle
+
+The first line of a `properties` Toggletip, 12px medium: what the facts below describe. Accepts `className`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| meta | ReactNode | - | A short muted identifier at the end of the line, like a code or a version. |
+
+### ToggletipProperties
+
+The list of facts, a `<dl>` whose labels share one column so the values line up. Accepts `className`.
+
+### ToggletipProperty
+
+One 24px row: a muted label with an optional 14px icon, then the value. Accepts `className`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label* | ReactNode | - | What the value is, in a word or two. |
+| icon | IconComponent | - | A glyph from `@/lib/icons`, drawn at 14px before the label. |
+| hint | ReactNode | - | Muted text after the value, like a share or how long ago. |
+| children | ReactNode | - | The value. |
 
 ## FAQ
 
@@ -159,8 +218,7 @@ The `info` on FieldLabel, FieldGroupLabel and PageSectionTitle, the `hint` on pr
 
 `npx koalaui-cli@latest add toggletip` writes `components/ui/toggletip/`. Import from `@/components/ui/toggletip`:
 
-- Components and helpers: `Toggletip`, `toggletipVariants`
-- Types: `ToggletipProps`
+- Components and helpers: `Toggletip`, `ToggletipProperties`, `ToggletipProperty`, `ToggletipTitle`, `toggletipPropertiesVariants`, `toggletipVariants`
+- Types: `ToggletipProps`, `ToggletipPropertyProps`, `ToggletipTitleProps`
 - Koala components it installs with it: `popover`
-- Koala lib helpers it uses: `hit-area`, `tv`
-- npm packages: `koala-icons`
+- Koala lib helpers it uses: `hit-area`, `icons`, `tv`

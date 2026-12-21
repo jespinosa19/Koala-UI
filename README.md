@@ -135,7 +135,7 @@ The 52 free components. Each links to its docs page: live examples, every varian
 | Tier | What | Install |
 | --- | --- | --- |
 | **Free** | the 52 foundation components, lib helpers, tokens | `npx koalaui-cli@latest add <name>`, no account |
-| **Pro** | the other 173 components, every section, page examples, templates | a license, then `npx koalaui-cli@latest login <key>` |
+| **Pro** | the other 172 components, every section, page examples, templates | a license, then `npx koalaui-cli@latest login <key>` |
 
 Pro source lives in a private repository and reaches buyers through the licensing API, so a
 license is the only thing that grants access. [See the plans](https://www.koalaui.com/pro).

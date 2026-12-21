@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Info } from "koala-icons"
+import { Info, type IconComponent } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitBox } from "@/lib/hit-area"
@@ -28,19 +28,76 @@ export const toggletipVariants = tv({
     },
     variant: {
       text: {
-        content: "rounded-md bg-foreground px-2 py-1 font-medium text-background [--surface:var(--foreground)]",
+        content: "rounded-sm bg-tooltip px-1.5 py-0.5 font-medium text-tooltip-foreground ring-1 ring-tooltip-edge [--surface:var(--tooltip)]",
       },
       graph: {
         content:
-          "flex flex-col items-start gap-2 rounded-lg bg-popover px-3 py-2 text-left text-popover-foreground shadow-lg ring-1 ring-border-soft [--surface:var(--popover)]",
+          "flex flex-col items-start gap-2 rounded-lg bg-tooltip px-3 py-2.5 text-left text-tooltip-foreground shadow-lg ring-1 ring-tooltip-edge [--surface:var(--tooltip)]",
+      },
+      properties: {
+        content:
+          "flex flex-col rounded-lg bg-popover p-1 text-left text-popover-foreground shadow-lg ring-1 ring-popover-edge ring-inset [--surface:var(--popover)]",
       },
     },
   },
   defaultVariants: { size: "md", variant: "text" },
 })
 
+export const toggletipPropertiesVariants = tv({
+  slots: {
+    title: "flex items-baseline justify-between gap-4 px-1.5 py-1 font-medium text-foreground",
+    meta: "text-muted-foreground tabular-nums",
+    list: "grid grid-cols-[auto_1fr] gap-x-4",
+    property: "col-span-2 grid h-6 grid-cols-subgrid items-center px-1.5",
+    label: "flex items-center gap-1.5 text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0",
+    value: "flex min-w-0 items-baseline gap-1 whitespace-nowrap tabular-nums",
+    hint: "text-muted-foreground",
+  },
+})
+
+export interface ToggletipTitleProps extends React.ComponentProps<"div"> {
+  meta?: React.ReactNode
+}
+
+export function ToggletipTitle({ meta, className, children, ...props }: ToggletipTitleProps) {
+  const slots = toggletipPropertiesVariants()
+  return (
+    <div data-slot="toggletip-title" className={slots.title({ className })} {...props}>
+      <span>{children}</span>
+      {meta != null ? <span className={slots.meta()}>{meta}</span> : null}
+    </div>
+  )
+}
+
+export function ToggletipProperties({ className, ...props }: React.ComponentProps<"dl">) {
+  const slots = toggletipPropertiesVariants()
+  return <dl data-slot="toggletip-properties" className={slots.list({ className })} {...props} />
+}
+
+export interface ToggletipPropertyProps extends React.ComponentProps<"div"> {
+  label: React.ReactNode
+  icon?: IconComponent
+  hint?: React.ReactNode
+}
+
+export function ToggletipProperty({ label, icon: Icon, hint, className, children, ...props }: ToggletipPropertyProps) {
+  const slots = toggletipPropertiesVariants()
+  return (
+    <div data-slot="toggletip-property" className={slots.property({ className })} {...props}>
+      <dt className={slots.label()}>
+        {Icon ? <Icon weight="bold" aria-hidden /> : null}
+        {label}
+      </dt>
+      <dd className={slots.value()}>
+        {children}
+        {hint != null ? <span className={slots.hint()}>{hint}</span> : null}
+      </dd>
+    </div>
+  )
+}
+
 export interface ToggletipProps extends VariantProps<typeof toggletipVariants> {
-  /** What the bubble says. One or two sentences, at most one link: anything more is a Popover. */
+  /** What the bubble says. One or two sentences and at most one link, or with `properties` a title and a few facts: anything more is a Popover. */
   content: React.ReactNode
   /** A custom trigger. Defaults to an info button. */
   children?: React.ReactElement

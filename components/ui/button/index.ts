@@ -1,6 +1,6 @@
 export { Button, type ButtonProps } from "./button"
 export { SplitButton, type SplitButtonProps } from "./split-button"
-export { buttonVariants } from "./button-variants"
+export { buttonIconSides, buttonVariants } from "./button-variants"
 export { SocialButton, type SocialButtonProps } from "./social-button"
 export {
   socialProviders,

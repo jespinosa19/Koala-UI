@@ -17,7 +17,7 @@ const DRAG_SLOP = 3
 export const sliderVariants = tv({
   slots: {
     root: [
-      "group/slider relative flex touch-none select-none items-center",
+      "group/slider relative flex select-none data-[orientation=horizontal]:touch-pan-y data-[orientation=vertical]:touch-pan-x items-center",
       "before:absolute before:content-[''] data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:-inset-y-4 data-[orientation=vertical]:before:inset-y-0 data-[orientation=vertical]:before:-inset-x-4",
       "data-[orientation=horizontal]:w-full",
       "data-[orientation=vertical]:h-48 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
@@ -25,7 +25,7 @@ export const sliderVariants = tv({
       "data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:transition-[left,right,top,bottom]",
       "data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:duration-base",
       "data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:ease-out",
-      "motion-reduce:data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:transition-none",
+      "motion-reduce:data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:transition-[opacity,color,background-color,border-color] motion-reduce:data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:duration-reduced motion-reduce:data-[gliding]:[&>span:has(>[data-slot=slider-thumb])]:ease-linear",
     ],
     track: [
       "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
@@ -35,7 +35,7 @@ export const sliderVariants = tv({
       "absolute rounded-full",
       "data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
       "group-data-[gliding]/slider:transition-[left,right,top,bottom] group-data-[gliding]/slider:duration-base group-data-[gliding]/slider:ease-out",
-      "motion-reduce:transition-none",
+      "motion-reduce-fade",
     ],
     thumb: [
       "group/thumb relative block shrink-0 rounded-full bg-white shadow-sm ring-1 ring-black/10",
@@ -49,7 +49,7 @@ export const sliderVariants = tv({
     tooltip: [
       "pointer-events-none absolute bottom-full mb-2 origin-bottom",
       "left-[calc(var(--slider-edge,0.5)*100%)] -translate-x-[calc(var(--slider-edge,0.5)*100%)]",
-      "rounded-md bg-foreground px-2 py-1 text-xs font-medium tabular-nums text-background shadow-sm",
+      "rounded-sm bg-tooltip px-1.5 py-0.5 text-xs font-medium tabular-nums text-tooltip-foreground shadow-sm ring-1 ring-tooltip-edge",
       "whitespace-nowrap",
       "translate-y-1 scale-90 opacity-0 transition-[opacity,translate,scale] duration-fast ease-out motion-reduce:translate-y-0 motion-reduce:scale-100",
       "group-hover/thumb:translate-y-0 group-hover/thumb:scale-100 group-hover/thumb:opacity-100",
@@ -62,6 +62,13 @@ export const sliderVariants = tv({
   },
   variants: {
     size: {
+      xs: {
+        root: "[--slider-thumb:0.875rem]",
+        track:
+          "data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:w-0.5",
+        thumb: "size-3.5",
+        mark: "size-0.5",
+      },
       sm: {
         root: "[--slider-thumb:1rem]",
         track:

@@ -2,13 +2,13 @@
 
 import * as React from "react"
 import { Popover } from "radix-ui"
-import { CaretDown, Check, MagnifyingGlass } from "koala-icons"
+import { CaretDown, Check, MagnifyingGlass } from "@/lib/icons"
 
 import { tv, type VariantProps } from "@/lib/tv"
 import { isPickKey, listMoveFor, moveIndex } from "@/lib/listbox"
 import { hitCoarse, hitY } from "@/lib/hit-area"
 import { cn } from "@/lib/utils"
-import { useControlSize, type Density } from "@/lib/density"
+import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import { InputRoot, InputField, InputPrefix } from "./input"
 import { COUNTRIES, COUNTRY_BY_ISO2, type Country } from "./countries"
@@ -18,21 +18,29 @@ type FlagArtSet = Record<
   React.ComponentType<{ className?: string; preserveAspectRatio?: string }>
 >
 
-let flagArt: FlagArtSet | undefined
-let flagArtLoad: Promise<void> | undefined
+type FlagArtLoad = Promise<FlagArtSet> & { status?: string; value?: FlagArtSet }
 
-function loadFlagArt() {
-  flagArtLoad ??= import("country-flag-icons/react/3x2").then((flags) => {
-    flagArt = flags as unknown as FlagArtSet
-  })
+let flagArtLoad: FlagArtLoad | undefined
+
+function loadFlagArt(): Promise<FlagArtSet> {
+  if (!flagArtLoad) {
+    const load: FlagArtLoad = import("country-flag-icons/react/3x2").then(
+      (flags) => flags as unknown as FlagArtSet,
+    )
+    load.status = "pending"
+    load.then((art) => {
+      load.status = "fulfilled"
+      load.value = art
+    })
+    flagArtLoad = load
+  }
   return flagArtLoad
 }
 
 if (typeof window === "undefined") void loadFlagArt()
 
 function FlagArt({ code, className }: { code: string; className?: string }) {
-  if (!flagArt) React.use(loadFlagArt())
-  const Art = flagArt?.[code]
+  const Art = React.use(loadFlagArt())[code]
   return Art ? <Art className={className} preserveAspectRatio="xMidYMid slice" /> : null
 }
 
@@ -43,8 +51,8 @@ const countrySelectVariants = tv({
       "bg-[var(--surface,var(--background))] text-left text-foreground shadow-xs",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "hover:border-ring/50",
-      "outline-none focus-visible:border-focus focus-visible:focus-ring",
-      "data-[state=open]:border-focus data-[state=open]:focus-ring",
+      "outline-none focus-visible:border-field-focus focus-visible:focus-ring",
+      "data-[state=open]:border-field-focus data-[state=open]:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring aria-[invalid=true]:data-[state=open]:destructive-ring",
     ],
@@ -57,7 +65,7 @@ const countrySelectVariants = tv({
       "group-data-[state=open]:rotate-180",
     ],
     content: [
-      "z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg [--surface:var(--popover)]",
+      "z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden origin-(--radix-popover-content-transform-origin) rounded-md bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
       "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
       "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
       "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
@@ -77,8 +85,8 @@ const countrySelectVariants = tv({
   variants: {
     size: {
       sm: { trigger: `h-control-sm rounded-md px-2.5 text-sm pointer-coarse:text-base ${hitY}` },
-      md: { trigger: `h-control-md rounded-[calc(var(--radius)*0.875)] px-3 text-sm pointer-coarse:text-base ${hitCoarse}` },
-      lg: { trigger: `h-control-lg rounded-lg px-3.5 text-sm pointer-coarse:text-base ${hitCoarse}` },
+      md: { trigger: `h-control-md rounded-[calc(var(--radius)*0.8333)] px-3 text-sm pointer-coarse:text-base ${hitCoarse}` },
+      lg: { trigger: `h-control-lg rounded-[calc(var(--radius)*0.9167)] px-3.5 text-sm pointer-coarse:text-base ${hitCoarse}` },
     },
   },
   defaultVariants: { size: "md" },
@@ -102,7 +110,6 @@ function CountryFlag({ iso2, className }: { iso2: string; className?: string }) 
 }
 
 export interface CountrySelectProps extends VariantProps<typeof countrySelectVariants> {
-  density?: Density
   value?: string
   defaultValue?: string
   onValueChange?: (iso2: string) => void
@@ -122,7 +129,6 @@ export function CountrySelect({
   defaultValue,
   onValueChange,
   size,
-  density,
   hasError,
   disabled,
   placeholder = "Select country",
@@ -133,7 +139,7 @@ export function CountrySelect({
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
 }: CountrySelectProps) {
-  const resolvedSize = useControlSize(size, density)
+  const resolvedSize = useControlSize(size)
   const slots = countrySelectVariants({ size: resolvedSize })
   const field = useFieldContext()
   const resolvedDisabled = disabled ?? field?.disabled ?? false
@@ -242,6 +248,8 @@ export function CountrySelect({
                 placeholder={searchPlaceholder}
                 value={query}
                 aria-label="Search countries"
+                aria-controls={listboxId}
+                aria-activedescendant={results[activeIndex] ? `${listboxId}-${results[activeIndex].iso2}` : undefined}
                 onChange={(e) => {
                   setQuery(e.target.value)
                   setActiveIndex(0)
@@ -260,6 +268,7 @@ export function CountrySelect({
                 return (
                   <button
                     key={c.iso2}
+                    id={`${listboxId}-${c.iso2}`}
                     ref={(el) => {
                       optionRefs.current[i] = el
                     }}

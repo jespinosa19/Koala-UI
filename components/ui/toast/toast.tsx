@@ -2,11 +2,13 @@
 
 import * as React from "react"
 import { Toast as ToastPrimitive } from "radix-ui"
-import { CheckCircle, Warning, XCircle, Info, X } from "koala-icons"
+import { CheckCircle, Warning, XCircle, Info, X } from "@/lib/icons"
 
 import { tv } from "@/lib/tv"
 import { cn } from "@/lib/utils"
-import { hitBoxPositioned } from "@/lib/hit-area"
+import { hitBoxPositioned, hitY } from "@/lib/hit-area"
+import { FLICK_VELOCITY, createVelocityTracker, rubberband } from "@/lib/gesture"
+import { duration } from "@/lib/motion"
 import { AnimatedLabel } from "@/components/ui/animated-label"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -16,21 +18,19 @@ export const toastVariants = tv({
   slots: {
     root: ["group/toast absolute bottom-0 left-0 right-0"],
     surface: [
-      "relative flex w-full items-start gap-3 overflow-hidden rounded-xl bg-popover p-4 [--surface:var(--popover)]",
+      "relative flex w-full items-start gap-2.5 overflow-hidden rounded-lg bg-popover px-3 py-2.5 [--surface:var(--popover)]",
       "shadow-lg ring-1 ring-inset ring-border",
-      "transition-[opacity,translate,scale] duration-slow ease-out",
-      "group-data-[swipe=move]/toast:translate-x-(--radix-toast-swipe-move-x) group-data-[swipe=move]/toast:transition-none",
-      "group-data-[swipe=cancel]/toast:translate-x-0",
-      "group-data-[swipe=end]/toast:translate-x-(--radix-toast-swipe-end-x)",
+      "transition-[opacity,translate,scale,transform] duration-slow ease-out data-dragging:transition-none",
+      "touch-none select-none",
       "[--shake-distance:3px] motion-reduce:animate-none",
     ],
-    iconWrap: "relative size-5 shrink-0 [&_svg]:size-5",
+    iconWrap: "relative h-5 w-4 shrink-0 [&_svg]:size-4",
     iconLayer: "absolute inset-0 grid place-items-center transition-[opacity,scale,filter] duration-fast ease-out",
-    content: "flex min-w-0 flex-1 flex-col gap-0.5 pr-5",
-    title: "text-sm font-semibold leading-snug",
-    description: "text-sm text-pretty leading-snug text-muted-foreground",
+    content: "flex min-w-0 flex-1 flex-col pr-6",
+    title: "text-sm font-medium leading-5",
+    description: "text-sm text-pretty leading-5 text-muted-foreground",
     close: [
-      "absolute top-3 right-3",
+      "absolute top-2 right-2",
       "grid size-6 shrink-0 cursor-pointer place-items-center rounded-md",
       hitBoxPositioned,
       "text-muted-foreground/60",
@@ -39,13 +39,13 @@ export const toastVariants = tv({
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
       "[&_svg]:size-3.5 [&_svg]:pointer-events-none",
     ],
-    action: "mt-2 self-start",
+    action: ["mt-1.5 self-start text-sm", hitY],
     bar: "",
     countdown: [
       "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left opacity-40",
       "animate-toast-countdown",
     ],
-    track: "mt-2.5 h-1 w-full overflow-hidden rounded-full bg-foreground/10",
+    track: "mt-2 h-1 w-full overflow-hidden rounded-full bg-foreground/10",
     fill: "h-full w-full rounded-full transition-[translate] duration-base ease-out",
     anchored: [
       "pointer-events-none fixed z-[100] flex items-center gap-1.5 whitespace-nowrap",
@@ -92,17 +92,16 @@ export const toastVariants = tv({
     appearance: {
       card: {},
       minimal: {
-        surface: "items-center gap-2.5 rounded-lg px-3.5 py-2.5",
-        iconWrap: "mt-0 size-4 [&_svg]:size-4",
-        content: "gap-0 pr-0",
-        title: "font-medium",
+        surface: "items-center gap-2 py-2",
+        iconWrap: "h-4",
+        content: "pr-0",
         close: [
-          "relative top-auto right-auto -mr-1",
+          "relative top-auto right-auto -my-1 -mr-1",
           "opacity-0 transition-[color,background-color,opacity,scale] group-hover/toast:opacity-100 group-focus-within/toast:opacity-100",
           "pointer-coarse:opacity-100",
         ],
-        action: "mt-0 shrink-0 self-center",
-        track: "mt-2",
+        action: "-my-1 mt-0 shrink-0 self-center",
+        track: "mt-1.5",
       },
     },
   },
@@ -146,6 +145,8 @@ export interface ToastItemProps {
   onHeightChange: (id: string, height: number | null) => void
   onExpand: () => void
   onCollapse: () => void
+  swipeDirection?: "up" | "down" | "left" | "right"
+  swipeThreshold?: number
   ref?: React.Ref<HTMLLIElement>
 }
 
@@ -158,6 +159,8 @@ export function ToastItem({
   onHeightChange,
   onExpand,
   onCollapse,
+  swipeDirection = "down",
+  swipeThreshold,
   ref,
 }: ToastItemProps) {
   const [entered, setEntered] = React.useState(false)
@@ -196,7 +199,7 @@ export function ToastItem({
       <Button
         type="button"
         variant="secondary"
-        size="sm"
+        size="xs"
         onClick={toast.action.onClick}
         data-slot="toast-action"
         className={slots.action()}
@@ -221,6 +224,74 @@ export function ToastItem({
     }
   }, [running, toast.id, closeAfter, timerKey])
 
+  const drag = React.useRef<{ start: number; moved: boolean } | null>(null)
+  const tracker = React.useRef(createVelocityTracker())
+  const horizontal = swipeDirection === "left" || swipeDirection === "right"
+  const sign = swipeDirection === "right" || swipeDirection === "down" ? 1 : -1
+
+  const place = (offset: number) => {
+    const el = surfaceRef.current
+    if (!el) return
+    el.style.transform = offset === 0 ? "" : horizontal ? `translateX(${offset * sign}px)` : `translateY(${offset * sign}px)`
+  }
+
+  const travel = (event: React.PointerEvent) => {
+    if (!drag.current) return 0
+    return ((horizontal ? event.clientX : event.clientY) - drag.current.start) * sign
+  }
+
+  const surfaceSize = () => {
+    const el = surfaceRef.current
+    if (!el) return 1
+    return horizontal ? el.offsetWidth : el.offsetHeight
+  }
+
+  const onSwipeDown = (event: React.PointerEvent<HTMLLIElement>) => {
+    if (event.button !== 0 || !toast.open) return
+    if ((event.target as HTMLElement).closest("button, a, input, textarea, [data-no-drag]")) return
+    drag.current = { start: horizontal ? event.clientX : event.clientY, moved: false }
+    tracker.current.reset(0, event.timeStamp)
+  }
+
+  const onSwipeMove = (event: React.PointerEvent<HTMLLIElement>) => {
+    const state = drag.current
+    if (!state || !(event.buttons & 1)) return
+    const raw = travel(event)
+    tracker.current.add(raw, event.timeStamp)
+    if (!state.moved) {
+      if (Math.abs(raw) < 4) return
+      state.moved = true
+      if (event.currentTarget.hasPointerCapture?.(event.pointerId) === false) {
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId)
+        } catch {}
+      }
+      surfaceRef.current?.setAttribute("data-dragging", "")
+    }
+    place(raw >= 0 ? raw : rubberband(raw, surfaceSize()))
+  }
+
+  const onSwipeUp = (event: React.PointerEvent<HTMLLIElement>) => {
+    const state = drag.current
+    const raw = travel(event)
+    drag.current = null
+    const el = surfaceRef.current
+    if (!state?.moved || !el) return
+    tracker.current.add(raw, event.timeStamp)
+    const size = surfaceSize()
+    const velocity = tracker.current.velocity()
+    el.removeAttribute("data-dragging")
+    el.style.transitionDuration = `${duration.fast}ms`
+    window.setTimeout(() => el.style.removeProperty("transition-duration"), duration.fast)
+    const flick = velocity > FLICK_VELOCITY && raw > 0
+    if (raw > (swipeThreshold ?? size * 0.4) || flick) {
+      place(size + 32)
+      startDismiss(toast.id)
+    } else {
+      place(0)
+    }
+  }
+
   return (
     <ToastPrimitive.Root
       ref={ref}
@@ -232,6 +303,10 @@ export function ToastItem({
         if (!open) startDismiss(toast.id)
       }}
       duration={Infinity}
+      onPointerDown={onSwipeDown}
+      onPointerMove={onSwipeMove}
+      onPointerUp={onSwipeUp}
+      onPointerCancel={onSwipeUp}
       onMouseEnter={onExpand}
       onMouseLeave={onCollapse}
       onFocus={() => setFocused(true)}

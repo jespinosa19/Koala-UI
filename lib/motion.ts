@@ -5,6 +5,8 @@ export const easing = {
   spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
   lift: "cubic-bezier(0.175, 0.885, 0.32, 1.1)",
   sine: "cubic-bezier(0.37, 0, 0.63, 1)",
+  settle: "cubic-bezier(0.22, 0.9, 0.16, 1)",
+  smooth: "cubic-bezier(0.19, 1, 0.22, 1)",
 } as const;
 
 export const easingPoints = {
@@ -14,20 +16,34 @@ export const easingPoints = {
   spring: [0.34, 1.56, 0.64, 1],
   lift: [0.175, 0.885, 0.32, 1.1],
   sine: [0.37, 0, 0.63, 1],
+  settle: [0.22, 0.9, 0.16, 1],
+  smooth: [0.19, 1, 0.22, 1],
 } as const;
 
 export const duration = {
+  reduced: 120,
   fast: 160,
+  quick: 200,
   base: 300,
   slow: 450,
   feed: 2500,
 } as const;
 
+export const stagger = {
+  product: 60,
+  marketing: 120,
+  cap: 5,
+} as const;
+
 export const countUpDuration = 1800;
+
+export const placeholderRotation = 3200;
 
 export const flightDuration = 1800;
 
 export const scrollDuration = 700;
+
+export const recordMorph = { duration: 360, enter: 240, delay: 90, step: 40 } as const;
 
 export const signatureDraw = {
   fast: { duration: 900, lift: 80 },

@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ArrowsOutLineVertical, CaretDown, Check, Copy } from "koala-icons"
+import { ArrowsOutLineVertical } from "@/lib/icons"
 
 import { useCodeHighlighter, type CodeToken } from "@/lib/code-highlighter"
-import { useDensity } from "@/lib/density"
 import { useLabels } from "@/lib/labels"
 import { tv, type VariantProps } from "@/lib/tv"
 import { AnimatedLabel } from "@/components/ui/animated-label"
@@ -26,15 +25,15 @@ type TokenType =
   | "success"
 
 const TOKEN_CLASS: Record<TokenType, string> = {
-  comment: "text-syntax-comment italic",
+  comment: "text-muted-foreground italic",
   string: "text-syntax-string",
-  keyword: "text-syntax-keyword",
-  number: "text-syntax-number",
-  function: "text-syntax-function",
-  tag: "text-syntax-tag",
-  attribute: "text-syntax-attribute",
-  punctuation: "text-syntax-punctuation",
-  flag: "text-syntax-keyword",
+  keyword: "text-muted-foreground",
+  number: "text-foreground",
+  function: "text-foreground",
+  tag: "text-foreground",
+  attribute: "text-muted-foreground",
+  punctuation: "text-muted-foreground/80",
+  flag: "text-muted-foreground",
   text: "text-foreground",
   prompt: "text-muted-foreground/60 select-none",
   output: "text-muted-foreground",
@@ -82,8 +81,6 @@ const GRAMMARS: Record<Grammar, [TokenType, RegExp][]> = {
   ],
 }
 
-const COLLAPSE_MARGIN = 40
-const COLLAPSE_RESERVE = 56
 
 type Token = { type?: TokenType; value: string }
 
@@ -124,12 +121,12 @@ function splitLines(tokens: Token[], lineCount: number): Token[][] {
 export type CodeSnippetLineMark = "added" | "removed"
 
 const LINE_MARK: Record<CodeSnippetLineMark, string> = {
-  added: "bg-success/10",
-  removed: "bg-destructive/10",
+  added: "bg-success/8",
+  removed: "bg-destructive/8",
 }
 const GUTTER_MARK: Record<CodeSnippetLineMark, string> = {
-  added: "bg-success/10 text-success-strong before:bg-success",
-  removed: "bg-destructive/10 text-destructive-strong before:bg-destructive",
+  added: "bg-success/8 text-success-strong before:bg-success",
+  removed: "bg-destructive/8 text-destructive-strong before:bg-destructive",
 }
 
 /** Fewer hidden lines than this and the fold row would cost as much room as the lines it hides. */
@@ -189,32 +186,34 @@ const LANG_LABEL: Record<string, string> = {
   ruby: "Ruby",
   php: "PHP",
 }
-
 export const codeSnippetVariants = tv({
   slots: {
-    root: "group relative overflow-hidden rounded-sm bg-[var(--surface,var(--background))] shadow-xs ring-1 ring-edge has-[[data-slot=code-snippet-pre]:focus-visible]:ring-2 has-[[data-slot=code-snippet-pre]:focus-visible]:ring-focus",
-    header: "flex items-center gap-3",
-    dots: "flex gap-1.5",
-    dot: "size-2.5 rounded-full bg-muted-foreground/25",
-    filename: "font-mono text-xs text-muted-foreground",
-    langLabel:
-      "ml-auto font-mono text-[10px] font-medium tracking-wide text-muted-foreground uppercase",
+    root: [
+      "group/snippet relative overflow-hidden rounded-lg bg-(--well) text-foreground ring-1 ring-edge/60",
+      "[--well:color-mix(in_oklab,var(--muted)_40%,var(--background))]",
+      "has-[[data-slot=code-snippet-pre]:focus-visible]:ring-2 has-[[data-slot=code-snippet-pre]:focus-visible]:ring-focus",
+    ],
     viewport: "relative",
-    copy: "absolute top-3 right-3 z-10 size-7 bg-card/90 backdrop-blur opacity-0 before:absolute before:-inset-2 before:content-[''] group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
-    scroller: "flex text-sm leading-relaxed",
-    gutter:
-      "shrink-0 border-r border-border/60 text-right font-mono text-muted-foreground/40 tabular-nums select-none",
-    gutterCell: "relative block min-h-lh before:absolute before:inset-y-0 before:left-0 before:w-0.5",
+    dock: "absolute top-3.5 right-0 z-10 flex bg-(--well) px-2",
+    lead: "before:pointer-events-none before:absolute before:inset-y-0 before:right-full before:w-4 before:bg-linear-to-r before:from-transparent before:to-(--well) before:content-['']",
+    dockFade: [
+      "opacity-0 transition-opacity duration-fast ease-out",
+      "group-hover/snippet:opacity-100 has-focus-visible:opacity-100 pointer-coarse:opacity-100 has-data-copied:opacity-100",
+    ],
+    copy: "text-muted-foreground",
+    name: "text-xs text-muted-foreground data-[active]:text-foreground hover:text-accent-foreground",
+    sizer: "pointer-events-none invisible absolute top-0 left-0 px-2 font-medium whitespace-pre",
+    scroller: "flex font-mono text-sm leading-6",
+    gutter: "shrink-0 py-4 text-right text-muted-foreground tabular-nums select-none",
+    gutterCell: "relative block min-h-lh pr-3 pl-4 before:absolute before:inset-y-0 before:left-0 before:w-0.5",
     gutterNumber: "min-w-[calc(var(--digits)*1ch)] text-right",
-    // A fold is one row across the gutter and the code: the row gives way while the lines it held
-    // grow in its place, so the code opens where it was, not somewhere new.
     fold: [
       "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-base ease-out",
-      "data-[open]:grid-rows-[0fr] data-[open]:opacity-0 motion-reduce:transition-none",
+      "data-[open]:grid-rows-[0fr] data-[open]:opacity-0 motion-reduce-fade",
     ],
     foldBody: [
       "grid grid-rows-[0fr] transition-[grid-template-rows] duration-base ease-out",
-      "data-[open]:grid-rows-[1fr] motion-reduce:transition-none",
+      "data-[open]:grid-rows-[1fr] motion-reduce-fade",
     ],
     foldClip: "block min-h-0 overflow-hidden",
     foldGutter: [
@@ -223,66 +222,29 @@ export const codeSnippetVariants = tv({
     ],
     foldRow: "block h-8 bg-muted/70",
     foldButton: [
-      "sticky left-0 flex h-full cursor-pointer items-center font-sans text-xs text-muted-foreground tabular-nums",
+      "sticky left-0 flex h-full cursor-pointer items-center px-3 font-sans text-xs text-muted-foreground tabular-nums",
       "before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']",
       "outline-none transition-colors duration-fast ease-out in-data-[hover]:text-foreground",
       "focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
     ],
-    pre: "min-w-0 flex-1 overflow-x-auto outline-none",
-    code: "block min-w-fit font-mono text-foreground",
-    line: "block min-h-lh",
-    fade: "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-background via-background/85 to-transparent",
-    toggle: "absolute bottom-3 left-1/2 z-20 -translate-x-1/2",
+    pre: "min-w-0 flex-1 overflow-x-auto py-4 outline-none",
+    code: "block w-max min-w-full pr-10",
+    line: "-mr-10 block min-h-lh pr-10 transition-colors duration-slow ease-out data-[highlight]:bg-muted",
+    more: "flex h-10 items-center pl-2.5",
   },
   variants: {
-    chrome: {
-      none: {},
-      inset: {
-        root: [
-          "flex flex-col rounded-xl px-2 pb-2 shadow-none",
-          "bg-frame",
-        ],
-        header: "shrink-0",
-        viewport:
-          "grow overflow-hidden rounded-md bg-[var(--surface,var(--background))] ring-1 ring-edge",
-      },
-      band: { header: "border-b border-border/70" },
+    numbered: {
+      true: { line: "pl-1" },
+      false: { line: "pl-4" },
     },
-    // Long lines fold instead of scrolling sideways: a prompt or a sentence, not code with a shape.
     wrap: {
-      true: { pre: "overflow-x-visible", code: "min-w-0", line: "whitespace-pre-wrap break-words" },
+      true: { pre: "overflow-x-visible", code: "w-auto min-w-0", line: "whitespace-pre-wrap break-words" },
       false: {},
     },
     split: {
       true: { gutterCell: "flex justify-end gap-3" },
       false: {},
     },
-    density: {
-      comfortable: {
-        header: "px-4 py-2.5",
-        gutter: "py-4",
-        gutterCell: "px-4",
-        pre: "py-4",
-        line: "pr-12 pl-4",
-        foldButton: "px-4",
-      },
-      compact: {
-        header: "px-3 py-1.5",
-        gutter: "py-3",
-        gutterCell: "px-3",
-        pre: "py-3",
-        line: "pr-10 pl-3",
-        foldButton: "px-3",
-      },
-    },
-  },
-  compoundVariants: [
-    { chrome: "inset", density: "compact", class: { header: "h-9 py-0" } },
-    { chrome: "inset", density: "comfortable", class: { header: "h-10 py-0" } },
-  ],
-  defaultVariants: {
-    chrome: "none",
-    density: "compact",
   },
 })
 
@@ -329,20 +291,39 @@ function useHighlightedLines(code: string, lang: string, enabled: boolean): Code
   return [...done, ...rest.map((value) => (value ? [{ value }] : []))]
 }
 
+const LINE_HEIGHT = 24
+const PAD_TOP = 16
+/** Below this width the name would cut into the first line: the block keeps only Copy. */
+const NAME_MIN_WIDTH = 480
+
+const coarseQuery = () => (typeof window.matchMedia === "function" ? window.matchMedia("(pointer: coarse)") : null)
+const subscribeCoarse = (onChange: () => void) => {
+  const mq = coarseQuery()
+  mq?.addEventListener("change", onChange)
+  return () => mq?.removeEventListener("change", onChange)
+}
+const coarseNow = () => coarseQuery()?.matches ?? false
+const coarseServer = () => false
+
 export interface CodeSnippetProps
   extends Omit<React.ComponentProps<"div">, "children">,
-    Omit<VariantProps<typeof codeSnippetVariants>, "chrome" | "split"> {
+    Omit<VariantProps<typeof codeSnippetVariants>, "numbered" | "split"> {
   code: string
   /**
    * The language. TSX, TS, JS (and JSON), CSS and shell are highlighted out of the box; any other
    * reads as plain text unless a `CodeHighlighterProvider` above knows it.
    */
   lang?: CodeSnippetLang
+  /** Rests faint in the top corner and turns into Copy on hover. */
   filename?: string
-  /** A header with just the language chip, for a block with no file name: a code block in a reply. */
+  /** With no file name, the language rests in that corner instead: a code block in a reply. */
   showLang?: boolean
+  /** @deprecated The block has no window chrome; kept so old call sites still compile. */
   dots?: boolean
+  /** @deprecated The block is one surface; kept so old call sites still compile. */
   inset?: boolean
+  /** Off where the block sits under a toolbar that already copies it. */
+  copyable?: boolean
   /**
    * Line numbers in a gutter. `"split"` gives a diff two columns, the old file's number and the
    * new one's: a removed line has no new number, an added line no old one.
@@ -354,6 +335,7 @@ export interface CodeSnippetProps
   oldStartLine?: number
   /** Lines to mark, by their position in the snippet (counting from `startLine`). */
   diff?: { added?: number[]; removed?: number[] }
+  highlightLines?: number[]
   /**
    * Fold long runs of unchanged lines in a diff into a row that opens them in place. `true` keeps
    * three lines of context around each change, a number keeps that many.
@@ -370,50 +352,37 @@ export function CodeSnippet({
   lang = "tsx",
   filename,
   showLang = false,
-  dots = false,
-  inset = true,
+  dots,
+  inset,
+  copyable = true,
   showLineNumbers = false,
   startLine = 1,
   oldStartLine,
   diff,
+  highlightLines,
   foldUnchanged = false,
   collapsible = false,
   collapsedHeight = 320,
-  density,
   wrap = false,
   className,
   ...props
 }: CodeSnippetProps) {
-  const [copied, setCopied] = React.useState(false)
-  const [expanded, setExpanded] = React.useState(false)
-  const [contentHeight, setContentHeight] = React.useState<number | null>(null)
-  const contentRef = React.useRef<HTMLDivElement>(null)
-  const showHeader = Boolean(filename) || dots || (showLang && lang !== "text")
-  const slots = codeSnippetVariants({
-    density: useDensity(density),
-    chrome: !showHeader ? "none" : inset ? "inset" : "band",
-    wrap,
-    split: showLineNumbers === "split",
-  })
+  void [dots, inset]
+  const split = showLineNumbers === "split"
+  const slots = codeSnippetVariants({ numbered: Boolean(showLineNumbers), wrap, split })
   const grammar = builtinGrammar(lang, code)
   const session = grammar === "console"
   const tokens = React.useMemo(() => (grammar ? tokenize(code, grammar) : [{ value: code }]), [code, grammar])
   const lineCount = code.replace(/\n+$/, "").split("\n").length
   const builtinLines = React.useMemo(() => splitLines(tokens, lineCount), [tokens, lineCount])
-  // A shell session keeps the built-in grammar: its prompts and output are Koala's own reading.
   const highlighted = useHighlightedLines(code, lang, lang !== "text" && !session)
   const lines = highlighted ? highlighted.slice(0, lineCount) : builtinLines
-  // The highlighter answers after the first paint: its colors settle in from the text color
-  // instead of jumping in. The built-in grammar paints with the first frame and needs none of it.
   const settle = highlighted ? " transition-colors duration-base ease-out starting:text-foreground" : ""
   const markOf = (n: number): CodeSnippetLineMark | undefined =>
     diff?.added?.includes(n) ? "added" : diff?.removed?.includes(n) ? "removed" : undefined
   const marks = lines.map((_, n) => markOf(startLine + n))
   const labels = useLabels()
 
-  // A split gutter counts each side on its own: a removed line only exists in the old file, an
-  // added one only in the new.
-  const split = showLineNumbers === "split"
   const numbers = split ? splitNumbers(marks, oldStartLine ?? startLine, startLine) : null
   const digits = numbers
     ? String(Math.max(...numbers.flatMap((pair) => [pair.old ?? 0, pair.new ?? 0]))).length
@@ -428,8 +397,6 @@ export function CodeSnippet({
     setHoveredFold(null)
   }
 
-  // The gutter and the code are two columns; a fold is one row across both, so each column walks
-  // the same segments and the fold's two halves open together.
   const segments: Segment[] = []
   for (let n = 0; n < lines.length; ) {
     const fold = folds.find((f) => f.start === n)
@@ -471,14 +438,76 @@ export function CodeSnippet({
       )
     })
 
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const [wide, setWide] = React.useState(true)
+  React.useLayoutEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const measure = () => setWide(el.offsetWidth >= NAME_MIN_WIDTH)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const label = filename ?? (showLang && lang !== "text" ? (LANG_LABEL[lang] ?? lang) : undefined)
+  const nameSlot = copyable && Boolean(label) && wide
+  const coarse = React.useSyncExternalStore(subscribeCoarse, coarseNow, coarseServer)
+  const [hovered, setHovered] = React.useState(false)
+  const [focused, setFocused] = React.useState(false)
+  const active = hovered || focused || coarse
+
+  const sizerA = React.useRef<HTMLSpanElement>(null)
+  const sizerB = React.useRef<HTMLSpanElement>(null)
+  const [reserve, setReserve] = React.useState(0)
+  React.useLayoutEffect(() => {
+    if (!copyable) return
+    const a = sizerA.current
+    const b = sizerB.current
+    if (!a) return
+    const measure = () => setReserve(Math.ceil(Math.max(a.offsetWidth, b?.offsetWidth ?? 0)) + 24)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(a)
+    if (b) ro.observe(b)
+    return () => ro.disconnect()
+  }, [copyable, nameSlot, label])
+
+  const [copied, setCopied] = React.useState(false)
+  const timer = React.useRef<number | null>(null)
+  React.useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current)
+    },
+    [],
+  )
+
+  async function copy() {
+    const text = session
+      ? code
+          .split("\n")
+          .filter((line) => line.startsWith("$ "))
+          .map((line) => line.slice(2))
+          .join("\n")
+      : code
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      return
+    }
+    setCopied(true)
+    if (timer.current) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(false), 1500)
+  }
+
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const [contentHeight, setContentHeight] = React.useState<number | null>(null)
+  const [expanded, setExpanded] = React.useState(false)
   React.useLayoutEffect(() => {
     if (!collapsible) return
     const el = contentRef.current
     if (!el) return
-    const measure = () => {
-      const node = contentRef.current
-      if (node) setContentHeight(node.offsetHeight)
-    }
+    const measure = () => setContentHeight(el.offsetHeight)
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
@@ -487,7 +516,6 @@ export function CodeSnippet({
 
   const preRef = React.useRef<HTMLPreElement>(null)
   const [scrollsX, setScrollsX] = React.useState(false)
-
   React.useLayoutEffect(() => {
     const el = preRef.current
     if (!el) return
@@ -498,85 +526,80 @@ export function CodeSnippet({
     return () => ro.disconnect()
   }, [code])
 
-  const overflows =
-    collapsible &&
-    contentHeight !== null &&
-    contentHeight > collapsedHeight + COLLAPSE_MARGIN
-  const viewportStyle = overflows
-    ? { height: expanded ? (contentHeight ?? 0) + COLLAPSE_RESERVE : collapsedHeight }
-    : undefined
-
-  async function copy() {
-    const text = session
-      ? code
-          .split("\n")
-          .filter((line) => line.startsWith("$ "))
-          .map((line) => line.slice(2))
-          .join("\n")
-      : code
-    await navigator.clipboard.writeText(text)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1500)
-  }
+  const overflows = collapsible && contentHeight !== null && contentHeight > collapsedHeight + 40
+  const hiddenCount = lines.length - Math.floor((collapsedHeight - PAD_TOP) / LINE_HEIGHT)
+  const viewportStyle = overflows ? { height: expanded ? (contentHeight ?? 0) : collapsedHeight } : undefined
 
   return (
-    <div data-slot="code-snippet" className={slots.root({ className })} {...props}>
-      {showHeader && (
-        <div data-slot="code-snippet-header" className={slots.header()}>
-          {dots && (
-            <span data-slot="code-snippet-dots" className={slots.dots()} aria-hidden>
-              <span className={slots.dot()} />
-              <span className={slots.dot()} />
-              <span className={slots.dot()} />
-            </span>
-          )}
-          {filename && (
-            <span data-slot="code-snippet-filename" className={slots.filename()}>
-              {filename}
-            </span>
-          )}
-          <span data-slot="code-snippet-lang" className={slots.langLabel()}>
-            {LANG_LABEL[lang] ?? lang}
+    <div
+      ref={rootRef}
+      data-slot="code-snippet"
+      className={slots.root({ className })}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      {...props}
+    >
+      {copyable && (
+        <>
+          <span ref={sizerA} aria-hidden className={slots.sizer({ className: "text-xs" })}>
+            Copied
           </span>
-        </div>
+          {nameSlot && (
+            <span ref={sizerB} aria-hidden className={slots.sizer({ className: "text-xs" })}>
+              {label}
+            </span>
+          )}
+        </>
+      )}
+
+      {nameSlot && (
+        <span className={slots.dock({ className: slots.lead() })}>
+          <Button
+            type="button"
+            variant="subtle"
+            size="xs"
+            onClick={copy}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            data-slot="code-snippet-copy"
+            data-active={active || copied || undefined}
+            aria-label={copied ? "Copied" : `Copy ${label}`}
+            className={slots.name()}
+          >
+            <AnimatedLabel align="end" swapKey={copied ? "copied" : active ? "copy" : "name"}>
+              {copied ? "Copied" : active ? "Copy" : label}
+            </AnimatedLabel>
+          </Button>
+        </span>
+      )}
+
+      {copyable && !nameSlot && (
+        <span className={slots.dock({ className: slots.dockFade() })}>
+          <Button
+            type="button"
+            variant="subtle"
+            size="xs"
+            onClick={copy}
+            data-slot="code-snippet-copy"
+            data-copied={copied || undefined}
+            aria-label={copied ? "Copied" : "Copy code"}
+            className={slots.copy()}
+          >
+            <AnimatedLabel swapKey={copied ? "copied" : "copy"}>{copied ? "Copied" : "Copy"}</AnimatedLabel>
+          </Button>
+        </span>
       )}
 
       <div
         data-slot="code-snippet-viewport"
         className={slots.viewport({
           className: overflows
-            ? "overflow-hidden transition-[height] duration-slow ease-out motion-reduce:transition-none"
+            ? `overflow-hidden transition-[height] duration-slow ease-out motion-reduce-fade ${expanded ? "" : "fade-b [--fade-size:6rem]"}`
             : undefined,
         })}
         style={viewportStyle}
       >
-        <Button
-          type="button"
-          iconOnly
-          variant="outline"
-          size="sm"
-          onClick={copy}
-          aria-label={copied ? "Copied" : "Copy code"}
-          tooltipPlacement="left"
-          className={slots.copy()}
-        >
-          <span className="relative flex size-4 items-center justify-center">
-            <Copy weight="bold"
-              aria-hidden
-              className={`absolute size-4 transition-[opacity,scale,filter] duration-fast ease-out ${copied ? "opacity-0 scale-[0.25] blur-[4px]" : "opacity-100 scale-100 blur-[0px]"}`}
-            />
-            <Check weight="bold"
-              aria-hidden
-              className={`absolute size-4 transition-[opacity,scale,filter] duration-fast ease-out ${copied ? "opacity-100 scale-100 blur-[0px]" : "opacity-0 scale-[0.25] blur-[4px]"}`}
-            />
-          </span>
-        </Button>
-
-        <div
-          ref={contentRef}
-          data-slot="code-snippet-scroller"
-          className={slots.scroller()}
-        >
+        <div ref={contentRef} data-slot="code-snippet-scroller" className={slots.scroller()}>
           {showLineNumbers && (
             <div
               data-slot="code-snippet-gutter"
@@ -622,6 +645,8 @@ export function CodeSnippet({
                     key={n}
                     data-slot="code-snippet-line"
                     data-diff={mark}
+                    data-highlight={(!mark && highlightLines?.includes(startLine + n)) || undefined}
+                    style={n === 0 && copyable && reserve ? { paddingRight: reserve } : undefined}
                     className={slots.line({ className: mark && LINE_MARK[mark] })}
                   >
                     {mark && (
@@ -631,7 +656,7 @@ export function CodeSnippet({
                     )}
                     {line.map((tok, i) =>
                       tok.type ? (
-                        <span key={i} className={TOKEN_CLASS[tok.type] + settle}>
+                        <span key={i} data-token={tok.type} className={TOKEN_CLASS[tok.type] + settle}>
                           {tok.value}
                         </span>
                       ) : (
@@ -661,31 +686,23 @@ export function CodeSnippet({
             </code>
           </pre>
         </div>
+      </div>
 
-        {overflows && !expanded && (
-          <span data-slot="code-snippet-fade" aria-hidden className={slots.fade()} />
-        )}
-
-        {overflows && (
+      {overflows && (
+        <div className={slots.more()}>
           <Button
             type="button"
-            variant="secondary"
-            size="sm"
-            onClick={() => setExpanded((v) => !v)}
+            variant="subtle"
+            size="xs"
             aria-expanded={expanded}
-            className={slots.toggle()}
+            onClick={() => setExpanded((v) => !v)}
           >
-            <AnimatedLabel swapKey={expanded ? "less" : "more"}>
-              {expanded ? "Show less" : "Show more"}
+            <AnimatedLabel swapKey={expanded ? "less" : "more"} align="start" className="tabular-nums">
+              {expanded ? "Show less" : wrap || hiddenCount < 1 ? "Show more" : `Show ${hiddenCount} more lines`}
             </AnimatedLabel>
-            <CaretDown
-              weight="bold"
-              aria-hidden
-              className={`size-4 caret-turn ${expanded ? "rotate-180" : ""}`}
-            />
           </Button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

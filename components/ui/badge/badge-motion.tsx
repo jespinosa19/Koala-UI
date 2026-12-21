@@ -31,7 +31,7 @@ export function BadgeText({ children, sweep, className, ...props }: BadgeTextPro
     <span
       data-slot="badge-text"
       className={cn(
-        "relative inline-grid overflow-hidden transition-[width] duration-base ease-out motion-reduce:transition-none",
+        "relative inline-grid overflow-hidden transition-[width] duration-base ease-out motion-reduce-fade",
         className,
       )}
       style={{ width }}
@@ -93,7 +93,7 @@ export function BadgeNumber({ value, className, ...props }: BadgeNumberProps) {
       {digits.map((d, i) => (
         <span key={digits.length - i} aria-hidden className="inline-block h-[1lh] overflow-hidden">
           <span
-            className="flex flex-col transition-transform duration-slow ease-out motion-reduce:transition-none"
+            className="flex flex-col transition-transform duration-slow ease-out motion-reduce-fade"
             style={{ transform: `translateY(calc(-${d} * 1lh))` }}
           >
             {DIGITS.map((n) => (
@@ -140,7 +140,7 @@ export function BadgeProgress({ value, className, ...props }: BadgeProgressProps
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c * (1 - v / 100)}
-        className="transition-[stroke-dashoffset] duration-slow ease-out motion-reduce:transition-none"
+        className="transition-[stroke-dashoffset] duration-slow ease-out motion-reduce-fade"
       />
     </svg>
   )
@@ -158,7 +158,7 @@ export function BadgeReveal({ show, className, children, ...props }: BadgeReveal
       aria-hidden={!show || undefined}
       inert={!show || undefined}
       className={cn(
-        "inline-grid transition-[grid-template-columns,opacity,filter,margin] duration-base ease-out motion-reduce:transition-none",
+        "inline-grid transition-[grid-template-columns,opacity,filter,margin] duration-base ease-out motion-reduce-fade",
         show ? "grid-cols-[1fr] opacity-100 blur-none" : "me-[calc(var(--reveal-gap,calc(var(--spacing)*2))*-1)] grid-cols-[0fr] opacity-0 blur-xs",
         className,
       )}

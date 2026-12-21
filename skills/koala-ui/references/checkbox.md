@@ -84,7 +84,9 @@ Checkbox renders only the box; pair it with a `<label htmlFor>` for an accessibl
 
 ```tsx
 <div className="flex items-start gap-3">
-  <Checkbox id="notify" defaultChecked className="mt-0.5" />
+  <span className="flex h-5 items-center">
+    <Checkbox id="notify" defaultChecked />
+  </span>
   <label htmlFor="notify" className="flex flex-col gap-0.5">
     <span className="text-sm font-medium">Email notifications</span>
     <span className="text-sm text-muted-foreground">
@@ -207,6 +209,10 @@ A set of checkboxes sharing one `string[]`. Renders a `<div role="group">`, a co
 | data-disabled | Present when the group is disabled. |
 
 ## FAQ
+
+### Why does the box pulse when I check it?
+
+Checking it sends the soft grey ring off its edge once, the [ring pulse](https://www.koalaui.com/docs/foundations/motion.md#ring-pulse-the-hit-of-turning-something-on), which only the Checkbox plays. Turning it off stays still, and with reduced motion the halo only fades in place.
 
 ### When should I use a Checkbox versus a Switch?
 

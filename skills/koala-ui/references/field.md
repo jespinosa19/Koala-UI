@@ -345,7 +345,7 @@ Fields are rounded rectangles, not pills: sm 12, md 14 and lg 16, the same corne
       </FormSection>
 
       <DialogFooter>
-        <Button type="button" variant="ghost">Cancel</Button>
+        <Button type="button" variant="outline">Cancel</Button>
         <Button type="submit">Create account</Button>
       </DialogFooter>
     </form>
@@ -519,4 +519,4 @@ Use FieldGroup instead. A Field wraps one control because a label needs exactly 
 - Components and helpers: `Field`, `FieldError`, `FieldLabel`, `FieldHint`, `FieldGroup`, `FieldGroupLabel`, `FieldRow`, `fieldVariants`, `fieldGroupVariants`
 - Types: `FieldProps`, `FieldErrorProps`, `FieldValidity`, `FieldValidityKey`, `FieldLabelProps`, `FieldHintProps`, `FieldGroupProps`, `FieldGroupLabelProps`, `FieldRowProps`
 - Koala components it installs with it: `label`
-- Koala lib helpers it uses: `field-context`, `field-group-context`, `form-context`, `motion`, `tv`
+- Koala lib helpers it uses: `field-context`, `field-group-context`, `form-context`, `labels`, `motion`, `tv`

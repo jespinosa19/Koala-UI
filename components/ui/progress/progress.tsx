@@ -49,10 +49,18 @@ export const progressVariants = tv({
       warning: { indicator: "bg-warning" },
       destructive: { indicator: "bg-destructive" },
       info: { indicator: "bg-info" },
+      "chart-1": { indicator: "bg-chart-1" },
+      "chart-2": { indicator: "bg-chart-2" },
+      "chart-3": { indicator: "bg-chart-3" },
+      "chart-4": { indicator: "bg-chart-4" },
+      "chart-5": { indicator: "bg-chart-5" },
+      "chart-6": { indicator: "bg-chart-6" },
+      "chart-7": { indicator: "bg-chart-7" },
+      "chart-8": { indicator: "bg-chart-8" },
     },
     transition: {
       smooth: {
-        indicator: "transition-[width] duration-base ease-out motion-reduce:transition-none",
+        indicator: "transition-[width] duration-base ease-out motion-reduce-fade",
       },
       none: { indicator: "transition-none" },
     },
@@ -74,7 +82,7 @@ export const progressVariants = tv({
     {
       orientation: "vertical",
       transition: "smooth",
-      className: { indicator: "transition-[height] duration-base ease-out motion-reduce:transition-none" },
+      className: { indicator: "transition-[height] duration-base ease-out motion-reduce-fade" },
     },
   ],
   defaultVariants: {

@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive, Slot } from "radix-ui"
-import { X, CaretLeft } from "koala-icons"
+import { X, CaretLeft } from "@/lib/icons"
 
-import { DensityProvider, useDensity, type Density } from "@/lib/density"
+import { ContainerControlSize } from "@/lib/surface"
 import { cn } from "@/lib/utils"
 import { createContext } from "@/lib/create-context"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -44,26 +44,26 @@ export const drawerVariants = tv({
       "data-[swipe=dragging]:transition-none data-[swipe=release]:duration-fast",
     ],
     handle: [
-      "mx-auto h-1.5 w-12 shrink-0 cursor-grab rounded-full bg-border transition-colors duration-fast ease-out active:cursor-grabbing hover:bg-muted-foreground/40",
+      "mx-auto mt-2 h-1.5 w-12 shrink-0 cursor-grab rounded-full bg-border transition-colors duration-fast ease-out active:cursor-grabbing hover:bg-muted-foreground/40",
       "relative before:absolute before:-inset-x-6 before:-inset-y-[17px] before:content-['']",
     ],
     close: [
-      "absolute top-4 right-4 z-10 inline-flex cursor-pointer items-center justify-center rounded-md",
+      "absolute top-4 right-4 z-10 inline-flex size-6 cursor-pointer items-center justify-center rounded-md",
       "text-muted-foreground transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       hitBoxPositioned,
     ],
-    header: "flex flex-col",
-    body: "min-h-0 flex-1 overflow-y-auto overscroll-contain",
-    footer: "mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-    title: "leading-none font-semibold tracking-tight text-pretty",
+    header: "flex flex-col gap-1 p-4 pb-3",
+    body: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1",
+    footer: "mt-auto flex flex-col-reverse gap-2 p-4 pt-3 sm:flex-row sm:justify-end",
+    title: "text-base leading-tight font-semibold text-pretty",
     description: "text-sm text-pretty text-muted-foreground",
     nav: "relative overflow-hidden transition-[height] duration-base ease-drawer",
     view: "flex flex-col",
     navBack: [
-      "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md",
+      "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md",
       "text-muted-foreground transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -82,7 +82,6 @@ export const drawerVariants = tv({
       },
       bottom: {
         content: "inset-x-0 bottom-0 w-full rounded-t-xl border-t pb-[env(safe-area-inset-bottom)] motion-safe:starting:translate-y-full motion-safe:data-[state=closed]:translate-y-full",
-        handle: "mt-1",
       },
       left: {
         content: "left-(--drawer-gap) motion-safe:starting:-translate-x-[calc(100%+var(--drawer-gap))] motion-safe:data-[state=closed]:-translate-x-[calc(100%+var(--drawer-gap))]",
@@ -91,10 +90,6 @@ export const drawerVariants = tv({
     floating: {
       true: {},
       false: {},
-    },
-    density: {
-      comfortable: { handle: "mt-3", close: "size-7", navBack: "size-7", header: "gap-1.5 p-6 pb-4", body: "px-6 py-1", footer: "p-6 pt-4", title: "text-lg" },
-      compact: { handle: "mt-2", close: "size-6", navBack: "size-6", header: "gap-1 p-4 pb-3", body: "px-4 py-1", footer: "p-4 pt-3", title: "text-base" },
     },
     size: {
       sm: {},
@@ -133,7 +128,6 @@ export const drawerVariants = tv({
   defaultVariants: {
     side: "right",
     size: "md",
-    density: "comfortable",
     floating: true,
   },
 })
@@ -420,7 +414,6 @@ export function DrawerContent({
   children,
   side,
   size,
-  density,
   floating,
   showClose = true,
   closeLabel,
@@ -449,8 +442,7 @@ export function DrawerContent({
     },
   })
   const resolvedSide = side ?? "right"
-  const resolvedDensity = useDensity(density)
-  const slots = drawerVariants({ side: resolvedSide, size, density: resolvedDensity, floating, contained: !!container })
+  const slots = drawerVariants({ side: resolvedSide, size, floating, contained: !!container })
 
   const { overlayRef, swipe } = useDrawerSwipe(resolvedSide, swipeToClose, () => {
     if (!guard) return false
@@ -489,7 +481,7 @@ export function DrawerContent({
                 <DialogDescription>{copy.description ?? labels.discardDescription}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
-                <Button variant="ghost" onClick={() => setConfirming(false)}>
+                <Button variant="outline" onClick={() => setConfirming(false)}>
                   {copy.cancelLabel ?? labels.discardCancel}
                 </Button>
                 <Button
@@ -516,7 +508,7 @@ export function DrawerContent({
               {...swipe?.regionProps}
             />
           )}
-          <DensityProvider density={resolvedDensity}>{children}</DensityProvider>
+          {children}
         </DrawerProvider>
 
         {showClose && (
@@ -586,9 +578,13 @@ export function DrawerBody({ className, ref, onScroll, ...props }: React.Compone
   )
 }
 
-export function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
+export function DrawerFooter({ className, children, ...props }: React.ComponentProps<"div">) {
   const { slots } = useDrawerContext("DrawerFooter")
-  return <div data-slot="drawer-footer" className={slots.footer({ className })} {...props} />
+  return (
+    <div data-slot="drawer-footer" className={slots.footer({ className })} {...props}>
+      <ContainerControlSize>{children}</ContainerControlSize>
+    </div>
+  )
 }
 
 export function DrawerTitle({
@@ -796,4 +792,3 @@ export function DrawerNavBack({
   )
 }
 
-export type { Density }

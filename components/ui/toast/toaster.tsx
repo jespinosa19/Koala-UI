@@ -9,10 +9,10 @@ import { type ToastAppearance, dismissAnchoredToasts, useToastStore } from "./us
 import { AnchoredToast, ToastItem } from "./toast"
 
 const MAX_COLLAPSED_VISIBLE = 3
-const COLLAPSED_OFFSET = 16
+const COLLAPSED_OFFSET = 10
 const COLLAPSED_SCALE = 0.04
-const EXPANDED_GAP = 16
-const FALLBACK_H = 56
+const EXPANDED_GAP = 8
+const FALLBACK_H = 44
 
 const EXPAND_TRANSITION   = `transform ${duration.base}ms ${easing.out}, opacity ${duration.fast}ms ${easing.out}`
 const COLLAPSE_TRANSITION = `transform ${duration.base}ms ${easing.inOut}, opacity ${duration.fast}ms ${easing.out}`
@@ -49,7 +49,7 @@ export function Toaster({
   style,
   appearance = "card",
   countdown = false,
-  swipeDirection = "right",
+  swipeDirection = "down",
   swipeThreshold,
   onMouseEnter,
   onMouseMove,
@@ -164,7 +164,7 @@ export function Toaster({
   return (
     <>
       {stacked.length > 0 && (
-        <ToastPrimitive.Provider swipeDirection={swipeDirection} swipeThreshold={swipeThreshold}>
+        <ToastPrimitive.Provider swipeDirection={swipeDirection} swipeThreshold={Infinity}>
           {stacked.map((t) => (
             <ToastItem
               key={`${t.id}:${t.epoch}`}
@@ -176,6 +176,8 @@ export function Toaster({
               onHeightChange={handleHeightChange}
               onExpand={handleExpand}
               onCollapse={handleCollapse}
+              swipeDirection={swipeDirection}
+              swipeThreshold={swipeThreshold}
             />
           ))}
 
@@ -209,7 +211,7 @@ export function Toaster({
             }}
             className={cn(
               "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[100]",
-              "w-[380px] max-w-[calc(100vw-2rem)]",
+              "w-[360px] max-w-[calc(100vw-2rem)]",
               "m-0 list-none p-0 outline-none",
               className,
             )}

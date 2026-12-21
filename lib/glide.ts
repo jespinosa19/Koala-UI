@@ -25,11 +25,11 @@ export interface Glide<T extends HTMLElement> {
 export const glideIndicator = [
   "pointer-events-none absolute left-0 top-0",
   "transition-opacity duration-fast ease-out",
-  "motion-reduce:transition-none",
+  "motion-reduce-fade",
 ]
 
 export const glideMoving =
-  "transition-[translate,width,height,opacity] duration-base ease-out motion-reduce:transition-none"
+  "transition-[translate,width,height,opacity] duration-fast ease-out motion-reduce-fade"
 
 interface Box {
   x: number
@@ -54,13 +54,24 @@ export function useGlide<T extends HTMLElement = HTMLDivElement>(
   const shownRef = React.useRef(false)
   const settleFrame = React.useRef(0)
 
-  const place = React.useCallback((el: HTMLElement | null) => {
+  const place = React.useCallback((el: HTMLElement | null, follow = false) => {
     if (!el) {
       shownRef.current = false
       setShown(false)
       return
     }
     const next = { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }
+    if (shownRef.current && follow) {
+      cancelAnimationFrame(settleFrame.current)
+      ReactDOM.flushSync(() => {
+        setAnimate(false)
+        setBox(next)
+      })
+      settleFrame.current = requestAnimationFrame(() => {
+        settleFrame.current = requestAnimationFrame(() => setAnimate(true))
+      })
+      return
+    }
     if (shownRef.current) {
       setBox(next)
       return
@@ -120,10 +131,19 @@ export function useGlide<T extends HTMLElement = HTMLDivElement>(
         const resizes = new ResizeObserver(() => {
           const root = rootRef.current
           const hovered = root?.querySelector<HTMLElement>(`${items}:hover`)
-          if (hovered) place(hovered)
+          if (hovered) place(hovered, true)
         })
-        resizes.observe(node)
-        cleanups.push(() => resizes.disconnect())
+        const watch = () => {
+          resizes.observe(node)
+          for (const item of node.querySelectorAll(items)) resizes.observe(item)
+        }
+        watch()
+        const added = new MutationObserver(watch)
+        added.observe(node, { childList: true, subtree: true })
+        cleanups.push(() => {
+          resizes.disconnect()
+          added.disconnect()
+        })
       }
 
       const frame = requestAnimationFrame(() => setAnimate(true))

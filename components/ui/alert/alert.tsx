@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { CheckCircle, Warning, XCircle, Info, X } from "koala-icons"
+import { CheckCircle, Warning, XCircle, Info, X } from "@/lib/icons"
 
 import { createContext } from "@/lib/create-context"
-import { ControlSizeProvider, type ControlSize } from "@/lib/density"
+import { ControlSizeProvider, type ControlSize } from "@/lib/surface"
 import { tv, type VariantProps } from "@/lib/tv"
 
 export const alertVariants = tv({
@@ -13,7 +13,7 @@ export const alertVariants = tv({
       "relative flex w-full items-start rounded-lg ring-1",
       "transition-colors duration-fast ease-out",
     ],
-    iconWrap: "mt-px shrink-0",
+    iconWrap: "flex h-lh shrink-0 items-center leading-snug",
     content: "flex min-w-0 flex-1 flex-col gap-0.5",
     title: "font-semibold leading-snug text-balance text-foreground",
     description: "text-pretty leading-snug text-muted-foreground",
@@ -52,15 +52,15 @@ export const alertVariants = tv({
     },
     size: {
       sm: {
-        root: "gap-2.5 p-3 text-xs",
+        root: "gap-2 p-3 text-xs",
         iconWrap: "[&_svg]:size-4",
         title: "text-xs",
         description: "text-xs",
         close: "size-5 [&_svg]:size-3 before:absolute before:-inset-2.5 before:content-['']",
       },
       md: {
-        root: "gap-3 p-4 text-sm",
-        iconWrap: "mt-0 [&_svg]:size-5",
+        root: "gap-2 p-4 text-sm",
+        iconWrap: "[&_svg]:size-4",
         title: "text-sm",
         description: "text-sm",
         close: "size-6 [&_svg]:size-3.5 before:absolute before:-inset-2 before:content-['']",

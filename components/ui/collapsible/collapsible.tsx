@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "radix-ui"
-import { CaretDown, CaretRight, Plus } from "koala-icons"
+import { CaretDown, CaretRight, Plus } from "@/lib/icons"
 
 import "@/lib/disclosure"
 import { createContext } from "@/lib/create-context"
