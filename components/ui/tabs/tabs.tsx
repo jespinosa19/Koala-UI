@@ -109,12 +109,6 @@ export const tabsVariants = tv({
       },
       false: {},
     },
-    bleed: {
-      true: {
-        list: "-mx-(--page-inset,0px) w-[calc(100%+var(--page-inset,0px)*2)] max-w-none self-stretch px-(--page-inset,0px)",
-      },
-      false: {},
-    },
   },
   compoundVariants: [
     {
@@ -243,11 +237,9 @@ export function Tabs({ className, variant: variantProp, collapse, orientation, .
   )
 }
 
-export interface TabsListProps extends React.ComponentProps<typeof TabsPrimitive.List> {
-  bleed?: boolean
-}
+export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>
 
-export function TabsList({ className, children, bleed = false, ...props }: TabsListProps) {
+export function TabsList({ className, children, ...props }: TabsListProps) {
   const { slots, variant } = useTabsContext("Tabs.List")
   const listRef = React.useRef<HTMLDivElement>(null)
   const indicator = useActiveIndicator(listRef, variant)
@@ -256,7 +248,7 @@ export function TabsList({ className, children, bleed = false, ...props }: TabsL
     <TabsPrimitive.List
       ref={listRef}
       data-slot="tabs-list"
-      className={slots.list({ bleed, className })}
+      className={slots.list({ className })}
       {...props}
     >
       <TabsIndicator slots={slots} {...indicator} />

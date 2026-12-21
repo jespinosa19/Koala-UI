@@ -316,7 +316,6 @@ The row of triggers, Radix `Tabs.List`, with the sliding indicator inside. Scrol
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | loop | boolean | true | Whether arrow keys wrap from the last tab to the first. |
-| bleed | boolean | false | Runs the list, and the `line` rule under it, past the page's side padding to both edges of the pane, the way a full-bleed table does. |
 
 | Data attribute | Description |
 | --- | --- |

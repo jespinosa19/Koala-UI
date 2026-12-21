@@ -5540,7 +5540,7 @@
         "components/ui/data-table/data-table.tsx",
         "components/ui/data-table/index.ts"
       ],
-      "hash": "377dbb2f41cc4225"
+      "hash": "ac4c28024739c46b"
     },
     {
       "name": "date-picker",
@@ -7165,7 +7165,7 @@
         "components/sections/feature-section-1/index.ts",
         "components/sections/feature-section-1/tiles.tsx"
       ],
-      "hash": "9fec22e6dc8acc4b"
+      "hash": "7dc3cd23a1977cd5"
     },
     {
       "name": "feature-section-10",
@@ -15168,7 +15168,7 @@
         "components/pages/settings-notifications/settings-notifications.tsx",
         "components/pages/settings-notifications/settings-shell.tsx"
       ],
-      "hash": "4005ff8ece37203e"
+      "hash": "31105d280abf15fd"
     },
     {
       "name": "settings-security",
@@ -15205,7 +15205,7 @@
         "components/pages/settings-security/settings-security.tsx",
         "components/pages/settings-security/settings-shell.tsx"
       ],
-      "hash": "517ba1319f86d4ed"
+      "hash": "29582b4bee649bcf"
     },
     {
       "name": "settings-team",
@@ -16808,7 +16808,7 @@
         "components/ui/table/table-cells.tsx",
         "components/ui/table/table.tsx"
       ],
-      "hash": "038bd0a3ade0160e"
+      "hash": "5b92a260545153a6"
     },
     {
       "name": "table-of-contents",
@@ -16829,7 +16829,7 @@
         "components/ui/table-of-contents/index.ts",
         "components/ui/table-of-contents/table-of-contents.tsx"
       ],
-      "hash": "37ce7228fe77d4d4"
+      "hash": "6ccf4b76e7b816b4"
     },
     {
       "name": "tablet-frame",
@@ -16873,7 +16873,7 @@
         "components/ui/tabs/index.ts",
         "components/ui/tabs/tabs.tsx"
       ],
-      "hash": "b9f10df212027bda"
+      "hash": "030328354632f76f"
     },
     {
       "name": "tags-input",
@@ -18110,7 +18110,7 @@
         "components/pages/vendor-summary/index.ts",
         "components/pages/vendor-summary/vendor-summary.tsx"
       ],
-      "hash": "0366f66652209cf7"
+      "hash": "274d7690c4a3614c"
     },
     {
       "name": "video-player",

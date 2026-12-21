@@ -293,7 +293,7 @@ Yes, each surface is finished and working on its own, and the plan records where
 
 ### Will my product still look like my brand?
 
-Yes. Your color goes in --brand, your corners in --radius and your faces in --font-sans and --font-heading, and every component follows them. A custom palette is a theme of your own.
+Yes. Your color goes in --brand, your corners in --radius and your faces in --font-sans and --font-heading, and every component follows them. A custom palette is a theme of your own. To keep a look you already have, read Keeping your look.
 
 ### My app is ten years old. Is it too late?
 

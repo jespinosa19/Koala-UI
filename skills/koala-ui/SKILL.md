@@ -76,6 +76,10 @@ whole interface on Koala and nothing of the old one left, so the job ends when i
 - Handlers, validation, data fetching and analytics stay exactly as they were. A changed URL
   redirects from the old one.
 - Never skip or weaken a check to move on. If something fails or cannot be moved, say so.
+- When the user wants to keep the look they already have (their colors, corners, type and depth)
+  on Koala's components, follow [references/keep-look.md](references/keep-look.md) instead: it reads
+  the look into a theme of their own, lists what stays Koala's, then runs the same swap and cleanup.
+  The look lives in that theme only, never in overrides.
 - A project coming from shadcn/ui follows [references/shadcn.md](references/shadcn.md): remove each
   shadcn file and its overrides, add Koala's, accept what is lost, and end with nothing of shadcn
   left. One coming from AI Elements reads
