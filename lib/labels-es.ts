@@ -299,6 +299,17 @@ export const labelsEs: Labels = {
     collapse: "Plegar",
     focusAgent: (name) => `Ver solo a ${name}`,
   },
+  itemNav: {
+    previous: "Anterior",
+    next: "Siguiente",
+    position: (position, count) => `${position} de ${count}`,
+  },
+  messageBranch: {
+    group: "Versiones",
+    previous: "Versión anterior",
+    next: "Versión siguiente",
+    position: (position, count) => `Versión ${position} de ${count}`,
+  },
   notificationInbox: {
     list: "Notificaciones",
     detail: "Notificación",

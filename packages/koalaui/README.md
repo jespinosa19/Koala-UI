@@ -22,48 +22,56 @@ npx koalaui-cli@latest add button card dialog
 npx koalaui-cli@latest list
 ```
 
-`init` works out whether the project is Next.js, TanStack Start, React Router, Astro or plain Vite, and finds the stylesheet that imports Tailwind wherever it lives. It writes the tokens to `koala.css` and imports them from that stylesheet, and installs `lib/utils.ts`, `lib/tv.ts` and `components/theme-provider.tsx`. It warns about anything in your stylesheet that would override the themes (its own `--background`, `--radius` or dark variant).
+`init` works out whether the project is Next.js, TanStack Start, React Router, Astro or plain Vite, and finds the stylesheet that imports Tailwind wherever it lives. It writes the tokens to `koala.css` and imports them from that stylesheet, and installs `lib/utils.ts`, `lib/tv.ts`, `components/theme-provider.tsx` and `components/scrollbar-provider.tsx`. It warns about anything in your stylesheet that would override the themes (its own `--background`, `--radius` or dark variant).
 
 ### Next.js
 
-The tokens go to `app/koala.css`, imported from `app/globals.css` (a create-next-app starter stylesheet is replaced, since its colors fight the themes). Wire the fonts and the theme in your root layout:
+The tokens go to `app/koala.css`, imported from `app/globals.css` (a create-next-app starter stylesheet is replaced, since its colors fight the themes). Wire the fonts, the theme and the scrollbars in your root layout:
 
 ```tsx
 import { Inter, DM_Sans } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
+import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const heading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", axes: ["opsz"] })
 
-// <html suppressHydrationWarning className={`${sans.variable} ${heading.variable}`}>
-//   <body><ThemeProvider>{children}</ThemeProvider></body>
+// <html suppressHydrationWarning data-scrollbar="mac" className={`${sans.variable} ${heading.variable}`}>
+//   <body><ThemeProvider><ScrollbarProvider>{children}</ScrollbarProvider></ThemeProvider></body>
 ```
 
 ### Vite
 
-Everything lands under `src/`: the tokens in `src/styles/koala.css`, imported from `src/index.css`. There is no `next/font`, so `init` wires the faces itself: it installs `@fontsource-variable/inter` and `@fontsource-variable/dm-sans` and declares `--font-sans` / `--font-heading` in the stylesheet. They ship with your app and need no font CDN, which also suits a Tauri or Electron shell with a strict content policy. Wrap the app in the theme provider in `src/main.tsx`:
+Everything lands under `src/`: the tokens in `src/styles/koala.css`, imported from `src/index.css`. There is no `next/font`, so `init` wires the faces itself: it installs `@fontsource-variable/inter` and `@fontsource-variable/dm-sans` and declares `--font-sans` / `--font-heading` in the stylesheet. They ship with your app and need no font CDN, which also suits a Tauri or Electron shell with a strict content policy. Wrap the app in the theme and scrollbar providers in `src/main.tsx`:
 
 ```tsx
 import { ThemeProvider } from "@/components/theme-provider"
+import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <ScrollbarProvider>
+        <App />
+      </ScrollbarProvider>
     </ThemeProvider>
   </StrictMode>,
 )
 ```
 
-A single-theme app pins it: `<ThemeProvider forcedTheme="dark">`. `init` adds the `@/*` alias to a tsconfig that is plain JSON; one with comments (create-vite's) gets the line to add by hand, in `tsconfig.json` and `tsconfig.app.json`, and Vite needs it too (`resolve.alias`).
+A single-theme app pins it: `<ThemeProvider forcedTheme="dark">`. The scrollbar style is set in `index.html` (see Scrollbars below). `init` adds the `@/*` alias to a tsconfig that is plain JSON; one with comments (create-vite's) gets the line to add by hand, in `tsconfig.json` and `tsconfig.app.json`, and Vite needs it too (`resolve.alias`).
 
 ### TanStack Start, React Router and Astro
 
-The fonts and tokens are wired like in Vite, into the stylesheet each generator writes (`src/styles.css`, `app/app.css`, `src/styles/global.css`), and the `@/*` alias is added for you; their Vite configs already read it. A React Router app keeps Koala's files under `app/`, beside its own code. What is left is the theme provider:
+The fonts and tokens are wired like in Vite, into the stylesheet each generator writes (`src/styles.css`, `app/app.css`, `src/styles/global.css`), and the `@/*` alias is added for you; their Vite configs already read it. A React Router app keeps Koala's files under `app/`, beside its own code. What is left are the theme and scrollbar providers:
 
-- **TanStack Start**: around `{children}` in `RootDocument` (`src/routes/__root.tsx`), with `suppressHydrationWarning` on `<html>`.
-- **React Router**: around `{children}` in `Layout` (`app/root.tsx`), with `suppressHydrationWarning` on `<html>`.
-- **Astro**: inside each React island, since islands share no React root. Import the stylesheet from your layout's frontmatter if no page does yet; `init` says when.
+- **TanStack Start**: around `{children}` in `RootDocument` (`src/routes/__root.tsx`), with `suppressHydrationWarning` and `data-scrollbar` on `<html>`.
+- **React Router**: around `{children}` in `Layout` (`app/root.tsx`), with `suppressHydrationWarning` and `data-scrollbar` on `<html>`.
+- **Astro**: the theme provider inside each React island, since islands share no React root, and `ScrollbarProvider` in one of them; `data-scrollbar` goes on `<html>` in your layout. Import the stylesheet from your layout's frontmatter if no page does yet; `init` says when.
+
+### Scrollbars
+
+`koala.css` styles every scroller in the document, menus and dialogs included, from one attribute on `<html>`: `data-scrollbar="native | mac | windows | hidden"`. Leave it off and the browser draws its own bar, exactly as before Koala. Set it in the markup, so the bar is right from the first paint, and mount `ScrollbarProvider` once: it shows the macOS bar while you scroll (without it, that bar only appears under the pointer), runs `data-scroll-lock="free"` (the page keeps scrolling under a dialog), and gives a settings screen `useScrollbar()` to switch the style. <https://www.koalaui.com/docs/foundations/scrollbars>
 
 ### Coming from shadcn/ui
 

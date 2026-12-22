@@ -2,7 +2,7 @@
   "$comment": "Written by `npm run skill`. The files `koalaui skill` installs, relative to this skill's folder.",
   "name": "koala-ui",
   "path": "skills/koala-ui",
-  "hash": "a510c4ac4d244ef8",
+  "hash": "aaa61defbc263206",
   "files": [
     "SKILL.md",
     "references/accordion.md",

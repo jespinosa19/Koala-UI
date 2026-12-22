@@ -319,6 +319,17 @@ export const defaultLabels = {
     collapse: "Collapse",
     focusAgent: (name: string) => `Show only ${name}`,
   },
+  itemNav: {
+    previous: "Previous",
+    next: "Next",
+    position: (position: number, count: number) => `${position} of ${count}`,
+  },
+  messageBranch: {
+    group: "Versions",
+    previous: "Previous version",
+    next: "Next version",
+    position: (position: number, count: number) => `Version ${position} of ${count}`,
+  },
   notificationInbox: {
     list: "Notifications",
     detail: "Notification",

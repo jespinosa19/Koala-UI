@@ -600,23 +600,29 @@ function wireStylesheet(root, stylesheet, koalaPath, fonts) {
 const LAYOUT_SNIPPET = `
     import { Inter, DM_Sans } from "next/font/google"
     import { ThemeProvider } from "@/components/theme-provider"
+    import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
     const sans = Inter({ subsets: ["latin"], variable: "--font-sans" })
     const heading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", axes: ["opsz"] })
 
-    <html lang="en" suppressHydrationWarning className={\`\${sans.variable} \${heading.variable}\`}>
+    <html lang="en" suppressHydrationWarning data-scrollbar="mac" className={\`\${sans.variable} \${heading.variable}\`}>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ScrollbarProvider>{children}</ScrollbarProvider>
+        </ThemeProvider>
       </body>
     </html>`
 
 const ENTRY_SNIPPET = `
     import { ThemeProvider } from "@/components/theme-provider"
+    import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
     createRoot(document.getElementById("root")!).render(
       <StrictMode>
         <ThemeProvider>
-          <App />
+          <ScrollbarProvider>
+            <App />
+          </ScrollbarProvider>
         </ThemeProvider>
       </StrictMode>
     )`
@@ -629,12 +635,15 @@ const viteAliasSnippet = (base) => `
 // hydrates, so it carries suppressHydrationWarning.
 const rootLayoutSnippet = (fn) => `
     import { ThemeProvider } from "@/components/theme-provider"
+    import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
     // in ${fn}
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scrollbar="mac">
       <head>...</head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ScrollbarProvider>{children}</ScrollbarProvider>
+        </ThemeProvider>
         ...
       </body>
     </html>`
@@ -654,14 +663,32 @@ const ISLAND_SNIPPET = `
 
     // in a page or layout: <Hero client:load />`
 
+/**
+ * koala.css carries the scrollbar styles, keyed on `data-scrollbar` on <html>; with no attribute the
+ * browser draws its own bar. ScrollbarProvider (an init file) shows the macOS bar while scrolling,
+ * runs the `free` scroll lock and lets a settings screen switch the style.
+ */
+const SCROLLBAR_NOTE = `
+    Scrollbars: data-scrollbar on <html> picks the bar (native | mac | windows | hidden; leave it
+    off for the browser's own). ScrollbarProvider shows the macOS bar while you scroll.`
+/** @type {Record<string, string>} */
+const SCROLLBAR_NOTES = {
+  vite: SCROLLBAR_NOTE.replace("on <html>", "on <html> in index.html"),
+  react: SCROLLBAR_NOTE.replace("on <html>", "on <html> in index.html"),
+  astro: SCROLLBAR_NOTE.replace("on <html>", "on <html> in your layout").replace(
+    "ScrollbarProvider shows",
+    "A ScrollbarProvider in one island shows"
+  ),
+}
+
 /** The theme step of init's next steps, per framework. */
 const THEME_STEPS = {
-  next: { title: "Wire the fonts and the theme in your root layout", file: (b) => (b ? `${b}/app/layout.tsx` : "app/layout.tsx"), snippet: LAYOUT_SNIPPET },
-  "tanstack-start": { title: "Wrap the root route in the theme provider", file: () => "src/routes/__root.tsx", snippet: rootLayoutSnippet("RootDocument") },
-  "react-router": { title: "Wrap the root layout in the theme provider", file: () => "app/root.tsx", snippet: rootLayoutSnippet("Layout") },
+  next: { title: "Wire the fonts, the theme and the scrollbars in your root layout", file: (b) => (b ? `${b}/app/layout.tsx` : "app/layout.tsx"), snippet: LAYOUT_SNIPPET },
+  "tanstack-start": { title: "Wrap the root route in the theme and scrollbar providers", file: () => "src/routes/__root.tsx", snippet: rootLayoutSnippet("RootDocument") },
+  "react-router": { title: "Wrap the root layout in the theme and scrollbar providers", file: () => "app/root.tsx", snippet: rootLayoutSnippet("Layout") },
   astro: { title: "Wrap each React island in the theme provider", file: () => "islands share no React root", snippet: ISLAND_SNIPPET },
-  vite: { title: "Wrap your app in the theme provider", file: () => "src/main.tsx", snippet: ENTRY_SNIPPET },
-  react: { title: "Wrap your app in the theme provider", file: () => "your entry file", snippet: ENTRY_SNIPPET },
+  vite: { title: "Wrap your app in the theme and scrollbar providers", file: () => "src/main.tsx", snippet: ENTRY_SNIPPET },
+  react: { title: "Wrap your app in the theme and scrollbar providers", file: () => "your entry file", snippet: ENTRY_SNIPPET },
 }
 
 /**
@@ -804,6 +831,7 @@ async function cmdInit(reg, opts) {
   const theme = THEME_STEPS[fw]
   log(`  ${step++}. ${theme.title} ${c.dim(`(${theme.file(w.base)})`)}:`)
   log(c.dim(theme.snippet))
+  log(c.dim(SCROLLBAR_NOTES[fw] ?? SCROLLBAR_NOTE))
   if (fw !== "next") log(c.dim(`    For a single-theme app, pin it: <ThemeProvider forcedTheme="dark">`))
   if (fw !== "next" && !fonts)
     log(

@@ -33,15 +33,19 @@ npx koalaui-cli@latest skill                 # refresh this skill
 ```
 
 - `init` writes the tokens to `koala.css`, imports them from the stylesheet that imports Tailwind,
-  and adds `lib/utils.ts` (`cn`), `lib/tv.ts` (the `tv` wrapper) and
-  `components/theme-provider.tsx`. It tells Next.js and Vite apart:
+  and adds `lib/utils.ts` (`cn`), `lib/tv.ts` (the `tv` wrapper),
+  `components/theme-provider.tsx` and `components/scrollbar-provider.tsx`. It tells Next.js and Vite apart:
   - **Next.js:** tokens in `app/koala.css`, imported from `app/globals.css`. The root layout loads
     Inter as `--font-sans` and DM Sans as `--font-heading` with `next/font`, and wraps the `<body>`
-    content in `ThemeProvider`.
+    content in `ThemeProvider` > `ScrollbarProvider`.
   - **Vite:** everything under `src/`, tokens in `src/styles/koala.css`, imported from
     `src/index.css`, where `init` also wires both faces from `@fontsource-variable`. `src/main.tsx`
-    wraps `<App />` in `ThemeProvider`.
+    wraps `<App />` in `ThemeProvider` > `ScrollbarProvider`.
 - A single-theme app pins it: `<ThemeProvider forcedTheme="dark">`.
+- Scrollbars: `data-scrollbar` on `<html>` picks the bar for every scroller (`native`, `mac`,
+  `windows`, `hidden`; no attribute = the browser's own). Set it in the markup, not in an effect.
+  `ScrollbarProvider` must be mounted for `mac` (it shows the bar while scrolling) and for
+  `data-scroll-lock="free"`; `useScrollbar()` switches the style at runtime.
 - Coming from shadcn/ui: migrating is remove, then add, never replace. Delete each shadcn file and
   every call-site override aimed at its look, then `add` Koala's: what the project customised in
   shadcn is lost unless it fits Koala's tokens, and nothing brings it back with `className`. `init`
@@ -346,6 +350,7 @@ the user the component is Pro instead of rebuilding it.
 - Hold Button (`hold-button`)
 - Ink Tray (`ink-tray`)
 - Island (`island`)
+- Item Nav (`item-nav`)
 - Job Card (`job-card`)
 - Keypad (`keypad`)
 - Layout (`layout`)
@@ -358,6 +363,7 @@ the user the component is Pro instead of rebuilding it.
 - Mention (`mention`)
 - Menu Grid (`menu-grid`)
 - Meter (`meter`)
+- Milestone List (`milestone-list`)
 - Model Cost (`model-cost`)
 - Model Selector (`model-selector`)
 - Modifier Picker (`modifier-picker`)

@@ -20,13 +20,17 @@
       {
         "from": "components/theme-provider.tsx",
         "to": "components/theme-provider.tsx"
+      },
+      {
+        "from": "components/scrollbar-provider.tsx",
+        "to": "components/scrollbar-provider.tsx"
       }
     ],
     "lib": [
       "utils",
       "tv"
     ],
-    "hash": "40943a958f8678c7"
+    "hash": "afa38becd637fa0d"
   },
   "items": [
     {
@@ -813,6 +817,7 @@
         "code-snippet",
         "dropdown-menu",
         "empty-state",
+        "item-nav",
         "skeleton",
         "spinner",
         "tabs"
@@ -827,7 +832,7 @@
         "components/ui/artifact/artifact.tsx",
         "components/ui/artifact/index.ts"
       ],
-      "hash": "a23ce8c5de6aa03a"
+      "hash": "3d5a01f5d0c09c64"
     },
     {
       "name": "aspire",
@@ -2634,7 +2639,8 @@
       "description": "A slide viewer with a clickable indicator. The track slides or fades between full-width or peeking slides, arrow keys step it, autoplay counts down in the indicator…",
       "dependencies": {},
       "registryDependencies": [
-        "button"
+        "button",
+        "item-nav"
       ],
       "libDependencies": [
         "create-context",
@@ -2648,7 +2654,7 @@
         "components/ui/carousel/carousel.tsx",
         "components/ui/carousel/index.ts"
       ],
-      "hash": "190cfa5a6c7d7e64"
+      "hash": "a90865ba3bb0a56d"
     },
     {
       "name": "category-preview-section-1",
@@ -3034,6 +3040,7 @@
         "card",
         "checkbox",
         "chip",
+        "item-nav",
         "popover",
         "radio-group",
         "textarea"
@@ -3058,7 +3065,7 @@
         "components/ui/chat/message-record.tsx",
         "components/ui/chat/message-selection.tsx"
       ],
-      "hash": "c7a71a7821042a98"
+      "hash": "5e1f9d44eb067842"
     },
     {
       "name": "chat-agents",
@@ -3595,7 +3602,8 @@
       "dependencies": {},
       "registryDependencies": [
         "badge",
-        "hover-card"
+        "hover-card",
+        "item-nav"
       ],
       "libDependencies": [
         "create-context",
@@ -3607,7 +3615,7 @@
         "components/ui/citation/citation.tsx",
         "components/ui/citation/index.ts"
       ],
-      "hash": "97cd724e576db025"
+      "hash": "e0ffef4b8cb2d776"
     },
     {
       "name": "code-highlighter",
@@ -10824,6 +10832,31 @@
       "hash": "bf5a05280d12cc8c"
     },
     {
+      "name": "item-nav",
+      "type": "component",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Item Nav",
+      "description": "How many items there are. Below two, nothing renders.",
+      "dependencies": {},
+      "registryDependencies": [
+        "button",
+        "kbd"
+      ],
+      "libDependencies": [
+        "controllable",
+        "create-context",
+        "icons",
+        "labels",
+        "tv"
+      ],
+      "files": [
+        "components/ui/item-nav/index.ts",
+        "components/ui/item-nav/item-nav.tsx"
+      ],
+      "hash": "64e5c2af6b2990fb"
+    },
+    {
       "name": "job-card",
       "type": "component",
       "tier": "pro",
@@ -10942,7 +10975,7 @@
       "files": [
         "lib/labels.tsx"
       ],
-      "hash": "6e011d5281de2ebf"
+      "hash": "2b2b27584f363c6a"
     },
     {
       "name": "labels-es",
@@ -10958,7 +10991,7 @@
       "files": [
         "lib/labels-es.ts"
       ],
-      "hash": "a40932a950ad1172"
+      "hash": "76740d1a81a7b739"
     },
     {
       "name": "layout",
@@ -11087,6 +11120,7 @@
       "registryDependencies": [
         "button",
         "button-group",
+        "item-nav",
         "kbd"
       ],
       "libDependencies": [
@@ -11104,7 +11138,7 @@
         "components/ui/lightbox/lightbox-paged.tsx",
         "components/ui/lightbox/lightbox.tsx"
       ],
-      "hash": "6b5c7ee3e2c2630b"
+      "hash": "877bb8751efc341b"
     },
     {
       "name": "link",
@@ -11623,6 +11657,31 @@
         "components/ui/meter/meter.tsx"
       ],
       "hash": "bf5d754501bdb7e0"
+    },
+    {
+      "name": "milestone-list",
+      "type": "component",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Milestone List",
+      "description": "The milestones of a project as one-line rows you edit in place: the name, a date picked on a calendar, and the week of the project and remove only on hover.",
+      "dependencies": {},
+      "registryDependencies": [
+        "button",
+        "date-picker",
+        "editable-text",
+        "input",
+        "popover"
+      ],
+      "libDependencies": [
+        "icons",
+        "tv"
+      ],
+      "files": [
+        "components/ui/milestone-list/index.ts",
+        "components/ui/milestone-list/milestone-list.tsx"
+      ],
+      "hash": "031e04fc06ac42fe"
     },
     {
       "name": "minimal-lens",
@@ -12174,6 +12233,7 @@
       "registryDependencies": [
         "button",
         "description-list",
+        "item-nav",
         "list"
       ],
       "libDependencies": [
@@ -12188,7 +12248,7 @@
         "components/ui/notification-inbox/index.ts",
         "components/ui/notification-inbox/notification-inbox.tsx"
       ],
-      "hash": "33772a392672703f"
+      "hash": "05df95fe8f65c92a"
     },
     {
       "name": "notion-website",
@@ -13813,7 +13873,7 @@
         "components/pages/project-detail/index.ts",
         "components/pages/project-detail/project-detail.tsx"
       ],
-      "hash": "de23bdbaf56dbf48"
+      "hash": "795f5eb5e5cae74d"
     },
     {
       "name": "project-new",
@@ -13826,32 +13886,28 @@
       "registryDependencies": [
         "app-shell",
         "avatar",
-        "avatar-group",
         "button",
         "date-picker",
-        "drawer",
         "emoji-picker",
         "field",
         "form",
         "input",
         "layout",
+        "milestone-list",
         "multi-select",
         "radio-group",
         "select",
-        "steps",
         "toast"
       ],
       "libDependencies": [
         "icons",
-        "motion",
-        "stagger",
         "utils"
       ],
       "files": [
         "components/pages/project-new/index.ts",
         "components/pages/project-new/project-new.tsx"
       ],
-      "hash": "591192350d1e58e9"
+      "hash": "6efa237384a8ad30"
     },
     {
       "name": "projects-list",
@@ -13960,7 +14016,7 @@
         "components/pages/projects-roadmap/index.ts",
         "components/pages/projects-roadmap/projects-roadmap.tsx"
       ],
-      "hash": "2f0e81c70bfef39a"
+      "hash": "7d61cd2852558e1a"
     },
     {
       "name": "promo-card",
@@ -15662,6 +15718,7 @@
       "registryDependencies": [
         "button",
         "context-menu",
+        "item-nav",
         "kbd",
         "slide"
       ],
@@ -15681,7 +15738,7 @@
         "components/ui/slides/slides-show.tsx",
         "components/ui/slides/slides.tsx"
       ],
-      "hash": "932984128d9e8bf4"
+      "hash": "4775baece9e807c4"
     },
     {
       "name": "smooth-anchors",

@@ -223,7 +223,7 @@ npx koalaui-cli@latest diff
 
 ## Why Koala
 
-- **More of the product, already built.** 224 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
+- **More of the product, already built.** 226 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
 - **Sections, pages and templates.** 242 sections for marketing, app and store pages, in families (hero, feature, pricing, FAQ, checkout and more), 126 page examples and 23 templates, all of them Koala UI Pro.
 - **Theming with range.** Three themes, eight accents and a radius knob from one layer of tokens: a re-skin is a class, not a fork.
 - **Two densities.** The same components set a spacious marketing page and a dense dashboard.
