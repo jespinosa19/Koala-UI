@@ -239,12 +239,19 @@ class TooltipController {
   private openBound: Array<() => void> = []
   private popperBound: Array<() => void> = []
 
+  private readonly reference: HTMLElement | null
+  readonly rect: () => Rect
+  private onContent?: (popper: HTMLDivElement | null) => void
+
   constructor(
-    private readonly reference: HTMLElement | null,
-    readonly rect: () => Rect,
+    reference: HTMLElement | null,
+    rect: () => Rect,
     props: ControllerProps,
-    private onContent?: (popper: HTMLDivElement | null) => void,
+    onContent?: (popper: HTMLDivElement | null) => void,
   ) {
+    this.reference = reference
+    this.rect = rect
+    this.onContent = onContent
     this.props = props
     this.bind()
   }
