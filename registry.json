@@ -30,7 +30,7 @@
       "utils",
       "tv"
     ],
-    "hash": "afa38becd637fa0d"
+    "hash": "8347951d181c9420"
   },
   "items": [
     {
@@ -265,14 +265,16 @@
       "registryDependencies": [],
       "libDependencies": [
         "agent",
+        "offscreen",
         "tv"
       ],
       "files": [
         "components/ui/agent-mascot/agent-mascot.tsx",
         "components/ui/agent-mascot/art.ts",
-        "components/ui/agent-mascot/index.ts"
+        "components/ui/agent-mascot/index.ts",
+        "components/ui/agent-mascot/mascot-svg.tsx"
       ],
-      "hash": "9920427cd6c352d7"
+      "hash": "e79d226d6cba7af3"
     },
     {
       "name": "agent-monitor",
@@ -555,7 +557,7 @@
         "components/pages/agents-approvals/approvals-data.ts",
         "components/pages/agents-approvals/index.ts"
       ],
-      "hash": "e68bc2ffcda405a8"
+      "hash": "620b4e956219f8e6"
     },
     {
       "name": "agents-directory",
@@ -713,7 +715,7 @@
         "components/ui/animated-number/animated-number.tsx",
         "components/ui/animated-number/index.ts"
       ],
-      "hash": "8d46d2069b9929ee"
+      "hash": "6b96cc32895ef01a"
     },
     {
       "name": "announcement",
@@ -1110,7 +1112,7 @@
         "components/ui/avatar/avatar.tsx",
         "components/ui/avatar/index.ts"
       ],
-      "hash": "ebe895bd5ba4c2c4"
+      "hash": "342dd73cd5e38b73"
     },
     {
       "name": "avatar-group",
@@ -1735,7 +1737,7 @@
         "components/sections/blog-section-1/blog-section-1.tsx",
         "components/sections/blog-section-1/index.ts"
       ],
-      "hash": "603b5de832a3a056"
+      "hash": "f2cc41e468127165"
     },
     {
       "name": "blog-section-2",
@@ -1758,7 +1760,7 @@
         "components/sections/blog-section-2/blog-section-2.tsx",
         "components/sections/blog-section-2/index.ts"
       ],
-      "hash": "622a1ffd17499348"
+      "hash": "38253703f87c0334"
     },
     {
       "name": "blog-section-3",
@@ -1781,7 +1783,7 @@
         "components/sections/blog-section-3/blog-section-3.tsx",
         "components/sections/blog-section-3/index.ts"
       ],
-      "hash": "3e101022a1de44aa"
+      "hash": "e805b54c9694a85c"
     },
     {
       "name": "blog-section-4",
@@ -1805,7 +1807,7 @@
         "components/sections/blog-section-4/blog-section-4.tsx",
         "components/sections/blog-section-4/index.ts"
       ],
-      "hash": "96017ca0ddde2dfd"
+      "hash": "ae095fccaded7940"
     },
     {
       "name": "blog-section-5",
@@ -1827,7 +1829,7 @@
         "components/sections/blog-section-5/blog-section-5.tsx",
         "components/sections/blog-section-5/index.ts"
       ],
-      "hash": "ef03670c2a3ceb2f"
+      "hash": "e519953a6f67b7f6"
     },
     {
       "name": "brand-logos",
@@ -9657,6 +9659,7 @@
       "libDependencies": [
         "fit-box",
         "icons",
+        "prefetch-intent",
         "utils"
       ],
       "frameworks": [
@@ -9670,7 +9673,7 @@
         "components/sections/hero-section-1/video-dialog.tsx",
         "components/sections/hero-section-1/widgets.tsx"
       ],
-      "hash": "2f90a705aad2609e"
+      "hash": "f136ebc6af99bbef"
     },
     {
       "name": "hero-section-10",
@@ -10338,7 +10341,7 @@
       "files": [
         "lib/icons.tsx"
       ],
-      "hash": "8a357dc5200a390c"
+      "hash": "93580ad5ade771e6"
     },
     {
       "name": "in-view",
@@ -10881,6 +10884,36 @@
       "hash": "8a532eb9cd42a728"
     },
     {
+      "name": "kanban",
+      "type": "component",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Kanban",
+      "description": "The board: it owns the drag, the sideways scroll and what screen readers hear. Forwards `div` props to the scroll area.",
+      "dependencies": {
+        "radix-ui": "^1.5.0"
+      },
+      "registryDependencies": [
+        "badge",
+        "card",
+        "scroll-area"
+      ],
+      "libDependencies": [
+        "create-context",
+        "labels",
+        "motion",
+        "tv"
+      ],
+      "files": [
+        "components/ui/kanban/flip.ts",
+        "components/ui/kanban/index.ts",
+        "components/ui/kanban/kanban.tsx",
+        "components/ui/kanban/move.ts",
+        "components/ui/kanban/use-kanban-drag.ts"
+      ],
+      "hash": "e3bf531e49e64806"
+    },
+    {
       "name": "kbd",
       "type": "component",
       "tier": "free",
@@ -10975,7 +11008,7 @@
       "files": [
         "lib/labels.tsx"
       ],
-      "hash": "2b2b27584f363c6a"
+      "hash": "fdfc2a2c29cb26ac"
     },
     {
       "name": "labels-es",
@@ -10991,7 +11024,7 @@
       "files": [
         "lib/labels-es.ts"
       ],
-      "hash": "76740d1a81a7b739"
+      "hash": "9c9212e0f67f4e72"
     },
     {
       "name": "layout",
@@ -12354,6 +12387,20 @@
       "hash": "d6dc9268df4118db"
     },
     {
+      "name": "offscreen",
+      "type": "lib",
+      "tier": "free",
+      "repo": "jespinosa19/koala-ui",
+      "title": "offscreen",
+      "dependencies": {},
+      "registryDependencies": [],
+      "libDependencies": [],
+      "files": [
+        "lib/offscreen.ts"
+      ],
+      "hash": "8d1968344f069100"
+    },
+    {
       "name": "on-screen-keyboard",
       "type": "component",
       "tier": "pro",
@@ -13099,7 +13146,7 @@
         "components/sections/portfolio-section-1/index.ts",
         "components/sections/portfolio-section-1/portfolio-section-1.tsx"
       ],
-      "hash": "b9742760627be2a1"
+      "hash": "5bc2015c6b2c54c7"
     },
     {
       "name": "portfolio-section-2",
@@ -13148,7 +13195,7 @@
         "components/sections/portfolio-section-3/index.ts",
         "components/sections/portfolio-section-3/portfolio-section-3.tsx"
       ],
-      "hash": "269a51262a0b0a2b"
+      "hash": "bbdcc393f0ba6517"
     },
     {
       "name": "portfolio-section-4",
@@ -13196,6 +13243,20 @@
         "components/sections/portfolio-section-5/portfolio-section-5.tsx"
       ],
       "hash": "7e23bac740c12cb8"
+    },
+    {
+      "name": "prefetch-intent",
+      "type": "lib",
+      "tier": "free",
+      "repo": "jespinosa19/koala-ui",
+      "title": "prefetch-intent",
+      "dependencies": {},
+      "registryDependencies": [],
+      "libDependencies": [],
+      "files": [
+        "lib/prefetch-intent.ts"
+      ],
+      "hash": "51e2b11668f086f9"
     },
     {
       "name": "pricing",
@@ -13289,7 +13350,7 @@
         "components/sections/pricing-section-1/team-members.tsx",
         "components/sections/pricing-section-1/team-seats.tsx"
       ],
-      "hash": "689688fb25ee0525"
+      "hash": "f1bba4ba5638f8ce"
     },
     {
       "name": "pricing-section-2",
@@ -14116,7 +14177,7 @@
         "components/ui/prompt-input/index.ts",
         "components/ui/prompt-input/prompt-input.tsx"
       ],
-      "hash": "d60cb68835fc4e5b"
+      "hash": "744b21798a3996e3"
     },
     {
       "name": "property-panel",
@@ -16923,6 +16984,7 @@
         "hit-area",
         "icons",
         "morph",
+        "offscreen",
         "tv",
         "utils"
       ],
@@ -16930,7 +16992,7 @@
         "components/ui/tabs/index.ts",
         "components/ui/tabs/tabs.tsx"
       ],
-      "hash": "030328354632f76f"
+      "hash": "4cb4cffd2b319466"
     },
     {
       "name": "tags-input",
@@ -16974,24 +17036,21 @@
         "card",
         "dropdown-menu",
         "input",
+        "kanban",
         "kbd",
         "layout",
-        "scroll-area",
         "table",
         "tabs",
         "toggle-group"
       ],
       "libDependencies": [
-        "icons",
-        "motion",
-        "utils"
+        "icons"
       ],
       "files": [
         "components/pages/tasks-board/index.ts",
-        "components/pages/tasks-board/tasks-board.tsx",
-        "components/pages/tasks-board/use-board-drag.ts"
+        "components/pages/tasks-board/tasks-board.tsx"
       ],
-      "hash": "e25ae17bca515232"
+      "hash": "edd78f3a9692205d"
     },
     {
       "name": "tasks-kanban",
@@ -17006,24 +17065,21 @@
         "avatar",
         "badge",
         "button",
-        "card",
         "input",
+        "kanban",
         "kbd",
         "layout",
-        "scroll-area",
         "tooltip"
       ],
       "libDependencies": [
         "icons",
-        "motion",
         "utils"
       ],
       "files": [
         "components/pages/tasks-kanban/index.ts",
-        "components/pages/tasks-kanban/tasks-kanban.tsx",
-        "components/pages/tasks-kanban/use-kanban-drag.ts"
+        "components/pages/tasks-kanban/tasks-kanban.tsx"
       ],
-      "hash": "6e2667f1aa24a5f2"
+      "hash": "5f515a451abbfdaf"
     },
     {
       "name": "team-group",
@@ -17663,7 +17719,7 @@
         "components/sections/testimonials-section-7/index.ts",
         "components/sections/testimonials-section-7/testimonials-section-7.tsx"
       ],
-      "hash": "edacc3ff4f60c97b"
+      "hash": "bef0058a207f8bf5"
     },
     {
       "name": "textarea",
@@ -18340,6 +18396,31 @@
       "hash": "19b63479e8a67b00"
     },
     {
+      "name": "whats-new",
+      "type": "component",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Whats New",
+      "description": "The dialog's content. Place it inside a `Dialog`, which owns the open state. Forwards `DialogContent` props.",
+      "dependencies": {},
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "stepper",
+        "tabs"
+      ],
+      "libDependencies": [
+        "labels",
+        "motion",
+        "tv"
+      ],
+      "files": [
+        "components/ui/whats-new/index.ts",
+        "components/ui/whats-new/whats-new.tsx"
+      ],
+      "hash": "f9866082686b9215"
+    },
+    {
       "name": "widget",
       "type": "component",
       "tier": "pro",
@@ -18646,7 +18727,7 @@
         "components/ui/workflow-canvas/index.ts",
         "components/ui/workflow-canvas/workflow-canvas.tsx"
       ],
-      "hash": "8d3c396d2b14a4b0"
+      "hash": "5f51e9a2d6666690"
     },
     {
       "name": "workflow-overview",

@@ -437,5 +437,5 @@ Drop a Koala icon as a child of `TabsTrigger` alongside the label. The recipe al
 
 - Components and helpers: `Tabs`, `TabsList`, `TabsTrigger`, `TabsTriggerIcon`, `TabsTriggerLabel`, `TabsContent`, `TabsPanels`, `TabNav`, `TabNavLink`, `tabsVariants`
 - Types: `TabsProps`, `TabsTriggerProps`, `TabsTriggerIconProps`, `TabNavProps`, `TabNavLinkProps`
-- Koala lib helpers it uses: `create-context`, `hit-area`, `icons`, `morph`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `hit-area`, `icons`, `morph`, `offscreen`, `tv`, `utils`
 - npm packages: `radix-ui`

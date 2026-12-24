@@ -352,6 +352,7 @@ the user the component is Pro instead of rebuilding it.
 - Island (`island`)
 - Item Nav (`item-nav`)
 - Job Card (`job-card`)
+- Kanban (`kanban`)
 - Keypad (`keypad`)
 - Layout (`layout`)
 - Lightbox (`lightbox`)
@@ -436,6 +437,7 @@ the user the component is Pro instead of rebuilding it.
 - Voice Roster (`voice-roster`)
 - Waitlist Form (`waitlist-form`)
 - Weather Card (`weather-card`)
+- Whats New (`whats-new`)
 - Widget (`widget`)
 - Workflow Canvas (`workflow-canvas`)
 <!-- pro:end -->

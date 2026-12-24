@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Avatar as AvatarPrimitive } from "radix-ui"
+import { Avatar as AvatarPrimitive, Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { createContext } from "@/lib/create-context"
@@ -18,7 +18,7 @@ export const avatarVariants = tv({
     ],
     image: "size-full rounded-[inherit] object-cover",
     fallback:
-      "flex size-full items-center justify-center rounded-[inherit] bg-muted font-medium uppercase text-muted-foreground",
+      "flex size-full items-center justify-center rounded-[inherit] bg-muted font-medium uppercase text-muted-foreground [[data-slot=avatar-image]~&]:hidden",
     status: "absolute z-10 rounded-full ring-2 ring-[var(--surface,var(--background))]",
     badge: [
       "absolute z-10 flex items-center justify-center overflow-hidden",
@@ -56,9 +56,12 @@ export const avatarVariants = tv({
 
 type AvatarSlots = ReturnType<typeof avatarVariants>
 type AvatarSize = NonNullable<VariantProps<typeof avatarVariants>["size"]>
+type AvatarImageStatus = "idle" | "loading" | "loaded" | "error"
 const [AvatarProvider, useAvatarContext] = createContext<{
   slots: AvatarSlots
   size: AvatarSize
+  imageStatus: AvatarImageStatus
+  setImageStatus: (status: AvatarImageStatus) => void
 }>("Avatar")
 
 export interface AvatarProps
@@ -67,8 +70,9 @@ export interface AvatarProps
 
 export function AvatarRoot({ className, size, shape, color, ...props }: AvatarProps) {
   const slots = avatarVariants({ size, shape, color })
+  const [imageStatus, setImageStatus] = React.useState<AvatarImageStatus>("idle")
   return (
-    <AvatarProvider slots={slots} size={size ?? "md"}>
+    <AvatarProvider slots={slots} size={size ?? "md"} imageStatus={imageStatus} setImageStatus={setImageStatus}>
       <AvatarPrimitive.Root
         data-slot="avatar"
         className={slots.root({ className })}
@@ -80,14 +84,79 @@ export function AvatarRoot({ className, size, shape, color, ...props }: AvatarPr
 
 export function AvatarImage({
   className,
+  asChild,
+  src,
+  alt,
+  ref,
+  onLoad,
+  onError,
+  onLoadingStatusChange,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
-  const { slots } = useAvatarContext("AvatarImage")
+  const { slots, setImageStatus } = useAvatarContext("AvatarImage")
+  const imageRef = React.useRef<HTMLImageElement>(null)
+  const setRef = React.useCallback(
+    (node: HTMLImageElement | null) => {
+      imageRef.current = node
+      if (typeof ref === "function") return ref(node)
+      if (ref) ref.current = node
+    },
+    [ref],
+  )
+  const [failedSrc, setFailedSrc] = React.useState<typeof src>()
+  const failed = !src || failedSrc === src
+
+  const settle = (status: Exclude<AvatarImageStatus, "idle">) => {
+    setImageStatus(status)
+    onLoadingStatusChange?.(status)
+  }
+  const report = React.useEffectEvent(settle)
+
+  React.useLayoutEffect(() => {
+    let current = true
+    const image = imageRef.current
+    if (!src) report("error")
+    else if (image?.complete && image.naturalWidth > 0) report("loaded")
+    else {
+      report("loading")
+      if (image?.complete) {
+        image.decode?.().then(
+          () => current && report("loaded"),
+          () => {
+            if (!current) return
+            setFailedSrc(src)
+            report("error")
+          },
+        )
+      }
+    }
+    return () => {
+      current = false
+    }
+  }, [src])
+
+  React.useLayoutEffect(() => () => setImageStatus("idle"), [setImageStatus])
+
+  if (failed) return null
+  const Comp = asChild ? Slot.Root : "img"
   return (
-    <AvatarPrimitive.Image
+    <Comp
       data-slot="avatar-image"
       className={slots.image({ className })}
+      fetchPriority="low"
       {...props}
+      ref={setRef}
+      src={src}
+      alt={alt}
+      onLoad={(event: React.SyntheticEvent<HTMLImageElement>) => {
+        onLoad?.(event)
+        settle("loaded")
+      }}
+      onError={(event: React.SyntheticEvent<HTMLImageElement>) => {
+        onError?.(event)
+        setFailedSrc(src)
+        settle("error")
+      }}
     />
   )
 }
@@ -103,10 +172,11 @@ export function AvatarFallback({
   children,
   ...props
 }: AvatarFallbackProps) {
-  const { slots, size } = useAvatarContext("AvatarFallback")
+  const { slots, size, imageStatus } = useAvatarContext("AvatarFallback")
   const cap = maxInitials ?? (size === "xs" || size === "sm" ? 1 : 2)
   // Initials are cut by grapheme, never by UTF-16 unit, so an emoji or an accented letter stays whole.
   const content = typeof children === "string" ? firstGraphemes(children, cap) : children
+  if (imageStatus === "loading" || imageStatus === "loaded") return null
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"

@@ -7,6 +7,7 @@ import { CheckCircle } from "@/lib/icons"
 import { createContext } from "@/lib/create-context"
 import { cn } from "@/lib/utils"
 import { morphBox, useMorphBox } from "@/lib/morph"
+import { isSkipped } from "@/lib/offscreen"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitY } from "@/lib/hit-area"
 
@@ -165,7 +166,10 @@ function useActiveIndicator(
     const list = listRef.current
     if (!list) return
 
+    let raf = 0
+
     const measure = () => {
+      if (isSkipped(list)) return
       const active = list.querySelector<HTMLElement>('[data-state="active"]')
       if (!active) {
         setReady(false)
@@ -185,11 +189,10 @@ function useActiveIndicator(
       }
       setStyle(next)
       setReady(true)
+      raf ||= requestAnimationFrame(() => setAnimate(true))
     }
 
     measure()
-
-    const raf = requestAnimationFrame(() => setAnimate(true))
 
     const ro = new ResizeObserver(measure)
     ro.observe(list)

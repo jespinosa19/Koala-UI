@@ -303,17 +303,18 @@ The root, over Radix `Avatar.Root` (a `<span>`): forwards all its props, and its
 
 ### AvatarImage
 
-The photo, over Radix `Avatar.Image` (an `<img>` rendered once it loads). Forwards all its props.
+The photo, an `<img>` in the server's HTML, so it starts loading before React does. Forwards all its props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | src | string | - | The image URL. |
 | alt | string | - | The person's name, for assistive tech. |
+| fetchPriority | "low" \| "auto" \| "high" | "low" | Low keeps a list of faces from competing with fonts and styles. Pass `auto` for the faces a page opens on, so they are preloaded. |
 | onLoadingStatusChange | (status: "idle" \| "loading" \| "loaded" \| "error") => void | - | Called as the image loads or fails. |
 
 ### AvatarFallback
 
-The initials or icon shown when there is no image or it fails, over Radix `Avatar.Fallback`. Forwards all its props.
+The initials or icon shown when there is no image or it fails, never while one is loading, over Radix `Avatar.Fallback`. Forwards all its props.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

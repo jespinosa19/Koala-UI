@@ -2680,18 +2680,18 @@
 }
 
 /*
- * The name-tag metronome (HeroCursor `labels`). It paints nothing: it animates an unregistered custom
- * property, which never touches layout, paint or compositing, and exists only for its
- * `animationiteration` events. It runs at HALF the loop and starts a quarter-loop earlier than the
+ * The name-tag metronome (HeroCursor `labels`). It paints nothing: it holds opacity at 1 and exists
+ * only for its `animationiteration` events. Opacity, never a custom property: the compositor takes
+ * opacity, while a custom property restyles the page on every frame for as long as the cursor is up. It runs at HALF the loop and starts a quarter-loop earlier than the
  * drift, so every iteration boundary lands on a click (25% and 75%) and the tag swaps names as the
  * arrow bottoms out. A plain class like the label roll, gated on the motion query: under reduced
  * motion it never runs and the tag holds its first name. A hidden cursor (display: none) runs no
- * animations, so it never re-renders either. Custom-property keyframes still fire iteration events
- * (verified in Chrome), which is all this needs.
+ * animations, so it never re-renders either.
  */
 @keyframes hero-cursor-tick {
+  from,
   to {
-    --hero-cursor-tick: 1;
+    opacity: 1;
   }
 }
 
@@ -4028,6 +4028,10 @@
 /* The mask is rebuilt as the scroll timeline moves; kept off descendants so a scroller whose
  * content resizes (a disclosure opening in a chat) restyles itself, not everything inside it. */
 @property --scroll-fade-mask { syntax: "*"; inherits: false; }
+
+/* Every modal layer (menu, select, dialog) writes this on body as it locks the scroll, and nothing
+ * reads it. Inherited, it restyled the whole page on open and again on close: 165ms on the home. */
+@property --removed-body-scroll-bar-size { syntax: "*"; inherits: false; }
 
 /* Compare Slider sets its position on each moving part, not inherited, so a drag never restyles
  * the before/after content underneath. */

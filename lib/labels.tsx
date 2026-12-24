@@ -219,6 +219,23 @@ export const defaultLabels = {
   ),
   loadMoreLoaded: (added: number, shown: number, total?: number) =>
     `${added} more loaded. ${total != null ? `Showing ${shown} of ${total}` : `Showing ${shown}`}`,
+  whatsNew: {
+    continue: "Continue",
+    back: "Back",
+    next: "Next",
+    done: "Done",
+    gotIt: "Got it",
+  },
+  kanban: {
+    empty: "No cards",
+    overLimit: "Over limit",
+    limit: (limit: number) => ` of a limit of ${limit}`,
+    help: "Press Space to pick the card up, then the arrow keys to move it.",
+    position: (column: string, n: number, total: number) => `${column}, ${n} of ${total}`,
+    lifted: (card: string, position: string) => `Picked up ${card}. ${position}. Arrow keys move it, Space drops it, Escape cancels.`,
+    dropped: (card: string, position: string) => `Dropped ${card} in ${position}.`,
+    cancelled: (card: string, position: string) => `${card} put back in ${position}.`,
+  },
   slides: {
     deck: "Slides",
     slide: (n: number, total: number) => `Slide ${n} of ${total}`,

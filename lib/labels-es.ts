@@ -199,6 +199,24 @@ export const labelsEs: Labels = {
     createElement(Fragment, null, "Mostrando ", shown, total != null ? " de " : null, total ?? null),
   loadMoreLoaded: (added, shown, total) =>
     `${added} más cargados. ${total != null ? `Mostrando ${shown} de ${total}` : `Mostrando ${shown}`}`,
+  whatsNew: {
+    continue: "Continuar",
+    back: "Atrás",
+    next: "Siguiente",
+    done: "Hecho",
+    gotIt: "Entendido",
+  },
+  kanban: {
+    empty: "Sin tarjetas",
+    overLimit: "Sobre el límite",
+    limit: (limit: number) => ` de un límite de ${limit}`,
+    help: "Pulsa Espacio para coger la tarjeta y las flechas para moverla.",
+    position: (column: string, n: number, total: number) => `${column}, ${n} de ${total}`,
+    lifted: (card: string, position: string) =>
+      `Has cogido ${card}. ${position}. Las flechas la mueven, Espacio la suelta, Escape cancela.`,
+    dropped: (card: string, position: string) => `Has soltado ${card} en ${position}.`,
+    cancelled: (card: string, position: string) => `${card} vuelve a ${position}.`,
+  },
   slides: {
     deck: "Diapositivas",
     slide: (n, total) => `Diapositiva ${n} de ${total}`,
