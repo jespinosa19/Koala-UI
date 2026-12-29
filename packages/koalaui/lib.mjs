@@ -297,18 +297,17 @@ export function importSpecifier(from, to) {
 }
 
 /**
- * Koala's faces for a project without next/font: Inter for UI and body, DM Sans with its optical
- * size axis for headings, the same two next/font loads on the site. Bundled from npm, so they work
+ * Koala's face for a project without next/font: Inter with its optical size axis, so a large title
+ * gets the display cut, the same file next/font loads on the site. Bundled from npm, so it works
  * offline and under a strict CSP (a Tauri or Electron shell), with no request to a font CDN.
  */
-export const FONT_PACKAGES = { "@fontsource-variable/inter": "^5.2.0", "@fontsource-variable/dm-sans": "^5.2.0" }
-const FONT_IMPORTS = ['@import "@fontsource-variable/inter";', '@import "@fontsource-variable/dm-sans/opsz.css";']
+export const FONT_PACKAGES = { "@fontsource-variable/inter": "^5.2.0" }
+const FONT_IMPORTS = ['@import "@fontsource-variable/inter/opsz.css";']
 // Unlayered, so it outranks the fallback koala.css declares inside `@theme`, exactly as the class
 // next/font puts on <html> does.
-const FONT_BLOCK = `/* Koala UI faces, wired by \`koalaui init\`: Inter for UI and body, DM Sans for headings. */
+const FONT_BLOCK = `/* Koala UI's face, wired by \`koalaui init\`. A title face of your own goes in --font-heading. */
 :root {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "DM Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }`
 
 /**
@@ -335,8 +334,8 @@ export function stylesheetConflicts(css) {
  *
  * A create-next-app stylesheet is only boilerplate that fights the tokens (its own --background, a
  * dark media query, Arial on body), so it is replaced outright; anything else keeps its content and
- * gets the import right after Tailwind's. With `fonts`, the two faces are imported beside it and
- * their variables declared after the last `@import`, since CSS ignores an import below a rule.
+ * gets the import right after Tailwind's. With `fonts`, the face is imported beside it and
+ * its variable declared after the last `@import`, since CSS ignores an import below a rule.
  * @param {string} css
  * @param {{ specifier: string, fonts?: boolean }} options
  * @returns {{ status: "present" | "replaced" | "added", css: string, conflicts: string[] }}

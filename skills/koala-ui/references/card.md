@@ -180,7 +180,7 @@ A wide action (a period switch, a select) leaves the title a sliver of room on a
       </ToggleGroup>
     </CardAction>
   </CardHeader>
-  <CardContent className="text-2xl font-semibold tabular-nums">$48,200</CardContent>
+  <CardContent className="text-2xl font-medium tabular-nums">$48,200</CardContent>
 </Card>
 
 <Card className="w-full max-w-md">…the same header…</Card>
@@ -212,7 +212,7 @@ A grid for the title, description and an optional action, which it seats top-rig
 
 ### CardTitle
 
-The title, semibold. Forwards all native `<div>` props.
+The title, medium. Forwards all native `<div>` props.
 
 ### CardDescription
 

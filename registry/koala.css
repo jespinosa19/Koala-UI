@@ -1066,6 +1066,7 @@
   --color-thumb: var(--thumb);
   --color-empty-tile: var(--empty-tile);
   --color-nav-hover: var(--nav-hover);
+  --color-menu-highlight: var(--menu-highlight);
   --color-well: var(--well);
   --color-solid-foreground: var(--solid-foreground);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -1092,9 +1093,9 @@
   --color-syntax-attribute: var(--syntax-attribute);
   --color-syntax-punctuation: var(--syntax-punctuation);
 
-  /* Inter carries UI + body; DM Sans carries headings (--font-heading, applied to h1–h4 in
-     @layer base; h5/h6 stay in Inter). Both are wired via next/font in layout.tsx;
-     code/labels fall back to the platform monospace. */
+  /* Inter carries everything: UI, body and headings, wired via next/font in layout.tsx;
+     code/labels fall back to the platform monospace. `--font-heading` (h1-h4 in @layer base) is
+     left unset and falls back to `--font-sans`: a project with a title face of its own sets it. */
   /* The fallbacks are for a project that has not wired the faces yet (a fresh `koalaui init`):
      it reads in the platform sans instead of the browser's serif default. */
   --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -1230,7 +1231,7 @@
    * Sidebar's collapsible groups and nested lists, Tree branches, Plan steps, Chat reasoning).
    * Radix measures the panel into --radix-collapsible-content-height (Accordion content carries it
    * too), so one pair serves both. The clip rides IN the keyframes: the panel clips only while its
-   * height tweens, and then with a 3px margin, so at rest it paints its children's focus rings, edge rings and
+   * height tweens, and then with a margin (3px up and down, 8px on the sides), so at rest it paints its children's focus rings, edge rings and
    * shadows instead of shaving them flush with its box. Never put overflow-hidden on the panel
    * itself; give a block panel `flow-root` so the clip-free rest state still contains margins.
    */
@@ -1248,15 +1249,6 @@
   /* Calendar changing level (days, months, years): zooming out the new grid settles from
    * `--calendar-zoom` 1.04, zooming in from 0.96; reduced motion keeps only the fade. */
   --animate-calendar-zoom: calendar-zoom var(--duration-base) var(--ease-out) both;
-
-  /*
-   * Indicator: the NavigationMenu tip's enter/exit, the same fade + 0.5rem drop the panel under it
-   * plays (slide-in-from-top-2), so tip and panel travel as one. It moves `translate`, never
-   * `transform`: Radix writes the tip's x offset to `transform`, and tw-animate's enter/exit
-   * keyframes animate `transform`, which flung the tip in from (and back out to) the first trigger.
-   */
-  --animate-indicator-in: indicator-in var(--duration-base) var(--ease-out);
-  --animate-indicator-out: indicator-out var(--duration-base) var(--ease-out);
 
   /*
    * Presence-hold: lets a Radix surface leave with a TRANSITION (interruptible: a half-open menu
@@ -1614,8 +1606,8 @@
   --spacing-control-lg: 2.5rem;
   --spacing-control-xl: 2.75rem;
   --default-border-width: var(--hairline);
-  --font-figure: var(--font-heading);
-  --font-weight-numeral: 600;
+  --font-figure: var(--font-heading, var(--font-sans));
+  --font-weight-numeral: 500;
   --tracking-figure: -0.025em;
 }
 
@@ -1829,23 +1821,28 @@
 }
 
 /* Disclosure: overflow is discrete, so it holds the clip for the whole tween and drops back to the
-   panel's own (visible) value the moment the animation ends. `clip` with a 3px clip margin (the
-   width of `focus-ring`, the widest ring in the system) keeps a flush child's edge ring, hairline
-   and focus ring painted on the top and sides WHILE the panel moves, where `hidden` shaved them
-   until the tween ended. Chromium honours the margin only when both axes clip. `hidden` stays
-   first as the fallback for engines without `clip`; one without the margin clips flush, as before. */
+   panel's own (visible) value the moment the animation ends. The clip is tight up and down (3px, the
+   width of `focus-ring`, the widest ring in the system) and 8px on the sides, where a List row's pill
+   ends: closer than that, and its corners go square while the panel moves. The moving edge carries
+   the pill's own radius, so a row it passes through stays a pill. Overflow can't do any of that
+   (Chromium honours the margin only when both axes clip), so `clip-path` draws the real edge and
+   overflow only keeps the hidden part out of the scroll. A panel whose own width moves sets
+   `--disclosure-bleed` to 3px. `hidden` stays first for engines without `clip`; one with `clip`
+   but no margin (Safari) clips the vertical axis only. */
 @keyframes disclosure-open {
   from {
     height: 0;
     overflow: hidden;
     overflow: clip;
-    overflow-clip-margin: 3px;
+    overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
   }
   to {
     height: var(--radix-collapsible-content-height);
     overflow: hidden;
     overflow: clip;
-    overflow-clip-margin: 3px;
+    overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
   }
 }
 
@@ -1854,13 +1851,43 @@
     height: var(--radix-collapsible-content-height);
     overflow: hidden;
     overflow: clip;
-    overflow-clip-margin: 3px;
+    overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
   }
   to {
     height: 0;
     overflow: hidden;
     overflow: clip;
-    overflow-clip-margin: 3px;
+    overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+  }
+}
+
+@supports (overflow: clip) and (not (overflow-clip-margin: 1px)) {
+  @keyframes disclosure-open {
+    from {
+      height: 0;
+      overflow: visible clip;
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+      overflow: visible clip;
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    }
+  }
+
+  @keyframes disclosure-close {
+    from {
+      height: var(--radix-collapsible-content-height);
+      overflow: visible clip;
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    }
+    to {
+      height: 0;
+      overflow: visible clip;
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    }
   }
 }
 
@@ -1882,21 +1909,6 @@
   to {
     translate: var(--panel-from, -100% 0);
     opacity: var(--panel-opacity, 1);
-  }
-}
-
-/* Indicator: one-sided, so the rest state is whatever the tip already is. */
-@keyframes indicator-in {
-  from {
-    opacity: 0;
-    translate: 0 -0.5rem;
-  }
-}
-
-@keyframes indicator-out {
-  to {
-    opacity: 0;
-    translate: 0 -0.5rem;
   }
 }
 
@@ -2887,7 +2899,7 @@
   --muted: oklch(0.97 0 0);
   /* #666, 5.7:1 on white. */
   --muted-foreground: oklch(0.51 0 0);
-  --placeholder: oklch(0.563 0 0);
+  --placeholder: oklch(0.555 0 0);
   /* neutral-600 (#525252), 7.8:1 on white: between the ink and the meta grey. */
   --body: oklch(0.439 0 0);
   --accent: oklch(0.145 0 0 / 4.1%);
@@ -3031,7 +3043,7 @@
   --secondary-foreground: oklch(0.94 0 0);
   --muted: oklch(0.207 0 0);
   --muted-foreground: oklch(0.7 0 0);
-  --placeholder: oklch(0.57 0 0);
+  --placeholder: oklch(0.585 0 0);
   --body: oklch(0.75 0 0);
   --accent: oklch(0.255 0 0);
   --accent-foreground: oklch(0.95 0 0);
@@ -3263,6 +3275,8 @@
   --empty-tile: var(--background);
   /* A navigation item under the pointer or open (Navbar, NavigationMenu, their icon ghosts). */
   --nav-hover: var(--accent);
+  /* The row under the pointer or the keyboard in a floating menu (DropdownMenu, Select, Command). */
+  --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
   /* The inset frame around a sheet (Tool, Artifact, Changes, CodeSnippet `inset`, EmailDraft):
      --frame-ink mixed in at --frame-mix over the ground (`bg-frame`), or over nothing (`bg-well`)
      for the translucent columns and tiles of boards and Stat `inset`. */
@@ -3300,6 +3314,7 @@
   --thumb: color-mix(in oklab, var(--foreground) 10%, transparent);
   --empty-tile: color-mix(in oklab, var(--card), var(--foreground) 6%);
   --nav-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
   --frame-ink: var(--foreground);
   --frame-mix: 3%;
   --well: color-mix(in oklab, var(--foreground) 3%, transparent);
@@ -3326,6 +3341,7 @@
   --track: color-mix(in oklab, var(--foreground) 5.7%, transparent);
   --thumb: color-mix(in oklab, var(--foreground) 9.6%, transparent);
   --nav-hover: color-mix(in oklab, var(--foreground) 7.7%, transparent);
+  --menu-highlight: color-mix(in oklab, var(--foreground) 7.7%, transparent);
   --frame-mix: 2.9%;
   --well: color-mix(in oklab, var(--foreground) 2.9%, transparent);
   --node-frame-mix: 18%;
@@ -3912,6 +3928,33 @@
     transparent 100%;
 }
 
+/* ─── Veil: the same dissolve, PAINTED instead of masked ─────────────────────────────
+ * A mask is blended with 8-bit alpha, twice rounded, so when the box and its ground are close in tone
+ * (a dark window on a dark page, 11 levels apart) the ramp lands in visible stripes that even step
+ * back and forth. The browser dithers a gradient it PAINTS, so a layer that runs from clear to the
+ * ground's own colour has no steps at all (measured 2026-12-28, FOUNDATIONS.md "Fade or veil").
+ *
+ * It is a layer, not a mask: an absolute element over the foot of the box, as tall as the dissolve.
+ * `--veil` is the ground it dissolves into and must be ONE flat colour; over a photo, a gradient or
+ * an unknown ground keep `fade-b`. What sits under it must be still (no scroller, running animation
+ * or backdrop filter), or the two land on separate compositor layers and the stripes come back. */
+@utility veil-b {
+  --veil-to: var(--veil, var(--surface, var(--background)));
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--veil-to) 4%, transparent) 12.5%,
+    color-mix(in oklab, var(--veil-to) 16%, transparent) 25%,
+    color-mix(in oklab, var(--veil-to) 32%, transparent) 37.5%,
+    color-mix(in oklab, var(--veil-to) 50%, transparent) 50%,
+    color-mix(in oklab, var(--veil-to) 68%, transparent) 62.5%,
+    color-mix(in oklab, var(--veil-to) 84%, transparent) 75%,
+    color-mix(in oklab, var(--veil-to) 96%, transparent) 87.5%,
+    var(--veil-to) 100%
+  );
+}
+
 @utility fade {
   --fade-band: var(--fade-size, min(2.5rem, 12%));
   --fade-mask: linear-gradient(to top, var(--fade-ramp)), linear-gradient(black, black),
@@ -4112,14 +4155,47 @@
   }
 }
 
-/* Horizontal, both edges (chip rows, segmented bars, wide tables). */
+/* A sticky group header: the rows fade as they pass under it, and only while it is stuck. The
+ * group carries the timeline (`sticky-fade-group`), its header the fade (`sticky-fade`). With no
+ * scroll timeline the fade stays hidden. */
+@utility sticky-fade-group {
+  view-timeline: --sticky-fade-group block;
+  view-timeline-inset: 0px;
+}
+@utility sticky-fade {
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: var(--scroll-fade-size, 1.5rem);
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, var(--surface, var(--background)), transparent);
+  }
+  @supports (animation-timeline: view()) {
+    &::after {
+      animation: scroll-fade-sheet-in linear both;
+      animation-timeline: --sticky-fade-group;
+      animation-range: exit-crossing 0px exit-crossing 1.5rem;
+    }
+  }
+}
+
+/* Horizontal, both edges (chip rows, segmented bars, wide tables). A row with a control stuck to its
+ * right edge (Prompt Input's send button) sets --scroll-fade-pin to the control's width plus
+ * its gap to the edge, and --scroll-fade-pin-gap to that gap: the row fades out before the control,
+ * nothing shows past it and the control itself stays whole. */
 @utility scroll-fade-x {
   --scroll-fade-mask: linear-gradient(
     to right,
     transparent 0,
     black calc(var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-l)),
-    black calc(100% - var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-r)),
-    transparent 100%
+    black calc(100% - var(--scroll-fade-pin, 0px) - var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-r)),
+    transparent calc(100% - var(--scroll-fade-pin, 0px)),
+    black calc(100% - var(--scroll-fade-pin, 0px)),
+    black calc(100% - var(--scroll-fade-pin-gap, 0px)),
+    transparent calc(100% - var(--scroll-fade-pin-gap, 0px))
   );
   -webkit-mask-image: var(--scroll-fade-mask);
   mask-image: var(--scroll-fade-mask);
@@ -4978,8 +5054,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     /* Kerning + common/contextual ligatures sitewide for clean letterfit.
-       `font-optical-sizing: auto` drives both faces' opsz axis (Inter 14–32, DM Sans
-       9–40, loaded in layout.tsx), so the drawing self-tunes by size: a 30px figure takes
+       `font-optical-sizing: auto` drives Inter's opsz axis (14–32, loaded in
+       layout.tsx), so the drawing self-tunes by size: a 30px figure takes
        the display cut, 13px UI text the open text cut. `font-variant-ligatures` is used over low-level
        `font-feature-settings` so it never clobbers the `tabular-nums`
        (`font-variant-numeric`) we set on dynamic figures. */
@@ -5024,15 +5100,11 @@
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
   }
-  /* Headings h1–h4 are set in DM Sans; h5/h6 stay in Inter, the UI/body face, so the
-     family swaps at the h4/h5 boundary. The display voice has to reach the level where
-     content actually lives - a post title, a pricing tier name, an FAQ question are all
-     h3 - or a section announces itself in DM Sans and its own contents answer in Inter.
-     Bare element rules, so a call site can still swap the family with a `font-*` utility:
-     the handful of h3/h4 that are 14px UI labels rather than titles (FormSectionTitle,
-     FooterColumnTitle, the editor's prose h4) opt back into `font-sans` that way. The
-     test is role, not size - a heading that shares its size and baseline with the copy
-     beside it keeps the copy's face. */
+  /* Headings h1-h4 read `--font-heading`, which is Inter unless a project sets a title face of
+     its own; h5/h6 always keep the UI face. Bare element rules, so a call site can still swap the
+     family with a `font-*` utility: the h3/h4 that are 14px UI labels rather than titles
+     (FormSectionTitle, FooterColumnTitle, the editor's prose h4) hold `font-sans`, so a
+     project's title face never reaches them. The test is role, not size. */
   h1, h2, h3, h4 {
     @apply font-heading;
   }
@@ -5045,6 +5117,12 @@
   }
   p {
     text-wrap: pretty;
+  }
+  /* A word longer than its box (a URL, an email, an order id) breaks at the edge instead of running
+     out of the card. `break-word`, not `anywhere`: it leaves min-content alone, so no column, badge or
+     button gets narrower because of it. */
+  body {
+    overflow-wrap: break-word;
   }
   /*
    * Inline code mentions (`data-mounted`, `text-sm`, …) get a subtle chip so they read as

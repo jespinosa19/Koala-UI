@@ -196,6 +196,7 @@ type ControllerProps = {
   delay: number
   closeDelay: number
   skipDelay: number
+  covered?: () => boolean
   instant: boolean
   describedBy?: string
 }
@@ -299,7 +300,7 @@ class TooltipController {
   show() {
     window.clearTimeout(this.showTimer)
     window.clearTimeout(this.hideTimer)
-    if (!this.enabled || this.visible) return
+    if (!this.enabled || this.visible || this.props.covered?.()) return
     const focused = this.pointerFocus
     this.pointerFocus = undefined
     if (focused && !focused.matches(":hover")) return
@@ -550,7 +551,7 @@ class TooltipController {
 
   private onKeyDown = (event: Event) => {
     if ((event as KeyboardEvent).key !== "Escape" || !this.visible) return
-    event.preventDefault()
+    if (!this.reference?.closest('[role="menu"],[role="listbox"]')) event.preventDefault()
     this.suppressed = true
     this.hide()
   }
@@ -850,6 +851,7 @@ function TriggeredTooltip({
     skipDelay,
     instant: !!instant,
     describedBy: bubbleId,
+    covered: () => !!auto && !!nodeRef.current && !!coveredBy?.(nodeRef.current),
   }
 
   const latest = React.useRef({ settings, auto, coveredBy, disabled, open, instant, childRef: undefined as React.Ref<unknown> | undefined })
@@ -1159,7 +1161,7 @@ export const tooltipGraphVariants = tv({
   slots: {
     header: "flex w-full items-start justify-between gap-4",
     headerText: "flex min-w-0 flex-col gap-0.5",
-    title: "text-sm font-semibold leading-tight text-balance text-popover-foreground",
+    title: "text-sm font-medium leading-tight text-balance text-popover-foreground",
     description: "text-xs text-pretty text-muted-foreground",
     link: "text-xs text-popover-foreground underline-offset-[3px]",
     value:

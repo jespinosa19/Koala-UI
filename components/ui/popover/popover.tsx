@@ -22,7 +22,7 @@ export const popoverVariants = tv({
       "has-[>[data-slot=popover-viewport]]:w-auto has-[>[data-slot=popover-viewport]]:p-0",
     ],
     arrow: "fill-popover",
-    title: "text-base font-semibold leading-none text-foreground",
+    title: "text-base font-medium leading-none text-foreground",
     description: "text-sm text-muted-foreground",
     media: [
       "relative -mx-2 first:-mt-2 last:-mb-2 [&:has(+span:not([data-slot]):last-child)]:-mb-2 aspect-video overflow-hidden rounded-(--popover-inset-radius) bg-muted",

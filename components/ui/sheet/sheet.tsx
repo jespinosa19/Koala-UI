@@ -45,7 +45,7 @@ export const sheetVariants = tv({
     header: "flex shrink-0 flex-col gap-1 p-4 pb-3",
     body: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1",
     footer: "mt-auto flex shrink-0 items-center gap-2 p-4 pt-3 [&>:only-child]:min-w-0 [&>:only-child]:flex-1",
-    title: "text-base leading-tight font-semibold text-pretty",
+    title: "text-base leading-tight font-medium text-pretty",
     description: "text-sm text-pretty text-muted-foreground",
   },
   variants: {

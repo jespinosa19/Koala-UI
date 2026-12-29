@@ -87,7 +87,7 @@ Only a row's top-level text is marked for you. When the label sits inside its ow
 The same layer works over prose and over headings that are already bold, and keeps its rounding when a match wraps onto the next line. Pass the `query` yourself when there is no search list around it.
 
 ```tsx
-<h3 className="font-semibold">
+<h3 className="font-medium">
   <HighlightMatch query={query}>{article.title}</HighlightMatch>
 </h3>
 <p>
@@ -105,7 +105,7 @@ Splits its text around every match and wraps each one in a native `<mark>`. Acce
 | --- | --- | --- | --- |
 | children | string \| number | - | The text to search in. Anything else renders untouched. |
 | query | string | - | What was typed. Defaults to the query of the Command, Combobox or Select Search around it. Each word is matched on its own; accents and case are ignored. |
-| variant | "fill" \| "weight" | "fill" | `fill` lays a faint ink layer behind the match and keeps the weight, so nothing reflows as you type. `weight` sets it in semibold full ink with no layer, for a surface that can't take another fill. |
+| variant | "fill" \| "weight" | "fill" | `fill` lays a faint ink layer behind the match and keeps the weight, so nothing reflows as you type. `weight` sets it in medium full ink with no layer, for a surface that can't take another fill. |
 
 ### Command · Combobox · Autocomplete · SelectSearch
 

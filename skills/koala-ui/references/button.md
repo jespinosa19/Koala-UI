@@ -174,7 +174,7 @@ The default size follows the domain. Application UI (dashboards, settings, app s
 
 ## Icons
 
-Icons are composed as children, not props - the recipe sizes any `svg` to `size-4` and a `gap` spaces it from the label. Put the icon before or after the text to place it **left** or **right**. A button carrying an icon trims its horizontal padding one step (`has-[>svg]:px-*`) - an icon reads lighter than a text edge, so this keeps it optically balanced. For an **icon-only** button set `iconOnly` - it collapses to a square at any size - and always pass an `aria-label`, since there is no visible text. Koala warns in development if an `iconOnly` button has no accessible name.
+Icons are composed as children, not props - the recipe sizes any `svg` to `size-4` and a `gap` spaces it from the label. Put the icon before or after the text to place it **left** or **right**. A button carrying an icon trims its horizontal padding one step (`has-[>svg]:px-*`) - an icon reads lighter than a text edge, so this keeps it optically balanced. A caret trims two steps, because its box already brings blank space, and a full rounded button gets half a step more on both sides, where the curve pulls away from the text. For an **icon-only** button set `iconOnly` - it collapses to a square at any size - and always pass an `aria-label`, since there is no visible text. Koala warns in development if an `iconOnly` button has no accessible name.
 
 ### Left or right: a UX rule
 

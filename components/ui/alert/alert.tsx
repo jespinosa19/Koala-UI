@@ -15,7 +15,7 @@ export const alertVariants = tv({
     ],
     iconWrap: "flex h-lh shrink-0 items-center leading-snug",
     content: "flex min-w-0 flex-1 flex-col gap-0.5",
-    title: "font-semibold leading-snug text-balance text-foreground",
+    title: "font-medium leading-snug text-balance text-foreground",
     description: "text-pretty leading-snug text-muted-foreground",
     close: [
       "relative -mr-1 grid shrink-0 place-items-center self-start rounded-md",

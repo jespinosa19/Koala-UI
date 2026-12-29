@@ -15,7 +15,7 @@ export const tabsVariants = tv({
   slots: {
     root: "flex flex-col gap-2 data-[orientation=vertical]:gap-3 sm:data-[orientation=vertical]:flex-row sm:data-[orientation=vertical]:gap-8",
     list: [
-      "relative inline-flex max-w-full self-start items-center overflow-x-auto overflow-y-hidden scroll-fade-x",
+      "relative inline-flex max-w-full self-start items-center overflow-x-auto overflow-y-hidden scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
       "sm:data-[orientation=vertical]:flex-col sm:data-[orientation=vertical]:items-stretch",
       "sm:data-[orientation=vertical]:overflow-visible sm:data-[orientation=vertical]:[mask-image:none]",
     ],
@@ -32,7 +32,7 @@ export const tabsVariants = tv({
       "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     ],
     content: [
-      "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background in-data-[slot=tabs-panels]:focus-visible:ring-0 in-data-[slot=tabs-panels]:focus-visible:ring-offset-0 in-data-[slot=tabs-panels]:focus-visible:outline-2 in-data-[slot=tabs-panels]:focus-visible:outline-solid in-data-[slot=tabs-panels]:focus-visible:-outline-offset-2 in-data-[slot=tabs-panels]:focus-visible:outline-focus",
     ],
     panels: "[&>[data-slot=tabs-content]]:ring-inset [&>[data-slot=tabs-content]]:ring-offset-0",
     indicator: "pointer-events-none absolute left-0 top-0 z-0",

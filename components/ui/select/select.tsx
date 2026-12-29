@@ -46,8 +46,8 @@ export const selectVariants = tv({
       "relative flex min-h-control-sm w-full cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] py-1 pl-2 pr-7",
       "text-sm font-normal outline-none",
       "transition-colors duration-fast ease-out",
-      "focus:bg-accent focus:text-accent-foreground",
-      "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+      "focus:bg-menu-highlight focus:text-accent-foreground",
+      "data-[active=true]:bg-menu-highlight data-[active=true]:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       "[&>span:last-child:not([data-slot=select-item-hint])]:flex [&>span:last-child:not([data-slot=select-item-hint])]:min-w-0 [&>span:last-child:not([data-slot=select-item-hint])]:items-center [&>span:last-child:not([data-slot=select-item-hint])]:gap-2",
@@ -109,6 +109,7 @@ export function SelectTrigger({
   size,
   variant,
   id,
+  disabled,
   "aria-describedby": ariaDescribedBy,
   ...props
 }: SelectTriggerProps) {
@@ -119,6 +120,7 @@ export function SelectTrigger({
       data-slot="select-trigger"
       data-variant={variant ?? "outline"}
       id={id ?? field?.id}
+      disabled={disabled ?? field?.disabled}
       aria-describedby={ariaDescribedBy ?? field?.describedBy}
       aria-invalid={field?.hasError || undefined}
       className={slots.trigger({ className })}

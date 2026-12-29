@@ -588,7 +588,7 @@ function reportWrites(w) {
  * @param {string} root
  * @param {string | null} stylesheet  from findStylesheet
  * @param {string} koalaPath  koala.css, from the root
- * @param {boolean} fonts  also wire Koala's faces (projects without next/font)
+ * @param {boolean} fonts  also wire Koala's face (projects without next/font)
  */
 function wireStylesheet(root, stylesheet, koalaPath, fonts) {
   if (!stylesheet) return { status: "missing", target: null, conflicts: [] }
@@ -598,14 +598,13 @@ function wireStylesheet(root, stylesheet, koalaPath, fonts) {
 }
 
 const LAYOUT_SNIPPET = `
-    import { Inter, DM_Sans } from "next/font/google"
+    import { Inter } from "next/font/google"
     import { ThemeProvider } from "@/components/theme-provider"
     import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
-    const sans = Inter({ subsets: ["latin"], variable: "--font-sans" })
-    const heading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", axes: ["opsz"] })
+    const sans = Inter({ subsets: ["latin"], variable: "--font-sans", axes: ["opsz"] })
 
-    <html lang="en" suppressHydrationWarning data-scrollbar="mac" className={\`\${sans.variable} \${heading.variable}\`}>
+    <html lang="en" suppressHydrationWarning data-scrollbar="mac" className={sans.variable}>
       <body>
         <ThemeProvider>
           <ScrollbarProvider>{children}</ScrollbarProvider>
@@ -768,7 +767,7 @@ async function cmdInit(reg, opts) {
   const w = makeWriter(root, opts.overwrite)
   const project = inspectProject(root)
   const stylesheet = findStylesheet(root, project)
-  // next/font loads the faces in a Next app; anywhere else init wires them into the stylesheet.
+  // next/font loads the face in a Next app; anywhere else init wires it into the stylesheet.
   const fonts = project.framework !== "next" && stylesheet != null
 
   const unit = initUnit(m, recordedCssTarget(manifest) || koalaCssTarget(stylesheet, project.framework))
@@ -814,7 +813,7 @@ async function cmdInit(reg, opts) {
         `  Merge Koala's version in (${c.cyan(cli("diff utils"))}) or re-run with ${c.cyan("--overwrite")}.`
     )
   if (css.status === "replaced") info(`replaced the create-next-app boilerplate in ${css.target} with the Koala import`)
-  if (css.status === "added") info(`imported ${c.cyan(koalaPath)} from ${css.target}${fonts ? ", with Inter and DM Sans" : ""}`)
+  if (css.status === "added") info(`imported ${c.cyan(koalaPath)} from ${css.target}${fonts ? ", with Inter" : ""}`)
   for (const conflict of css.conflicts)
     warn(`${css.target} ${conflict}: remove it, or it overrides Koala's themes`)
 
@@ -835,7 +834,7 @@ async function cmdInit(reg, opts) {
   if (fw !== "next") log(c.dim(`    For a single-theme app, pin it: <ThemeProvider forcedTheme="dark">`))
   if (fw !== "next" && !fonts)
     log(
-      `  ${step++}. Load Inter and DM Sans ${c.dim("(e.g. @fontsource-variable/inter and @fontsource-variable/dm-sans/opsz.css)")} and set ${c.cyan("--font-sans")} / ${c.cyan("--font-heading")} on :root.`
+      `  ${step++}. Load Inter ${c.dim("(e.g. @fontsource-variable/inter/opsz.css)")} and set ${c.cyan("--font-sans")} on :root.`
     )
   if (alias.status === "manual" || alias.status === "none")
     log(

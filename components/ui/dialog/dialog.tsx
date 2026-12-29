@@ -21,7 +21,7 @@ export const dialogVariants = tv({
       "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
     ],
     positioner: [
-      "fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4",
+      "fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto p-4",
       "has-[>[data-slot=dialog-content][data-state=closed]]:pointer-events-none has-[>[data-slot=dialog-content][data-state=closed]]:animate-presence-hold",
     ],
     content: [
@@ -48,7 +48,7 @@ export const dialogVariants = tv({
     stepper: "-mx-4 px-4 pb-3",
     body: "-mx-4 -my-1 min-h-0 flex-1 overflow-y-auto scroll-fade scroll-py-10 px-4 py-1",
     footer: "mt-2 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-    title: "text-base leading-5 font-semibold text-balance",
+    title: "text-base leading-5 font-medium text-balance",
     description: "text-sm text-pretty text-muted-foreground",
     icon: "-mb-1 text-muted-foreground [&_svg]:size-5 [&_svg]:shrink-0",
   },
@@ -75,7 +75,7 @@ export const dialogVariants = tv({
           "mb-0 flex-row items-center border-b border-border",
           "[&>[data-slot=dialog-icon]]:m-0 [&>[data-slot=dialog-icon]]:flex [&>[data-slot=dialog-icon]]:shrink-0 [&>[data-slot=dialog-icon]]:items-center [&>[data-slot=dialog-icon]]:justify-center",
           "[&>[data-slot=dialog-icon]]:rounded-lg [&>[data-slot=dialog-icon]]:bg-foreground/8 [&>[data-slot=dialog-icon]]:text-foreground",
-          "[&_[data-slot=dialog-title]]:text-sm [&_[data-slot=dialog-title]]:leading-5 [&_[data-slot=dialog-title]]:font-semibold",
+          "[&_[data-slot=dialog-title]]:text-sm [&_[data-slot=dialog-title]]:leading-5 [&_[data-slot=dialog-title]]:font-medium",
           "-mx-4 -mt-4 gap-2 py-2 pr-10 pl-2.5 [&>[data-slot=dialog-icon]]:size-6 [&>[data-slot=dialog-icon]_svg]:size-4",
         ],
       },

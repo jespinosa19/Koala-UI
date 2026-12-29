@@ -222,8 +222,9 @@ const [value, setValue] = useState([72])
 
 ## Slider input
 
-`SliderInput` is the inspector slider: an editable number box beside a slim rail with a pill thumb, the pair you find in video, design and audio tools. The rail opens to the full control height while hovered, dragged or focused. It edits one number (not an array), and the row shares the 32/36/40 height scale with Input, so a column of them lines up with the rest of a panel.
+`SliderInput` is the inspector slider: an editable number box beside a track as tall as the box, the pair you find in video, design and audio tools. The track keeps that height at rest, on hover and while dragging. It edits one number (not an array), and the row shares the 32/36/40 height scale with Input, so a column of them lines up with the rest of a panel.
 
+- The pill has weight: it stands taller on hover, stretches thin while held, leans into a fast drag and springs back. A click glides to its value. With reduced motion only the colors change.
 - Click or drag anywhere on the track; arrows, Shift+arrows, Home and End work once it has focus.
 - Drag sideways on the number box to scrub it. A plain click edits it with the number selected.
 - While typing, arrows step (Shift steps ×10), Enter commits and Escape reverts. Out-of-range input clamps and snaps to `step` on commit.
@@ -288,7 +289,7 @@ With no children the root renders both halves. Compose `SliderInputValue` and `S
 
 ## Label inside the track
 
-Give `SliderInputTrack` children and the track becomes the field, the slider you find in generation panels. `SliderInputLabel` sits inside on the left and `SliderInputValue` turns into a read-only readout on the right, while the fill paints as a raised chip that ends at the pill. Drag anywhere on it.
+Give `SliderInputTrack` children and the setting lives inside its own slider, the kind you find in generation panels. `SliderInputLabel` sits inside on the left and `SliderInputValue` turns into a read-only readout on the right, while the fill paints as a raised chip that ends at the pill. Drag anywhere on it.
 
 - The text insets match Input's side padding, so a column of these lines up with the inputs and selects around it.
 - The pill fades while it passes under the label or the readout, and `ticks` fade out around the text.
@@ -356,9 +357,13 @@ The field layout keeps the same `size` and `variant`. Inside a field the pill st
 </SliderInput>
 ```
 
-## Ticks
+## Steps and ticks
 
-`ticks` on the track marks the stops: `true` for one at every `step`, or a number for one every that many units. The ends get no mark, since the rail's edges already show them. Inside the fill, marks only show while the track is hovered, dragged or focused. Past 64 marks none are drawn.
+`ticks` on the track marks the stops: `true` for one at every `step`, or a number for one every that many units. The ends get no mark, since the track's edges already show them. Inside the fill, marks only show while the track is hovered, dragged or focused. Past 64 marks none are drawn.
+
+- On a scale of up to 24 steps the pill glides from one step to the next.
+- With marks every N units, a drag that passes close is pulled onto the mark. Arrows and typing still reach every value.
+- On Android, a touch drag vibrates at each mark and more firmly at the ends. Turn it off with `haptics={false}`. iPhone browsers have no vibration API, so there the pull and the glide carry the feel.
 
 ```tsx
 // One mark per step
@@ -475,15 +480,18 @@ Beside the track, an editable, scrubbable number box; inside a track, a read-onl
 
 ### SliderInputTrack
 
-The rail and pill thumb, a Radix Slider `Root`. Value, bounds, step, `disabled` and `name` come from `SliderInput`; it forwards the remaining Radix `Root` props. Given children, it becomes the field (label inside, readout on the right).
+The full-height track and its pill thumb, a Radix Slider `Root`. Value, bounds, step, `disabled` and `name` come from `SliderInput`; it forwards the remaining Radix `Root` props. Given children, it carries the label and the readout inside.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| ticks | boolean \| number | - | Marks along the rail: `true` for one at every `step`, a number for one every that many units. Past 64 marks none are drawn. |
+| ticks | boolean \| number | - | Marks along the track: `true` for one at every `step`, a number for one every that many units, which also pulls a drag onto the mark when it passes close. Past 64 marks none are drawn. |
+| haptics | boolean | true | A short vibration as a touch drag crosses a mark, or a step on scales of up to 24 steps, and a firmer one at either end. Needs the Vibration API, so Android; elsewhere it does nothing. |
 
 | Data attribute | Description |
 | --- | --- |
 | data-dragging | Present on the track while a pointer drags it. |
+| data-glide | On the track while the fill and the pill travel to a new value: `jump` after a click, `step` between the steps of a short scale. |
+| data-stepped | Present on the track when the scale has up to 24 steps; the pill then glides from one step to the next. |
 | data-orientation | Always `horizontal`. |
 | data-disabled | Present when disabled. |
 | data-covered | Present on the thumb while the pill passes under the label or the readout (it fades). |
@@ -492,7 +500,7 @@ The rail and pill thumb, a Radix Slider `Root`. Value, bounds, step, `disabled` 
 | CSS variable | Description |
 | --- | --- |
 | --slider-input-fraction | The value's position from 0 to 1; drives the fill width. |
-| --slider-input-thumb | Width of the thumb's box, set per size; the fill and ticks end under the pill's centre. |
+| --slider-input-thumb | Width of the thumb's box, set per size; the fill ends at its far edge and the pill sits in its centre. |
 | --slider-input-pull-l | The rubber-band stretch past the left end while dragging, in px. |
 | --slider-input-pull-r | The rubber-band stretch past the right end while dragging, in px. |
 | --slider-input-label-end | In the field layout, the label's right edge in px; ticks fade around it. |
@@ -551,5 +559,5 @@ Radix Slider provides full arrow-key support and ARIA, so always pass an `aria-l
 - Components and helpers: `Slider`, `sliderVariants`, `SliderInput`, `SliderInputValue`, `SliderInputTrack`, `SliderInputLabel`, `sliderInputVariants`
 - Types: `SliderProps`, `SliderInputProps`, `SliderInputValueProps`, `SliderInputTrackProps`, `SliderInputLabelProps`
 - Koala components it installs with it: `progress`
-- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `motion`, `surface`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `field-context`, `haptics`, `hit-area`, `motion`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

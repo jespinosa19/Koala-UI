@@ -16,7 +16,7 @@ export const cardVariants = tv({
       "[&:not(:has([data-slot=card-description]))]:items-center",
       "[&:not(:has([data-slot=card-description]))>[data-slot=card-action]]:row-span-1 [&:not(:has([data-slot=card-description]))>[data-slot=card-action]]:self-center",
     ],
-    title: "text-base font-semibold leading-none",
+    title: "text-base font-medium leading-none",
     description: "text-sm text-muted-foreground [:where(&)]:text-pretty",
     action:
       "col-start-2 row-span-2 row-start-1 self-start justify-self-end @max-sm/card-header:row-auto @max-sm/card-header:mt-2 @max-sm/card-header:justify-self-start",

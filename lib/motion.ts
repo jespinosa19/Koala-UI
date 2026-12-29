@@ -45,6 +45,8 @@ export const scrollDuration = 700;
 
 export const recordMorph = { duration: 360, enter: 240, delay: 90, step: 40 } as const;
 
+export const sliderPill = { glide: 260, lean: 12, topSpeed: 1.2, stiffness: 420, damping: 22, settle: 14 } as const;
+
 export const signatureDraw = {
   fast: { duration: 900, lift: 80 },
   base: { duration: 1600, lift: 140 },

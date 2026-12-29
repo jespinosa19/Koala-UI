@@ -101,6 +101,7 @@ const [ProgressProvider, useProgressContext] = createContext<{
   max: number
   slots: Slots
   labelId: string
+  setLabelId: (id: string | null) => void
 }>("Progress")
 
 export interface ProgressProps
@@ -165,6 +166,7 @@ function Progress({
   const slots = progressVariants({ variant, size, tone, transition, orientation })
   const vertical = orientation === "vertical"
   const labelId = React.useId()
+  const [mountedLabelId, setLabelId] = React.useState<string | null>(null)
 
   const timed = duration !== undefined && Number.isFinite(duration) && duration >= 0
   const run = `${String(runKey ?? "")}|${duration}|${direction}`
@@ -176,7 +178,7 @@ function Progress({
   const hasLabel = React.Children.toArray(children).some(
     (child) => React.isValidElement(child) && child.type === ProgressLabel,
   )
-  const labelled = hasLabel && !props["aria-label"] && !props["aria-labelledby"]
+  const labelledBy = props["aria-label"] ? undefined : (mountedLabelId ?? (hasLabel ? labelId : undefined))
 
   const indicator = timed ? (
     <ProgressPrimitive.Indicator
@@ -214,7 +216,7 @@ function Progress({
   )
 
   return (
-    <ProgressProvider value={clamped} max={max} slots={slots} labelId={labelId}>
+    <ProgressProvider value={clamped} max={max} slots={slots} labelId={labelId} setLabelId={setLabelId}>
       <ProgressPrimitive.Root
         data-slot="progress"
         data-orientation={orientation}
@@ -223,7 +225,7 @@ function Progress({
         data-complete={timed && complete ? "" : undefined}
         value={clamped}
         max={max}
-        aria-labelledby={labelled ? labelId : undefined}
+        aria-labelledby={labelledBy}
         className={slots.root({ className })}
         {...props}
       >
@@ -249,11 +251,18 @@ function Progress({
 export type ProgressLabelProps = React.ComponentProps<"span">
 
 function ProgressLabel({ className, id, ...props }: ProgressLabelProps) {
-  const { slots, labelId } = useProgressContext("ProgressLabel")
+  const { slots, labelId, setLabelId } = useProgressContext("ProgressLabel")
+  const ownId = id ?? labelId
+
+  React.useEffect(() => {
+    setLabelId(ownId)
+    return () => setLabelId(null)
+  }, [ownId, setLabelId])
+
   return (
     <span
       data-slot="progress-label"
-      id={id ?? labelId}
+      id={ownId}
       className={slots.label({ className })}
       {...props}
     />

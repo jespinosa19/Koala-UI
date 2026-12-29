@@ -29,20 +29,19 @@ npx koalaui-cli@latest list
 The tokens go to `app/koala.css`, imported from `app/globals.css` (a create-next-app starter stylesheet is replaced, since its colors fight the themes). Wire the fonts, the theme and the scrollbars in your root layout:
 
 ```tsx
-import { Inter, DM_Sans } from "next/font/google"
+import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollbarProvider } from "@/components/scrollbar-provider"
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" })
-const heading = DM_Sans({ subsets: ["latin"], variable: "--font-heading", axes: ["opsz"] })
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", axes: ["opsz"] })
 
-// <html suppressHydrationWarning data-scrollbar="mac" className={`${sans.variable} ${heading.variable}`}>
+// <html suppressHydrationWarning data-scrollbar="mac" className={sans.variable}>
 //   <body><ThemeProvider><ScrollbarProvider>{children}</ScrollbarProvider></ThemeProvider></body>
 ```
 
 ### Vite
 
-Everything lands under `src/`: the tokens in `src/styles/koala.css`, imported from `src/index.css`. There is no `next/font`, so `init` wires the faces itself: it installs `@fontsource-variable/inter` and `@fontsource-variable/dm-sans` and declares `--font-sans` / `--font-heading` in the stylesheet. They ship with your app and need no font CDN, which also suits a Tauri or Electron shell with a strict content policy. Wrap the app in the theme and scrollbar providers in `src/main.tsx`:
+Everything lands under `src/`: the tokens in `src/styles/koala.css`, imported from `src/index.css`. There is no `next/font`, so `init` wires the face itself: it installs `@fontsource-variable/inter` and declares `--font-sans` in the stylesheet. It ships with your app and needs no font CDN, which also suits a Tauri or Electron shell with a strict content policy. Wrap the app in the theme and scrollbar providers in `src/main.tsx`:
 
 ```tsx
 import { ThemeProvider } from "@/components/theme-provider"

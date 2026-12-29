@@ -15,6 +15,10 @@ export const labelsEs: Labels = {
   decrease: "Disminuir",
   quantity: "Cantidad",
   removeItem: "Quitar artículo",
+  unpin: "Desfijar",
+  pinnedBy: (name?: string) => (name ? `Fijado por ${name}` : "Fijado"),
+  pinnedMessages: (count?: number) =>
+    count == null ? "Mensajes fijados" : `${count} ${count === 1 ? "mensaje fijado" : "mensajes fijados"}`,
   closeTab: "Cerrar pestaña",
   newTab: "Nueva pestaña",
   pagination: "Paginación",
@@ -34,6 +38,14 @@ export const labelsEs: Labels = {
   space: "Espacio",
   enter: "Intro",
   download: "Descargar",
+  fileDownload: (name: string, status: "idle" | "downloading" | "done" | "error") =>
+    status === "downloading"
+      ? `Cancelar la descarga de ${name}`
+      : status === "done"
+        ? `${name} descargado. Descargar de nuevo`
+        : status === "error"
+          ? `Volver a intentar la descarga de ${name}`
+          : `Descargar ${name}`,
   print: "Imprimir",
   file: "Archivo",
   filePreview: "Vista previa del archivo",
@@ -199,12 +211,32 @@ export const labelsEs: Labels = {
     createElement(Fragment, null, "Mostrando ", shown, total != null ? " de " : null, total ?? null),
   loadMoreLoaded: (added, shown, total) =>
     `${added} más cargados. ${total != null ? `Mostrando ${shown} de ${total}` : `Mostrando ${shown}`}`,
+  questionComposer: {
+    region: "Preguntas del asistente",
+    pager: "Preguntas",
+    previous: "Pregunta anterior",
+    following: "Pregunta siguiente",
+    position: (current, total) => `${current} de ${total}`,
+    announce: (current, total, title) => (total > 1 ? `Pregunta ${current} de ${total}: ${title}` : title),
+    close: "Cerrar preguntas",
+    skip: "Omitir",
+    next: "Siguiente",
+    send: "Enviar",
+    sendAll: "Enviar respuestas",
+    other: "Otra respuesta",
+    reason: "Elige una, escribe la tuya u omítela",
+    recommended: "Recomendado",
+    sent: "Respuestas enviadas",
+  },
   whatsNew: {
     continue: "Continuar",
     back: "Atrás",
     next: "Siguiente",
     done: "Hecho",
     gotIt: "Entendido",
+    updates: (count) => `${count} ${count === 1 ? "novedad" : "novedades"}`,
+    sinceLastVisit: "desde tu última visita",
+    closeUpdates: "Cerrar novedades",
   },
   kanban: {
     empty: "Sin tarjetas",

@@ -280,7 +280,7 @@ A richer surface: compose an `Avatar` with identity and actions for a hover-card
         <AvatarStatus variant="online" />
       </AvatarRoot>
       <div className="flex flex-col">
-        <span className="text-sm font-semibold text-foreground">Molly Choi</span>
+        <span className="text-sm font-medium text-foreground">Molly Choi</span>
         <span className="text-sm text-muted-foreground">@katiep</span>
       </div>
     </div>
@@ -356,7 +356,7 @@ A compact take drops the subtitle and swaps in a thank-you once answered.
     <p className="text-sm text-muted-foreground">Thanks for your feedback!</p>
   ) : (
     <>
-      <p className="text-sm font-semibold">Was this useful?</p>
+      <p className="text-sm font-medium">Was this useful?</p>
       <ToggleGroup type="single" size="sm" value={answer} onValueChange={setAnswer}>
         <ToggleGroupItem value="yes"><ThumbsUp />Yes</ToggleGroupItem>
         <ToggleGroupItem value="no"><ThumbsDown />No</ToggleGroupItem>

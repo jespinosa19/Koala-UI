@@ -222,7 +222,7 @@ Common patterns where avatars appear in product UI - combined with other compone
     <AvatarStatus variant="online" />
   </Avatar>
   <div className="space-y-1">
-    <p className="font-semibold leading-none">Jordi Espinosa</p>
+    <p className="font-medium leading-none">Jordi Espinosa</p>
     <p className="text-sm text-muted-foreground">Product Designer</p>
   </div>
   <Badge variant="info" size="sm" dot>Admin</Badge>
@@ -236,7 +236,7 @@ Common patterns where avatars appear in product UI - combined with other compone
 ```tsx
 <div className="w-80">
   <div className="flex items-center justify-between">
-    <h3 className="font-semibold">Team members</h3>
+    <h3 className="font-medium">Team members</h3>
     <Button size="sm" variant="ghost" className="-mr-2">Invite</Button>
   </div>
   <List variant="plain" className="mt-2 border-t border-border">

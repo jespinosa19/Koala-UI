@@ -763,7 +763,7 @@ const BENEFITS = [
           <div className="flex gap-3.5">
             <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
             <div className="flex flex-col gap-1">
-              <p className="text-sm font-semibold text-foreground">{title}</p>
+              <p className="text-sm font-medium text-foreground">{title}</p>
               <p className="text-sm text-pretty text-muted-foreground">{description}</p>
             </div>
           </div>

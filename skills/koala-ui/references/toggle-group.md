@@ -195,7 +195,7 @@ const [rating, setRating] = useState("yes")
 <div className="w-72 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm [--surface:var(--card)]">
   <div className="flex flex-col gap-4">
     <div className="flex flex-col gap-1">
-      <p className="text-base font-semibold text-foreground">Was this useful?</p>
+      <p className="text-base font-medium text-foreground">Was this useful?</p>
       <p className="text-sm text-muted-foreground">How would you rate your overall experience?</p>
     </div>
     <ToggleGroup type="single" size="sm" value={rating} onValueChange={setRating}>
@@ -218,7 +218,7 @@ const [answer, setAnswer] = useState("")
     <p className="text-sm font-medium text-muted-foreground">Thanks for your feedback!</p>
   ) : (
     <div className="flex flex-col gap-3">
-      <p className="text-sm font-semibold text-foreground">Was this useful?</p>
+      <p className="text-sm font-medium text-foreground">Was this useful?</p>
       <ToggleGroup type="single" size="sm" value={answer} onValueChange={setAnswer}>
         <ToggleGroupItem value="yes"><ThumbsUp />Yes</ToggleGroupItem>
         <ToggleGroupItem value="no"><ThumbsDown />No</ToggleGroupItem>
@@ -342,5 +342,5 @@ No. `tooltip` on a `ToggleGroupItem` is wired like Button's: it shows on hover a
 - Components and helpers: `ToggleGroup`, `ToggleGroupItem`, `toggleGroupVariants`
 - Types: `ToggleGroupProps`, `ToggleGroupItemProps`
 - Koala components it installs with it: `toggle`, `tooltip`
-- Koala lib helpers it uses: `create-context`, `hit-area`, `surface`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

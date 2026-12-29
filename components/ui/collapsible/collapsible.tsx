@@ -5,7 +5,6 @@ import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 import { CaretDown, CaretRight, Plus } from "@/lib/icons"
 
 import "@/lib/disclosure"
-import { createContext } from "@/lib/create-context"
 import { hitX } from "@/lib/hit-area"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -23,7 +22,7 @@ export const collapsibleVariants = tv({
     ],
     icon: "size-4 shrink-0 text-muted-foreground",
     content: [
-      "group/collapsible-content flow-root",
+      "flow-root",
       "data-[state=open]:animate-disclosure-open data-[state=closed]:animate-disclosure-close",
     ],
     body: "",
@@ -34,54 +33,16 @@ export const collapsibleVariants = tv({
       branch: { icon: "caret-turn group-data-[state=open]/collapsible-trigger:rotate-90" },
       plus: { icon: "caret-turn group-data-[state=open]/collapsible-trigger:rotate-45" },
     },
-    animated: {
-      true: {
-        body: [
-          "duration-base ease-out",
-          "group-data-[state=open]/collapsible-content:animate-in group-data-[state=open]/collapsible-content:fade-in-0 group-data-[state=open]/collapsible-content:slide-in-from-top-1",
-          "group-data-[state=closed]/collapsible-content:animate-out group-data-[state=closed]/collapsible-content:fade-out-0",
-        ],
-      },
-      false: {},
-    },
   },
-  defaultVariants: { marker: "caret", animated: false },
+  defaultVariants: { marker: "caret" },
 })
-
-const [CollapsibleProvider, useCollapsibleContext] = createContext<{ animated: boolean }>("Collapsible")
 
 export type CollapsibleProps = React.ComponentProps<typeof CollapsiblePrimitive.Root>
 
-export function Collapsible({
-  className,
-  open: openProp,
-  defaultOpen = false,
-  onOpenChange,
-  ...props
-}: CollapsibleProps) {
-  const [uncontrolled, setUncontrolled] = React.useState(defaultOpen)
-  const open = openProp ?? uncontrolled
-  const [previous, setPrevious] = React.useState(open)
-  const [moved, setMoved] = React.useState(false)
-  if (open !== previous) {
-    setPrevious(open)
-    setMoved(true)
-  }
-
+export function Collapsible({ className, ...props }: CollapsibleProps) {
   const { root } = collapsibleVariants()
   return (
-    <CollapsibleProvider animated={moved}>
-      <CollapsiblePrimitive.Root
-        data-slot="collapsible"
-        open={open}
-        onOpenChange={(next) => {
-          if (openProp === undefined) setUncontrolled(next)
-          onOpenChange?.(next)
-        }}
-        className={root({ className }) || undefined}
-        {...props}
-      />
-    </CollapsibleProvider>
+    <CollapsiblePrimitive.Root data-slot="collapsible" className={root({ className }) || undefined} {...props} />
   )
 }
 
@@ -121,8 +82,7 @@ export function CollapsibleContent({
   children,
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Content>) {
-  const { animated } = useCollapsibleContext("CollapsibleContent")
-  const slots = collapsibleVariants({ animated })
+  const slots = collapsibleVariants()
   return (
     <CollapsiblePrimitive.Content data-slot="collapsible-content" className={slots.content()} {...props}>
       <div data-slot="collapsible-body" className={slots.body({ className }) || undefined}>

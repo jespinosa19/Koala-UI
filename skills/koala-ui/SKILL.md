@@ -36,10 +36,10 @@ npx koalaui-cli@latest skill                 # refresh this skill
   and adds `lib/utils.ts` (`cn`), `lib/tv.ts` (the `tv` wrapper),
   `components/theme-provider.tsx` and `components/scrollbar-provider.tsx`. It tells Next.js and Vite apart:
   - **Next.js:** tokens in `app/koala.css`, imported from `app/globals.css`. The root layout loads
-    Inter as `--font-sans` and DM Sans as `--font-heading` with `next/font`, and wraps the `<body>`
-    content in `ThemeProvider` > `ScrollbarProvider`.
+    Inter as `--font-sans` with `next/font` and its `opsz` axis, and wraps the `<body>` content in
+    `ThemeProvider` > `ScrollbarProvider`.
   - **Vite:** everything under `src/`, tokens in `src/styles/koala.css`, imported from
-    `src/index.css`, where `init` also wires both faces from `@fontsource-variable`. `src/main.tsx`
+    `src/index.css`, where `init` also wires the face from `@fontsource-variable`. `src/main.tsx`
     wraps `<App />` in `ThemeProvider` > `ScrollbarProvider`.
 - A single-theme app pins it: `<ThemeProvider forcedTheme="dark">`.
 - Scrollbars: `data-scrollbar` on `<html>` picks the bar for every scroller (`native`, `mac`,
@@ -348,6 +348,7 @@ the user the component is Pro instead of rebuilding it.
 - Hero (`hero`)
 - Histogram Slider (`histogram-slider`)
 - Hold Button (`hold-button`)
+- Icon Tile (`icon-tile`)
 - Ink Tray (`ink-tray`)
 - Island (`island`)
 - Item Nav (`item-nav`)

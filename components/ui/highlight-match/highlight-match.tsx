@@ -9,14 +9,14 @@ import { tv, type VariantProps } from "@/lib/tv"
  * - `fill` (default): a faint ink layer behind the match, never brand. Translucent, so it stays
  *   one step off whatever is under it, the active row's wash included, and keeps its rounding
  *   across a line break. The weight never changes, so nothing reflows as you type.
- * - `weight`: semibold full ink with no layer, for surfaces that can't take another fill.
+ * - `weight`: medium full ink with no layer, for surfaces that can't take another fill.
  */
 export const highlightMatchVariants = tv({
   variants: {
     variant: {
       // Full ink, so a match in a muted row (a sidebar, a secondary line) still lifts out.
       fill: "-mx-px rounded-xs bg-foreground/12 px-px text-foreground box-decoration-clone",
-      weight: "bg-transparent font-semibold text-foreground",
+      weight: "bg-transparent font-medium text-foreground",
     },
   },
   defaultVariants: { variant: "fill" },

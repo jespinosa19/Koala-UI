@@ -129,7 +129,7 @@ export const radioCardVariants = tv({
     ],
     icon: "shrink-0 text-muted-foreground",
     body: "flex min-w-0 flex-1 flex-col gap-1 break-words",
-    title: "block text-sm font-semibold leading-none text-foreground",
+    title: "block text-sm font-medium leading-none text-foreground",
     description: "block text-pretty text-sm leading-snug text-muted-foreground",
     control:
       "relative -mt-px grid shrink-0 place-items-center self-start rounded-full border border-input bg-[var(--surface,var(--background))] transition-colors duration-fast ease-out group-data-[state=checked]:border-brand group-data-[state=checked]:bg-brand",

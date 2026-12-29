@@ -7,7 +7,7 @@ A scrolling region with Koala's own scrollbar: an ink pill that overlays the con
 ```tsx
 <ScrollArea fade className="h-72 w-72 rounded-lg shadow-xs ring-1 ring-edge">
   <div className="px-4 py-3">
-    <h4 className="pb-1 text-sm font-semibold">Releases</h4>
+    <h4 className="pb-1 text-sm font-medium">Releases</h4>
     <List variant="plain">
       {releases.map((r) => (
         <ListItem key={r.version}>

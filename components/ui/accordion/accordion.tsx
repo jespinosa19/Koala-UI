@@ -27,14 +27,10 @@ export const accordionVariants = tv({
     ],
     icon: "size-4 shrink-0 text-muted-foreground",
     content: [
-      "group/content flow-root text-sm text-body",
+      "flow-root text-sm text-body",
       "data-[state=open]:animate-disclosure-open data-[state=closed]:animate-disclosure-close",
     ],
-    contentInner: [
-      "pb-3 transition-[opacity,translate] duration-base ease-out motion-reduce-fade",
-      "starting:-translate-y-1 starting:opacity-0",
-      "group-data-[state=closed]/content:-translate-y-1 group-data-[state=closed]/content:opacity-0",
-    ],
+    contentInner: "pb-3",
   },
   variants: {
     variant: {
@@ -72,7 +68,7 @@ export const accordionVariants = tv({
           "rounded-[inherit] text-foreground hover:text-foreground",
           "transition-[color] duration-fast ease-out",
         ],
-        content: "w-0 min-w-full data-[state]:[animation-duration:var(--duration-slow)]!",
+        content: "w-0 min-w-full [--disclosure-bleed:3px] data-[state]:[animation-duration:var(--duration-slow)]!",
         contentInner: "w-[100cqw]",
         icon: "size-6 rounded-full bg-foreground/10 p-1",
       },

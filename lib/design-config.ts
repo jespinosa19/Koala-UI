@@ -22,8 +22,6 @@ export const ROLE_TOKENS: Record<ColorRole, string[]> = {
   border: ["border"],
 }
 
-export type TypePairing = "inter-dm" | "inter" | "dm"
-
 export const EASES = {
   koala: "cubic-bezier(0.23, 1, 0.32, 1)",
   soft: "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -49,8 +47,6 @@ export interface DesignConfig {
   hairline?: number
   figureWeight?: number
   figureTracking?: number
-  figureFace?: "heading" | "sans"
-  type?: TypePairing
   themes?: Partial<Record<DesignTheme, Partial<Record<ColorRole, string>>>>
 }
 
@@ -119,7 +115,6 @@ function rootVars(config: DesignConfig) {
   if (config.hairline !== undefined) vars.hairline = `${config.hairline}px`
   if (config.figureWeight !== undefined) vars["font-weight-numeral"] = String(config.figureWeight)
   if (config.figureTracking !== undefined) vars["tracking-figure"] = `${config.figureTracking}em`
-  if (config.figureFace === "sans") vars["font-figure"] = "var(--font-sans)"
   return vars
 }
 
@@ -229,9 +224,6 @@ export function buildKoalaCss(config: DesignConfig) {
 
   out.push(block(":root:root", rootVars(config)))
 
-  if (config.type === "inter") out.push(block("html:root", { "font-heading": "var(--font-sans)" }))
-  if (config.type === "dm") out.push(block("html:root", { "font-sans": "var(--font-heading)" }))
-
   for (const theme of DESIGN_THEMES) {
     const vars: Record<string, string> = {}
     for (const [role, hex] of Object.entries(config.themes?.[theme] ?? {})) {
@@ -247,10 +239,7 @@ export function buildKoalaCss(config: DesignConfig) {
 }
 
 export function buildScopeVars(config: DesignConfig, theme: DesignTheme) {
-  const vars = buildDemoVars({ ...config, type: undefined }, theme)
-  if (config.type === "inter") vars["--font-heading"] = "var(--font-sans)"
-  if (config.type === "dm") vars["--font-sans"] = "var(--font-heading)"
-  return vars
+  return buildDemoVars(config, theme)
 }
 
 export function buildDemoVars(config: DesignConfig, theme: DesignTheme) {
@@ -269,8 +258,6 @@ export function buildDemoVars(config: DesignConfig, theme: DesignTheme) {
     color("brand-foreground", brandForeground(config.accent))
   }
   for (const [k, v] of Object.entries(rootVars(config))) vars[`--${k}`] = v
-  if (config.type === "inter") vars["--font-heading"] = '"Inter Variable", ui-sans-serif, system-ui, sans-serif'
-  if (config.type === "dm") vars["--font-sans"] = '"DM Sans Variable", ui-sans-serif, system-ui, sans-serif'
 
   for (const [role, hex] of Object.entries(config.themes?.[theme] ?? {})) {
     for (const token of ROLE_TOKENS[role as ColorRole]) color(token, hex)

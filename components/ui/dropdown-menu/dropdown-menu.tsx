@@ -30,7 +30,7 @@ export const dropdownMenuVariants = tv({
     item: [
       "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
-      "focus:bg-accent focus:text-accent-foreground",
+      "focus:bg-menu-highlight focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       DESCRIBED,
@@ -40,7 +40,7 @@ export const dropdownMenuVariants = tv({
     checkboxItem: [
       "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
-      "focus:bg-accent focus:text-accent-foreground",
+      "focus:bg-menu-highlight focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       DESCRIBED,
@@ -48,7 +48,7 @@ export const dropdownMenuVariants = tv({
     radioItem: [
       "relative flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 pr-8 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
-      "focus:bg-accent focus:text-accent-foreground",
+      "focus:bg-menu-highlight focus:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
       DESCRIBED,
@@ -56,8 +56,8 @@ export const dropdownMenuVariants = tv({
     subTrigger: [
       "group flex min-h-control-sm cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] px-2 py-1 text-sm font-medium outline-none text-foreground",
       "transition-colors duration-fast ease-out",
-      "focus:bg-accent focus:text-accent-foreground",
-      "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      "focus:bg-menu-highlight focus:text-accent-foreground",
+      "data-[state=open]:bg-menu-highlight data-[state=open]:text-accent-foreground",
       "[&>svg]:text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
     ],
     subContent: [

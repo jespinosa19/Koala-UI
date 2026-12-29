@@ -26,7 +26,7 @@ export function useCountdown(durationMs: number) {
 
 const TONES = {
   muted: { chip: "bg-muted text-foreground", value: "font-medium", unit: "text-muted-foreground" },
-  current: { chip: "bg-current/10", value: "font-semibold", unit: "font-medium opacity-70" },
+  current: { chip: "bg-current/10", value: "font-medium", unit: "font-medium opacity-70" },
 }
 
 export interface CountdownProps extends Omit<React.ComponentProps<"span">, "children"> {

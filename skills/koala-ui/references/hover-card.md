@@ -25,8 +25,8 @@ Try it yourself. This one is live, and its code is right below.
     <HoverCardDescription>Tokens, type and the occasional motion curve…</HoverCardDescription>
     {/* location and join date */}
     <HoverCardFooter className="gap-4">
-      <span><span className="font-semibold tabular-nums">128</span> following</span>
-      <span><span className="font-semibold tabular-nums">2,418</span> followers</span>
+      <span><span className="font-medium tabular-nums">128</span> following</span>
+      <span><span className="font-medium tabular-nums">2,418</span> followers</span>
     </HoverCardFooter>
   </HoverCardContent>
 </HoverCard>

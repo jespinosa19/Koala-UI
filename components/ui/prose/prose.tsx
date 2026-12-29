@@ -19,7 +19,7 @@ export const proseVariants = tv({
     "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:pl-5 [&_li]:pl-1.5 [&_li+li]:mt-(--prose-item)",
     "[&_li::marker]:text-muted-foreground [&_ol>li::marker]:font-medium [&_ol>li::marker]:tabular-nums",
     "[&_li>:is(ul,ol)]:mt-(--prose-item) [&_li>p]:mt-0 [&_li>p+p]:mt-2",
-    "[&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-5 [&_blockquote]:font-heading [&_blockquote]:font-medium [&_blockquote]:tracking-tight [&_blockquote]:text-balance [&_blockquote]:text-foreground",
+    "[&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-5 [&_blockquote]:font-heading [&_blockquote]:font-medium [&_blockquote]:text-balance [&_blockquote]:text-foreground",
     // A bare `pre` only: a component's own `pre` (Code Snippet's) brings its surface, and a second one inside it doubles up.
     "[&_pre:not([data-slot])]:overflow-x-auto [&_pre:not([data-slot])]:rounded-xl [&_pre:not([data-slot])]:bg-muted [&_pre:not([data-slot])]:[--surface:var(--muted)] [&_pre:not([data-slot])]:p-4 [&_pre:not([data-slot])]:font-mono [&_pre:not([data-slot])]:text-sm [&_pre:not([data-slot])]:leading-6 [&_pre:not([data-slot])]:text-foreground",
     "[&_hr]:h-px [&_hr]:border-0 [&_hr]:bg-border",

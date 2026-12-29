@@ -514,7 +514,7 @@ export function SelectSearchSeparator({ className, ...props }: React.ComponentPr
   return (
     <div
       data-slot="select-search-separator"
-      role="separator"
+      aria-hidden
       className={slots.separator({ className })}
       {...props}
     />

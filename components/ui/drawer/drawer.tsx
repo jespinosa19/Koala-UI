@@ -58,7 +58,7 @@ export const drawerVariants = tv({
     header: "flex flex-col gap-1 p-4 pb-3",
     body: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1",
     footer: "mt-auto flex flex-col-reverse gap-2 p-4 pt-3 sm:flex-row sm:justify-end",
-    title: "text-base leading-tight font-semibold text-pretty",
+    title: "text-base leading-tight font-medium text-pretty",
     description: "text-sm text-pretty text-muted-foreground",
     nav: "relative overflow-hidden transition-[height] duration-base ease-drawer",
     view: "flex flex-col",

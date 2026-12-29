@@ -14,8 +14,8 @@ A numbered procedure for guides and docs. Each step pairs a title with any conte
       <Alert variant="info">
         <AlertIcon />
         <AlertContent>
-          <AlertTitle>Fonts come along</AlertTitle>
-          <AlertDescription>Init wires the Koala faces too: Inter for UI and body, DM Sans for headings.</AlertDescription>
+          <AlertTitle>The font comes along</AlertTitle>
+          <AlertDescription>Init wires Inter too, with the optical sizes that keep large titles crisp.</AlertDescription>
         </AlertContent>
       </Alert>
     </StepContent>

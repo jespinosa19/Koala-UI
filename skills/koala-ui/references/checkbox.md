@@ -192,6 +192,19 @@ The box, Radix `Checkbox.Root`. Renders a `<button role="checkbox">` and forward
 | data-disabled | Present when disabled. |
 | data-parent | Present on a `parent` box inside a group. |
 
+### CheckboxMark
+
+The checkbox's drawing without the control: an `aria-hidden` `<span>` for a row that owns the toggle itself (a MultiSelect option, a faceted filter row). Forwards all native `<span>` props.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| checked* | boolean \| "indeterminate" | - | Which state to paint. |
+| size | "sm" \| "md" | "md" | Matches the Checkbox it stands in for. |
+
+| Data attribute | Description |
+| --- | --- |
+| data-state | `"checked"`, `"unchecked"` or `"indeterminate"`. |
+
 ### CheckboxGroup
 
 A set of checkboxes sharing one `string[]`. Renders a `<div role="group">`, a column with a 12px gap; name it with `aria-labelledby` or `aria-label`. Forwards all native `<div>` props.
@@ -242,7 +255,7 @@ Yes. It is built on Radix Checkbox, so use defaultChecked for uncontrolled, or c
 
 `npx koalaui-cli@latest add checkbox` writes `components/ui/checkbox/`. Import from `@/components/ui/checkbox`:
 
-- Components and helpers: `Checkbox`, `CheckboxGroup`, `checkboxVariants`
-- Types: `CheckboxProps`, `CheckboxGroupProps`
+- Components and helpers: `Checkbox`, `CheckboxGroup`, `CheckboxMark`, `checkboxVariants`
+- Types: `CheckboxProps`, `CheckboxGroupProps`, `CheckboxMarkProps`
 - Koala lib helpers it uses: `field-context`, `hit-area`, `pulse`, `tv`
 - npm packages: `radix-ui`

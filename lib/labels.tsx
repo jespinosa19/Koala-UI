@@ -37,6 +37,10 @@ export const defaultLabels = {
   decrease: "Decrease",
   quantity: "Quantity",
   removeItem: "Remove item",
+  unpin: "Unpin",
+  pinnedBy: (name?: string) => (name ? `Pinned by ${name}` : "Pinned"),
+  pinnedMessages: (count?: number) =>
+    count == null ? "Pinned messages" : `${count} pinned ${count === 1 ? "message" : "messages"}`,
   closeTab: "Close tab",
   newTab: "New tab",
   pagination: "Pagination",
@@ -56,6 +60,14 @@ export const defaultLabels = {
   space: "Space",
   enter: "Enter",
   download: "Download",
+  fileDownload: (name: string, status: "idle" | "downloading" | "done" | "error") =>
+    status === "downloading"
+      ? `Cancel download of ${name}`
+      : status === "done"
+        ? `${name} downloaded. Download again`
+        : status === "error"
+          ? `Try downloading ${name} again`
+          : `Download ${name}`,
   print: "Print",
   file: "File",
   filePreview: "File preview",
@@ -219,12 +231,33 @@ export const defaultLabels = {
   ),
   loadMoreLoaded: (added: number, shown: number, total?: number) =>
     `${added} more loaded. ${total != null ? `Showing ${shown} of ${total}` : `Showing ${shown}`}`,
+  questionComposer: {
+    region: "Questions from the assistant",
+    pager: "Questions",
+    previous: "Previous question",
+    following: "Next question",
+    position: (current: number, total: number) => `${current} of ${total}`,
+    announce: (current: number, total: number, title: string) =>
+      total > 1 ? `Question ${current} of ${total}: ${title}` : title,
+    close: "Close questions",
+    skip: "Skip",
+    next: "Next",
+    send: "Send",
+    sendAll: "Send answers",
+    other: "Something else",
+    reason: "Pick one, write your own or skip",
+    recommended: "Recommended",
+    sent: "Answers sent",
+  },
   whatsNew: {
     continue: "Continue",
     back: "Back",
     next: "Next",
     done: "Done",
     gotIt: "Got it",
+    updates: (count: number) => `${count} ${count === 1 ? "update" : "updates"}`,
+    sinceLastVisit: "since your last visit",
+    closeUpdates: "Close updates",
   },
   kanban: {
     empty: "No cards",

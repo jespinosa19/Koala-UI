@@ -7,10 +7,12 @@ A dropdown for picking one value from a list. Built on Radix Select for keyboard
 Try it yourself. This one is live, and its code is right below.
 
 ```tsx
-import { Pizza, Hamburger, Fish, Egg, Coffee } from "@/lib/icons"
+import { ForkKnife, Pizza, Hamburger, Fish, Egg, Coffee } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-56">
-    <SelectValue placeholder="Select a dish" />
+  <SelectTrigger aria-label="Dish" className="w-56">
+    <SelectValue
+      placeholder={<span className="flex items-center gap-2"><ForkKnife /> Select a dish</span>}
+    />
   </SelectTrigger>
   <SelectContent>
     <SelectItem value="coffee">
@@ -47,7 +49,7 @@ Manual: run `npm install radix-ui tailwind-variants tailwind-merge`, then copy t
 ## Usage
 
 ```tsx title="usage.tsx"
-import { Pizza, Hamburger } from "@/lib/icons"
+import { ForkKnife, Pizza, Hamburger } from "@/lib/icons"
 import {
   Select, SelectTrigger, SelectValue, SelectContent,
   SelectItem, SelectGroup, SelectLabel, SelectSeparator,
@@ -56,8 +58,10 @@ import {
 export function Example() {
   return (
     <Select>
-      <SelectTrigger className="w-56">
-        <SelectValue placeholder="Select a dish" />
+      <SelectTrigger aria-label="Dish" className="w-56">
+        <SelectValue
+          placeholder={<span className="flex items-center gap-2"><ForkKnife /> Select a dish</span>}
+        />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="pizza">
@@ -107,8 +111,10 @@ Use `SelectGroup` and `SelectLabel` to group related options. Add `SelectSeparat
 ```tsx
 import { Clock } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-64">
-    <SelectValue placeholder="Select a timezone" />
+  <SelectTrigger aria-label="Timezone" className="w-64">
+    <SelectValue
+      placeholder={<span className="flex items-center gap-2"><Clock /> Select a timezone</span>}
+    />
   </SelectTrigger>
   <SelectContent>
     <SelectGroup>
@@ -146,8 +152,10 @@ import { MapPin } from "@/lib/icons"
 const cities = ["Amsterdam", "Bangkok", "Berlin" /* … */]
 
 <Select>
-  <SelectTrigger className="w-56">
-    <SelectValue placeholder="Select a city" />
+  <SelectTrigger aria-label="City" className="w-56">
+    <SelectValue
+      placeholder={<span className="flex items-center gap-2"><MapPin /> Select a city</span>}
+    />
   </SelectTrigger>
   <SelectContent>
     {cities.map((city) => (
@@ -166,7 +174,7 @@ Past a couple of dozen options, scrolling stops being a way to find anything. `S
 ```tsx
 import { Clock } from "@/lib/icons"
 <SelectSearch>
-  <SelectSearchTrigger className="w-80">
+  <SelectSearchTrigger className="w-80" aria-label="Timezone">
     <Clock />
     <SelectSearchValue placeholder="Select a timezone" />
   </SelectSearchTrigger>
@@ -217,7 +225,7 @@ By default the list opens below the trigger, which keeps the trigger’s focus r
 
 ```tsx
 <Select defaultValue="newest">
-  <SelectTrigger className="w-48">
+  <SelectTrigger aria-label="Sort by" className="w-48">
     <SelectValue />
   </SelectTrigger>
   <SelectContent position="item-aligned">
@@ -248,10 +256,12 @@ const [country, setCountry] = useState("US")
 ## Disabled items
 
 ```tsx
-import { Gift, Lightning, Buildings } from "@/lib/icons"
+import { Package, Gift, Lightning, Buildings } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-56">
-    <SelectValue placeholder="Select a plan" />
+  <SelectTrigger aria-label="Plan" className="w-56">
+    <SelectValue
+      placeholder={<span className="flex items-center gap-2"><Package /> Select a plan</span>}
+    />
   </SelectTrigger>
   <SelectContent>
     <SelectItem value="enterprise" disabled>
@@ -274,7 +284,7 @@ Some labels are too terse to stand on their own. `High` and `Medium` say nothing
 ```tsx
 import { Gauge, Lightning, Brain } from "@/lib/icons"
 <Select defaultValue="low">
-  <SelectTrigger className="w-56">
+  <SelectTrigger aria-label="Reasoning effort" className="w-56">
     <SelectValue placeholder="Reasoning effort" />
   </SelectTrigger>
   <SelectContent>
@@ -354,7 +364,7 @@ Radix `Select.Value` re-exported: mirrors the chosen item (icon and label) insid
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| placeholder | React.ReactNode | - | Shown while nothing is selected. |
+| placeholder | React.ReactNode | - | Shown while nothing is selected. When the options carry icons, give it one too. |
 
 ### SelectContent
 

@@ -7,7 +7,7 @@ Text that rolls when it changes state: the outgoing label lifts out while the in
 ```tsx
 const [state, setState] = React.useState("Draft")
 
-<AnimatedLabel swapKey={state} className="text-5xl font-semibold">
+<AnimatedLabel swapKey={state} className="text-5xl font-medium">
   {state}
 </AnimatedLabel>
 ```

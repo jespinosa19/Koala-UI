@@ -8,6 +8,8 @@ import { tv, type VariantProps } from "@/lib/tv"
 import { createContext } from "@/lib/create-context"
 import { useControlSize, type ControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
+import { haptic } from "@/lib/haptics"
+import { prefersReducedMotion, sliderPill } from "@/lib/motion"
 
 export const sliderInputVariants = tv({
   slots: {
@@ -31,20 +33,27 @@ export const sliderInputVariants = tv({
     ],
     suffix: "shrink-0 select-none text-sm tabular-nums text-muted-foreground",
     track: [
-      "group/track relative flex min-w-0 flex-1 touch-pan-y select-none items-center",
+      "group/track relative flex min-w-0 flex-1 cursor-ew-resize touch-pan-y select-none items-center",
+      "[--slider-input-glide:var(--duration-fast)] data-[glide=jump]:[--slider-input-glide:var(--slider-input-jump)]",
+      "data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:transition-[left] data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:duration-(--slider-input-glide) data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:ease-out",
+      "motion-reduce:data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:transition-[opacity,color,background-color,border-color] motion-reduce:data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:duration-reduced motion-reduce:data-[glide]:[&>span:has(>[data-slot=slider-input-thumb])]:ease-linear",
       "[--slider-input-pull-l:0px] [--slider-input-pull-r:0px]",
     ],
     rail: [
-      "pointer-events-none absolute top-1/2 -translate-y-1/2",
+      "pointer-events-none absolute inset-y-0",
       "left-[calc(var(--slider-input-pull-l)*-1)] right-[calc(var(--slider-input-pull-r)*-1)]",
       "overflow-hidden rounded-md bg-foreground/6",
       "transition-[background-color,box-shadow,left,right] duration-base ease-out",
       "group-data-[dragging]/track:transition-[background-color,box-shadow]",
       "group-hover/track:bg-foreground/8 group-active/track:bg-foreground/8",
+      "group-has-[:focus-visible]/track:outline group-has-[:focus-visible]/track:outline-focus",
+      "group-has-[:focus-visible]/track:-outline-offset-1",
     ],
     fill: [
-      "absolute inset-y-0 left-0",
+      "absolute inset-y-0 left-0 rounded-md",
+      "w-[calc(var(--slider-input-thumb)_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))]",
       "transition-[background-color] duration-fast ease-out",
+      "group-data-[glide]/track:transition-[background-color,width] group-data-[glide]/track:duration-(--slider-input-glide) motion-reduce:group-data-[glide]/track:transition-[background-color]",
     ],
     ticks: "absolute inset-0",
     tick: [
@@ -56,19 +65,22 @@ export const sliderInputVariants = tv({
       "group-has-[:focus-visible]/track:data-[filled]:opacity-100",
     ],
     thumb: [
-      "group/thumb flex w-(--slider-input-thumb) items-center justify-center outline-none",
+      "group/thumb flex w-(--slider-input-thumb) cursor-[inherit] items-center justify-center outline-none",
       "translate-x-[calc(var(--slider-input-pull-r)-var(--slider-input-pull-l))]",
       "transition-[translate] duration-base ease-out",
       "group-data-[dragging]/track:transition-none",
     ],
     pill: [
       "h-full w-1 rounded-full",
-      "transition-[background-color,box-shadow,opacity] duration-fast ease-out",
+      "transition-[scale,background-color,opacity] duration-(--slider-input-jump) ease-spring group-data-[dragging]/track:duration-fast",
+      "motion-reduce:transition-[background-color,opacity] motion-reduce:duration-reduced motion-reduce:ease-linear",
+      "motion-safe:group-hover/track:scale-y-140",
+      "motion-safe:group-data-[dragging]/track:scale-x-75 motion-safe:group-data-[dragging]/track:scale-y-180",
       "group-data-[covered]/thumb:opacity-0",
     ],
     label: [
       "pointer-events-none absolute left-(--slider-input-thumb) top-1/2 max-w-2/3 -translate-y-1/2 truncate",
-      "text-sm text-muted-foreground",
+      "text-sm text-body",
       "translate-x-[calc(var(--slider-input-pull-l)*-1)]",
       "transition-[translate] duration-base ease-out group-data-[dragging]/track:transition-none",
     ],
@@ -82,93 +94,44 @@ export const sliderInputVariants = tv({
   },
   variants: {
     size: {
-      sm: { root: "h-8", value: "w-16 px-2.5" },
-      md: { root: "h-9", value: "w-18 px-3" },
-      lg: { root: "h-10", value: "w-20 px-3" },
-    },
-    variant: {
-      default: {},
-      brand: {},
-    },
-    field: {
-      false: {
-        track: "cursor-pointer [--slider-input-thumb:calc(var(--spacing)*4)]",
-        fill: "w-[calc(var(--slider-input-thumb)/2_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))]",
-        thumb: "cursor-pointer",
-        pill: [
-          "group-focus-visible/thumb:ring-2 group-focus-visible/thumb:ring-focus",
-          "group-focus-visible/thumb:ring-offset-1 group-focus-visible/thumb:ring-offset-background",
-        ],
-      },
-      true: {
-        track: "cursor-ew-resize",
-        rail: [
-          "h-full",
-          "group-has-[:focus-visible]/track:outline group-has-[:focus-visible]/track:outline-focus",
-          "group-has-[:focus-visible]/track:-outline-offset-1",
-        ],
-        fill: "w-[calc(var(--slider-input-thumb)_+_(100%_-_var(--slider-input-thumb))_*_var(--slider-input-fraction))] rounded-md",
-        ticks:
-          "[mask-image:linear-gradient(to_right,transparent_calc(var(--slider-input-label-end,0px)+var(--spacing)*1),black_calc(var(--slider-input-label-end,0px)+var(--spacing)*6),black_calc(var(--slider-input-value-start,100%)-var(--spacing)*6),transparent_calc(var(--slider-input-value-start,100%)-var(--spacing)*1))]",
-        thumb: "cursor-[inherit]",
-      },
-    },
-  },
-  compoundVariants: [
-    {
-      field: false,
-      size: "sm",
-      class: {
-        rail: "h-4",
-        thumb: "h-2.5",
-      },
-    },
-    {
-      field: false,
-      size: "md",
-      class: {
-        rail: "h-4.5",
+      sm: {
+        root: "h-8",
+        value: "min-w-19 px-2.5",
+        track: "[--slider-input-thumb:calc(var(--spacing)*2.5)]",
         thumb: "h-3",
       },
-    },
-    {
-      field: false,
-      size: "lg",
-      class: {
-        rail: "h-5",
+      md: {
+        root: "h-9",
+        value: "min-w-21 px-3",
+        track: "[--slider-input-thumb:calc(var(--spacing)*3)]",
         thumb: "h-3.5",
       },
-    },
-    { field: true, size: "sm", class: { track: "[--slider-input-thumb:calc(var(--spacing)*2.5)]", thumb: "h-3" } },
-    { field: true, size: "md", class: { track: "[--slider-input-thumb:calc(var(--spacing)*3)]", thumb: "h-3.5" } },
-    { field: true, size: "lg", class: { track: "[--slider-input-thumb:calc(var(--spacing)*3.5)]", thumb: "h-4" } },
-    {
-      field: false,
-      variant: "default",
-      class: {
-        fill: "bg-foreground/8",
-        pill: "bg-muted-foreground group-hover/track:bg-foreground group-active/track:bg-foreground",
+      lg: {
+        root: "h-10",
+        value: "min-w-21 px-3",
+        track: "[--slider-input-thumb:calc(var(--spacing)*3.5)]",
+        thumb: "h-4",
       },
     },
-    { field: false, variant: "brand", class: { fill: "bg-brand/15", pill: "bg-brand" } },
-    {
-      field: true,
-      variant: "default",
-      class: {
+    variant: {
+      default: {
         fill: "bg-foreground/5 group-hover/track:bg-foreground/6 group-active/track:bg-foreground/7",
-        pill: "bg-foreground/25 group-hover/track:bg-foreground/45 group-active/track:bg-foreground/45",
+        pill: "bg-foreground/25 group-hover/track:bg-foreground/45 group-data-[dragging]/track:bg-foreground",
       },
-    },
-    {
-      field: true,
-      variant: "brand",
-      class: {
+      brand: {
         fill: "bg-brand/12 group-hover/track:bg-brand/16 group-active/track:bg-brand/20",
         pill: "bg-brand",
         label: "text-foreground",
       },
     },
-  ],
+    field: {
+      true: {
+        suffix: "text-body",
+        ticks:
+          "[mask-image:linear-gradient(to_right,transparent_calc(var(--slider-input-label-end,0px)+var(--spacing)*1),black_calc(var(--slider-input-label-end,0px)+var(--spacing)*6),black_calc(var(--slider-input-value-start,100%)-var(--spacing)*6),transparent_calc(var(--slider-input-value-start,100%)-var(--spacing)*1))]",
+      },
+    },
+  },
   defaultVariants: {
     size: "md",
     variant: "default",
@@ -477,6 +440,7 @@ function SliderInputBox({
         disabled={disabled}
         data-slot="slider-input-field"
         className={slots.input({ className })}
+        size={Math.max(1, display.length)}
         value={display}
         {...props}
         onChange={handleChange}
@@ -560,6 +524,47 @@ const MAX_PULL = 6
 const PULL_SOFTNESS = 40
 const MAX_TICKS = 64
 const PILL_CLEARANCE = 4
+const MAX_HOPS = 24
+const MAGNET = 0.015
+const JUMP_SLOP = 3
+
+function useLean() {
+  const pillRef = React.useRef<HTMLSpanElement | null>(null)
+  const state = React.useRef({ angle: 0, speed: 0, target: 0, frame: 0, last: 0 })
+
+  React.useEffect(() => {
+    const s = state.current
+    return () => cancelAnimationFrame(s.frame)
+  }, [])
+
+  const lean = React.useCallback((velocity: number) => {
+    const s = state.current
+    const { lean: limit, topSpeed, stiffness, damping, settle } = sliderPill
+
+    function run(now: number) {
+      const dt = Math.min(0.032, (now - s.last) / 1000)
+      s.last = now
+      s.speed += (stiffness * (s.target - s.angle) - damping * s.speed) * dt
+      s.angle += s.speed * dt
+      s.target *= Math.exp(-dt * settle)
+      const resting = Math.abs(s.angle) < 0.05 && Math.abs(s.speed) < 0.5 && Math.abs(s.target) < 0.05
+      if (resting) s.angle = s.speed = s.target = 0
+      if (pillRef.current) pillRef.current.style.rotate = resting ? "" : `${s.angle.toFixed(2)}deg`
+      s.frame = resting ? 0 : requestAnimationFrame(run)
+    }
+
+    s.target = -Math.max(-1, Math.min(1, velocity / topSpeed)) * limit
+    if (s.frame) return
+    s.last = performance.now()
+    s.frame = requestAnimationFrame(run)
+  }, [])
+
+  return { pillRef, lean }
+}
+
+function crossedStop(from: number, to: number, stops: number[]) {
+  return stops.some((stop) => (from < stop && stop <= to) || (to <= stop && stop < from))
+}
 
 function tickStops(
   ticks: boolean | number | undefined,
@@ -612,6 +617,7 @@ export interface SliderInputTrackProps
     | "name"
   > {
   ticks?: boolean | number
+  haptics?: boolean
 }
 
 export function SliderInputTrack({
@@ -619,7 +625,9 @@ export function SliderInputTrack({
   style,
   children,
   ticks,
+  haptics = true,
   ref,
+  onKeyDown,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -687,7 +695,27 @@ export function SliderInputTrack({
     [ref],
   )
 
-  const drag = React.useRef<{ id: number; still: boolean } | null>(null)
+  const drag = React.useRef<{
+    id: number
+    still: boolean
+    touch: boolean
+    from: number
+    x: number
+    time: number
+  } | null>(null)
+  const { pillRef, lean } = useLean()
+  const glideTimer = React.useRef<number | undefined>(undefined)
+  React.useEffect(() => () => window.clearTimeout(glideTimer.current), [])
+
+  function glide(track: HTMLElement, kind: "jump" | "step") {
+    window.clearTimeout(glideTimer.current)
+    track.setAttribute("data-glide", kind)
+  }
+
+  function endGlide(track: HTMLElement) {
+    window.clearTimeout(glideTimer.current)
+    glideTimer.current = window.setTimeout(() => track.removeAttribute("data-glide"), sliderPill.glide)
+  }
 
   function pull(track: HTMLElement, overshoot: number) {
     const amount = MAX_PULL * (1 - Math.exp(-Math.abs(overshoot) / PULL_SOFTNESS))
@@ -700,6 +728,7 @@ export function SliderInputTrack({
     drag.current = null
     const track = e.currentTarget
     track.removeAttribute("data-dragging")
+    endGlide(track)
     track.style.removeProperty("--slider-input-pull-r")
     track.style.removeProperty("--slider-input-pull-l")
   }
@@ -710,22 +739,36 @@ export function SliderInputTrack({
   )
 
   const tickValues = tickStops(ticks, min, max, step)
+  const stepped = max > min && (max - min) / step <= MAX_HOPS
+
+  function handleChange(next: number) {
+    if (!drag.current) return setValue(next)
+    const reach = stepped || typeof ticks !== "number" ? 0 : Math.min((max - min) * MAGNET, ticks / 5)
+    const settled = tickValues.find((stop) => Math.abs(stop - next) <= reach) ?? next
+    if (settled === value) return
+    setValue(settled)
+    if (!haptics || !drag.current.touch) return
+    if (settled === min || settled === max) haptic("edge")
+    else if (tickValues.length > 0 ? crossedStop(value, settled, tickValues) : stepped) haptic("tick")
+  }
 
   return (
     <SliderPrimitive.Root
       ref={composedRef}
       data-slot="slider-input-track"
+      data-stepped={stepped ? "" : undefined}
       className={slots.track({ className })}
       style={
         {
           ...style,
           "--slider-input-fraction": fraction,
+          "--slider-input-jump": `${sliderPill.glide}ms`,
           ...(geometry?.label && { "--slider-input-label-end": `${geometry.label[1]}px` }),
           ...(geometry?.readout && { "--slider-input-value-start": `${geometry.readout[0]}px` }),
         } as React.CSSProperties
       }
       value={[value]}
-      onValueChange={([next]) => setValue(next)}
+      onValueChange={([next]) => handleChange(next)}
       onValueCommit={([next]) => commit(next)}
       min={min}
       max={max}
@@ -733,19 +776,37 @@ export function SliderInputTrack({
       disabled={disabled}
       name={ctx.name}
       {...props}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (e.defaultPrevented || !stepped || prefersReducedMotion()) return
+        glide(e.currentTarget, "step")
+        endGlide(e.currentTarget)
+      }}
       onPointerDown={(e) => {
         onPointerDown?.(e)
         if (e.defaultPrevented || disabled || e.button !== 0) return
         drag.current = {
           id: e.pointerId,
-          still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          still: prefersReducedMotion(),
+          touch: e.pointerType !== "mouse",
+          from: e.clientX,
+          x: e.clientX,
+          time: e.timeStamp,
         }
+        if (!drag.current.still) glide(e.currentTarget, "jump")
         e.currentTarget.setAttribute("data-dragging", "")
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e)
         const d = drag.current
         if (!d || d.id !== e.pointerId || d.still) return
+        if (Math.abs(e.clientX - d.from) > JUMP_SLOP) {
+          if (stepped) glide(e.currentTarget, "step")
+          else e.currentTarget.removeAttribute("data-glide")
+        }
+        if (e.timeStamp > d.time) lean((e.clientX - d.x) / (e.timeStamp - d.time))
+        d.x = e.clientX
+        d.time = e.timeStamp
         const rect = e.currentTarget.getBoundingClientRect()
         const overshoot =
           e.clientX > rect.right ? e.clientX - rect.right : e.clientX < rect.left ? e.clientX - rect.left : 0
@@ -795,7 +856,7 @@ export function SliderInputTrack({
         aria-describedby={ctx.describedBy}
         aria-valuetext={ctx.formatValue?.(value)}
       >
-        <span data-slot="slider-input-pill" className={slots.pill()} />
+        <span ref={pillRef} data-slot="slider-input-pill" className={slots.pill()} />
       </SliderPrimitive.Thumb>
     </SliderPrimitive.Root>
   )

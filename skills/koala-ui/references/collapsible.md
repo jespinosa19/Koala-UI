@@ -156,7 +156,7 @@ Collapsible paints nothing, so it drops inside other components without a second
 
 ## Motion
 
-The region's height tweens on the collapsible keyframes, retimed to `duration-base` and `ease-out`, and its body fades in with a 4px drop on the same clock, then out with a plain fade, softer than the way in. Content that renders open is never animated on page load: Radix skips the height, and the root holds the fade back until the state has changed once.
+The region's height tweens on the collapsible keyframes, retimed to `duration-base` and `ease-out`. The content inside stays still: no fade, no slide, no stagger. Content that renders open is never animated on page load.
 
 ## API reference
 
@@ -244,5 +244,5 @@ No. A closed region is removed once its exit animation ends, so it leaves the ta
 
 - Components and helpers: `Collapsible`, `CollapsibleTrigger`, `CollapsibleIcon`, `CollapsibleContent`, `collapsibleVariants`
 - Types: `CollapsibleProps`, `CollapsibleIconProps`
-- Koala lib helpers it uses: `create-context`, `disclosure`, `hit-area`, `icons`, `tv`, `utils`
+- Koala lib helpers it uses: `disclosure`, `hit-area`, `icons`, `tv`, `utils`
 - npm packages: `radix-ui`

@@ -25,7 +25,7 @@ Where the two meet and where they part. The sections below go through each diffe
 | Charts, carousel, drawer, calendar<br>shadcn/ui wraps Recharts, Embla, Vaul and react-day-picker. | Third-party | Built in |
 | **Beyond components** |  |  |
 | Sections<br>For marketing, app and store pages, in families: hero, feature, pricing, FAQ, checkout and more. | App blocks | 242 |
-| Page examples | No | 126 |
+| Page examples | No | 134 |
 | Templates | No | 23 |
 | Updates that keep your edits<br>`update` replaces the files you did not touch and lists the ones you did. | No | Yes |
 | **License** |  |  |
@@ -223,8 +223,8 @@ npx koalaui-cli@latest diff
 
 ## Why Koala
 
-- **More of the product, already built.** 228 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
-- **Sections, pages and templates.** 242 sections for marketing, app and store pages, in families (hero, feature, pricing, FAQ, checkout and more), 126 page examples and 23 templates, all of them Koala UI Pro.
+- **More of the product, already built.** 229 components, including the ones you would otherwise assemble: a data table, date and range pickers, charts, a command palette, a rich text editor, file upload, and AI chat and prompt input. The 52 foundations are free, the rest are Koala UI Pro.
+- **Sections, pages and templates.** 242 sections for marketing, app and store pages, in families (hero, feature, pricing, FAQ, checkout and more), 134 page examples and 23 templates, all of them Koala UI Pro.
 - **Theming with range.** Three themes, eight accents and a radius knob from one layer of tokens: a re-skin is a class, not a fork.
 - **Two densities.** The same components set a spacious marketing page and a dense dashboard.
 - **Finish.** Every component goes through the same polish pass: 40px hit areas, concentric radii, tabular numbers, reduced-motion fallbacks and AA contrast in every theme.

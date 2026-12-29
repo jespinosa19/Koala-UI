@@ -96,7 +96,7 @@ export function Divider({
       data-slot="divider"
       data-smart={smart}
       role={decorative ? "none" : "separator"}
-      aria-orientation="horizontal"
+      aria-orientation={decorative ? undefined : "horizontal"}
       className={slots.root({ className })}
       {...props}
     >
