@@ -691,9 +691,9 @@ const THEME_STEPS = {
 }
 
 /**
- * Add the `@/*` alias every component imports through, when no tsconfig has it yet. Each tsconfig
- * that is plain JSON gets it (a Vite app declares it in tsconfig.json and tsconfig.app.json); one
- * with comments is left to the user, with the line to add.
+ * Add the `@/*` alias every component imports through. A Vite app declares it in tsconfig.json and
+ * tsconfig.app.json, and its source is checked with the second, so that is the one that has to carry
+ * it: when it cannot be edited, the user gets the line to add.
  * @param {string} root
  * @param {string} base  the source root
  * @returns {{ status: "present" | "added" | "manual" | "none", edited: string[] }}
@@ -721,18 +721,16 @@ function stylesheetImported(root, stylesheet) {
 function wireAlias(root, base) {
   const files = ["tsconfig.json", "tsconfig.app.json"].filter((p) => readProject(root, p) != null)
   if (!files.length) return { status: "none", edited: [] }
-  if (files.some((p) => (readProject(root, p) ?? "").includes('"@/*"'))) return { status: "present", edited: [] }
+  const checked = files[files.length - 1]
+  if ((readProject(root, checked) ?? "").includes('"@/*"')) return { status: "present", edited: [] }
   const edited = []
-  let failed = false
   for (const p of files) {
     const next = addPathAlias(readProject(root, p) ?? "", base)
-    if (next == null) failed = true
-    else {
-      writeFileSync(join(root, p), next)
-      edited.push(p)
-    }
+    if (next == null) continue
+    writeFileSync(join(root, p), next)
+    edited.push(p)
   }
-  return { status: failed && !edited.length ? "manual" : "added", edited }
+  return { status: edited.includes(checked) ? "added" : "manual", edited }
 }
 
 const MIGRATION_URL = `${SITE}/docs/migrating-from-shadcn`
@@ -838,7 +836,7 @@ async function cmdInit(reg, opts) {
     )
   if (alias.status === "manual" || alias.status === "none")
     log(
-      `  ${step++}. Add the ${c.cyan('"@/*"')} path alias to your tsconfig ${c.dim(`("paths": { "@/*": ["./${w.base ? `${w.base}/` : ""}*"] })`)}; every component imports through it.`
+      `  ${step++}. Add the ${c.cyan('"@/*"')} path alias to ${readProject(root, "tsconfig.app.json") != null ? "tsconfig.app.json" : "your tsconfig"} ${c.dim(`("paths": { "@/*": ["./${w.base ? `${w.base}/` : ""}*"] })`)}; every component imports through it.`
     )
   // Astro resolves tsconfig paths itself; a Vite config does only when it says so.
   if (fw !== "next" && fw !== "astro") {

@@ -253,9 +253,45 @@ export function sourceRoot(framework, has) {
 }
 
 /**
- * The tsconfig with the `@/*` alias added, or null when it cannot be edited safely: not plain JSON
- * (comments, trailing commas), or `@/*` already there. TypeScript resolves `paths` against the
- * tsconfig itself, so no baseUrl is needed.
+ * A tsconfig as plain JSON: comments and trailing commas become spaces, so every offset still points
+ * at the same place in the original. A string such as "@/*" is never taken for a comment.
+ * @param {string} json
+ */
+function plainJson(json) {
+  return json
+    .replace(/"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g, (m) => (m[0] === '"' ? m : m.replace(/[^\r\n]/g, " ")))
+    .replace(/"(?:\\.|[^"\\])*"|,(?=\s*[}\]])/g, (m) => (m === "," ? " " : m))
+}
+
+/**
+ * The alias written into a tsconfig that has comments, as text, so they stay where they are (the
+ * tsconfig.app.json of a new Vite app has some). Null when there is no obvious place for it.
+ * @param {string} json
+ * @param {string} base  the source root, "" | "src" | "app"
+ * @returns {string | null}
+ */
+function insertPathAlias(json, base) {
+  try {
+    const plain = plainJson(json)
+    const options = JSON.parse(plain).compilerOptions
+    const open = /"compilerOptions"\s*:\s*\{/.exec(plain)
+    if (!open || !options || typeof options !== "object" || options.paths) return null
+    const at = open.index + open[0].length
+    const eol = json.includes("\r\n") ? "\r\n" : "\n"
+    const indent = /^[ \t]+(?=")/m.exec(plain)?.[0] ?? "  "
+    const target = `./${base ? `${base}/` : ""}*`
+    const line = `${eol}${indent}${indent}"paths": { "@/*": ["${target}"] }${Object.keys(options).length ? "," : ""}`
+    const next = json.slice(0, at) + line + json.slice(at)
+    return JSON.parse(plainJson(next)).compilerOptions.paths["@/*"][0] === target ? next : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The tsconfig with the `@/*` alias added, or null when it cannot be edited safely: not readable as
+ * JSON, or `@/*` already there. Comments are kept. TypeScript resolves `paths` against the tsconfig
+ * itself, so no baseUrl is needed.
  * @param {string} json  the tsconfig's contents
  * @param {string} base  the source root, "" | "src" | "app"
  * @returns {string | null}
@@ -265,7 +301,7 @@ export function addPathAlias(json, base) {
   try {
     cfg = JSON.parse(json)
   } catch {
-    return null
+    return insertPathAlias(json, base)
   }
   if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) return null
   const options = cfg.compilerOptions && typeof cfg.compilerOptions === "object" ? cfg.compilerOptions : {}
