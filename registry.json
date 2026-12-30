@@ -30,7 +30,7 @@
       "utils",
       "tv"
     ],
-    "hash": "9247a48086477c5d"
+    "hash": "dfc2753cce2dbedf"
   },
   "items": [
     {
@@ -3150,29 +3150,40 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Channel Chat",
-      "description": "A many-person channel log, the team-chat and radio-net shape: messages grouped by author, day separators, system notices, your own run tinted, a log that follows new messages until you scroll up, and a composer with a counter and a rejected notice.",
+      "description": "A many-person channel log, the team-chat and radio-net shape: messages grouped by author, day separators, system notices, your own run tinted, a log that follows new messages until you scroll up, and a composer. As plain text or in bubbles, with replies, reactions and pinned messages.",
       "dependencies": {},
       "registryDependencies": [
+        "animated-number",
         "avatar",
         "button",
+        "chat",
+        "context-menu",
         "divider",
+        "dropdown-menu",
+        "emoji-picker",
         "empty-state",
+        "popover",
         "prompt-input",
-        "scroll-area"
+        "scroll-area",
+        "toolbar"
       ],
       "libDependencies": [
         "create-context",
         "icons",
+        "initials",
         "motion",
         "tv",
         "utils"
       ],
       "files": [
+        "components/ui/channel-chat/channel-chat-bubble.tsx",
+        "components/ui/channel-chat/channel-chat-context.tsx",
+        "components/ui/channel-chat/channel-chat-pins.tsx",
         "components/ui/channel-chat/channel-chat.tsx",
         "components/ui/channel-chat/group-messages.ts",
         "components/ui/channel-chat/index.ts"
       ],
-      "hash": "43fae3264cf01570"
+      "hash": "c912e620015b8302"
     },
     {
       "name": "chart",
@@ -3254,7 +3265,7 @@
         "components/ui/chat/message-record.tsx",
         "components/ui/chat/message-selection.tsx"
       ],
-      "hash": "50480ab55b2d5623"
+      "hash": "86ce31527f72cae5"
     },
     {
       "name": "chat-agents",
@@ -3421,7 +3432,7 @@
         "components/pages/chat-messenger/file-pages.tsx",
         "components/pages/chat-messenger/index.ts"
       ],
-      "hash": "aeb6010ad9a1c41a"
+      "hash": "df26a8794056eca3"
     },
     {
       "name": "chat-permission",
@@ -3492,7 +3503,7 @@
         "components/pages/chat-thread/chat-thread.tsx",
         "components/pages/chat-thread/index.ts"
       ],
-      "hash": "5945ba62e9bb6f6b"
+      "hash": "8856cf62abd04169"
     },
     {
       "name": "checkbox",
@@ -7015,7 +7026,7 @@
         "components/ui/expandable-search/expandable-search.tsx",
         "components/ui/expandable-search/index.ts"
       ],
-      "hash": "21cdaf92fa845dff"
+      "hash": "3ff3e875f588d17f"
     },
     {
       "name": "faq-section-1",
@@ -11885,7 +11896,7 @@
         "components/pages/messages-details/messages-details.tsx",
         "components/pages/messages-details/messages-nav.tsx"
       ],
-      "hash": "abb1ce7008331bd2"
+      "hash": "e213bcfe09bfd9a2"
     },
     {
       "name": "messages-new",
@@ -14452,7 +14463,7 @@
         "components/ui/property-panel/index.ts",
         "components/ui/property-panel/property-panel.tsx"
       ],
-      "hash": "fb3e5fd3a2328c63"
+      "hash": "9d6d2e4ca0b84be3"
     },
     {
       "name": "prose",
@@ -16923,7 +16934,7 @@
         "components/pages/support-customer/support-inbox.tsx",
         "components/pages/support-customer/support-nav.tsx"
       ],
-      "hash": "29a7117ca8f29a65"
+      "hash": "96a0a6e034791c95"
     },
     {
       "name": "support-overview",
@@ -16967,7 +16978,7 @@
         "components/pages/support-overview/support-nav.tsx",
         "components/pages/support-overview/support-overview.tsx"
       ],
-      "hash": "60790e4ab47a7c2e"
+      "hash": "c7e332ae542e4515"
     },
     {
       "name": "support-ticket",
@@ -17011,7 +17022,7 @@
         "components/pages/support-ticket/support-nav.tsx",
         "components/pages/support-ticket/support-ticket.tsx"
       ],
-      "hash": "a7b7a442cc79256e"
+      "hash": "9a166b065abefc4d"
     },
     {
       "name": "support-tickets",
@@ -17055,7 +17066,7 @@
         "components/pages/support-tickets/support-nav.tsx",
         "components/pages/support-tickets/support-tickets.tsx"
       ],
-      "hash": "9298d4a84a955c09"
+      "hash": "c85c5ce4b7ca1650"
     },
     {
       "name": "surface",
@@ -17195,7 +17206,7 @@
         "components/ui/table/table-cells.tsx",
         "components/ui/table/table.tsx"
       ],
-      "hash": "6805fb2faab955f0"
+      "hash": "1a5f0c088f13ac72"
     },
     {
       "name": "table-of-contents",
@@ -18175,7 +18186,7 @@
         "components/ui/toolbar/toolbar-overflow.tsx",
         "components/ui/toolbar/toolbar.tsx"
       ],
-      "hash": "b19df189fcf01eda"
+      "hash": "c3f9c9f36b5c4222"
     },
     {
       "name": "tooltip",
@@ -18395,7 +18406,7 @@
         "components/pages/vendor-activity/index.ts",
         "components/pages/vendor-activity/vendor-activity.tsx"
       ],
-      "hash": "126de7d0066b9281"
+      "hash": "9556545c830b2a50"
     },
     {
       "name": "vendor-record",

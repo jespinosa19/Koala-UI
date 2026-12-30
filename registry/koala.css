@@ -1067,6 +1067,8 @@
   --color-empty-tile: var(--empty-tile);
   --color-nav-hover: var(--nav-hover);
   --color-menu-highlight: var(--menu-highlight);
+  --color-control-hover: var(--control-hover);
+  --color-control-pressed: var(--control-pressed);
   --color-well: var(--well);
   --color-solid-foreground: var(--solid-foreground);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -3277,6 +3279,9 @@
   --nav-hover: var(--accent);
   /* The row under the pointer or the keyboard in a floating menu (DropdownMenu, Select, Command). */
   --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
+  /* A Toolbar control under the pointer, and pressed or open. */
+  --control-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --control-pressed: color-mix(in oklab, var(--foreground) 9%, transparent);
   /* The inset frame around a sheet (Tool, Artifact, Changes, CodeSnippet `inset`, EmailDraft):
      --frame-ink mixed in at --frame-mix over the ground (`bg-frame`), or over nothing (`bg-well`)
      for the translucent columns and tiles of boards and Stat `inset`. */
@@ -3315,6 +3320,8 @@
   --empty-tile: color-mix(in oklab, var(--card), var(--foreground) 6%);
   --nav-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
   --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --control-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --control-pressed: color-mix(in oklab, var(--foreground) 18%, transparent);
   --frame-ink: var(--foreground);
   --frame-mix: 3%;
   --well: color-mix(in oklab, var(--foreground) 3%, transparent);
@@ -3342,6 +3349,8 @@
   --thumb: color-mix(in oklab, var(--foreground) 9.6%, transparent);
   --nav-hover: color-mix(in oklab, var(--foreground) 7.7%, transparent);
   --menu-highlight: color-mix(in oklab, var(--foreground) 7.7%, transparent);
+  --control-hover: color-mix(in oklab, var(--foreground) 11.5%, transparent);
+  --control-pressed: color-mix(in oklab, var(--foreground) 17.3%, transparent);
   --frame-mix: 2.9%;
   --well: color-mix(in oklab, var(--foreground) 2.9%, transparent);
   --node-frame-mix: 18%;
