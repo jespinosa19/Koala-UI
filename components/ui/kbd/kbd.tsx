@@ -103,7 +103,7 @@ export function Kbd({
   const Comp = asChild ? Slot.Root : "kbd"
 
   return (
-    <Comp data-slot="kbd" className={kbdVariants({ variant, size, className })} {...props}>
+    <Comp data-slot="kbd" role={props["aria-label"] ? "img" : undefined} className={kbdVariants({ variant, size, className })} {...props}>
       {asChild ? children : drawKeys(children)}
     </Comp>
   )

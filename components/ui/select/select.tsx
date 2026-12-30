@@ -109,6 +109,7 @@ export function SelectTrigger({
   size,
   variant,
   id,
+  disabled,
   "aria-describedby": ariaDescribedBy,
   ...props
 }: SelectTriggerProps) {
@@ -119,6 +120,7 @@ export function SelectTrigger({
       data-slot="select-trigger"
       data-variant={variant ?? "outline"}
       id={id ?? field?.id}
+      disabled={disabled ?? field?.disabled}
       aria-describedby={ariaDescribedBy ?? field?.describedBy}
       aria-invalid={field?.hasError || undefined}
       className={slots.trigger({ className })}

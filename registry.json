@@ -30,7 +30,7 @@
       "utils",
       "tv"
     ],
-    "hash": "8347951d181c9420"
+    "hash": "3322a6cff114e10e"
   },
   "items": [
     {
@@ -959,6 +959,39 @@
       "hash": "771ac7a058bd91b6"
     },
     {
+      "name": "auth-email",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Email",
+      "description": "Authentication page, variant 1, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dashboard-overview",
+        "divider",
+        "field",
+        "form",
+        "input",
+        "layout",
+        "stat"
+      ],
+      "libDependencies": [
+        "brand-logos",
+        "icons",
+        "koala-mark",
+        "surface",
+        "utils"
+      ],
+      "files": [
+        "components/pages/auth-email/auth-email.tsx",
+        "components/pages/auth-email/auth-kit.tsx",
+        "components/pages/auth-email/index.ts"
+      ],
+      "hash": "804ff5828547bfe1"
+    },
+    {
       "name": "auth-form",
       "type": "component",
       "tier": "pro",
@@ -1031,6 +1064,53 @@
       "hash": "33667f984295b38d"
     },
     {
+      "name": "auth-new-password",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth New Password",
+      "description": "Authentication page, variant 7, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "field",
+        "form",
+        "input",
+        "password-strength"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-new-password/auth-new-password.tsx",
+        "components/pages/auth-new-password/index.ts"
+      ],
+      "hash": "c00a3b9ba5782f35"
+    },
+    {
+      "name": "auth-password",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Password",
+      "description": "Authentication page, variant 3, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "checkbox",
+        "divider",
+        "field",
+        "form",
+        "input"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-password/auth-password.tsx",
+        "components/pages/auth-password/index.ts"
+      ],
+      "hash": "6da98acd854edf91"
+    },
+    {
       "name": "auth-provider-stack",
       "type": "page",
       "tier": "pro",
@@ -1047,6 +1127,47 @@
         "components/pages/auth-provider-stack/index.ts"
       ],
       "hash": "59f022942c9da4c0"
+    },
+    {
+      "name": "auth-providers",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Providers",
+      "description": "Authentication page, variant 2, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button"
+      ],
+      "libDependencies": [
+        "icons"
+      ],
+      "files": [
+        "components/pages/auth-providers/auth-providers.tsx",
+        "components/pages/auth-providers/index.ts"
+      ],
+      "hash": "abb57f9f72f4b83f"
+    },
+    {
+      "name": "auth-reset",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Reset",
+      "description": "Authentication page, variant 6, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "form"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-reset/auth-reset.tsx",
+        "components/pages/auth-reset/index.ts"
+      ],
+      "hash": "b9cf8f73d8479bc8"
     },
     {
       "name": "auth-signup-centered",
@@ -1090,6 +1211,70 @@
         "components/pages/auth-signup-split/index.ts"
       ],
       "hash": "3b1b0498b3889dc8"
+    },
+    {
+      "name": "auth-sso",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Sso",
+      "description": "Authentication page, variant 8, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "field",
+        "form",
+        "input"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-sso/auth-sso.tsx",
+        "components/pages/auth-sso/index.ts"
+      ],
+      "hash": "23427ddd3ff2b7eb"
+    },
+    {
+      "name": "auth-verify",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Verify",
+      "description": "Authentication page, variant 5, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "otp-input"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-verify/auth-verify.tsx",
+        "components/pages/auth-verify/index.ts"
+      ],
+      "hash": "5339187ef6cdbf94"
+    },
+    {
+      "name": "auth-workspace",
+      "type": "page",
+      "tier": "pro",
+      "repo": "jespinosa19/koala-ui-pro",
+      "title": "Auth Workspace",
+      "description": "Authentication page, variant 4, for application UI.",
+      "dependencies": {},
+      "registryDependencies": [
+        "auth-email",
+        "button",
+        "field",
+        "form",
+        "input"
+      ],
+      "libDependencies": [],
+      "files": [
+        "components/pages/auth-workspace/auth-workspace.tsx",
+        "components/pages/auth-workspace/index.ts"
+      ],
+      "hash": "a1355286770e1a64"
     },
     {
       "name": "avatar",
@@ -1206,7 +1391,7 @@
         "components/ui/banner/banner.tsx",
         "components/ui/banner/index.ts"
       ],
-      "hash": "59497d68725bc80d"
+      "hash": "d7701382d3e1960c"
     },
     {
       "name": "banner-section-1",
@@ -1900,7 +2085,7 @@
         "components/ui/button/social-logos.tsx",
         "components/ui/button/split-button.tsx"
       ],
-      "hash": "b7203f97216effa4"
+      "hash": "298ba455edd88e4a"
     },
     {
       "name": "button-group",
@@ -2100,7 +2285,7 @@
         "components/pages/calendar-resources/index.ts",
         "components/pages/calendar-resources/people.ts"
       ],
-      "hash": "2cb1d4509b0c368a"
+      "hash": "5fedb0286d6d3982"
     },
     {
       "name": "calendar-scheduling",
@@ -2328,7 +2513,7 @@
         "components/ui/call-stage/call-stage.tsx",
         "components/ui/call-stage/index.ts"
       ],
-      "hash": "f087c45f7ca7904c"
+      "hash": "5cd3f6e942a12a8c"
     },
     {
       "name": "card",
@@ -2656,7 +2841,7 @@
         "components/ui/carousel/carousel.tsx",
         "components/ui/carousel/index.ts"
       ],
-      "hash": "a90865ba3bb0a56d"
+      "hash": "d1ca399aabe2e423"
     },
     {
       "name": "category-preview-section-1",
@@ -2678,7 +2863,7 @@
         "components/sections/category-preview-section-1/category-preview-section-1.tsx",
         "components/sections/category-preview-section-1/index.ts"
       ],
-      "hash": "594dd2c6ea91e035"
+      "hash": "71e30e046d04e60c"
     },
     {
       "name": "category-preview-section-2",
@@ -3049,6 +3234,7 @@
       ],
       "libDependencies": [
         "agent",
+        "controllable",
         "create-context",
         "disclosure",
         "icons",
@@ -3064,10 +3250,11 @@
         "components/ui/chat/chat.tsx",
         "components/ui/chat/index.ts",
         "components/ui/chat/message-document.tsx",
+        "components/ui/chat/message-pin.tsx",
         "components/ui/chat/message-record.tsx",
         "components/ui/chat/message-selection.tsx"
       ],
-      "hash": "5e1f9d44eb067842"
+      "hash": "1c2ce59303b6c6a5"
     },
     {
       "name": "chat-agents",
@@ -3075,7 +3262,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Agents",
-      "description": "Chat page, variant 3, for application UI.",
+      "description": "AI Chat page, variant 4, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "agent-mascot",
@@ -3115,7 +3302,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Assistant",
-      "description": "Chat page, variant 4, for application UI.",
+      "description": "AI Chat page, variant 1, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
@@ -3144,7 +3331,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Assistant Home",
-      "description": "Chat page, variant 6, for application UI.",
+      "description": "AI Chat page, variant 3, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "chat-assistant",
@@ -3167,7 +3354,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Assistant Prompts",
-      "description": "Chat page, variant 5, for application UI.",
+      "description": "AI Chat page, variant 2, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "badge",
@@ -3195,7 +3382,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Messenger",
-      "description": "Chat page, variant 1, for application UI.",
+      "description": "Messages page, variant 1, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
@@ -3205,11 +3392,13 @@
         "chat",
         "context-menu",
         "description-list",
+        "dialog",
         "divider",
         "dropdown-menu",
         "emoji-picker",
         "empty-state",
         "file-card",
+        "file-icon",
         "input",
         "layout",
         "lightbox",
@@ -3229,9 +3418,10 @@
       ],
       "files": [
         "components/pages/chat-messenger/chat-messenger.tsx",
+        "components/pages/chat-messenger/file-pages.tsx",
         "components/pages/chat-messenger/index.ts"
       ],
-      "hash": "d034c54f30cbfd70"
+      "hash": "2e52d9c577e6abf5"
     },
     {
       "name": "chat-permission",
@@ -3267,7 +3457,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Chat Thread",
-      "description": "Chat page, variant 2, for application UI.",
+      "description": "Messages page, variant 2, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
@@ -3325,7 +3515,7 @@
         "components/ui/checkbox/checkbox.tsx",
         "components/ui/checkbox/index.ts"
       ],
-      "hash": "2a8cec9329d5c667"
+      "hash": "c766ac1444136f62"
     },
     {
       "name": "checklist",
@@ -3545,7 +3735,7 @@
         "components/ui/checkpoint/checkpoint.tsx",
         "components/ui/checkpoint/index.ts"
       ],
-      "hash": "d59ce0820f7dacfc"
+      "hash": "9a9d4be10b8f218a"
     },
     {
       "name": "chip",
@@ -3700,6 +3890,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "field-context",
         "hit-area",
         "icons",
         "tv",
@@ -3720,7 +3911,7 @@
         "components/ui/color-picker/rails.tsx",
         "components/ui/color-picker/swatches.tsx"
       ],
-      "hash": "5d7e10c5f2bfa146"
+      "hash": "740f5b2c40d482ae"
     },
     {
       "name": "combobox",
@@ -3823,14 +4014,16 @@
       "libDependencies": [
         "brand-logos",
         "icons",
+        "motion",
         "surface",
         "tv"
       ],
       "files": [
         "components/ui/contact-form/contact-form.tsx",
-        "components/ui/contact-form/index.ts"
+        "components/ui/contact-form/index.ts",
+        "components/ui/contact-form/sent-envelope.tsx"
       ],
-      "hash": "d13703888c4b2b9f"
+      "hash": "f9b7889aa1fcd678"
     },
     {
       "name": "contact-section-1",
@@ -4229,7 +4422,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Crm Profile",
-      "description": "CRM page, variant 1, for application UI.",
+      "description": "Profiles page, variant 1, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "activity-feed",
@@ -4857,7 +5050,7 @@
         "components/pages/dashboard-analytics/dashboard-analytics.tsx",
         "components/pages/dashboard-analytics/index.ts"
       ],
-      "hash": "e4d3a87a0b24f9cb"
+      "hash": "e0eadf96dc20e87b"
     },
     {
       "name": "dashboard-appointments",
@@ -5493,7 +5686,7 @@
         "components/ui/data-grid/data-grid.tsx",
         "components/ui/data-grid/index.ts"
       ],
-      "hash": "c726dde120c02b7e"
+      "hash": "993255e2b6db95ea"
     },
     {
       "name": "data-table",
@@ -5550,7 +5743,7 @@
         "components/ui/data-table/data-table.tsx",
         "components/ui/data-table/index.ts"
       ],
-      "hash": "699eab743e7ae940"
+      "hash": "a65a4c8fdfeed411"
     },
     {
       "name": "date-picker",
@@ -5578,7 +5771,7 @@
         "components/ui/date-picker/date-picker.tsx",
         "components/ui/date-picker/index.ts"
       ],
-      "hash": "748f86a7b782c0ba"
+      "hash": "24192c2c73eae42c"
     },
     {
       "name": "description-list",
@@ -5879,7 +6072,7 @@
         "components/ui/divider/divider.tsx",
         "components/ui/divider/index.ts"
       ],
-      "hash": "398f0c4ea97f84e6"
+      "hash": "72b4f65fd7ab2161"
     },
     {
       "name": "dock",
@@ -7076,7 +7269,7 @@
         "components/sections/faq-section-8/faq-section-8.tsx",
         "components/sections/faq-section-8/index.ts"
       ],
-      "hash": "db0998134967fc4e"
+      "hash": "3d44c6f0b41facb7"
     },
     {
       "name": "faq-section-9",
@@ -8275,6 +8468,7 @@
         "radix-ui": "^1.5.0"
       },
       "registryDependencies": [
+        "button",
         "file-icon",
         "progress",
         "spinner"
@@ -8282,6 +8476,8 @@
       "libDependencies": [
         "create-context",
         "icons",
+        "labels",
+        "surface",
         "tv",
         "utils"
       ],
@@ -8289,7 +8485,7 @@
         "components/ui/file-card/file-card.tsx",
         "components/ui/file-card/index.ts"
       ],
-      "hash": "ac274decf36ff575"
+      "hash": "6ce28614a26a1d03"
     },
     {
       "name": "file-icon",
@@ -8364,6 +8560,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "field-context",
         "icons",
         "motion",
         "tv",
@@ -8373,7 +8570,7 @@
         "components/ui/file-upload/file-upload.tsx",
         "components/ui/file-upload/index.ts"
       ],
-      "hash": "b78d65d9ac84ef66"
+      "hash": "63ecb0d750f1ea50"
     },
     {
       "name": "files-browser",
@@ -8917,7 +9114,7 @@
         "components/ui/gallery/gallery.tsx",
         "components/ui/gallery/index.ts"
       ],
-      "hash": "21b407e16a6ac665"
+      "hash": "5be0766d53d0f253"
     },
     {
       "name": "gallery-section-1",
@@ -9158,7 +9355,7 @@
         "components/sections/gallery-section-8/gallery-section-8.tsx",
         "components/sections/gallery-section-8/index.ts"
       ],
-      "hash": "e17981c257fc01ee"
+      "hash": "babb4964989be83e"
     },
     {
       "name": "gallery-section-9",
@@ -9305,7 +9502,7 @@
         "components/ui/globe/globe.tsx",
         "components/ui/globe/index.ts"
       ],
-      "hash": "91533293f67efc45"
+      "hash": "9572e79ed5f749f9"
     },
     {
       "name": "header-section-1",
@@ -9608,7 +9805,7 @@
         "components/ui/hero/hero.tsx",
         "components/ui/hero/index.ts"
       ],
-      "hash": "c79be7d403a59625"
+      "hash": "4d77e41a85de2ba5"
     },
     {
       "name": "hero-section-1",
@@ -9673,7 +9870,7 @@
         "components/sections/hero-section-1/video-dialog.tsx",
         "components/sections/hero-section-1/widgets.tsx"
       ],
-      "hash": "f136ebc6af99bbef"
+      "hash": "c819f74192ac0d8c"
     },
     {
       "name": "hero-section-10",
@@ -10932,7 +11129,7 @@
         "components/ui/kbd/index.ts",
         "components/ui/kbd/kbd.tsx"
       ],
-      "hash": "f24196bc5eb24f63"
+      "hash": "50cd4b21550f3540"
     },
     {
       "name": "keypad",
@@ -11008,7 +11205,7 @@
       "files": [
         "lib/labels.tsx"
       ],
-      "hash": "fdfc2a2c29cb26ac"
+      "hash": "4b3bdb8e9780b527"
     },
     {
       "name": "labels-es",
@@ -11024,7 +11221,7 @@
       "files": [
         "lib/labels-es.ts"
       ],
-      "hash": "9c9212e0f67f4e72"
+      "hash": "b9330f8a8facb2cd"
     },
     {
       "name": "layout",
@@ -11055,7 +11252,7 @@
         "components/ui/layout/index.ts",
         "components/ui/layout/layout.tsx"
       ],
-      "hash": "5edca15363e03119"
+      "hash": "f175720d7b5ce0bd"
     },
     {
       "name": "legal-section-1",
@@ -11689,7 +11886,7 @@
         "components/ui/meter/index.ts",
         "components/ui/meter/meter.tsx"
       ],
-      "hash": "bf5d754501bdb7e0"
+      "hash": "2ebbfa51e5ed2a28"
     },
     {
       "name": "milestone-list",
@@ -11855,7 +12052,7 @@
         "components/ui/modifier-picker/index.ts",
         "components/ui/modifier-picker/modifier-picker.tsx"
       ],
-      "hash": "cb31632f3938f460"
+      "hash": "ec949f6bf6a4842c"
     },
     {
       "name": "morph",
@@ -11901,7 +12098,7 @@
       "files": [
         "lib/motion.ts"
       ],
-      "hash": "f0044dbc798a621d"
+      "hash": "31e666a37af9c16b"
     },
     {
       "name": "multi-select",
@@ -11920,6 +12117,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "field-context",
         "hit-area",
         "icons",
         "listbox",
@@ -11932,7 +12130,7 @@
         "components/ui/multi-select/index.ts",
         "components/ui/multi-select/multi-select.tsx"
       ],
-      "hash": "63ef143adb34449c"
+      "hash": "927ad514b35fe3b1"
     },
     {
       "name": "native-select",
@@ -11982,7 +12180,7 @@
         "components/ui/navbar/index.ts",
         "components/ui/navbar/navbar.tsx"
       ],
-      "hash": "02dbaf8c10e6335a"
+      "hash": "2d0bbff93b4c2c59"
     },
     {
       "name": "navbar-section-1",
@@ -12148,7 +12346,7 @@
         "components/ui/navigation-menu/index.ts",
         "components/ui/navigation-menu/navigation-menu.tsx"
       ],
-      "hash": "49c321d0e7cf604c"
+      "hash": "938e30c56156cdb1"
     },
     {
       "name": "newsletter-form",
@@ -12658,6 +12856,7 @@
         "label"
       ],
       "libDependencies": [
+        "field-context",
         "motion",
         "tv"
       ],
@@ -12665,7 +12864,7 @@
         "components/ui/otp-input/index.ts",
         "components/ui/otp-input/otp-input.tsx"
       ],
-      "hash": "28981aea0173b57c"
+      "hash": "d1614b54e5c99436"
     },
     {
       "name": "page-not-found",
@@ -13146,7 +13345,7 @@
         "components/sections/portfolio-section-1/index.ts",
         "components/sections/portfolio-section-1/portfolio-section-1.tsx"
       ],
-      "hash": "5bc2015c6b2c54c7"
+      "hash": "a52591a9e87d5e84"
     },
     {
       "name": "portfolio-section-2",
@@ -13170,7 +13369,7 @@
         "components/sections/portfolio-section-2/index.ts",
         "components/sections/portfolio-section-2/portfolio-section-2.tsx"
       ],
-      "hash": "0b25b0b655a98373"
+      "hash": "3b130ea610329858"
     },
     {
       "name": "portfolio-section-3",
@@ -13195,7 +13394,7 @@
         "components/sections/portfolio-section-3/index.ts",
         "components/sections/portfolio-section-3/portfolio-section-3.tsx"
       ],
-      "hash": "bbdcc393f0ba6517"
+      "hash": "ac8df35d3b9d72c2"
     },
     {
       "name": "portfolio-section-4",
@@ -13242,7 +13441,7 @@
         "components/sections/portfolio-section-5/index.ts",
         "components/sections/portfolio-section-5/portfolio-section-5.tsx"
       ],
-      "hash": "7e23bac740c12cb8"
+      "hash": "fdd280957abc90f0"
     },
     {
       "name": "prefetch-intent",
@@ -13809,7 +14008,7 @@
         "components/sections/product-overview-section-3/product-overview-section-3.tsx",
         "components/sections/product-overview-section-3/size-guide.tsx"
       ],
-      "hash": "e72997d0215b7e23"
+      "hash": "e38fbd993da22562"
     },
     {
       "name": "product-overview-section-4",
@@ -13896,7 +14095,7 @@
         "components/ui/progress/index.ts",
         "components/ui/progress/progress.tsx"
       ],
-      "hash": "494dcb2fcf6b06b0"
+      "hash": "4761154ce87616ce"
     },
     {
       "name": "project-detail",
@@ -14055,13 +14254,12 @@
       "registryDependencies": [
         "app-shell",
         "avatar",
+        "badge",
         "button",
-        "description-list",
-        "drawer",
         "label",
         "layout",
         "popover",
-        "progress",
+        "resizable",
         "switch",
         "toast",
         "toggle-group",
@@ -14077,7 +14275,7 @@
         "components/pages/projects-roadmap/index.ts",
         "components/pages/projects-roadmap/projects-roadmap.tsx"
       ],
-      "hash": "7d61cd2852558e1a"
+      "hash": "c369d734ecfe86ee"
     },
     {
       "name": "promo-card",
@@ -14177,7 +14375,7 @@
         "components/ui/prompt-input/index.ts",
         "components/ui/prompt-input/prompt-input.tsx"
       ],
-      "hash": "744b21798a3996e3"
+      "hash": "ded96d552d1d02c2"
     },
     {
       "name": "property-panel",
@@ -14307,7 +14505,7 @@
         "components/ui/question/index.ts",
         "components/ui/question/question.tsx"
       ],
-      "hash": "5a838a752f49bd95"
+      "hash": "49a87bc4bfa58e04"
     },
     {
       "name": "quire",
@@ -14562,6 +14760,7 @@
       },
       "registryDependencies": [],
       "libDependencies": [
+        "field-context",
         "hit-area",
         "icons",
         "tv"
@@ -14570,7 +14769,7 @@
         "components/ui/rating/index.ts",
         "components/ui/rating/rating.tsx"
       ],
-      "hash": "18bf3cbe91baa541"
+      "hash": "d19f4e6e384ea30b"
     },
     {
       "name": "reactions",
@@ -14680,7 +14879,7 @@
         "components/ui/resizable/index.ts",
         "components/ui/resizable/resizable.tsx"
       ],
-      "hash": "2d0b5adf5986dfc5"
+      "hash": "05bc9777c0f3caf3"
     },
     {
       "name": "reviews-section-1",
@@ -14767,6 +14966,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "field-context",
         "icons",
         "tv",
         "utils"
@@ -14776,7 +14976,7 @@
         "components/ui/rich-text-editor/index.ts",
         "components/ui/rich-text-editor/rich-text-editor.tsx"
       ],
-      "hash": "05314ce7e8cc7288"
+      "hash": "1c9bd46359eddd1b"
     },
     {
       "name": "roving-focus",
@@ -15083,7 +15283,7 @@
         "components/ui/select/select-search.tsx",
         "components/ui/select/select.tsx"
       ],
-      "hash": "84500f744af4920b"
+      "hash": "507e37406cbb9cc5"
     },
     {
       "name": "senzill",
@@ -15531,7 +15731,7 @@
         "components/sections/shopping-cart-section-3/index.ts",
         "components/sections/shopping-cart-section-3/shopping-cart-section-3.tsx"
       ],
-      "hash": "5949a0818d9178e2"
+      "hash": "0024fd483f35d074"
     },
     {
       "name": "shopping-cart-section-4",
@@ -15598,7 +15798,7 @@
         "components/ui/sidebar/sidebar-tree.tsx",
         "components/ui/sidebar/sidebar.tsx"
       ],
-      "hash": "db5096ae8d96f71a"
+      "hash": "5fe324006fe86e4b"
     },
     {
       "name": "signature",
@@ -15766,7 +15966,7 @@
         "components/ui/slider/slider-input.tsx",
         "components/ui/slider/slider.tsx"
       ],
-      "hash": "e9e3aeca6e1a7767"
+      "hash": "d555316f76d4ddcf"
     },
     {
       "name": "slides",
@@ -15799,7 +15999,7 @@
         "components/ui/slides/slides-show.tsx",
         "components/ui/slides/slides.tsx"
       ],
-      "hash": "4775baece9e807c4"
+      "hash": "4e3ecf7d497d75f9"
     },
     {
       "name": "smooth-anchors",
@@ -16469,7 +16669,7 @@
         "components/sections/status-section-6/index.ts",
         "components/sections/status-section-6/status-section-6.tsx"
       ],
-      "hash": "f5201ff09f3190e3"
+      "hash": "920cd0ca0e59b91c"
     },
     {
       "name": "status-section-7",
@@ -16898,7 +17098,7 @@
         "components/ui/tab-strip/index.ts",
         "components/ui/tab-strip/tab-strip.tsx"
       ],
-      "hash": "247d1b8ba68b7170"
+      "hash": "872df5424482f8b9"
     },
     {
       "name": "table",
@@ -16992,7 +17192,7 @@
         "components/ui/tabs/index.ts",
         "components/ui/tabs/tabs.tsx"
       ],
-      "hash": "4cb4cffd2b319466"
+      "hash": "212cca2fbb0ae557"
     },
     {
       "name": "tags-input",
@@ -17087,7 +17287,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Team Group",
-      "description": "Team page, variant 5, for application UI.",
+      "description": "Team page, variant 4, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "activity-feed",
@@ -17144,7 +17344,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Team Member Profile",
-      "description": "Team page, variant 2, for application UI.",
+      "description": "Profiles page, variant 2, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "activity-feed",
@@ -17220,7 +17420,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Team Org Chart",
-      "description": "Team page, variant 3, for application UI.",
+      "description": "Team page, variant 2, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
@@ -17322,7 +17522,7 @@
         "components/sections/team-section-3/index.ts",
         "components/sections/team-section-3/team-section-3.tsx"
       ],
-      "hash": "2edc7c6e31040a09"
+      "hash": "6f73bf67da978efe"
     },
     {
       "name": "team-section-4",
@@ -17456,7 +17656,7 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Team Time Off",
-      "description": "Team page, variant 4, for application UI.",
+      "description": "Team page, variant 3, for application UI.",
       "dependencies": {},
       "registryDependencies": [
         "animated-number",
@@ -17814,6 +18014,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "field-context",
         "hit-area",
         "surface",
         "tv",
@@ -17823,7 +18024,7 @@
         "components/ui/toggle-group/index.ts",
         "components/ui/toggle-group/toggle-group.tsx"
       ],
-      "hash": "768aa369cfd2c208"
+      "hash": "c16de7915369d219"
     },
     {
       "name": "toggletip",
@@ -17905,7 +18106,7 @@
         "components/ui/toolbar/toolbar-overflow.tsx",
         "components/ui/toolbar/toolbar.tsx"
       ],
-      "hash": "a7eae56b8413f145"
+      "hash": "22a9652cc29622c0"
     },
     {
       "name": "tooltip",
@@ -17926,7 +18127,7 @@
         "components/ui/tooltip/index.ts",
         "components/ui/tooltip/tooltip.tsx"
       ],
-      "hash": "1c460ad75aaa5d30"
+      "hash": "a2dc96b8264af368"
     },
     {
       "name": "tree",
@@ -18309,8 +18510,8 @@
         "templates/vital-360/components/vital/styleguide.ts",
         "templates/vital-360/koala.json",
         "templates/vital-360/lib/brand-logos.tsx",
-        "templates/vital-360/lib/density.tsx",
         "templates/vital-360/lib/icons.tsx",
+        "templates/vital-360/lib/surface.tsx",
         "templates/vital-360/lib/utils.ts",
         "templates/vital-360/next.config.ts",
         "templates/vital-360/package-lock.json",
@@ -18319,7 +18520,7 @@
         "templates/vital-360/template.json",
         "templates/vital-360/tsconfig.json"
       ],
-      "hash": "9d58a15aedf5fba5"
+      "hash": "c1abc76d7c7589bc"
     },
     {
       "name": "voice-roster",

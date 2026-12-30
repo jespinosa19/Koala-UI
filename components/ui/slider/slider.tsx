@@ -6,6 +6,7 @@ import { Slider as SliderPrimitive } from "radix-ui"
 import { progressVariants } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
+import { useFieldContext } from "@/lib/field-context"
 import { hitBox } from "@/lib/hit-area"
 import { duration } from "@/lib/motion"
 
@@ -159,9 +160,16 @@ export function Slider({
   max = 100,
   orientation = "horizontal",
   inverted = false,
+  disabled: disabledProp,
   "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
   ...props
 }: SliderProps) {
+  const field = useFieldContext()
+  const thumbId = React.useId()
+  const disabled = disabledProp ?? field?.disabled
+  const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : field?.labelledBy)
   const points = React.useMemo(
     () => marks?.map((m) => (typeof m === "number" ? { value: m } : m)) ?? [],
     [marks],
@@ -216,10 +224,10 @@ export function Slider({
       max={max}
       orientation={orientation}
       inverted={inverted}
-      aria-label={ariaLabel}
+      disabled={disabled}
       onPointerDown={(event) => {
         onPointerDown?.(event)
-        if (props.disabled) return
+        if (disabled) return
         pressed.current = { x: event.clientX, y: event.clientY }
         setDragging(true)
         if ((event.target as HTMLElement).closest("[data-slot=slider-thumb]")) return
@@ -282,7 +290,12 @@ export function Slider({
         <SliderPrimitive.Thumb
           key={i}
           data-slot="slider-thumb"
-          aria-label={current.length > 1 && ariaLabel ? `${ariaLabel} ${i === 0 ? "start" : "end"}` : ariaLabel}
+          id={`${thumbId}-${i}`}
+          aria-label={
+            current.length > 1 && ariaLabel ? `${ariaLabel} ${i === 0 ? "start" : "end"}` : ariaLabel
+          }
+          aria-labelledby={labelledBy && current.length > 1 ? `${labelledBy} ${thumbId}-${i}` : labelledBy}
+          aria-describedby={ariaDescribedBy ?? field?.describedBy}
           className={slots.thumb()}
         >
           {tooltip && (

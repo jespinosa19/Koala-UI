@@ -9,7 +9,7 @@ Try it yourself. This one is live, and its code is right below.
 ```tsx
 import { Pizza, Hamburger, Fish, Egg, Coffee } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-56">
+  <SelectTrigger className="w-56" aria-label="Dish">
     <SelectValue placeholder="Select a dish" />
   </SelectTrigger>
   <SelectContent>
@@ -56,7 +56,7 @@ import {
 export function Example() {
   return (
     <Select>
-      <SelectTrigger className="w-56">
+      <SelectTrigger className="w-56" aria-label="Dish">
         <SelectValue placeholder="Select a dish" />
       </SelectTrigger>
       <SelectContent>
@@ -107,7 +107,7 @@ Use `SelectGroup` and `SelectLabel` to group related options. Add `SelectSeparat
 ```tsx
 import { Clock } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-64">
+  <SelectTrigger className="w-64" aria-label="Timezone">
     <SelectValue placeholder="Select a timezone" />
   </SelectTrigger>
   <SelectContent>
@@ -146,7 +146,7 @@ import { MapPin } from "@/lib/icons"
 const cities = ["Amsterdam", "Bangkok", "Berlin" /* … */]
 
 <Select>
-  <SelectTrigger className="w-56">
+  <SelectTrigger className="w-56" aria-label="City">
     <SelectValue placeholder="Select a city" />
   </SelectTrigger>
   <SelectContent>
@@ -166,7 +166,7 @@ Past a couple of dozen options, scrolling stops being a way to find anything. `S
 ```tsx
 import { Clock } from "@/lib/icons"
 <SelectSearch>
-  <SelectSearchTrigger className="w-80">
+  <SelectSearchTrigger className="w-80" aria-label="Timezone">
     <Clock />
     <SelectSearchValue placeholder="Select a timezone" />
   </SelectSearchTrigger>
@@ -217,7 +217,7 @@ By default the list opens below the trigger, which keeps the trigger’s focus r
 
 ```tsx
 <Select defaultValue="newest">
-  <SelectTrigger className="w-48">
+  <SelectTrigger className="w-48" aria-label="Sort by">
     <SelectValue />
   </SelectTrigger>
   <SelectContent position="item-aligned">
@@ -250,7 +250,7 @@ const [country, setCountry] = useState("US")
 ```tsx
 import { Gift, Lightning, Buildings } from "@/lib/icons"
 <Select>
-  <SelectTrigger className="w-56">
+  <SelectTrigger className="w-56" aria-label="Plan">
     <SelectValue placeholder="Select a plan" />
   </SelectTrigger>
   <SelectContent>
@@ -274,7 +274,7 @@ Some labels are too terse to stand on their own. `High` and `Medium` say nothing
 ```tsx
 import { Gauge, Lightning, Brain } from "@/lib/icons"
 <Select defaultValue="low">
-  <SelectTrigger className="w-56">
+  <SelectTrigger className="w-56" aria-label="Reasoning effort">
     <SelectValue placeholder="Reasoning effort" />
   </SelectTrigger>
   <SelectContent>

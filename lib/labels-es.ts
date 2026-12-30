@@ -15,6 +15,10 @@ export const labelsEs: Labels = {
   decrease: "Disminuir",
   quantity: "Cantidad",
   removeItem: "Quitar artículo",
+  unpin: "Desfijar",
+  pinnedBy: (name?: string) => (name ? `Fijado por ${name}` : "Fijado"),
+  pinnedMessages: (count?: number) =>
+    count == null ? "Mensajes fijados" : `${count} ${count === 1 ? "mensaje fijado" : "mensajes fijados"}`,
   closeTab: "Cerrar pestaña",
   newTab: "Nueva pestaña",
   pagination: "Paginación",
@@ -34,6 +38,14 @@ export const labelsEs: Labels = {
   space: "Espacio",
   enter: "Intro",
   download: "Descargar",
+  fileDownload: (name: string, status: "idle" | "downloading" | "done" | "error") =>
+    status === "downloading"
+      ? `Cancelar la descarga de ${name}`
+      : status === "done"
+        ? `${name} descargado. Descargar de nuevo`
+        : status === "error"
+          ? `Volver a intentar la descarga de ${name}`
+          : `Descargar ${name}`,
   print: "Imprimir",
   file: "Archivo",
   filePreview: "Vista previa del archivo",

@@ -4,6 +4,7 @@ import * as React from "react"
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { createContext } from "@/lib/create-context"
+import { useFieldContext } from "@/lib/field-context"
 import { cn } from "@/lib/utils"
 import { useButtonSize } from "@/lib/surface"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -138,7 +139,18 @@ function useSelectedThumb(rootRef: React.RefObject<HTMLDivElement | null>, enabl
 export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   Omit<VariantProps<typeof toggleGroupVariants>, "iconOnly">
 
-export function ToggleGroup({ className, size, variant, children, ref, ...props }: ToggleGroupProps) {
+export function ToggleGroup({
+  className,
+  size,
+  variant,
+  children,
+  ref,
+  disabled,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  ...props
+}: ToggleGroupProps) {
+  const field = useFieldContext()
   const resolved = useButtonSize(size)
   const slots = toggleGroupVariants({ size: resolved === "xs" || resolved === "2xs" ? "sm" : resolved, variant })
   const segmented = variant === "segmented"
@@ -155,6 +167,9 @@ export function ToggleGroup({ className, size, variant, children, ref, ...props 
         }}
         data-slot="toggle-group"
         data-thumb={segmented ? (ready ? "on" : "off") : undefined}
+        disabled={disabled ?? field?.disabled}
+        aria-labelledby={ariaLabelledBy ?? (props["aria-label"] ? undefined : field?.labelledBy)}
+        aria-describedby={ariaDescribedBy ?? field?.describedBy}
         className={slots.root({ className })}
         {...props}
       >

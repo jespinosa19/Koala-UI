@@ -130,25 +130,56 @@ export function Checkbox({
       {...props}
     >
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className={indicator()}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={icon()}
-          aria-hidden
-        >
-          <path
-            d={checked === "indeterminate" ? "M5 12h14" : "M5 12.5l4.5 4.5L19 7.5"}
-            pathLength={1}
-            className="animate-check-draw [stroke-dasharray:1]"
-          />
-        </svg>
+        <CheckMark indeterminate={checked === "indeterminate"} className={icon()} />
       </CheckboxPrimitive.Indicator>
       {pulse}
     </CheckboxPrimitive.Root>
+  )
+}
+
+function CheckMark({ indeterminate, className }: { indeterminate: boolean; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path
+        d={indeterminate ? "M5 12h14" : "M5 12.5l4.5 4.5L19 7.5"}
+        pathLength={1}
+        className="animate-check-draw [stroke-dasharray:1]"
+      />
+    </svg>
+  )
+}
+
+export interface CheckboxMarkProps extends React.ComponentProps<"span"> {
+  checked: boolean | "indeterminate"
+  size?: "sm" | "md"
+}
+
+export function CheckboxMark({ checked, size, className, ...props }: CheckboxMarkProps) {
+  const { root, indicator, icon } = checkboxVariants({ size })
+  const state = checked === "indeterminate" ? "indeterminate" : checked ? "checked" : "unchecked"
+  return (
+    <span
+      aria-hidden
+      data-slot="checkbox-mark"
+      data-state={state}
+      className={root({ className: ["pointer-events-none active:scale-100", className] })}
+      {...props}
+    >
+      {checked && (
+        <span className={indicator()}>
+          <CheckMark indeterminate={checked === "indeterminate"} className={icon()} />
+        </span>
+      )}
+    </span>
   )
 }
 

@@ -45,6 +45,8 @@ export const scrollDuration = 700;
 
 export const recordMorph = { duration: 360, enter: 240, delay: 90, step: 40 } as const;
 
+export const envelopeSend = { fold: 520, close: 640, turn: 840, stamp: 1160, postmark: 1340, words: 240, wordStep: 60 } as const;
+
 export const signatureDraw = {
   fast: { duration: 900, lift: 80 },
   base: { duration: 1600, lift: 140 },

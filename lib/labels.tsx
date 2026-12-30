@@ -37,6 +37,10 @@ export const defaultLabels = {
   decrease: "Decrease",
   quantity: "Quantity",
   removeItem: "Remove item",
+  unpin: "Unpin",
+  pinnedBy: (name?: string) => (name ? `Pinned by ${name}` : "Pinned"),
+  pinnedMessages: (count?: number) =>
+    count == null ? "Pinned messages" : `${count} pinned ${count === 1 ? "message" : "messages"}`,
   closeTab: "Close tab",
   newTab: "New tab",
   pagination: "Pagination",
@@ -56,6 +60,14 @@ export const defaultLabels = {
   space: "Space",
   enter: "Enter",
   download: "Download",
+  fileDownload: (name: string, status: "idle" | "downloading" | "done" | "error") =>
+    status === "downloading"
+      ? `Cancel download of ${name}`
+      : status === "done"
+        ? `${name} downloaded. Download again`
+        : status === "error"
+          ? `Try downloading ${name} again`
+          : `Download ${name}`,
   print: "Print",
   file: "File",
   filePreview: "File preview",

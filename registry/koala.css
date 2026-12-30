@@ -3912,6 +3912,33 @@
     transparent 100%;
 }
 
+/* ─── Veil: the same dissolve, PAINTED instead of masked ─────────────────────────────
+ * A mask is blended with 8-bit alpha, twice rounded, so when the box and its ground are close in tone
+ * (a dark window on a dark page, 11 levels apart) the ramp lands in visible stripes that even step
+ * back and forth. The browser dithers a gradient it PAINTS, so a layer that runs from clear to the
+ * ground's own colour has no steps at all (measured 2026-12-28, FOUNDATIONS.md "Fade or veil").
+ *
+ * It is a layer, not a mask: an absolute element over the foot of the box, as tall as the dissolve.
+ * `--veil` is the ground it dissolves into and must be ONE flat colour; over a photo, a gradient or
+ * an unknown ground keep `fade-b`. What sits under it must be still (no scroller, running animation
+ * or backdrop filter), or the two land on separate compositor layers and the stripes come back. */
+@utility veil-b {
+  --veil-to: var(--veil, var(--surface, var(--background)));
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--veil-to) 4%, transparent) 12.5%,
+    color-mix(in oklab, var(--veil-to) 16%, transparent) 25%,
+    color-mix(in oklab, var(--veil-to) 32%, transparent) 37.5%,
+    color-mix(in oklab, var(--veil-to) 50%, transparent) 50%,
+    color-mix(in oklab, var(--veil-to) 68%, transparent) 62.5%,
+    color-mix(in oklab, var(--veil-to) 84%, transparent) 75%,
+    color-mix(in oklab, var(--veil-to) 96%, transparent) 87.5%,
+    var(--veil-to) 100%
+  );
+}
+
 @utility fade {
   --fade-band: var(--fade-size, min(2.5rem, 12%));
   --fade-mask: linear-gradient(to top, var(--fade-ramp)), linear-gradient(black, black),
@@ -4112,14 +4139,20 @@
   }
 }
 
-/* Horizontal, both edges (chip rows, segmented bars, wide tables). */
+/* Horizontal, both edges (chip rows, segmented bars, wide tables). A row with a control stuck to its
+ * right edge (Prompt Input's send button) sets --scroll-fade-pin to the control's width plus
+ * its gap to the edge, and --scroll-fade-pin-gap to that gap: the row fades out before the control,
+ * nothing shows past it and the control itself stays whole. */
 @utility scroll-fade-x {
   --scroll-fade-mask: linear-gradient(
     to right,
     transparent 0,
     black calc(var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-l)),
-    black calc(100% - var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-r)),
-    transparent 100%
+    black calc(100% - var(--scroll-fade-pin, 0px) - var(--scroll-fade-size, min(2.5rem, 12%)) * var(--scroll-fade-r)),
+    transparent calc(100% - var(--scroll-fade-pin, 0px)),
+    black calc(100% - var(--scroll-fade-pin, 0px)),
+    black calc(100% - var(--scroll-fade-pin-gap, 0px)),
+    transparent calc(100% - var(--scroll-fade-pin-gap, 0px))
   );
   -webkit-mask-image: var(--scroll-fade-mask);
   mask-image: var(--scroll-fade-mask);
@@ -5045,6 +5078,12 @@
   }
   p {
     text-wrap: pretty;
+  }
+  /* A word longer than its box (a URL, an email, an order id) breaks at the edge instead of running
+     out of the card. `break-word`, not `anywhere`: it leaves min-content alone, so no column, badge or
+     button gets narrower because of it. */
+  body {
+    overflow-wrap: break-word;
   }
   /*
    * Inline code mentions (`data-mounted`, `text-sm`, …) get a subtle chip so they read as

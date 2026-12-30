@@ -5,7 +5,7 @@
 A bar that reports how far along something is. Built on Radix Progress, so the value is announced to assistive tech for free. The label and readout are droppable parts, a chrome variant strips the track, and a duration makes it a self-running countdown.
 
 ```tsx
-<Progress value={64} />
+<Progress value={64} aria-label="Upload" />
 ```
 
 ## Installation
