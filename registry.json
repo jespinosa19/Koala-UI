@@ -4013,14 +4013,16 @@
       "libDependencies": [
         "brand-logos",
         "icons",
+        "motion",
         "surface",
         "tv"
       ],
       "files": [
         "components/ui/contact-form/contact-form.tsx",
-        "components/ui/contact-form/index.ts"
+        "components/ui/contact-form/index.ts",
+        "components/ui/contact-form/sent-envelope.tsx"
       ],
-      "hash": "8fec162998a11c23"
+      "hash": "4dcaa8d79bea329a"
     },
     {
       "name": "contact-section-1",
@@ -12149,7 +12151,7 @@
       "files": [
         "lib/motion.ts"
       ],
-      "hash": "ed6c0cd3d5c09f18"
+      "hash": "7583ac0090378870"
     },
     {
       "name": "multi-select",
