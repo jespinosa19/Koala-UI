@@ -3018,7 +3018,7 @@
         "components/sections/changelog-section-5/index.ts",
         "components/sections/changelog-section-5/tablets.tsx"
       ],
-      "hash": "a82c5b2be1df3c01"
+      "hash": "331980c60322aa03"
     },
     {
       "name": "changelog-section-6",
@@ -8368,7 +8368,7 @@
         "components/sections/feature-section-8/feature-section-8.tsx",
         "components/sections/feature-section-8/index.ts"
       ],
-      "hash": "9cd4c2bd0a2d9013"
+      "hash": "e937ac749425a9c2"
     },
     {
       "name": "feature-section-9",
@@ -8404,7 +8404,7 @@
         "components/sections/feature-section-9/index.ts",
         "components/sections/feature-section-9/screens.tsx"
       ],
-      "hash": "27e53eea42b9ab37"
+      "hash": "ed016088f0bb18c9"
     },
     {
       "name": "feedback-form",
@@ -9916,7 +9916,7 @@
         "components/sections/hero-section-1/video-dialog.tsx",
         "components/sections/hero-section-1/widgets.tsx"
       ],
-      "hash": "c819f74192ac0d8c"
+      "hash": "9e19abc2426c1ad3"
     },
     {
       "name": "hero-section-10",
@@ -13613,7 +13613,7 @@
         "components/sections/pricing-section-1/team-members.tsx",
         "components/sections/pricing-section-1/team-seats.tsx"
       ],
-      "hash": "f1bba4ba5638f8ce"
+      "hash": "39c189d90f41b6c9"
     },
     {
       "name": "pricing-section-2",

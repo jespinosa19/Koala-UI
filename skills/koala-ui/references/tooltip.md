@@ -221,7 +221,7 @@ The bubble is positioned `fixed`, so one that lands past the edge of the screen 
 
 ## Controlled
 
-Pass `open` to drive the bubble yourself: the hover and focus triggers switch off, and it shows exactly while `open` is true. Use it for a hint that answers an action rather than a hover, like a copy confirmation. The example keeps its bubble open with `static` so you can read it; click the button and it answers.
+Pass `open` to drive the bubble yourself: the hover and focus triggers switch off, and it shows exactly while `open` is true. Use it for a hint that answers an action rather than a hover, like a copy confirmation. Click the button and it answers.
 
 ```tsx
 const [copied, setCopied] = React.useState(false)
@@ -235,7 +235,7 @@ const [copied, setCopied] = React.useState(false)
 
 ## Anchored to a point
 
-Some things have no element to hang a tooltip on: a pin drawn on a map, a point on a chart, whatever sits under the cursor on a canvas. Give the tooltip an `anchor` instead of a child, the point in viewport coordinates (or a box, with `width` and `height`), and drive `open` from your own hover logic. Moving the anchor re-positions the open bubble without re-mounting it, and the bubble takes no pointer events, so it never steals the pointer it follows. The example holds one pin's card open in the canvas; move the pointer near another pin and the card follows it.
+Some things have no element to hang a tooltip on: a pin drawn on a map, a point on a chart, whatever sits under the cursor on a canvas. Give the tooltip an `anchor` instead of a child, the point in viewport coordinates (or a box, with `width` and `height`), and drive `open` from your own hover logic. Moving the anchor re-positions the open bubble without re-mounting it, and the bubble takes no pointer events, so it never steals the pointer it follows. Move the pointer near a pin and its card opens; go to the next one and the card follows.
 
 ```tsx
 const [hover, setHover] = React.useState<{ pin: Pin; x: number; y: number } | null>(null)
@@ -253,7 +253,7 @@ const [hover, setHover] = React.useState<{ pin: Pin; x: number; y: number } | nu
 
 ## Static
 
-`static` shows the bubble open beside its trigger, with no hover: the tooltip and its trigger become one inline box that reserves the bubble's room on the side it opens to, so a card, a preview or a review board never clips it. The examples on this page use it, except the ones about hover itself. It is for showing a tooltip, not for a hint people meet in the product: there, leave it to hover and focus.
+`static` shows the bubble open beside its trigger, with no hover: the tooltip and its trigger become one inline box that reserves the bubble's room on the side it opens to, so a card, a preview or a review board never clips it. This is the only example on the page that uses it. It is for showing a tooltip, not for a hint people meet in the product: there, leave it to hover and focus.
 
 ```tsx
 <Tooltip static content="Save changes">
