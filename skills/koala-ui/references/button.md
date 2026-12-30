@@ -126,7 +126,7 @@ Three control sizes on a 4px grid - `sm` (32px), `md` (36px, the marketing defau
 
 ### Icon-only follows the size
 
-A lone glyph fills a little over half its box: 16px at `xs`, 18px at `sm`, 20px at `md`, 22px at `lg` and 24px at `xl`, so it never floats in padding. A sidebar toggle and the bell beside it match, and a lone glyph that should read larger steps up to `lg` instead of a one-off icon class.
+A lone glyph takes about half its box: 16px at `xs` and `sm`, 18px at `md`, 20px at `lg` and 22px at `xl`, so it keeps clear of the edge. A sidebar toggle and the bell beside it match, and a lone glyph that should read larger steps up to `lg` instead of a one-off icon class.
 
 ```tsx
 <Button size="sm" variant="ghost" iconOnly aria-label="Toggle sidebar">

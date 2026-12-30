@@ -35,7 +35,8 @@ export type TooltipResolvedPlacement = Side | `${Side}-${Align}`
 export type TooltipOffset = [number, number]
 export type TooltipTouch = boolean | "hold"
 
-const COLD_DELAY = 300
+const COLD_DELAY = 500
+const GROUP_DELAY = 850
 const SKIP_DELAY = 300
 const INTERACTIVE_CLOSE_DELAY = 80
 const HOLD_DELAY = 500
@@ -185,6 +186,8 @@ function mountPoint(): Element {
   return document.fullscreenElement ?? modalDialogs().at(-1) ?? document.body
 }
 
+type GroupVisit = { since: number; until: number }
+
 type ControllerProps = {
   placement: TooltipPlacement
   offset: TooltipOffset
@@ -198,6 +201,7 @@ type ControllerProps = {
   skipDelay: number
   covered?: () => boolean
   instant: boolean
+  visit?: GroupVisit
   describedBy?: string
 }
 
@@ -356,6 +360,7 @@ class TooltipController {
     this.bound.forEach((off) => off())
     this.bound = []
     this.visible = false
+    if (this.pointerInside && this.props.visit) this.props.visit.until = 0
     this.onContent = undefined
     this.unmount()
     forget(this)
@@ -460,7 +465,9 @@ class TooltipController {
     window.clearTimeout(this.showTimer)
     this.hover = true
     this.warm = this.props.instant || keyboard || isWarm()
-    const wait = this.warm ? 0 : this.props.delay
+    const { visit, delay } = this.props
+    const spent = visit && this.pointerInside ? performance.now() - visit.since : 0
+    const wait = this.warm ? 0 : delay - spent
     if (wait > 0) this.showTimer = window.setTimeout(() => this.show(), wait)
     else this.show()
   }
@@ -481,6 +488,12 @@ class TooltipController {
   private onEnter = () => {
     this.pointerInside = true
     this.pointerFocus = undefined
+    const { visit } = this.props
+    if (visit) {
+      const now = performance.now()
+      if (now > visit.until) visit.since = now
+      visit.until = Number.POSITIVE_INFINITY
+    }
     if (this.suppressed) return
     if (fromTouch() && this.props.touch !== true) return
     this.scheduleShow(false)
@@ -488,6 +501,7 @@ class TooltipController {
 
   private onLeave = (event: Event) => {
     this.pointerInside = false
+    if (this.props.visit) this.props.visit.until = performance.now() + this.props.skipDelay
     this.suppressed = false
     if (this.keyboardFocus) return
     if (fromTouch() && this.props.touch === true) return
@@ -684,7 +698,8 @@ function TooltipBubble({
 }
 
 type TooltipDefaults = {
-  delay: number
+  delay?: number
+  visit?: GroupVisit
   skipDelay: number
   variant?: "text" | "graph"
   offset?: TooltipOffset
@@ -694,7 +709,7 @@ type TooltipDefaults = {
   className?: string
 }
 
-const TooltipDefaultsContext = React.createContext<TooltipDefaults>({ delay: COLD_DELAY, skipDelay: SKIP_DELAY })
+const TooltipDefaultsContext = React.createContext<TooltipDefaults>({ skipDelay: SKIP_DELAY })
 
 type CoveredBy = (el: Element) => boolean
 const TooltipTriggerContext = React.createContext<CoveredBy | null>(null)
@@ -713,9 +728,9 @@ export interface TooltipProviderProps {
   skipDelay?: number
 }
 
-export function TooltipProvider({ children, delay = COLD_DELAY, skipDelay = SKIP_DELAY }: TooltipProviderProps) {
+export function TooltipProvider({ children, delay, skipDelay = SKIP_DELAY }: TooltipProviderProps) {
   const parent = React.useContext(TooltipDefaultsContext)
-  const value = React.useMemo(() => ({ ...parent, delay, skipDelay }), [parent, delay, skipDelay])
+  const value = React.useMemo(() => ({ ...parent, delay: delay ?? parent.delay, skipDelay }), [parent, delay, skipDelay])
   return <TooltipDefaultsContext.Provider value={value}>{children}</TooltipDefaultsContext.Provider>
 }
 
@@ -792,7 +807,8 @@ export function Tooltip({ content, children, open, anchor, glide, placement: pla
       variant={variant}
       placement={placement}
       offset={offset}
-      delay={props.delay ?? defaults.delay}
+      delay={props.delay ?? defaults.delay ?? COLD_DELAY}
+      visit={props.delay === undefined ? defaults.visit : undefined}
       skipDelay={defaults.skipDelay}
       touch={props.touch ?? defaults.touch}
       disabled={props.disabled ?? defaults.disabled}
@@ -811,6 +827,7 @@ function TriggeredTooltip({
   variant,
   placement = "top",
   delay,
+  visit,
   skipDelay,
   closeDelay,
   instant,
@@ -826,6 +843,7 @@ function TriggeredTooltip({
 }: Omit<TooltipProps, "anchor" | "delay"> & {
   children: React.ReactElement
   delay: number
+  visit?: GroupVisit
   skipDelay: number
   coveredBy: CoveredBy | null
 }) {
@@ -850,6 +868,7 @@ function TriggeredTooltip({
     closeDelay: close,
     skipDelay,
     instant: !!instant,
+    visit,
     describedBy: bubbleId,
     covered: () => !!auto && !!nodeRef.current && !!coveredBy?.(nodeRef.current),
   }
@@ -887,7 +906,7 @@ function TriggeredTooltip({
     if (!controller) return
     controller.setProps(latest.current.settings)
     controller.setEnabled(!disabled)
-  }, [placement, skid, distance, variant, interactive, trigger, hideOnClick, touch, delay, close, skipDelay, instant, disabled, controlled])
+  }, [placement, skid, distance, variant, interactive, trigger, hideOnClick, touch, delay, visit, close, skipDelay, instant, disabled, controlled])
 
   React.useEffect(() => {
     const controller = controllerRef.current
@@ -1141,9 +1160,11 @@ export interface TooltipGroupProps {
 
 export function TooltipGroup({ children, variant, delay, skipDelay, offset, placement, disabled, touch, className }: TooltipGroupProps) {
   const parent = React.useContext(TooltipDefaultsContext)
+  const [visit] = React.useState<GroupVisit>(() => ({ since: 0, until: 0 }))
   const value = React.useMemo<TooltipDefaults>(
     () => ({
-      delay: delay ?? parent.delay,
+      delay: delay ?? parent.delay ?? (variant === "graph" ? undefined : GROUP_DELAY),
+      visit: parent.visit ?? visit,
       skipDelay: skipDelay ?? parent.skipDelay,
       variant: variant ?? parent.variant,
       offset: offset ?? parent.offset,
@@ -1152,7 +1173,7 @@ export function TooltipGroup({ children, variant, delay, skipDelay, offset, plac
       disabled: disabled ?? parent.disabled,
       className: className ?? parent.className,
     }),
-    [parent, delay, skipDelay, variant, offset, placement, touch, disabled, className],
+    [parent, visit, delay, skipDelay, variant, offset, placement, touch, disabled, className],
   )
   return <TooltipDefaultsContext.Provider value={value}>{children}</TooltipDefaultsContext.Provider>
 }

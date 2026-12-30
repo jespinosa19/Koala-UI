@@ -2085,7 +2085,7 @@
         "components/ui/button/social-logos.tsx",
         "components/ui/button/split-button.tsx"
       ],
-      "hash": "160d2160f4951d15"
+      "hash": "ffce1a206f8d9701"
     },
     {
       "name": "button-group",
@@ -6132,7 +6132,7 @@
         "components/ui/dock/dock.tsx",
         "components/ui/dock/index.ts"
       ],
-      "hash": "3ff79e6ff5b996a4"
+      "hash": "26773f35db2e76f7"
     },
     {
       "name": "document-card",
@@ -9170,7 +9170,7 @@
         "components/sections/gallery-section-1/gallery-section-1.tsx",
         "components/sections/gallery-section-1/index.ts"
       ],
-      "hash": "c5b0e15a8aa134cc"
+      "hash": "514376d703540f57"
     },
     {
       "name": "gallery-section-10",
@@ -9268,7 +9268,7 @@
         "components/sections/gallery-section-3/gallery-section-3.tsx",
         "components/sections/gallery-section-3/index.ts"
       ],
-      "hash": "f687413958bf6b64"
+      "hash": "7565876bf1916668"
     },
     {
       "name": "gallery-section-4",
@@ -10586,7 +10586,7 @@
         "components/ui/icon-tile/icon-tile.tsx",
         "components/ui/icon-tile/index.ts"
       ],
-      "hash": "c9d1455fd87f5c62"
+      "hash": "82242c4df04b7fee"
     },
     {
       "name": "icons",
@@ -16327,7 +16327,7 @@
         "components/ui/stat/index.ts",
         "components/ui/stat/stat.tsx"
       ],
-      "hash": "6874efaf0852f878"
+      "hash": "32b7ce7e239476a1"
     },
     {
       "name": "stats-section-1",
@@ -18076,7 +18076,7 @@
         "components/ui/toggle/index.ts",
         "components/ui/toggle/toggle.tsx"
       ],
-      "hash": "35215452474a7fd6"
+      "hash": "699bf9309e02d4ef"
     },
     {
       "name": "toggle-group",
@@ -18104,7 +18104,7 @@
         "components/ui/toggle-group/index.ts",
         "components/ui/toggle-group/toggle-group.tsx"
       ],
-      "hash": "c16de7915369d219"
+      "hash": "0c035bd072792465"
     },
     {
       "name": "toggletip",
@@ -18186,7 +18186,7 @@
         "components/ui/toolbar/toolbar-overflow.tsx",
         "components/ui/toolbar/toolbar.tsx"
       ],
-      "hash": "c3f9c9f36b5c4222"
+      "hash": "7500df9281eaa1f2"
     },
     {
       "name": "tooltip",
@@ -18207,7 +18207,7 @@
         "components/ui/tooltip/index.ts",
         "components/ui/tooltip/tooltip.tsx"
       ],
-      "hash": "c54901e8cdaa3865"
+      "hash": "df8f143a3666b41b"
     },
     {
       "name": "tree",

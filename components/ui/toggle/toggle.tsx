@@ -60,10 +60,10 @@ export const toggleVariants = tv({
   },
   compoundVariants: [
     { size: "sm", iconOnly: false, className: { root: hitY } },
-    { size: "sm", iconOnly: true, className: { root: `w-control-sm [&_svg:not([class*='size-'])]:size-4.5 ${hitBox}` } },
-    { size: "md", iconOnly: true, className: { root: "w-control-md [&_svg:not([class*='size-'])]:size-5" } },
-    { size: "lg", iconOnly: true, className: { root: "w-control-lg [&_svg:not([class*='size-'])]:size-5.5" } },
-    { size: "xl", iconOnly: true, className: { root: "w-control-xl [&_svg:not([class*='size-'])]:size-6" } },
+    { size: "sm", iconOnly: true, className: { root: `w-control-sm [&_svg:not([class*='size-'])]:size-4 in-data-touch:[&_svg:not([class*='size-'])]:size-5 ${hitBox}` } },
+    { size: "md", iconOnly: true, className: { root: "w-control-md [&_svg:not([class*='size-'])]:size-4.5 in-data-touch:[&_svg:not([class*='size-'])]:size-5" } },
+    { size: "lg", iconOnly: true, className: { root: "w-control-lg [&_svg:not([class*='size-'])]:size-5 in-data-touch:[&_svg:not([class*='size-'])]:size-5.5" } },
+    { size: "xl", iconOnly: true, className: { root: "w-control-xl [&_svg:not([class*='size-'])]:size-5.5 in-data-touch:[&_svg:not([class*='size-'])]:size-6" } },
   ],
   defaultVariants: { variant: "outline", size: "md", iconOnly: false },
 })

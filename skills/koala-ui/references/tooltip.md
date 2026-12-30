@@ -481,7 +481,7 @@ Include a `Kbd` in `content` to pair an action name with its shortcut. The chip 
 
 ## How it appears
 
-The first tooltip earns its place: it waits 300ms, then grows in from 90% to full size in 160ms on `ease-out`, while it fades in. It scales from the point on its edge that faces the trigger, in line with the trigger's centre: a tooltip that opens to the right grows out of its left edge, one above grows out of its bottom edge. It leaves faster than it came, in 120ms, on opacity alone.
+The first tooltip earns its place: it waits 500ms, then grows in from 90% to full size in 160ms on `ease-out`, while it fades in. It scales from the point on its edge that faces the trigger, in line with the trigger's centre: a tooltip that opens to the right grows out of its left edge, one above grows out of its bottom edge. It leaves faster than it came, in 120ms, on opacity alone. Inside a group the wait is 850ms, counted from the moment the pointer enters the row, so crossing a toolbar shows nothing.
 
 ```tsx
 <Tooltip content="Grows from the right" placement="left">…</Tooltip>
@@ -509,7 +509,7 @@ Once a tooltip has opened the page is warm: every other tooltip, in the same row
 Set the timing once with `TooltipProvider` at the app root, refine it for a region with `TooltipGroup`, or on one tooltip. The animation itself stays on the motion tokens.
 
 ```tsx title="timing.tsx"
-<TooltipProvider delay={300} skipDelay={300}>
+<TooltipProvider delay={500} skipDelay={300}>
   <App />
 </TooltipProvider>
 
@@ -553,7 +553,7 @@ A hint on hover and keyboard focus, on Koala's own positioning engine, with no d
 | children | ReactElement | - | The trigger: a single element that forwards its `ref` to a DOM node. Optional only with `anchor`. |
 | variant | "text" \| "graph" | "text" | `text` is the one-line chip; `graph` is the left-aligned card for multi-line data. Both are white on light themes and, on dark ones, a step lighter than the page. Falls back to the enclosing `TooltipGroup`'s. |
 | placement | Placement | "top" | `top`, `right`, `bottom`, `left`, each with `-start` or `-end`, or `auto`. The bubble grows from the side that faces the trigger. |
-| delay | number | 300 | How long the first tooltip waits before it opens, in ms. Once one has opened (the page is warm) this tooltip opens at once regardless. Falls back to the group's, then the provider's. |
+| delay | number | 500 | How long the first tooltip waits before it opens, in ms; `850` inside a text `TooltipGroup`. Once one has opened (the page is warm) this tooltip opens at once regardless. Falls back to the group's, then the provider's. |
 | closeDelay | number | 0 | Wait before closing, in ms. `80` when `interactive`, so the pointer can travel into the bubble. |
 | instant | boolean | false | Opens with no wait and no entrance, warm or not. |
 | offset | [number, number] | [0, 6] | `[skidding, distance]` from the trigger in px. Falls back to the group's. |
@@ -585,7 +585,7 @@ Sets the timing for every tooltip under it, usually once at the app root. Option
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| delay | number | 300 | How long the first tooltip waits before it grows in, in ms. |
+| delay | number | 500 | How long the first tooltip waits before it grows in, in ms. Set it and groups follow it too; without it they wait `850`. |
 | skipDelay | number | 300 | How long after the last tooltip closed the next one still opens at once and at rest, in ms. |
 
 ### TooltipGroup
@@ -595,7 +595,7 @@ Defaults for the `Tooltip`s inside it: a child's own prop wins, and a group nest
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | variant | "text" \| "graph" | "text" | Bubble shape for the children. |
-| delay | number | - | Overrides the provider's first-open wait for the children. |
+| delay | number | 850 | How long the pointer is in the group before its first tooltip opens, in ms. The count runs across the whole group, so moving between triggers doesn't restart it. Falls back to the parent group's or the provider's; a `graph` group waits `500`. |
 | skipDelay | number | - | Overrides the provider's skip window for the children. |
 | offset | [number, number] | [0, 6] | `[skidding, distance]` from each trigger in px. |
 | placement | Placement | "top" | Side the children's tooltips open to, unless a child sets its own. An icon rail passes the side away from its edge. |
@@ -678,7 +678,7 @@ On purpose. After one tooltip has opened, the page stays warm until 300ms after 
 
 ### How do I change how fast tooltips open?
 
-Wrap the app in `TooltipProvider` with `delay` (the first open, 300ms by default) and `skipDelay` (the warm window, 300ms). A `TooltipGroup` or a single `Tooltip` can override `delay`, and `instant` drops the wait and the entrance for one tooltip. The entrance and exit themselves follow the motion tokens.
+Wrap the app in `TooltipProvider` with `delay` (the first open: 500ms by default, 850ms in a group) and `skipDelay` (the warm window, 300ms). A `TooltipGroup` or a single `Tooltip` can override `delay`, and `instant` drops the wait and the entrance for one tooltip. The entrance and exit themselves follow the motion tokens.
 
 ### Does a tooltip pop open when a dialog auto-focuses its button?
 

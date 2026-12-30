@@ -65,10 +65,10 @@ export const toggleGroupVariants = tv({
     },
   },
   compoundVariants: [
-    { size: "sm", iconOnly: true, className: { item: "w-control-sm px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5" } },
-    { size: "md", iconOnly: true, className: { item: "w-control-md px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5" } },
-    { size: "lg", iconOnly: true, className: { item: "w-control-lg px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5.5" } },
-    { size: "xl", iconOnly: true, className: { item: "w-control-xl px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-6" } },
+    { size: "sm", iconOnly: true, className: { item: "w-control-sm px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4 in-data-touch:[&_svg:not([class*='size-'])]:size-5" } },
+    { size: "md", iconOnly: true, className: { item: "w-control-md px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5 in-data-touch:[&_svg:not([class*='size-'])]:size-5" } },
+    { size: "lg", iconOnly: true, className: { item: "w-control-lg px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5 in-data-touch:[&_svg:not([class*='size-'])]:size-5.5" } },
+    { size: "xl", iconOnly: true, className: { item: "w-control-xl px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5.5 in-data-touch:[&_svg:not([class*='size-'])]:size-6" } },
     {
       variant: "segmented",
       className: {
@@ -80,10 +80,10 @@ export const toggleGroupVariants = tv({
     { variant: "segmented", size: "md", className: { item: "h-[calc(var(--spacing-control-md)-0.25rem)] px-3 has-[>svg]:px-2.5" } },
     { variant: "segmented", size: "lg", className: { item: "h-[calc(var(--spacing-control-lg)-0.25rem)] px-4 has-[>svg]:px-3" } },
     { variant: "segmented", size: "xl", className: { item: "h-[calc(var(--spacing-control-xl)-0.25rem)] px-5 has-[>svg]:px-4" } },
-    { variant: "segmented", size: "sm", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-sm)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4" } },
-    { variant: "segmented", size: "md", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-md)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5" } },
-    { variant: "segmented", size: "lg", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-lg)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5" } },
-    { variant: "segmented", size: "xl", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-xl)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5.5" } },
+    { variant: "segmented", size: "sm", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-sm)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4 in-data-touch:[&_svg:not([class*='size-'])]:size-5" } },
+    { variant: "segmented", size: "md", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-md)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4 in-data-touch:[&_svg:not([class*='size-'])]:size-5" } },
+    { variant: "segmented", size: "lg", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-lg)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-4.5 in-data-touch:[&_svg:not([class*='size-'])]:size-5.5" } },
+    { variant: "segmented", size: "xl", iconOnly: true, className: { item: "w-[calc(var(--spacing-control-xl)-0.25rem)] px-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5 in-data-touch:[&_svg:not([class*='size-'])]:size-6" } },
   ],
   defaultVariants: {
     variant: "outline",
