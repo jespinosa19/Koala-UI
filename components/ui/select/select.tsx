@@ -11,6 +11,23 @@ import { useControlSize } from "@/lib/surface"
 import { useFieldContext } from "@/lib/field-context"
 import { Tooltip, type TooltipProps } from "@/components/ui/tooltip"
 
+const OPENS_BELOW = [
+  "origin-(--radix-select-content-transform-origin)",
+  "transition-[opacity,scale,translate] duration-fast data-[state=closed]:duration-[calc(var(--duration-fast)*0.7)] ease-out",
+  "starting:opacity-0 starting:scale-97 data-[state=closed]:scale-97",
+  "data-[side=bottom]:starting:-translate-y-1 data-[side=top]:starting:translate-y-1",
+  "data-[side=bottom]:data-[state=closed]:-translate-y-1 data-[side=top]:data-[state=closed]:translate-y-1",
+]
+
+const UNFOLDS = [
+  "transition-[opacity,clip-path] duration-quick data-[state=closed]:duration-[calc(var(--duration-quick)*0.7)] ease-out",
+  "not-data-ready:transition-none not-data-ready:opacity-0",
+  "not-data-ready:[clip-path:var(--select-shut)] data-[state=closed]:[clip-path:var(--select-shut)]",
+  "motion-reduce:[clip-path:none]!",
+]
+
+const INVALID_OPEN = "aria-[invalid=true]:data-[state=open]:destructive-ring"
+
 export const selectVariants = tv({
   slots: {
     trigger: [
@@ -20,11 +37,11 @@ export const selectVariants = tv({
       "hover:border-ring/50",
       "outline-none focus-visible:border-field-focus focus-visible:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
-      "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring aria-[invalid=true]:data-[state=open]:destructive-ring",
+      "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus-visible:destructive-ring",
       "data-[placeholder]:font-normal data-[placeholder]:text-placeholder",
       "[&>span]:flex [&>span]:min-w-0 [&>span]:items-center [&>span]:gap-2 [&>span]:truncate",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:[&_svg:not([class*='size-'])]:size-5 [&_[data-slot=agent-mascot]]:size-4 pointer-coarse:[&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
-      "[&>span_svg]:text-muted-foreground",
+      "[&>span_svg:where(:not([class*='text-']))]:text-muted-foreground",
       "[&>svg]:text-muted-foreground",
     ],
     chevron: [
@@ -35,25 +52,22 @@ export const selectVariants = tv({
     content: [
       "relative z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden",
       "pointer-coarse:has-[[data-slot=select-item-hint]]:min-w-[max(var(--radix-select-trigger-width),--spacing(56))]",
-      "origin-(--radix-select-content-transform-origin) rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
-      "transition-[opacity,scale,translate] duration-fast ease-out motion-reduce-fade",
-      "starting:opacity-0 starting:scale-95",
-      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
-      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
-      "data-[side=bottom]:data-[state=closed]:-translate-y-2 data-[side=top]:data-[state=closed]:translate-y-2",
+      "rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
+      "motion-reduce-fade data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0",
     ],
     item: [
-      "relative flex min-h-control-sm w-full cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius)*0.6667)] py-1 pl-2 pr-7",
+      "relative flex min-h-control-sm w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius)*0.6667)] py-1 pl-2 pr-7 has-data-[slot=select-item-detail]:pr-8",
       "text-sm font-normal outline-none",
       "transition-colors duration-fast ease-out",
       "focus:bg-menu-highlight focus:text-accent-foreground",
       "data-[active=true]:bg-menu-highlight data-[active=true]:text-accent-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-slot=agent-mascot]]:size-5 [&_[data-slot=agent-mascot][data-contained]]:p-px",
-      "[&>span:last-child:not([data-slot=select-item-hint])]:flex [&>span:last-child:not([data-slot=select-item-hint])]:min-w-0 [&>span:last-child:not([data-slot=select-item-hint])]:items-center [&>span:last-child:not([data-slot=select-item-hint])]:gap-2",
-      "[&>[data-slot=select-item-text]_svg]:text-muted-foreground [&>[data-slot=combobox-item-text]_svg]:text-muted-foreground",
+      "[&>[data-slot$=item-text]]:flex [&>[data-slot$=item-text]]:min-w-0 [&>[data-slot$=item-text]]:items-center [&>[data-slot$=item-text]]:gap-2",
+      "[&>[data-slot=select-item-text]_svg:where(:not([class*='text-']))]:text-muted-foreground [&>[data-slot=combobox-item-text]_svg:where(:not([class*='text-']))]:text-muted-foreground",
     ],
     itemText: "flex min-w-0 items-center gap-2",
+    itemDetail: "ml-auto shrink-0 pl-3 text-ui font-normal text-muted-foreground tabular-nums",
     itemIndicator: "absolute right-2 flex size-4 items-center justify-center text-foreground",
     label: "px-2 py-1 text-xs font-medium text-muted-foreground",
     separator: "-mx-0.75 my-1 h-px bg-border",
@@ -86,14 +100,70 @@ export const selectVariants = tv({
       },
     },
     panel: {
-      floating: { trigger: "data-[state=open]:border-field-focus data-[state=open]:focus-ring" },
-      inline: {},
+      floating: {
+        trigger: ["data-[state=open]:border-field-focus data-[state=open]:focus-ring", INVALID_OPEN],
+        content: OPENS_BELOW,
+      },
+      inline: { trigger: INVALID_OPEN, content: OPENS_BELOW },
+      over: {
+        trigger: INVALID_OPEN,
+        content: [
+          UNFOLDS,
+          "[--select-shut:inset(var(--select-above,0px)_--spacing(1)_var(--select-below,0px)_round_calc(var(--radius)*0.6667))]",
+          "[clip-path:inset(--spacing(-12)_round_var(--radius))]",
+        ],
+      },
+      joined: {
+        trigger: [
+          "transition-[border-color,border-radius,background-color,box-shadow]",
+          "data-[state=open]:border-popover-edge data-[state=open]:bg-popover",
+          "data-[state=open]:data-[panel-side=bottom]:rounded-b-none data-[state=open]:data-[panel-side=bottom]:border-b-transparent",
+          "data-[state=open]:data-[panel-side=top]:rounded-t-none data-[state=open]:data-[panel-side=top]:border-t-transparent",
+        ],
+        content: [
+          UNFOLDS,
+          "w-(--radix-select-trigger-width) rounded-[var(--select-corner,var(--radius-md))]",
+          "data-[side=bottom]:rounded-t-none data-[side=bottom]:[clip-path:inset(0_--spacing(-12)_--spacing(-12))] data-[side=bottom]:[--select-shut:inset(0_--spacing(-12)_100%)]",
+          "data-[side=top]:rounded-b-none data-[side=top]:[clip-path:inset(--spacing(-12)_--spacing(-12)_0)] data-[side=top]:[--select-shut:inset(100%_--spacing(-12)_0)]",
+        ],
+        item: [
+          "rounded-sm pr-2 not-first:mt-0.5 has-data-[slot=select-item-detail]:pr-2",
+          "data-[state=checked]:bg-foreground/6 data-[state=checked]:font-medium data-[state=checked]:focus:bg-foreground/11",
+        ],
+        itemIndicator: "hidden",
+      },
     },
   },
   defaultVariants: { size: "md", panel: "floating", variant: "outline" },
 })
 
-export const Select = SelectPrimitive.Root
+export type SelectPanel = "floating" | "over" | "joined"
+
+const SelectPanelContext = React.createContext<{ panel: SelectPanel; picked: boolean }>({ panel: "floating", picked: false })
+
+export interface SelectProps extends React.ComponentProps<typeof SelectPrimitive.Root> {
+  panel?: SelectPanel
+}
+
+export function Select({ panel = "floating", value, defaultValue, onValueChange, ...props }: SelectProps) {
+  const [inner, setInner] = React.useState(defaultValue)
+  const picked = Boolean(value ?? inner)
+  const context = React.useMemo(() => ({ panel, picked }), [panel, picked])
+  return (
+    <SelectPanelContext.Provider value={context}>
+      <SelectPrimitive.Root
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={(next) => {
+          setInner(next)
+          onValueChange?.(next)
+        }}
+        {...props}
+      />
+    </SelectPanelContext.Provider>
+  )
+}
+
 export const SelectGroup = SelectPrimitive.Group
 export const SelectValue = SelectPrimitive.Value
 
@@ -113,7 +183,8 @@ export function SelectTrigger({
   "aria-describedby": ariaDescribedBy,
   ...props
 }: SelectTriggerProps) {
-  const slots = selectVariants({ size: useControlSize(size), variant, panel: variant === "ghost" ? "inline" : undefined })
+  const { panel } = React.useContext(SelectPanelContext)
+  const slots = selectVariants({ size: useControlSize(size), variant, panel: variant === "ghost" ? "inline" : panel })
   const field = useFieldContext()
   return (
     <SelectPrimitive.Trigger
@@ -136,11 +207,46 @@ export function SelectTrigger({
 
 export type SelectContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
 
+function SelectUnfold() {
+  const ref = React.useRef<HTMLSpanElement>(null)
+  React.useLayoutEffect(() => {
+    const content = ref.current?.closest<HTMLElement>("[data-slot=select-content]")
+    if (!content) return
+    let observer: MutationObserver | undefined
+    const frame = requestAnimationFrame(() => {
+      const box = content.getBoundingClientRect()
+      const row = content.querySelector("[data-slot=select-item][data-state=checked]")?.getBoundingClientRect()
+      if (row) {
+        content.style.setProperty("--select-above", `${Math.max(0, row.top - box.top)}px`)
+        content.style.setProperty("--select-below", `${Math.max(0, box.bottom - row.bottom)}px`)
+      }
+      const trigger = document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(content.id)}"]`)
+      if (trigger) {
+        const { borderTopLeftRadius: top, borderBottomLeftRadius: bottom } = getComputedStyle(trigger)
+        content.style.setProperty("--select-corner", parseFloat(top) > parseFloat(bottom) ? top : bottom)
+      }
+      const placeSide = () => {
+        if (trigger && content.dataset.side) trigger.dataset.panelSide = content.dataset.side
+      }
+      placeSide()
+      observer = new MutationObserver(placeSide)
+      observer.observe(content, { attributes: true, attributeFilter: ["data-side"] })
+      void getComputedStyle(content).clipPath
+      content.dataset.ready = ""
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      observer?.disconnect()
+    }
+  }, [])
+  return <span ref={ref} hidden />
+}
+
 export function SelectContent({
   className,
   children,
-  position = "popper",
-  sideOffset = 6,
+  position: positionProp,
+  sideOffset: sideOffsetProp,
   onPointerDown,
   onPointerUp,
   onKeyDown,
@@ -149,13 +255,18 @@ export function SelectContent({
   onFocus,
   ...props
 }: SelectContentProps) {
-  const slots = selectVariants()
+  const { panel: asked, picked } = React.useContext(SelectPanelContext)
+  const panel = asked === "over" && !picked ? "floating" : asked
+  const slots = selectVariants({ panel })
+  const position = positionProp ?? (panel === "over" ? "item-aligned" : "popper")
+  const sideOffset = sideOffsetProp ?? (panel === "joined" ? -1 : 6)
   const input = React.useRef<"keyboard" | "pointer">("pointer")
   const trigger = React.useRef<HTMLElement | null>(null)
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         data-slot="select-content"
+        data-panel={panel}
         position={position}
         sideOffset={sideOffset}
         onFocus={(event) => {
@@ -197,6 +308,7 @@ export function SelectContent({
         })}
         {...props}
       >
+        {panel === "floating" ? null : <SelectUnfold />}
         <SelectPrimitive.ScrollUpButton className={slots.scrollButton({ className: "top-0" })}>
           <CaretDown weight="bold" className="size-4 rotate-180" />
         </SelectPrimitive.ScrollUpButton>
@@ -217,6 +329,7 @@ export function SelectContent({
 }
 
 export interface SelectItemProps extends React.ComponentProps<typeof SelectPrimitive.Item> {
+  detail?: React.ReactNode
   tooltip?: React.ReactNode
   tooltipPlacement?: TooltipProps["placement"]
 }
@@ -224,14 +337,17 @@ export interface SelectItemProps extends React.ComponentProps<typeof SelectPrimi
 export function SelectItem({
   className,
   children,
+  detail,
   tooltip,
   tooltipPlacement = "right",
   ...props
 }: SelectItemProps) {
-  const slots = selectVariants()
+  const slots = selectVariants({ panel: React.useContext(SelectPanelContext).panel })
+  const detailId = React.useId()
   const item = (
     <SelectPrimitive.Item
       data-slot="select-item"
+      aria-describedby={detail ? detailId : undefined}
       className={slots.item({ className: cn(tooltip && "pointer-coarse:flex-wrap pointer-coarse:gap-y-0.5", className) })}
       {...props}
     >
@@ -243,6 +359,11 @@ export function SelectItem({
       <SelectPrimitive.ItemText data-slot="select-item-text" className={slots.itemText()}>
         {children}
       </SelectPrimitive.ItemText>
+      {detail ? (
+        <span id={detailId} data-slot="select-item-detail" className={slots.itemDetail()}>
+          {detail}
+        </span>
+      ) : null}
       {/* Touch has no hover and a tap picks the row, so there the hint is a second line instead. */}
       {tooltip ? (
         <span
@@ -268,7 +389,7 @@ export function SelectLabel({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Label>) {
-  const slots = selectVariants()
+  const slots = selectVariants({ panel: React.useContext(SelectPanelContext).panel })
   return (
     <SelectPrimitive.Label
       data-slot="select-label"

@@ -443,7 +443,7 @@
 /*
  * A pressed Toggle, and the on items of a plain ToggleGroup, are set down: the stroke on top of
  * their on-colour, no lift.
- * Overrules: the flat `data-[state=on]` fill, and the plain group's `ring-2` on the on item.
+ * Overrules: the flat `data-[state=on]` fill.
  */
 [data-concept="tactile"] [data-slot="toggle"][data-state="on"]:not(:focus-visible),
 [data-concept="tactile"] [data-slot="toggle-group"]:not([data-thumb]) [data-slot="toggle-group-item"][data-state="on"]:not(:focus-visible) {
@@ -2134,8 +2134,7 @@
 
 /* Odometer (AnimatedNumber). Each digit is a column of 0-9 (three turns, so 9 → 0 can carry on
  * forward) that spins to the new digit through the ones in between, the way a mechanical counter
- * does. Every column moves at once on one spring-like curve, the box eases to the new width on the
- * same curve, and a soft mask fades the top and bottom edge so the digits turn into view rather
+ * does. Every column moves at once on one spring-like curve, and a soft mask fades the top and bottom edge so the digits turn into view rather
  * than slide past a hard clip. No blur, no stagger: the figure reads as one mechanism.
  *
  * `--number-mask` is the faded band above and below the line. Each digit's window pads by it and
@@ -2143,8 +2142,11 @@
  * row of the column carries the same padding, so its neighbours rest fully outside the window and
  * only show while they spin through the fade.
  * A digit, sign or separator that appears or disappears (999 → 1,000) fades and rises in the
- * direction of the change instead of spinning. Under reduced motion every change is instant. */
-.number-odometer > [data-digit="true"] {
+ * direction of the change instead of spinning, while its own cell opens or closes on the same
+ * curve, so the glyphs beside it slide instead of hopping a whole digit. All of it runs on transitions:
+ * a change that lands halfway turns around from where each glyph is. `number-swap-*` is only for a
+ * value that is not text. Under reduced motion every change is instant. */
+.number-glyph[data-digit="true"] {
   overflow: clip;
   padding-block: var(--number-mask);
   margin-block: calc(var(--number-mask) * -1);
@@ -2179,14 +2181,25 @@
   }
 }
 
+.number-glyph[data-glyph="out"] {
+  opacity: 0;
+  translate: 0 calc(var(--roll-dir, 1) * -0.6em);
+}
+
 .number-row {
   display: block;
   padding-block: var(--number-mask);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .number-odometer {
+  .number-odometer,
+  .number-odometer > [data-number-group] {
     transition: width var(--number-spin-duration) var(--ease-drawer);
+  }
+  .number-glyph {
+    transition:
+      translate var(--number-spin-duration) var(--ease-drawer),
+      opacity var(--duration-base) var(--ease-out);
   }
   .number-spin {
     transition: translate var(--number-spin-duration) var(--ease-drawer);
@@ -3292,6 +3305,9 @@
      canvas it sits on. */
   --node-frame-ink: var(--muted);
   --node-frame-mix: 100%;
+  /* Your message's bubble in a Chat: how much ink is mixed over the surface it sits on, so it is one
+     step off the page and off a raised panel alike. */
+  --chat-bubble-mix: 3.5%;
   /* Ink on a solid hue (solid Badge, Map symbol marks) and on a solid destructive fill (a close
      button turning red, HoldButton and PushToTalk while live). */
   --solid-foreground: oklch(1 0 0);
@@ -3327,6 +3343,7 @@
   --well: color-mix(in oklab, var(--foreground) 3%, transparent);
   --node-frame-ink: oklch(0 0 0);
   --node-frame-mix: 14%;
+  --chat-bubble-mix: 8%;
   --catalog-frame-ink: var(--foreground);
   --catalog-frame-mix: 3.5%;
   --solid-foreground: oklch(0.145 0 0);
@@ -3354,6 +3371,7 @@
   --frame-mix: 2.9%;
   --well: color-mix(in oklab, var(--foreground) 2.9%, transparent);
   --node-frame-mix: 18%;
+  --chat-bubble-mix: 6%;
   --tooltip-edge: oklch(1 0 0 / 9.6%);
 }
 
@@ -3687,6 +3705,25 @@
 @utility selected-ring {
   border-color: var(--brand);
   box-shadow: inset 0 0 0 0.5px var(--brand);
+}
+
+/* ─── High contrast (Windows forced colors): focus is an outline ──────────────
+ * Forced colors drops every box-shadow and background, and with them the rings, field edges and
+ * menu fills above, so a control with no border of its own showed no focus at all. There, and only
+ * there, focus is a system-colored outline. Unlayered, so it beats the `outline-none` each recipe
+ * carries. It sits inside the box where an outer one would be clipped: text fields, `ring-inset`
+ * controls and grid cells. Lists driven by aria-activedescendant mark the active option instead. */
+@media (forced-colors: active) {
+  :focus-visible:not([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]),
+  [role="option"]:is([data-active=""], [data-active="true"], [data-highlighted]) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  :is(input, textarea, select, [contenteditable], [role="gridcell"], [role="option"], [role^="menuitem"]):focus-visible,
+  .focus-visible\:ring-inset:focus-visible,
+  [role="option"]:is([data-active=""], [data-active="true"], [data-highlighted]) {
+    outline-offset: -2px;
+  }
 }
 
 /* ─── Edge: the contour of an in-flow container, drawn inside ─────────────────

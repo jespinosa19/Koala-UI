@@ -29,8 +29,8 @@ export const collapsibleVariants = tv({
   },
   variants: {
     marker: {
-      caret: { icon: "caret-turn group-data-[state=open]/collapsible-trigger:rotate-180" },
-      branch: { icon: "caret-turn group-data-[state=open]/collapsible-trigger:rotate-90" },
+      caret: { icon: "size-3.5 caret-turn group-data-[state=open]/collapsible-trigger:rotate-180" },
+      branch: { icon: "size-3.5 caret-turn group-data-[state=open]/collapsible-trigger:rotate-90" },
       plus: { icon: "caret-turn group-data-[state=open]/collapsible-trigger:rotate-45" },
     },
   },

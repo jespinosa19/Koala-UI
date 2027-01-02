@@ -370,7 +370,7 @@ export function SelectSearchInput({
     useSelectSearchContext("SelectSearchInput")
   return (
     <div className={slots.search({ className })}>
-      <InputRoot size="sm">
+      <InputRoot size="sm" className="rounded-[calc(var(--radius-lg)-var(--spacing))]">
         <InputPrefix>
           <MagnifyingGlass weight="bold" />
         </InputPrefix>
@@ -433,6 +433,7 @@ export interface SelectSearchItemProps
   value: string
   textValue?: string
   keywords?: string[]
+  detail?: React.ReactNode
   disabled?: boolean
   onSelect?: (value: string) => void
 }
@@ -443,6 +444,7 @@ export function SelectSearchItem({
   value,
   textValue,
   keywords,
+  detail,
   disabled,
   onSelect,
   onClick,
@@ -488,7 +490,14 @@ export function SelectSearchItem({
       <span className={slots.itemIndicator()}>
         {isSelected ? <Check weight="bold" className="size-4" /> : null}
       </span>
-      <span>{highlightChildren(children)}</span>
+      <span data-slot="select-item-text" className={slots.itemText()}>
+        {highlightChildren(children)}
+      </span>
+      {detail ? (
+        <span data-slot="select-item-detail" className={slots.itemDetail()}>
+          {detail}
+        </span>
+      ) : null}
     </div>
   )
 }

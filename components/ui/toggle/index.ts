@@ -3,6 +3,7 @@ export {
   ToggleIcon,
   toggleVariants,
   toggleItemBase,
+  toggleItemOutline,
   type ToggleProps,
   type ToggleIconProps,
 } from "./toggle"

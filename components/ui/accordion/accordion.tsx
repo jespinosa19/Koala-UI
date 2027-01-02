@@ -17,7 +17,7 @@ export const accordionVariants = tv({
     item: "",
     header: "flex",
     trigger: [
-      "group/trigger flex flex-1 items-center justify-between gap-4 py-3 text-left text-sm font-medium text-foreground",
+      "group/trigger flex flex-1 items-center justify-between gap-4 py-3 text-left text-sm font-medium text-pretty text-foreground",
       "cursor-pointer outline-none",
       "transition-colors duration-fast ease-out",
       "hover:text-foreground/80",
@@ -90,8 +90,8 @@ export const accordionVariants = tv({
       leading: { trigger: "justify-start gap-3" },
     },
     marker: {
-      caret: { icon: "caret-turn group-data-[state=open]/trigger:rotate-180" },
-      "caret-right": { icon: "caret-turn group-data-[state=open]/trigger:rotate-90" },
+      caret: { icon: "size-3.5 caret-turn group-data-[state=open]/trigger:rotate-180" },
+      "caret-right": { icon: "size-3.5 caret-turn group-data-[state=open]/trigger:rotate-90" },
       plus: { icon: "" },
     },
     size: {

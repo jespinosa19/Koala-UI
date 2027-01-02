@@ -16,7 +16,7 @@ export const menubarVariants = tv({
   slots: {
     root: "flex items-center gap-0.5",
     trigger: [
-      "flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-sm px-2.5 text-sm font-medium text-foreground outline-none",
+      "flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius-md)-var(--spacing))] px-2.5 text-sm font-medium text-foreground outline-none",
       "transition-colors duration-fast ease-out",
       "hover:bg-accent focus-visible:bg-accent data-[state=open]:bg-accent",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",

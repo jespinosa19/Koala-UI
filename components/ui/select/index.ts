@@ -8,6 +8,8 @@ export {
   SelectLabel,
   SelectSeparator,
   selectVariants,
+  type SelectProps,
+  type SelectPanel,
   type SelectTriggerProps,
   type SelectContentProps,
   type SelectItemProps,

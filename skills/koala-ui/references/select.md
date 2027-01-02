@@ -104,6 +104,26 @@ import {
 </Select>
 ```
 
+## Icons and details
+
+Lead each row with what people recognise: a flag for a currency, a photo for a person, an icon for a status. Put the short fact that tells options apart in `detail`: it sits muted at the end of the row and stays out of the trigger. Line icons are grey; give one a text color class, like `text-success-strong`, only when the color is the meaning.
+
+```tsx
+<Select defaultValue="GBP">
+  <SelectTrigger aria-label="Currency" className="w-64">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    {currencies.map((currency) => (
+      <SelectItem key={currency.code} value={currency.code} detail={currency.code}>
+        <Flag code={currency.flag} shape="circle" size="sm" />
+        {currency.name}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
 ## Groups and labels
 
 Use `SelectGroup` and `SelectLabel` to group related options. Add `SelectSeparator` between groups for visual clarity.
@@ -219,20 +239,38 @@ Pass `inline` and the panel renders in the page flow under its trigger instead o
 </SelectSearch>
 ```
 
-## Aligned to the selected item
+## Over the field
 
-By default the list opens below the trigger, which keeps the trigger’s focus ring in view and matches the pickers built on Popover (CountrySelect, MultiSelect, DatePicker). Pass `position="item-aligned"` for a short, toolbar-style list: it opens with the current option laid over the trigger, so the eye never moves. Keep it to a handful of options; a long list belongs below the trigger.
+By default the list opens below its field. Set `panel="over"` on the root and it grows out of the picked row instead, laid over the field, so the current value never moves. Keep it to short lists; with nothing picked yet it opens below.
 
 ```tsx
-<Select defaultValue="newest">
-  <SelectTrigger aria-label="Sort by" className="w-48">
+<Select panel="over" defaultValue="newest">
+  <SelectTrigger aria-label="Sort by" className="w-56">
     <SelectValue />
   </SelectTrigger>
-  <SelectContent position="item-aligned">
+  <SelectContent>
     <SelectItem value="alphabetical"><SortAscending /> Alphabetical</SelectItem>
     <SelectItem value="popular"><Fire /> Most popular</SelectItem>
     <SelectItem value="newest"><Sparkle /> Newest</SelectItem>
     <SelectItem value="oldest"><Clock /> Oldest</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## Joined to the field
+
+With `panel="joined"` the field and its list are one piece with a single neutral edge, for a dense form. The picked row keeps a soft fill instead of a check, and the list is exactly as wide as the field.
+
+```tsx
+<Select panel="joined" defaultValue="sent">
+  <SelectTrigger aria-label="Status" className="w-64">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="draft"><Circle /> Draft</SelectItem>
+    <SelectItem value="sent"><CircleHalf /> Sent</SelectItem>
+    <SelectItem value="paid"><CheckCircle /> Paid</SelectItem>
+    <SelectItem value="overdue"><WarningCircle /> Overdue</SelectItem>
   </SelectContent>
 </Select>
 ```
@@ -329,10 +367,11 @@ A period or a view picked in a header is not a form field. `variant="ghost"` dro
 
 ### Select
 
-The root, Radix `Select.Root` re-exported as is; it renders no element. Every part below that renders one accepts `className`, merged last.
+The root, on Radix `Select.Root`; it renders no element. Every part below that renders one accepts `className`, merged last.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| panel | "floating" \| "over" \| "joined" | "floating" | How the list meets its field: below it, over it with the picked row in place, or as one piece with it. |
 | value | string | - | The selected value (controlled). |
 | defaultValue | string | - | The value it starts with (uncontrolled). |
 | onValueChange | (value: string) => void | - | Called when an option is picked. |
@@ -372,8 +411,8 @@ The portalled list, on Radix `Select.Content`, with scroll arrows and a scroll f
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| position | "popper" \| "item-aligned" | "popper" | `popper` opens below the trigger; `item-aligned` lays the current option over the trigger, for short lists. Koala's default differs from Radix's. |
-| sideOffset | number | 6 | Gap (px) between trigger and list, with `popper`. |
+| position | "popper" \| "item-aligned" | - | Radix's own positioning. Set by `panel` on the root (`item-aligned` for `over`, `popper` otherwise), so you rarely pass it. |
+| sideOffset | number | 6 | Gap (px) between trigger and list, with `popper`. A `joined` list has none. |
 | side | "top" \| "right" \| "bottom" \| "left" | "bottom" | Preferred side, with `popper`. |
 | align | "start" \| "center" \| "end" | "start" | Alignment against the trigger, with `popper`. |
 
@@ -396,6 +435,7 @@ An option, on Radix `Select.Item`, with an ink check on the right; children are 
 | --- | --- | --- | --- |
 | value* | string | - | The value this option commits. |
 | disabled | boolean | - | Skips the option in keyboard navigation and blocks picking it. |
+| detail | React.ReactNode | - | A short muted fact at the end of the row: a code, a role, a date. It stays in the list and never shows in the trigger. |
 | textValue | string | - | Text for type-ahead when the children are not plain text. |
 | tooltip | React.ReactNode | - | A hint shown on hover and keyboard focus, for terse labels. |
 | tooltipPlacement | TooltipProps["placement"] | "right" | The side the hint grows toward. |
@@ -503,6 +543,7 @@ A row; one that does not match the query renders nothing. Forwards all native `<
 | value* | string | - | The value this row commits. |
 | textValue | string | - | What the search matches against; defaults to `value`, so give it the visible label. |
 | keywords | string[] | - | Extra terms that also match the row: a handle, a synonym, a code. |
+| detail | React.ReactNode | - | A short muted fact at the end of the row, as in `SelectItem`. The search does not read it: repeat it in `keywords`. |
 | disabled | boolean | - | Skips the row in navigation and blocks picking it. |
 | onSelect | (value: string) => void | - | Called before the row commits. |
 
@@ -576,7 +617,7 @@ Koala's convention is a leading Koala icon per option: wrap the icon and label i
 `npx koalaui-cli@latest add select` writes `components/ui/select/`. Import from `@/components/ui/select`:
 
 - Components and helpers: `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `selectVariants`, `SelectSearch`, `SelectSearchTrigger`, `SelectSearchValue`, `SelectSearchContent`, `SelectSearchInput`, `SelectSearchList`, `SelectSearchItem`, `SelectSearchGroup`, `SelectSearchLabel`, `SelectSearchSeparator`, `SelectSearchEmpty`
-- Types: `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `SelectSearchProps`, `SelectSearchTriggerProps`, `SelectSearchValueProps`, `SelectSearchContentProps`, `SelectSearchInputProps`, `SelectSearchListProps`, `SelectSearchItemProps`, `SelectSearchFilter`
+- Types: `SelectProps`, `SelectPanel`, `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `SelectSearchProps`, `SelectSearchTriggerProps`, `SelectSearchValueProps`, `SelectSearchContentProps`, `SelectSearchInputProps`, `SelectSearchListProps`, `SelectSearchItemProps`, `SelectSearchFilter`
 - Koala components it installs with it: `highlight-match`, `input`, `tooltip`
 - Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `icons`, `listbox`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

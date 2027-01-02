@@ -252,7 +252,7 @@ Colors are semantic roles backed by CSS variables, so one class is right in ever
 - [Textarea](references/textarea.md): A multi-line text field built from slots and Context: pairs with a label and hint, grows to fit its content, and carries an optional character counter in its footer. Each part is a named export.
 - [Toast](references/toast.md): Transient status messages at the bottom of the screen. Toasts stack with a compressed fan when several are queued, hover to expand, follow a promise from loading to its result, and update in place.
 - [Toggle](references/toggle.md): One control that stays pressed: bookmark, pin, mute, unread only. The single-item sibling of Toggle Group, sharing its paint and its heights, with a pressed glyph that fills in instead of blinking.
-- [Toggle Group](references/toggle-group.md): A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item carries the ink outline.
+- [Toggle Group](references/toggle-group.md): A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item takes a soft grey fill.
 - [Toggletip](references/toggletip.md): Extra information behind an info button that works on every input. A pointer that can hover gets it as a tooltip; a click or a tap pins it open; Escape or a tap outside closes it.
 - [Tooltip](references/tooltip.md): A small hint shown on hover or focus. Koala owns all of it: the positioning, hover intent, a11y and the bubble, styled with our tokens, with no dependency.
 <!-- components:end -->

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 import { useButtonSize } from "@/lib/surface"
 import { tv, type VariantProps } from "@/lib/tv"
 import { hitY } from "@/lib/hit-area"
-import { toggleItemBase } from "@/components/ui/toggle"
+import { toggleItemBase, toggleItemOutline } from "@/components/ui/toggle"
 import { Tooltip, TooltipGroup, type TooltipProps } from "@/components/ui/tooltip/tooltip"
 
 declare const process: { env: { NODE_ENV?: string } }
@@ -32,14 +32,11 @@ export const toggleGroupVariants = tv({
   },
   variants: {
     variant: {
-      outline: {},
+      outline: { item: toggleItemOutline },
       segmented: {
         root: "relative gap-0.5 bg-track",
         item: [
-          "z-10 border-transparent bg-transparent",
-          "data-[state=off]:hover:bg-transparent data-[state=off]:hover:text-foreground",
-          "data-[state=on]:border-transparent data-[state=on]:text-foreground",
-          "data-[state=on]:ring-0 data-[state=on]:ring-border-soft",
+          "z-10 border-transparent data-[state=on]:ring-border-soft",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:bg-thumb",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-xs",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:ring-1",
@@ -47,9 +44,9 @@ export const toggleGroupVariants = tv({
       },
       ghost: {
         item: [
-          "border-transparent bg-transparent text-foreground",
+          "border-transparent text-foreground data-[state=off]:hover:bg-accent",
           "underline decoration-transparent decoration-[1.5px] underline-offset-[6px]",
-          "data-[state=on]:border-transparent data-[state=on]:font-medium data-[state=on]:ring-0 data-[state=on]:decoration-foreground",
+          "data-[state=on]:decoration-foreground",
         ],
       },
     },

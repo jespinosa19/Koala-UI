@@ -2,7 +2,7 @@
 
 # Toggle Group
 
-A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item carries the ink outline.
+A set of pressable buttons that hold a selection, built on Radix ToggleGroup. Use single for a one-of-N choice or multiple for independent toggles. A chosen item takes a soft grey fill.
 
 Try it yourself. This one is live, and its code is right below.
 
@@ -76,7 +76,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 ## Variants
 
-`outline` (the default) gives each pill its own border on the page ground, and the chosen one takes the ink outline. Use it when the pills are independent choices. `segmented` puts them in one muted track and lifts the chosen pill off it instead, the same elevation the [Tabs](https://www.koalaui.com/docs/components/tabs.md) pill indicator uses. Reach for it when the set reads as a single control, such as the format switch in the [Color Picker](https://www.koalaui.com/docs/components/color-picker.md). The lift is one sliding thumb rather than a background on each pill, so choosing another option travels instead of blinking: it snaps into place on load and slides only on later changes. `ghost` drops the pill altogether: bare labels in the foreground, the chosen one underlined, for a dense set where a frame per option would read as a wall of boxes.
+`outline` (the default) gives each pill its own soft border, and the chosen one swaps it for a grey fill. Use it when the pills are independent choices. `segmented` puts them in one muted track and lifts the chosen pill off it instead, the same elevation the [Tabs](https://www.koalaui.com/docs/components/tabs.md) pill indicator uses. Reach for it when the set reads as a single control, such as the format switch in the [Color Picker](https://www.koalaui.com/docs/components/color-picker.md). The lift is one sliding thumb rather than a background on each pill, so choosing another option travels instead of blinking: it snaps into place on load and slides only on later changes. `ghost` drops the pill altogether: bare labels in the foreground, the chosen one underlined, for a dense set where a frame per option would read as a wall of boxes.
 
 ```tsx
 // Independent choices on the page ground:
@@ -192,7 +192,7 @@ The classic "Was this useful?" prompt: a title, a question, and a Yes/No band on
 ```tsx
 const [rating, setRating] = useState("yes")
 
-<div className="w-72 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm [--surface:var(--card)]">
+<div className="w-72 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm">
   <div className="flex flex-col gap-4">
     <div className="flex flex-col gap-1">
       <p className="text-base font-medium text-foreground">Was this useful?</p>
@@ -213,7 +213,7 @@ The compact variant: just the question and a Yes/No band, no subtitle. Answering
 ```tsx
 const [answer, setAnswer] = useState("")
 
-<div className="w-64 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xs [--surface:var(--card)]">
+<div className="w-64 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xs">
   {answer ? (
     <p className="text-sm font-medium text-muted-foreground">Thanks for your feedback!</p>
   ) : (
@@ -266,7 +266,7 @@ The group root, with roving focus across its items. Forwards all Radix ToggleGro
 | value | string \| string[] | - | The controlled value: a `string` for `single`, a `string[]` for `multiple`. |
 | defaultValue | string \| string[] | - | The initial value when uncontrolled. |
 | onValueChange | (value: string) => void \| (value: string[]) => void | - | Called when the selection changes, with the shape matching `type`. |
-| variant | "outline" \| "segmented" \| "ghost" | "outline" | Free-standing pills with an ink outline, one muted track with a sliding thumb, or bare labels with an underline. |
+| variant | "outline" \| "segmented" \| "ghost" | "outline" | Free-standing pills with a soft border, one muted track with a sliding thumb, or bare labels with an underline. |
 | size | "sm" \| "md" \| "lg" \| "xl" | "md" | 32, 36, 40 or 44px items, Button's scale, shared with every item through context. Without a prop it follows `ControlSizeProvider`. |
 | disabled | boolean | false | Disables every item. |
 | rovingFocus | boolean | true | Arrow keys move focus between items. |
@@ -277,10 +277,6 @@ The group root, with roving focus across its items. Forwards all Radix ToggleGro
 | --- | --- |
 | data-orientation | The `orientation`, when set. |
 | data-thumb | `segmented` only: `"on"` while the sliding thumb shows (exactly one item on), `"off"` when items paint their own lift. |
-
-| CSS variable | Description |
-| --- | --- |
-| --surface | Read by `outline` items for their fill, so they blend into the container; falls back to `--background`. |
 
 ### ToggleGroupItem
 
@@ -315,17 +311,13 @@ Use ToggleGroup when one or several options from a small, visible set should loo
 
 Set `size` on the `ToggleGroup` root and every `ToggleGroupItem` inherits it through context, so you never set it per item. `sm` is the 32px compact rating pill and `md` (36px) is the default, matching Button.
 
-### Why does a selected pill have no fill, just an outline?
+### How does a selected pill read as chosen?
 
-A chosen pill draws an ink outline plus a soft ink halo (`data-[state=on]`) with the label and glyph in the foreground, matching Figma. The fill is left off deliberately so the pill blends with whatever surface it sits on rather than painting a block that fights nested surfaces.
+A chosen pill trades its soft border for a grey fill (`bg-foreground/10`) and takes the foreground ink, while the rest stay muted. The fill is translucent, so it reads on a page, a card or a popover without declaring anything, and it never looks like a focus ring.
 
 ### Does the segmented pill slide between options?
 
 Yes. `variant="segmented"` draws the chosen pill's lift as a single thumb measured in JS and moved with `transform`, the same indicator the Tabs `pill` variant slides. It snaps into place on load and only animates on later changes, and it stands down under `prefers-reduced-motion`. Because the thumb can only sit in one place, it is used when exactly one item is selected; with nothing selected or several on at once (`type="multiple"`) each chosen pill paints the same lift itself.
-
-### Why does my pill look like a solid block on a colored card?
-
-The item background reads `var(--surface)`, so a colored container must declare `--surface` to blend in. The doc demos set `[--surface:var(--card)]` on the card root; without it the pill falls back to the page `--background`.
 
 ### How do I label icon-only pills for screen readers?
 

@@ -62,10 +62,10 @@ const phoneInputVariants = tv({
     dial: "shrink-0 select-none tabular-nums text-muted-foreground",
     content: [
       "z-50 w-72 overflow-hidden origin-(--radix-popover-content-transform-origin) rounded-md bg-popover text-popover-foreground shadow-lg ring-1 ring-inset ring-popover-edge [--surface:var(--popover)]",
-      "starting:opacity-0 starting:scale-95",
-      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0 data-[state=closed]:scale-95",
-      "data-[side=bottom]:starting:-translate-y-2 data-[side=top]:starting:translate-y-2",
-      "transition-[opacity,scale,translate] duration-fast data-[state=closed]:duration-[100ms] ease-out motion-reduce-fade",
+      "starting:opacity-0 starting:scale-97",
+      "data-[state=closed]:pointer-events-none data-[state=closed]:animate-presence-hold data-[state=closed]:opacity-0 data-[state=closed]:scale-97",
+      "data-[side=bottom]:starting:-translate-y-1 data-[side=top]:starting:translate-y-1",
+      "transition-[opacity,scale,translate] duration-fast data-[state=closed]:duration-[calc(var(--duration-fast)*0.7)] ease-out motion-reduce-fade",
     ],
     list: "max-h-64 overflow-y-auto overscroll-contain p-1.5",
     option: [

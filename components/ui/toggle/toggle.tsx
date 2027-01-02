@@ -8,12 +8,16 @@ import { tv, type VariantProps } from "@/lib/tv"
 import { hitBox, hitCoarse, hitY } from "@/lib/hit-area"
 
 export const toggleItemBase = [
-  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--button-radius,var(--button-corner))] border border-input bg-[var(--surface,var(--background))] font-medium text-muted-foreground",
-  "data-[state=off]:hover:bg-accent data-[state=off]:hover:text-accent-foreground",
-  "data-[state=on]:border-primary data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary/10",
+  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--button-radius,var(--button-corner))] border font-medium text-muted-foreground data-[state=on]:text-foreground",
+  "data-[state=off]:hover:text-foreground",
   "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "disabled:pointer-events-none disabled:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+]
+
+export const toggleItemOutline = [
+  "border-border-soft data-[state=off]:hover:bg-foreground/5",
+  "data-[state=on]:border-transparent data-[state=on]:bg-foreground/10",
 ]
 
 const glyph =
@@ -39,11 +43,10 @@ export const toggleVariants = tv({
   },
   variants: {
     variant: {
-      outline: {},
+      outline: { root: toggleItemOutline },
       ghost: {
         root: [
-          "border-transparent bg-transparent",
-          "data-[state=on]:border-transparent data-[state=on]:bg-accent data-[state=on]:font-medium data-[state=on]:ring-0",
+          "border-transparent data-[state=off]:hover:bg-accent data-[state=on]:bg-accent",
         ],
       },
     },

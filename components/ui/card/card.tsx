@@ -23,7 +23,7 @@ export const cardVariants = tv({
     content: "px-4 [--card-inset:calc(var(--spacing)*4)]",
     footer: "flex flex-wrap items-center px-4",
     media: [
-      "relative mx-2 aspect-video overflow-hidden rounded-md bg-muted first:-mt-2 last:-mb-2",
+      "relative mx-2 aspect-video overflow-hidden rounded-[calc(var(--radius-xl)-var(--spacing)*2)] bg-muted first:-mt-2 last:-mb-2",
       "[&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover",
       "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-media-edge",
     ],

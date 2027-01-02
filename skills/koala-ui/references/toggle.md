@@ -52,7 +52,7 @@ import { Toggle, ToggleIcon } from "@/components/ui/toggle"
 
 ## Variants
 
-`outline` (the default) is the Toggle Group pill: a framed control whose pressed state is an ink border and a soft halo, with no fill. `ghost` is bare at rest and takes the accent chip once pressed, the Toolbar's pressed look, for icon toggles in a row of other controls. Each is shown off, then on.
+`outline` (the default) is the Toggle Group pill: a framed control whose pressed state is a soft grey fill, with no border. `ghost` is bare at rest and takes the accent chip once pressed, the Toolbar's pressed look, for icon toggles in a row of other controls. Each is shown off, then on.
 
 ```tsx
 <Toggle><GridFour /> Show grid</Toggle>
@@ -140,7 +140,7 @@ A `<button>` that stays pressed, with `aria-pressed`. Forwards all Radix Toggle 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| variant | "outline" \| "ghost" | "outline" | `outline` is the Toggle Group pill (ink border and halo when pressed); `ghost` is bare and fills with the accent chip. |
+| variant | "outline" \| "ghost" | "outline" | `outline` is the Toggle Group pill (a soft grey fill when pressed); `ghost` is bare and fills with the accent chip. |
 | size | "sm" \| "md" \| "lg" \| "xl" | "md" | 32, 36, 40 or 44px tall, the Button scale; `sm` grows its hit target to 40px without growing the visual. Without a prop it follows `ControlSizeProvider`. |
 | iconOnly | boolean | false | Squares the control around one glyph, sized like an icon-only Button. Name it with `aria-label`. |
 | pressed | boolean | - | The controlled pressed state. |
@@ -189,7 +189,7 @@ Yes. Under `prefers-reduced-motion` the two glyphs swap without the transition.
 
 `npx koalaui-cli@latest add toggle` writes `components/ui/toggle/`. Import from `@/components/ui/toggle`:
 
-- Components and helpers: `Toggle`, `ToggleIcon`, `toggleVariants`, `toggleItemBase`
+- Components and helpers: `Toggle`, `ToggleIcon`, `toggleVariants`, `toggleItemBase`, `toggleItemOutline`
 - Types: `ToggleProps`, `ToggleIconProps`
 - Koala lib helpers it uses: `hit-area`, `surface`, `tv`
 - npm packages: `radix-ui`
