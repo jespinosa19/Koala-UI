@@ -18,7 +18,7 @@ export const menubarVariants = tv({
     trigger: [
       "flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-[calc(var(--radius-md)-var(--spacing))] px-2.5 text-sm font-medium text-foreground outline-none",
       "transition-colors duration-fast ease-out",
-      "hover:bg-accent focus-visible:bg-accent data-[state=open]:bg-accent",
+      "hover:bg-accent focus-visible:bg-accent data-[state=open]:bg-accent-active",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       hitY,

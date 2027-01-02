@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cubicBezier, duration, easingPoints } from "@/lib/motion"
 
 type Curve = readonly [number, number, number, number]
@@ -7,8 +9,8 @@ type Reversible = { opposite: string; curve: Curve; opening: boolean; length?: n
 const EASE_IN: Curve = [0.42, 0, 1, 1]
 
 const REVERSIBLE: Record<string, Reversible> = {
-  "disclosure-open": { opposite: "disclosure-close", curve: easingPoints.out, opening: true },
-  "disclosure-close": { opposite: "disclosure-open", curve: easingPoints.out, opening: false },
+  "disclosure-open": { opposite: "disclosure-close", curve: easingPoints.fold, opening: true },
+  "disclosure-close": { opposite: "disclosure-open", curve: easingPoints.fold, opening: false },
   "panel-in": { opposite: "panel-out", curve: easingPoints.drawer, opening: true, length: duration.base },
   "panel-out": { opposite: "panel-in", curve: EASE_IN, opening: false, length: duration.quick },
 }
@@ -62,3 +64,24 @@ function resume(event: AnimationEvent) {
 }
 
 if (typeof document !== "undefined") document.addEventListener("animationcancel", resume, true)
+
+/**
+ * What sits inside a fold travels with it: it leaves ahead of the edge (up, blurred, faded) and
+ * comes back the same way, as a transition, so a click halfway turns it around.
+ */
+export const foldBody = [
+  "transition-[opacity,filter,translate] duration-fold ease-fold motion-reduce-fade",
+  "data-live:starting:-translate-y-1.5 data-live:starting:opacity-0 data-live:starting:blur-xs",
+  "[[data-state=closed]>&]:opacity-0 [[data-state=closed]>&]:duration-reduced [[data-state=closed]>&]:ease-out",
+  "motion-safe:[[data-state=closed]>&]:-translate-y-1.5 motion-safe:[[data-state=closed]>&]:blur-xs",
+]
+
+/** False until the fold has been on screen once: one that starts open paints at rest. */
+export function useFoldLive() {
+  const [live, setLive] = React.useState(false)
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setLive(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return live
+}

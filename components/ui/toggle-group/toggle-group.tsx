@@ -21,7 +21,7 @@ export const toggleGroupVariants = tv({
     root: "group/toggle-group inline-flex items-center gap-2",
     thumb: "pointer-events-none absolute left-0 top-0 z-0",
     thumbSurface: [
-      "block size-full rounded-[inherit] bg-thumb shadow-xs ring-1 ring-border-soft",
+      "block size-full rounded-[inherit] bg-thumb shadow-key-thumb",
       "transition-[scale] duration-fast ease-out motion-reduce-fade",
     ],
     item: [
@@ -36,10 +36,9 @@ export const toggleGroupVariants = tv({
       segmented: {
         root: "relative gap-0.5 bg-track",
         item: [
-          "z-10 border-transparent data-[state=on]:ring-border-soft",
+          "z-10 border-transparent",
           "group-data-[thumb=off]/toggle-group:data-[state=on]:bg-thumb",
-          "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-xs",
-          "group-data-[thumb=off]/toggle-group:data-[state=on]:ring-1",
+          "group-data-[thumb=off]/toggle-group:data-[state=on]:shadow-key-thumb",
         ],
       },
       ghost: {

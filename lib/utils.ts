@@ -30,7 +30,7 @@ export const twMergeConfig = {
       "font-weight": ["numeral"],
       tracking: ["figure"],
       text: ["ui"],
-      shadow: ["container"],
+      shadow: ["container", "key", "key-quiet", "key-solid", "key-pressed", "key-thumb"],
     },
     classGroups: {
       "font-family": [{ font: ["heading", "figure", isArbitraryFontFamily] }],

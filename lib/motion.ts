@@ -6,6 +6,7 @@ export const easing = {
   lift: "cubic-bezier(0.175, 0.885, 0.32, 1.1)",
   sine: "cubic-bezier(0.37, 0, 0.63, 1)",
   settle: "cubic-bezier(0.22, 0.9, 0.16, 1)",
+  fold: "cubic-bezier(0.2, 0, 0.2, 1)",
   smooth: "cubic-bezier(0.19, 1, 0.22, 1)",
 } as const;
 
@@ -17,6 +18,7 @@ export const easingPoints = {
   lift: [0.175, 0.885, 0.32, 1.1],
   sine: [0.37, 0, 0.63, 1],
   settle: [0.22, 0.9, 0.16, 1],
+  fold: [0.2, 0, 0.2, 1],
   smooth: [0.19, 1, 0.22, 1],
 } as const;
 
@@ -24,6 +26,7 @@ export const duration = {
   reduced: 120,
   fast: 160,
   quick: 200,
+  fold: 220,
   base: 300,
   slow: 450,
   feed: 2500,

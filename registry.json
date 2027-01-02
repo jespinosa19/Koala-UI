@@ -30,7 +30,7 @@
       "utils",
       "tv"
     ],
-    "hash": "17fab64bc25c49cf"
+    "hash": "856a6a952608584d"
   },
   "items": [
     {
@@ -56,7 +56,7 @@
         "components/ui/accordion/accordion.tsx",
         "components/ui/accordion/index.ts"
       ],
-      "hash": "010920c9b9da2809"
+      "hash": "ac8adc50a0f91ca6"
     },
     {
       "name": "account-overview",
@@ -221,7 +221,7 @@
         "components/ui/agent-cost/agent-cost.tsx",
         "components/ui/agent-cost/index.ts"
       ],
-      "hash": "10c2f43005eddf9b"
+      "hash": "b567aac9b7d082a6"
     },
     {
       "name": "agent-cursors",
@@ -330,7 +330,7 @@
         "components/ui/agent-panel/agent-panel.tsx",
         "components/ui/agent-panel/index.ts"
       ],
-      "hash": "de3513d9e739d527"
+      "hash": "c65848875a7eeb21"
     },
     {
       "name": "agent-runs",
@@ -371,7 +371,7 @@
         "components/pages/agent-runs/index.ts",
         "components/pages/agent-runs/runs-data.ts"
       ],
-      "hash": "323580eb1f80a2a5"
+      "hash": "33f546346321069d"
     },
     {
       "name": "agent-status",
@@ -481,7 +481,7 @@
         "components/ui/agent-tree/agent-tree.tsx",
         "components/ui/agent-tree/index.ts"
       ],
-      "hash": "9de6f8506961bd33"
+      "hash": "8af409f470060382"
     },
     {
       "name": "agent-work",
@@ -519,7 +519,7 @@
         "components/ui/agent-work/agent-work.tsx",
         "components/ui/agent-work/index.ts"
       ],
-      "hash": "44a7d750c2d07358"
+      "hash": "499398846e0aac1d"
     },
     {
       "name": "agents-approvals",
@@ -679,7 +679,7 @@
         "components/ui/alert/alert.tsx",
         "components/ui/alert/index.ts"
       ],
-      "hash": "83496d20e5cd95d6"
+      "hash": "553f7dca25af2825"
     },
     {
       "name": "animated-label",
@@ -765,13 +765,14 @@
         "koala-mark",
         "labels",
         "surface",
-        "tv"
+        "tv",
+        "utils"
       ],
       "files": [
         "components/ui/app-shell/app-shell.tsx",
         "components/ui/app-shell/index.ts"
       ],
-      "hash": "435922b3f61b0fa4"
+      "hash": "92128d9ca528d31e"
     },
     {
       "name": "approval",
@@ -834,7 +835,7 @@
         "components/ui/artifact/artifact.tsx",
         "components/ui/artifact/index.ts"
       ],
-      "hash": "d88dc1cd603fb953"
+      "hash": "54cddc686f0874f4"
     },
     {
       "name": "aspire",
@@ -1391,7 +1392,7 @@
         "components/ui/banner/banner.tsx",
         "components/ui/banner/index.ts"
       ],
-      "hash": "d7701382d3e1960c"
+      "hash": "044967d02c2bad80"
     },
     {
       "name": "banner-section-1",
@@ -1554,7 +1555,7 @@
         "components/pages/billing-change-plan/billing-shell.tsx",
         "components/pages/billing-change-plan/index.ts"
       ],
-      "hash": "c0d97cf6483de044"
+      "hash": "14aee20276777054"
     },
     {
       "name": "billing-invoices",
@@ -1593,7 +1594,7 @@
         "components/pages/billing-invoices/billing-invoices.tsx",
         "components/pages/billing-invoices/index.ts"
       ],
-      "hash": "80d1ed328b0c51b7"
+      "hash": "1479744ee209eea2"
     },
     {
       "name": "billing-plan",
@@ -1630,7 +1631,7 @@
         "components/pages/billing-plan/billing-plan.tsx",
         "components/pages/billing-plan/index.ts"
       ],
-      "hash": "08485683fd88685c"
+      "hash": "0d12b5125fea5c58"
     },
     {
       "name": "billing-spend-by-team",
@@ -1664,7 +1665,7 @@
         "components/pages/billing-spend-by-team/billing-spend-by-team.tsx",
         "components/pages/billing-spend-by-team/index.ts"
       ],
-      "hash": "5c0ea4e4c0fe039b"
+      "hash": "78a5eb44fd3d01ca"
     },
     {
       "name": "billing-usage",
@@ -1700,7 +1701,7 @@
         "components/pages/billing-usage/billing-usage.tsx",
         "components/pages/billing-usage/index.ts"
       ],
-      "hash": "c789cd4b685bc792"
+      "hash": "a4459047eb56575e"
     },
     {
       "name": "blog-post-1",
@@ -2085,7 +2086,7 @@
         "components/ui/button/social-logos.tsx",
         "components/ui/button/split-button.tsx"
       ],
-      "hash": "ffce1a206f8d9701"
+      "hash": "1b1be28dde702373"
     },
     {
       "name": "button-group",
@@ -2398,7 +2399,7 @@
         "components/ui/call-controls/call-controls.tsx",
         "components/ui/call-controls/index.ts"
       ],
-      "hash": "a67b27bb2688b9a9"
+      "hash": "0f7b369626a04796"
     },
     {
       "name": "call-incoming",
@@ -2489,7 +2490,7 @@
         "components/ui/call-participants/call-participants.tsx",
         "components/ui/call-participants/index.ts"
       ],
-      "hash": "49d7470cf8ddefff"
+      "hash": "95fa1f64003ad0aa"
     },
     {
       "name": "call-stage",
@@ -3143,7 +3144,7 @@
         "components/ui/changes/changes.tsx",
         "components/ui/changes/index.ts"
       ],
-      "hash": "f7d936b7daa70fe1"
+      "hash": "81c1480f4db1de3a"
     },
     {
       "name": "channel-chat",
@@ -3184,7 +3185,7 @@
         "components/ui/channel-chat/group-messages.ts",
         "components/ui/channel-chat/index.ts"
       ],
-      "hash": "c912e620015b8302"
+      "hash": "47f14880231e3520"
     },
     {
       "name": "chart",
@@ -3266,7 +3267,7 @@
         "components/ui/chat/message-record.tsx",
         "components/ui/chat/message-selection.tsx"
       ],
-      "hash": "9eb9bb6731c0366a"
+      "hash": "99ad151729b2e0b3"
     },
     {
       "name": "chat-agents",
@@ -3461,7 +3462,7 @@
         "components/ui/chat-permission/chat-permission.tsx",
         "components/ui/chat-permission/index.ts"
       ],
-      "hash": "6418db9174f7365d"
+      "hash": "2e15c3684fac1009"
     },
     {
       "name": "chat-thread",
@@ -3527,7 +3528,7 @@
         "components/ui/checkbox/checkbox.tsx",
         "components/ui/checkbox/index.ts"
       ],
-      "hash": "c766ac1444136f62"
+      "hash": "092a9e0a845c26f5"
     },
     {
       "name": "checklist",
@@ -3819,7 +3820,7 @@
         "components/ui/citation/citation.tsx",
         "components/ui/citation/index.ts"
       ],
-      "hash": "e0ffef4b8cb2d776"
+      "hash": "564b62e8fe273f32"
     },
     {
       "name": "code-highlighter",
@@ -3881,7 +3882,7 @@
         "components/ui/collapsible/collapsible.tsx",
         "components/ui/collapsible/index.ts"
       ],
-      "hash": "249ff7781672106a"
+      "hash": "07605c4e6279467e"
     },
     {
       "name": "color-picker",
@@ -3922,7 +3923,7 @@
         "components/ui/color-picker/rails.tsx",
         "components/ui/color-picker/swatches.tsx"
       ],
-      "hash": "95d3dc5f2a82380a"
+      "hash": "dce7782a6de3f052"
     },
     {
       "name": "combobox",
@@ -4198,7 +4199,7 @@
         "components/ui/context-meter/context-meter.tsx",
         "components/ui/context-meter/index.ts"
       ],
-      "hash": "faeeaf5f3abe9f7d"
+      "hash": "add3eb5f2f69c8ec"
     },
     {
       "name": "controllable",
@@ -4461,7 +4462,7 @@
         "components/pages/crm-profile/crm-profile.tsx",
         "components/pages/crm-profile/index.ts"
       ],
-      "hash": "79fb19adc2ca0b33"
+      "hash": "ab336b0ca5287372"
     },
     {
       "name": "cta-section-1",
@@ -5045,7 +5046,6 @@
       "registryDependencies": [
         "activity-feed",
         "app-shell",
-        "avatar",
         "button",
         "chart",
         "data-table",
@@ -5061,7 +5061,7 @@
         "components/pages/dashboard-analytics/dashboard-analytics.tsx",
         "components/pages/dashboard-analytics/index.ts"
       ],
-      "hash": "e0eadf96dc20e87b"
+      "hash": "1c30b5b2c0df1f1b"
     },
     {
       "name": "dashboard-appointments",
@@ -5107,7 +5107,7 @@
         "components/pages/dashboard-appointments/dashboard-appointments.tsx",
         "components/pages/dashboard-appointments/index.ts"
       ],
-      "hash": "cf6f5a259849b806"
+      "hash": "d5c0904565f1da61"
     },
     {
       "name": "dashboard-business",
@@ -5186,7 +5186,7 @@
         "components/pages/dashboard-cameras/dashboard-cameras.tsx",
         "components/pages/dashboard-cameras/index.ts"
       ],
-      "hash": "44437bc449150131"
+      "hash": "10d6760ab49fcb16"
     },
     {
       "name": "dashboard-company",
@@ -5230,7 +5230,7 @@
         "components/pages/dashboard-company/dashboard-company.tsx",
         "components/pages/dashboard-company/index.ts"
       ],
-      "hash": "14818425d30efef4"
+      "hash": "34c2cb63fa7606f6"
     },
     {
       "name": "dashboard-employees",
@@ -5242,7 +5242,6 @@
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
-        "avatar",
         "badge",
         "button",
         "data-table",
@@ -5258,7 +5257,7 @@
         "components/pages/dashboard-employees/dashboard-employees.tsx",
         "components/pages/dashboard-employees/index.ts"
       ],
-      "hash": "317f544bd3214025"
+      "hash": "d7a59157e93a7045"
     },
     {
       "name": "dashboard-finance",
@@ -5291,7 +5290,7 @@
         "components/pages/dashboard-finance/dashboard-finance.tsx",
         "components/pages/dashboard-finance/index.ts"
       ],
-      "hash": "902f21113fc1ad8e"
+      "hash": "e02e64b56e1893e2"
     },
     {
       "name": "dashboard-forecast",
@@ -5324,7 +5323,7 @@
         "components/pages/dashboard-forecast/dashboard-forecast.tsx",
         "components/pages/dashboard-forecast/index.ts"
       ],
-      "hash": "5b62efedb84de1da"
+      "hash": "b5ff0715eb3ef0fb"
     },
     {
       "name": "dashboard-fuel",
@@ -5338,7 +5337,6 @@
         "animated-label",
         "animated-number",
         "app-shell",
-        "avatar",
         "badge",
         "button",
         "chart",
@@ -5359,7 +5357,7 @@
         "components/pages/dashboard-fuel/dashboard-fuel.tsx",
         "components/pages/dashboard-fuel/index.ts"
       ],
-      "hash": "8b0e258995f7e932"
+      "hash": "94b224c34ed99413"
     },
     {
       "name": "dashboard-kpis",
@@ -5392,7 +5390,7 @@
         "components/pages/dashboard-kpis/data.ts",
         "components/pages/dashboard-kpis/index.ts"
       ],
-      "hash": "e4d0a71605442db7"
+      "hash": "d039f658bed23c0f"
     },
     {
       "name": "dashboard-legal",
@@ -5445,7 +5443,6 @@
         "animated-label",
         "animated-number",
         "app-shell",
-        "avatar",
         "button",
         "chart",
         "data-table",
@@ -5465,7 +5462,7 @@
         "components/pages/dashboard-metrics/dashboard-metrics.tsx",
         "components/pages/dashboard-metrics/index.ts"
       ],
-      "hash": "e5d40fc9ff8574d8"
+      "hash": "628fa4ccc903b3c3"
     },
     {
       "name": "dashboard-overview",
@@ -5477,7 +5474,6 @@
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
-        "avatar",
         "button",
         "chart",
         "layout",
@@ -5492,7 +5488,7 @@
         "components/pages/dashboard-overview/dashboard-overview.tsx",
         "components/pages/dashboard-overview/index.ts"
       ],
-      "hash": "1c394668ea5457db"
+      "hash": "6330dc7c31949a36"
     },
     {
       "name": "dashboard-performance",
@@ -5530,7 +5526,7 @@
         "components/pages/dashboard-performance/dashboard-performance.tsx",
         "components/pages/dashboard-performance/index.ts"
       ],
-      "hash": "53bcd1e782537fad"
+      "hash": "c2e56008e460f4f3"
     },
     {
       "name": "dashboard-reports",
@@ -5544,7 +5540,6 @@
         "animated-label",
         "animated-number",
         "app-shell",
-        "avatar",
         "button",
         "chart",
         "data-table",
@@ -5561,7 +5556,7 @@
         "components/pages/dashboard-reports/dashboard-reports.tsx",
         "components/pages/dashboard-reports/index.ts"
       ],
-      "hash": "abf5d74faf32b9e7"
+      "hash": "4881439428067907"
     },
     {
       "name": "dashboard-revenue",
@@ -5573,7 +5568,6 @@
       "dependencies": {},
       "registryDependencies": [
         "app-shell",
-        "avatar",
         "button",
         "chart",
         "data-table",
@@ -5596,7 +5590,7 @@
         "components/pages/dashboard-revenue/index.ts",
         "components/pages/dashboard-revenue/nav.tsx"
       ],
-      "hash": "2dc4e062bc9d27fb"
+      "hash": "8cc2a3e263b314a5"
     },
     {
       "name": "dashboard-sales",
@@ -5631,7 +5625,7 @@
         "components/pages/dashboard-sales/dashboard-sales.tsx",
         "components/pages/dashboard-sales/index.ts"
       ],
-      "hash": "7f95b1491f88787e"
+      "hash": "a05f0a2022abe79d"
     },
     {
       "name": "dashboard-team",
@@ -5669,7 +5663,7 @@
         "components/pages/dashboard-team/dashboard-team.tsx",
         "components/pages/dashboard-team/index.ts"
       ],
-      "hash": "c456085b8a8d47fe"
+      "hash": "ad3d34daaf394f8a"
     },
     {
       "name": "data-grid",
@@ -5754,7 +5748,7 @@
         "components/ui/data-table/data-table.tsx",
         "components/ui/data-table/index.ts"
       ],
-      "hash": "480e7b6525acd9b7"
+      "hash": "fc0bd04c421e6260"
     },
     {
       "name": "date-picker",
@@ -5782,7 +5776,7 @@
         "components/ui/date-picker/date-picker.tsx",
         "components/ui/date-picker/index.ts"
       ],
-      "hash": "a7fa5ce4fa62cf43"
+      "hash": "7bbf084fbaa02517"
     },
     {
       "name": "description-list",
@@ -5877,7 +5871,7 @@
       "files": [
         "lib/disclosure.ts"
       ],
-      "hash": "f18c22432074b49a"
+      "hash": "1fd6ccb3daabcbb0"
     },
     {
       "name": "dispatch",
@@ -6133,7 +6127,7 @@
         "components/ui/dock/dock.tsx",
         "components/ui/dock/index.ts"
       ],
-      "hash": "4b4122b50c360b07"
+      "hash": "32b3bc74e97b221f"
     },
     {
       "name": "document-card",
@@ -6184,7 +6178,7 @@
         "components/ui/document-chain/document-chain.tsx",
         "components/ui/document-chain/index.ts"
       ],
-      "hash": "e5a6c4c1b27292ca"
+      "hash": "555bcf9451e9ac4c"
     },
     {
       "name": "document-editor",
@@ -6273,7 +6267,7 @@
         "components/ui/document-editor/templates.tsx",
         "components/ui/document-editor/typography-rules.ts"
       ],
-      "hash": "f474421e4d947e90"
+      "hash": "9a1c1d5fe4bbf507"
     },
     {
       "name": "document-fields",
@@ -6302,7 +6296,7 @@
         "components/ui/document-fields/document-fields.tsx",
         "components/ui/document-fields/index.ts"
       ],
-      "hash": "17d69e941c236edf"
+      "hash": "17acacb858b9b6f4"
     },
     {
       "name": "document-history",
@@ -6424,7 +6418,7 @@
         "components/pages/document-workspace/top-bar.tsx",
         "components/pages/document-workspace/workspace-nav.tsx"
       ],
-      "hash": "d8961ec932dd4ba8"
+      "hash": "5de14730f687d2aa"
     },
     {
       "name": "documents-home",
@@ -6464,7 +6458,7 @@
         "components/pages/documents-home/documents-home.tsx",
         "components/pages/documents-home/index.ts"
       ],
-      "hash": "0a2cabc802f48c46"
+      "hash": "f77acd44c6018d43"
     },
     {
       "name": "documents-review",
@@ -6502,7 +6496,7 @@
         "components/pages/documents-review/documents-review.tsx",
         "components/pages/documents-review/index.ts"
       ],
-      "hash": "e7e8f4ce6530d456"
+      "hash": "3d9a83cb032a4240"
     },
     {
       "name": "documents-space",
@@ -6716,6 +6710,7 @@
         "tooltip"
       ],
       "libDependencies": [
+        "early-press",
         "icons",
         "motion",
         "tv",
@@ -6725,7 +6720,21 @@
         "components/ui/dropdown-menu/dropdown-menu.tsx",
         "components/ui/dropdown-menu/index.ts"
       ],
-      "hash": "2178238c2ae0bfea"
+      "hash": "35685004f3cc25bb"
+    },
+    {
+      "name": "early-press",
+      "type": "lib",
+      "tier": "free",
+      "repo": "jespinosa19/koala-ui",
+      "title": "early-press",
+      "dependencies": {},
+      "registryDependencies": [],
+      "libDependencies": [],
+      "files": [
+        "lib/early-press.ts"
+      ],
+      "hash": "5865154eab02277d"
     },
     {
       "name": "editable-text",
@@ -6746,7 +6755,7 @@
         "components/ui/editable-text/editable-text.tsx",
         "components/ui/editable-text/index.ts"
       ],
-      "hash": "12891c2f846b897d"
+      "hash": "226504a4dff8b277"
     },
     {
       "name": "elevate-b2b",
@@ -6831,7 +6840,7 @@
         "components/ui/email-draft/email-draft.tsx",
         "components/ui/email-draft/index.ts"
       ],
-      "hash": "87a59a512054143d"
+      "hash": "ca313aba78b4b502"
     },
     {
       "name": "emoji-picker",
@@ -6858,7 +6867,7 @@
         "components/ui/emoji-picker/emoji-picker.tsx",
         "components/ui/emoji-picker/index.ts"
       ],
-      "hash": "24ab5fea23b57361"
+      "hash": "2446a0fce8482b39"
     },
     {
       "name": "empty-state",
@@ -6975,7 +6984,7 @@
         "components/ui/event-calendar/event-calendar.tsx",
         "components/ui/event-calendar/index.ts"
       ],
-      "hash": "e23ed5747cb24219"
+      "hash": "13eb1f8030f2a145"
     },
     {
       "name": "event-card",
@@ -7027,7 +7036,7 @@
         "components/ui/expandable-search/expandable-search.tsx",
         "components/ui/expandable-search/index.ts"
       ],
-      "hash": "3ff3e875f588d17f"
+      "hash": "861bc265ae91235d"
     },
     {
       "name": "faq-section-1",
@@ -7353,7 +7362,7 @@
         "components/ui/faqs/faqs.tsx",
         "components/ui/faqs/index.ts"
       ],
-      "hash": "a9f0f5adb24e7a8e"
+      "hash": "9e4c34a0c35d7289"
     },
     {
       "name": "feature-section-1",
@@ -7889,7 +7898,7 @@
         "components/sections/feature-section-26/landing.tsx",
         "components/sections/feature-section-26/stage.tsx"
       ],
-      "hash": "956dfde98f66e117"
+      "hash": "b3d641f76cb3d701"
     },
     {
       "name": "feature-section-27",
@@ -8416,11 +8425,11 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Feedback Form",
-      "description": "A compact sentiment and comment block. A row of five faces reveals an optional comment field once one is picked, then submits. It owns its rating and message state; wire onSubmit to your sink.",
+      "description": "Ask how it went in one tap: five faces with their word, an optional comment, and reasons to tap on a phone. Wire onSubmit and it does the rest.",
       "dependencies": {},
       "registryDependencies": [
-        "animated-label",
         "button",
+        "chip",
         "field",
         "form",
         "label",
@@ -8431,14 +8440,13 @@
         "icons",
         "labels",
         "surface",
-        "tv",
-        "utils"
+        "tv"
       ],
       "files": [
         "components/ui/feedback-form/feedback-form.tsx",
         "components/ui/feedback-form/index.ts"
       ],
-      "hash": "781a64508e27fe0f"
+      "hash": "9f8eea736d3066d9"
     },
     {
       "name": "field",
@@ -8521,7 +8529,7 @@
         "components/ui/file-card/file-card.tsx",
         "components/ui/file-card/index.ts"
       ],
-      "hash": "6ce28614a26a1d03"
+      "hash": "0ceabacdd3ffa58c"
     },
     {
       "name": "file-icon",
@@ -8606,7 +8614,7 @@
         "components/ui/file-upload/file-upload.tsx",
         "components/ui/file-upload/index.ts"
       ],
-      "hash": "63ecb0d750f1ea50"
+      "hash": "58e4932286524812"
     },
     {
       "name": "files-browser",
@@ -8622,7 +8630,6 @@
         "avatar",
         "avatar-group",
         "badge",
-        "breadcrumb",
         "button",
         "card",
         "chart",
@@ -8649,7 +8656,7 @@
         "components/pages/files-browser/files-browser.tsx",
         "components/pages/files-browser/index.ts"
       ],
-      "hash": "631bde563eb1e18c"
+      "hash": "4803b958b5b9130a"
     },
     {
       "name": "files-media",
@@ -8663,7 +8670,6 @@
         "animated-number",
         "app-shell",
         "badge",
-        "breadcrumb",
         "button",
         "checkbox",
         "data-table",
@@ -8684,7 +8690,7 @@
         "components/pages/files-media/files-media.tsx",
         "components/pages/files-media/index.ts"
       ],
-      "hash": "ece1e58227b59e76"
+      "hash": "f52d0c56231eeeff"
     },
     {
       "name": "files-preview",
@@ -8726,7 +8732,7 @@
         "components/pages/files-preview/files-preview.tsx",
         "components/pages/files-preview/index.ts"
       ],
-      "hash": "044cfc29e2566d71"
+      "hash": "ca9d20eb070b367c"
     },
     {
       "name": "files-shared",
@@ -8742,7 +8748,6 @@
         "avatar",
         "avatar-group",
         "badge",
-        "breadcrumb",
         "button",
         "data-table",
         "drawer",
@@ -8764,7 +8769,7 @@
         "components/pages/files-shared/files-shared.tsx",
         "components/pages/files-shared/index.ts"
       ],
-      "hash": "5d7a841bb9498027"
+      "hash": "0e4355bf143fd91e"
     },
     {
       "name": "files-storage",
@@ -8778,7 +8783,6 @@
         "animated-number",
         "app-shell",
         "badge",
-        "breadcrumb",
         "button",
         "checkbox",
         "data-table",
@@ -8797,7 +8801,7 @@
         "components/pages/files-storage/files-storage.tsx",
         "components/pages/files-storage/index.ts"
       ],
-      "hash": "8d011508ee0bb21a"
+      "hash": "0459d58f89941317"
     },
     {
       "name": "fit-box",
@@ -9438,10 +9442,12 @@
         "utils"
       ],
       "files": [
+        "components/ui/generation/generation-effect.ts",
+        "components/ui/generation/generation-shader.ts",
         "components/ui/generation/generation.tsx",
         "components/ui/generation/index.ts"
       ],
-      "hash": "9a665f0037b394ac"
+      "hash": "1cd0da1a8552bd63"
     },
     {
       "name": "generative-ui",
@@ -9773,7 +9779,7 @@
         "components/ui/heatmap/heatmap.tsx",
         "components/ui/heatmap/index.ts"
       ],
-      "hash": "49274a94a369980c"
+      "hash": "53542b50c95a5bdb"
     },
     {
       "name": "heaven-auto",
@@ -10474,7 +10480,7 @@
       "files": [
         "lib/hit-area.ts"
       ],
-      "hash": "482f98f12624815a"
+      "hash": "1102513605e1e052"
     },
     {
       "name": "hold-button",
@@ -10606,7 +10612,7 @@
       "files": [
         "lib/icons.tsx"
       ],
-      "hash": "93580ad5ade771e6"
+      "hash": "6ea74665ef153480"
     },
     {
       "name": "in-view",
@@ -10663,6 +10669,20 @@
         "components/sections/incentives-section-2/index.ts"
       ],
       "hash": "ba9cb7d13805e637"
+    },
+    {
+      "name": "indent-strip",
+      "type": "lib",
+      "tier": "free",
+      "repo": "jespinosa19/koala-ui",
+      "title": "indent-strip",
+      "dependencies": {},
+      "registryDependencies": [],
+      "libDependencies": [],
+      "files": [
+        "lib/indent-strip.ts"
+      ],
+      "hash": "124e3bc083c96a15"
     },
     {
       "name": "initials",
@@ -10738,7 +10758,7 @@
         "components/ui/input/number-input.tsx",
         "components/ui/input/phone-input.tsx"
       ],
-      "hash": "10e5d5207442bf95"
+      "hash": "f7029d47493ed84a"
     },
     {
       "name": "input-group",
@@ -10759,7 +10779,7 @@
         "components/ui/input-group/index.ts",
         "components/ui/input-group/input-group.tsx"
       ],
-      "hash": "ef4cb08047dec026"
+      "hash": "c698166b927e9a9c"
     },
     {
       "name": "insights-brief",
@@ -10789,7 +10809,7 @@
         "components/pages/insights-brief/index.ts",
         "components/pages/insights-brief/insights-brief.tsx"
       ],
-      "hash": "5efc841790e9a0e5"
+      "hash": "2fb662a092a09520"
     },
     {
       "name": "insights-decisions",
@@ -10822,7 +10842,7 @@
         "components/pages/insights-decisions/index.ts",
         "components/pages/insights-decisions/insights-decisions.tsx"
       ],
-      "hash": "f6cec46cd432505c"
+      "hash": "7ed35b6fe261649a"
     },
     {
       "name": "insights-operations",
@@ -10858,7 +10878,7 @@
         "components/pages/insights-operations/index.ts",
         "components/pages/insights-operations/insights-operations.tsx"
       ],
-      "hash": "4fdedfd74cb3d372"
+      "hash": "5e41ddfdc06269ef"
     },
     {
       "name": "integration-builder",
@@ -10896,7 +10916,7 @@
         "components/pages/integration-builder/index.ts",
         "components/pages/integration-builder/integration-builder.tsx"
       ],
-      "hash": "4766ca3138b52b27"
+      "hash": "3ac06450c98a0f59"
     },
     {
       "name": "integration-connect",
@@ -10973,7 +10993,7 @@
         "components/pages/integration-detail/index.ts",
         "components/pages/integration-detail/integration-detail.tsx"
       ],
-      "hash": "08f3bd3a00e06d29"
+      "hash": "745189dc963055f7"
     },
     {
       "name": "integrations-directory",
@@ -11040,7 +11060,7 @@
         "components/pages/integrations-health/index.ts",
         "components/pages/integrations-health/integrations-health.tsx"
       ],
-      "hash": "fbb2d793131d457d"
+      "hash": "b09ebfc216dea1fe"
     },
     {
       "name": "integrations-section-1",
@@ -11098,7 +11118,7 @@
         "components/ui/island/index.ts",
         "components/ui/island/island.tsx"
       ],
-      "hash": "bf5a05280d12cc8c"
+      "hash": "690fc7bd0ffff167"
     },
     {
       "name": "item-nav",
@@ -11222,7 +11242,7 @@
         "components/ui/keypad/index.ts",
         "components/ui/keypad/keypad.tsx"
       ],
-      "hash": "6c5b0d8fbdbbf41f"
+      "hash": "809a584f114044e2"
     },
     {
       "name": "koala-mark",
@@ -11274,7 +11294,7 @@
       "files": [
         "lib/labels.tsx"
       ],
-      "hash": "52f7089a6f0ad5a5"
+      "hash": "0dbe80b48ce989a0"
     },
     {
       "name": "labels-es",
@@ -11290,7 +11310,7 @@
       "files": [
         "lib/labels-es.ts"
       ],
-      "hash": "69707c8c7e254817"
+      "hash": "01d41714b0415ded"
     },
     {
       "name": "layout",
@@ -11321,7 +11341,7 @@
         "components/ui/layout/index.ts",
         "components/ui/layout/layout.tsx"
       ],
-      "hash": "4e34f8fe2e9e98a7"
+      "hash": "c29cb1ed9f09d8f9"
     },
     {
       "name": "legal-section-1",
@@ -11437,7 +11457,7 @@
         "components/ui/lightbox/lightbox-paged.tsx",
         "components/ui/lightbox/lightbox.tsx"
       ],
-      "hash": "877bb8751efc341b"
+      "hash": "e1ce1122c30a4259"
     },
     {
       "name": "link",
@@ -11489,7 +11509,7 @@
         "components/ui/list/list-states.tsx",
         "components/ui/list/list.tsx"
       ],
-      "hash": "b0c591c944026fe8"
+      "hash": "de20853cc095ead1"
     },
     {
       "name": "listbox",
@@ -11744,7 +11764,7 @@
         "components/ui/mention/index.ts",
         "components/ui/mention/mention.tsx"
       ],
-      "hash": "e291b7c60afe357a"
+      "hash": "a5957b293abb3cd5"
     },
     {
       "name": "menu-grid",
@@ -11794,7 +11814,7 @@
         "components/ui/menubar/index.ts",
         "components/ui/menubar/menubar.tsx"
       ],
-      "hash": "4516dfa5fc634f98"
+      "hash": "8da9a122cf789c60"
     },
     {
       "name": "messages-channels",
@@ -11832,7 +11852,7 @@
         "components/pages/messages-channels/messages-data.ts",
         "components/pages/messages-channels/messages-nav.tsx"
       ],
-      "hash": "5074d65ead717a60"
+      "hash": "968e2b2ebb6f69b2"
     },
     {
       "name": "messages-conversations",
@@ -12068,7 +12088,7 @@
         "components/ui/model-cost/index.ts",
         "components/ui/model-cost/model-cost.tsx"
       ],
-      "hash": "210e548b3e118b51"
+      "hash": "d4bc4b2b8330d629"
     },
     {
       "name": "model-selector",
@@ -12094,7 +12114,7 @@
         "components/ui/model-selector/index.ts",
         "components/ui/model-selector/model-selector.tsx"
       ],
-      "hash": "3aef79e2dfa32fdf"
+      "hash": "ea2e47757873e70d"
     },
     {
       "name": "modifier-picker",
@@ -12121,7 +12141,7 @@
         "components/ui/modifier-picker/index.ts",
         "components/ui/modifier-picker/modifier-picker.tsx"
       ],
-      "hash": "36b8ee385f27efbe"
+      "hash": "743063aa35a4ed72"
     },
     {
       "name": "morph",
@@ -12167,7 +12187,7 @@
       "files": [
         "lib/motion.ts"
       ],
-      "hash": "7583ac0090378870"
+      "hash": "d91d75db55daddf2"
     },
     {
       "name": "multi-select",
@@ -12199,7 +12219,7 @@
         "components/ui/multi-select/index.ts",
         "components/ui/multi-select/multi-select.tsx"
       ],
-      "hash": "603d3e43c3653f83"
+      "hash": "9156fdcb8e578743"
     },
     {
       "name": "native-select",
@@ -12220,7 +12240,7 @@
         "components/ui/native-select/index.ts",
         "components/ui/native-select/native-select.tsx"
       ],
-      "hash": "58e07c6398ffbce3"
+      "hash": "1a6ab253e57d4863"
     },
     {
       "name": "navbar",
@@ -12415,7 +12435,7 @@
         "components/ui/navigation-menu/index.ts",
         "components/ui/navigation-menu/navigation-menu.tsx"
       ],
-      "hash": "9de2d3283abfa2cf"
+      "hash": "14d2ac122b4b61ce"
     },
     {
       "name": "newsletter-form",
@@ -12688,7 +12708,7 @@
         "components/ui/on-screen-keyboard/index.ts",
         "components/ui/on-screen-keyboard/on-screen-keyboard.tsx"
       ],
-      "hash": "f39bfe77aac2a13f"
+      "hash": "5bb8e33b9b603443"
     },
     {
       "name": "onboarding-getting-started",
@@ -12714,7 +12734,7 @@
         "components/pages/onboarding-getting-started/index.ts",
         "components/pages/onboarding-getting-started/onboarding-getting-started.tsx"
       ],
-      "hash": "911824638ed58259"
+      "hash": "5c3128351f730caf"
     },
     {
       "name": "order-confirmation",
@@ -12933,7 +12953,7 @@
         "components/ui/otp-input/index.ts",
         "components/ui/otp-input/otp-input.tsx"
       ],
-      "hash": "d1614b54e5c99436"
+      "hash": "4eca8de6cc26b157"
     },
     {
       "name": "page-not-found",
@@ -13305,7 +13325,7 @@
         "components/ui/plan/index.ts",
         "components/ui/plan/plan.tsx"
       ],
-      "hash": "a49f3b56f3cc8d8d"
+      "hash": "487108b9c5133ce5"
     },
     {
       "name": "podcast-hub",
@@ -14276,7 +14296,7 @@
         "components/pages/projects-list/index.ts",
         "components/pages/projects-list/projects-list.tsx"
       ],
-      "hash": "9221ce43f913aea1"
+      "hash": "ce1bde41d2b5df0c"
     },
     {
       "name": "projects-portfolio",
@@ -14310,7 +14330,7 @@
         "components/pages/projects-portfolio/index.ts",
         "components/pages/projects-portfolio/projects-portfolio.tsx"
       ],
-      "hash": "33e082651812123b"
+      "hash": "f6689e4a0e9604af"
     },
     {
       "name": "projects-roadmap",
@@ -14344,7 +14364,7 @@
         "components/pages/projects-roadmap/index.ts",
         "components/pages/projects-roadmap/projects-roadmap.tsx"
       ],
-      "hash": "c369d734ecfe86ee"
+      "hash": "96d5df15ebd56532"
     },
     {
       "name": "promo-card",
@@ -14435,6 +14455,7 @@
         "create-context",
         "hit-area",
         "icons",
+        "indent-strip",
         "listbox",
         "motion",
         "tv",
@@ -14444,7 +14465,7 @@
         "components/ui/prompt-input/index.ts",
         "components/ui/prompt-input/prompt-input.tsx"
       ],
-      "hash": "d9216848b05a56dd"
+      "hash": "c962bf20a8701e84"
     },
     {
       "name": "property-panel",
@@ -14468,7 +14489,7 @@
         "components/ui/property-panel/index.ts",
         "components/ui/property-panel/property-panel.tsx"
       ],
-      "hash": "9d6d2e4ca0b84be3"
+      "hash": "3bd003300f1fbee7"
     },
     {
       "name": "prose",
@@ -14579,7 +14600,7 @@
         "components/ui/question/question-composer.tsx",
         "components/ui/question/question.tsx"
       ],
-      "hash": "485dcf748d027aa1"
+      "hash": "c5c3088541e2e675"
     },
     {
       "name": "quire",
@@ -14812,7 +14833,7 @@
         "components/ui/radio-group/index.ts",
         "components/ui/radio-group/radio-group.tsx"
       ],
-      "hash": "299dc929b9533d13"
+      "hash": "0ef336e676ea3321"
     },
     {
       "name": "ranking",
@@ -14884,7 +14905,7 @@
         "components/ui/reactions/index.ts",
         "components/ui/reactions/reactions.tsx"
       ],
-      "hash": "0eb361da6af5142c"
+      "hash": "1fbcf230bd47e13e"
     },
     {
       "name": "receipt-card",
@@ -14912,7 +14933,7 @@
         "components/ui/receipt-card/index.ts",
         "components/ui/receipt-card/receipt-card.tsx"
       ],
-      "hash": "7e2e4ddbd2b701cb"
+      "hash": "77a9b89846638004"
     },
     {
       "name": "research",
@@ -14945,7 +14966,7 @@
         "components/ui/research/index.ts",
         "components/ui/research/research.tsx"
       ],
-      "hash": "e3094758d1460c43"
+      "hash": "6b1e62a1c36f66bd"
     },
     {
       "name": "resizable",
@@ -15106,7 +15127,7 @@
         "components/ui/rule-builder/index.ts",
         "components/ui/rule-builder/rule-builder.tsx"
       ],
-      "hash": "39a68a09b18acb33"
+      "hash": "b6e3fe269bfe206a"
     },
     {
       "name": "rule-cascade",
@@ -15138,19 +15159,26 @@
       "tier": "pro",
       "repo": "jespinosa19/koala-ui-pro",
       "title": "Save Bar",
-      "description": "The unsaved-changes bar of a settings form: it rises from the bottom edge once the form is dirty, sticks to the bottom of whatever scrolls, and sinks back on save or discard.",
+      "description": "The unsaved-changes bar of a settings form: it counts your edits, lists each before and after, and undoes them one by one.",
       "dependencies": {},
-      "registryDependencies": [],
+      "registryDependencies": [
+        "button",
+        "tooltip"
+      ],
       "libDependencies": [
         "create-context",
+        "hit-area",
+        "icons",
+        "indent-strip",
         "labels",
+        "surface",
         "tv"
       ],
       "files": [
         "components/ui/save-bar/index.ts",
         "components/ui/save-bar/save-bar.tsx"
       ],
-      "hash": "42d5e06d06e0c8f8"
+      "hash": "fc938201dd8ff197"
     },
     {
       "name": "scroll-area",
@@ -15358,6 +15386,7 @@
       ],
       "libDependencies": [
         "create-context",
+        "early-press",
         "field-context",
         "hit-area",
         "icons",
@@ -15371,7 +15400,7 @@
         "components/ui/select/select-search.tsx",
         "components/ui/select/select.tsx"
       ],
-      "hash": "64acd5c2857b854b"
+      "hash": "a94192888406ef45"
     },
     {
       "name": "senzill",
@@ -15466,7 +15495,7 @@
         "components/pages/settings-account/settings-account.tsx",
         "components/pages/settings-account/settings-shell.tsx"
       ],
-      "hash": "81561e5b34061ecb"
+      "hash": "e6e4c978d38cb74d"
     },
     {
       "name": "settings-form",
@@ -15537,7 +15566,7 @@
         "components/pages/settings-integrations/settings-integrations.tsx",
         "components/pages/settings-integrations/settings-shell.tsx"
       ],
-      "hash": "16ac56ae27d57db4"
+      "hash": "72364bccc2ea41f3"
     },
     {
       "name": "settings-notifications",
@@ -15561,7 +15590,6 @@
         "switch",
         "table",
         "tabs",
-        "toast",
         "toggle-group"
       ],
       "libDependencies": [
@@ -15573,7 +15601,7 @@
         "components/pages/settings-notifications/settings-notifications.tsx",
         "components/pages/settings-notifications/settings-shell.tsx"
       ],
-      "hash": "94d21abb3749e8b4"
+      "hash": "8a23af94cb4fbe29"
     },
     {
       "name": "settings-security",
@@ -15610,7 +15638,7 @@
         "components/pages/settings-security/settings-security.tsx",
         "components/pages/settings-security/settings-shell.tsx"
       ],
-      "hash": "29582b4bee649bcf"
+      "hash": "8af57f88b3ec995f"
     },
     {
       "name": "settings-team",
@@ -15652,7 +15680,7 @@
         "components/pages/settings-team/settings-shell.tsx",
         "components/pages/settings-team/settings-team.tsx"
       ],
-      "hash": "98cb7a6c63efd768"
+      "hash": "8d69f7a161c5a15e"
     },
     {
       "name": "sheet",
@@ -15886,7 +15914,7 @@
         "components/ui/sidebar/sidebar-tree.tsx",
         "components/ui/sidebar/sidebar.tsx"
       ],
-      "hash": "6fa53d70077681bd"
+      "hash": "ab41f79125fa9c85"
     },
     {
       "name": "signature",
@@ -16055,7 +16083,7 @@
         "components/ui/slider/slider-input.tsx",
         "components/ui/slider/slider.tsx"
       ],
-      "hash": "c25a23bcf03ebc31"
+      "hash": "9ebd661e36fe0202"
     },
     {
       "name": "slides",
@@ -16088,7 +16116,7 @@
         "components/ui/slides/slides-show.tsx",
         "components/ui/slides/slides.tsx"
       ],
-      "hash": "6cae93a1180901a9"
+      "hash": "ddffce0eb0f1a592"
     },
     {
       "name": "smooth-anchors",
@@ -16897,7 +16925,7 @@
         "components/ui/suggestions/index.ts",
         "components/ui/suggestions/suggestions.tsx"
       ],
-      "hash": "4e40444f7871d6b5"
+      "hash": "3489a8113f60197f"
     },
     {
       "name": "support-customer",
@@ -17115,7 +17143,7 @@
         "components/ui/survey/index.ts",
         "components/ui/survey/survey.tsx"
       ],
-      "hash": "9024370ffefe19ba"
+      "hash": "15250b8a920d768d"
     },
     {
       "name": "swatch-grid",
@@ -17160,7 +17188,7 @@
         "components/ui/switch/index.ts",
         "components/ui/switch/switch.tsx"
       ],
-      "hash": "5aedf9e7309efa0f"
+      "hash": "3848b382c1d2f07a"
     },
     {
       "name": "tab-strip",
@@ -17185,7 +17213,7 @@
         "components/ui/tab-strip/index.ts",
         "components/ui/tab-strip/tab-strip.tsx"
       ],
-      "hash": "872df5424482f8b9"
+      "hash": "5b6aa10e160b5ef8"
     },
     {
       "name": "table",
@@ -17213,7 +17241,7 @@
         "components/ui/table/table-cells.tsx",
         "components/ui/table/table.tsx"
       ],
-      "hash": "96cdfd2c33c05574"
+      "hash": "fe4d65366001c10a"
     },
     {
       "name": "table-of-contents",
@@ -17234,7 +17262,7 @@
         "components/ui/table-of-contents/index.ts",
         "components/ui/table-of-contents/table-of-contents.tsx"
       ],
-      "hash": "22f19b9ad49d78f4"
+      "hash": "d66b1c1a6eca4584"
     },
     {
       "name": "tablet-frame",
@@ -17279,7 +17307,7 @@
         "components/ui/tabs/index.ts",
         "components/ui/tabs/tabs.tsx"
       ],
-      "hash": "212cca2fbb0ae557"
+      "hash": "a368e5f11e1d6498"
     },
     {
       "name": "tags-input",
@@ -17366,7 +17394,7 @@
         "components/pages/tasks-kanban/index.ts",
         "components/pages/tasks-kanban/tasks-kanban.tsx"
       ],
-      "hash": "b4a2883460ea33ae"
+      "hash": "430cee01e9084707"
     },
     {
       "name": "team-group",
@@ -17461,7 +17489,7 @@
         "components/pages/team-member-profile/index.ts",
         "components/pages/team-member-profile/team-member-profile.tsx"
       ],
-      "hash": "38e549b6c8edefbf"
+      "hash": "ef59b1a750a8bde1"
     },
     {
       "name": "team-members",
@@ -17499,7 +17527,7 @@
         "components/pages/team-members/index.ts",
         "components/pages/team-members/team-members.tsx"
       ],
-      "hash": "682c9d9883006e15"
+      "hash": "7d3c25b3e9e1abb9"
     },
     {
       "name": "team-org-chart",
@@ -17775,7 +17803,7 @@
         "components/pages/team-time-off/team-time-off.tsx",
         "components/pages/team-time-off/time-off-data.ts"
       ],
-      "hash": "30b0e5d58baf7e77"
+      "hash": "12700c535300cdd7"
     },
     {
       "name": "terminal",
@@ -17797,7 +17825,7 @@
         "components/ui/terminal/index.ts",
         "components/ui/terminal/terminal.tsx"
       ],
-      "hash": "b0a077b0656bc398"
+      "hash": "13e6c9a9b89534a6"
     },
     {
       "name": "testimonials",
@@ -18030,7 +18058,7 @@
         "components/ui/textarea/index.ts",
         "components/ui/textarea/textarea.tsx"
       ],
-      "hash": "0d5da33a42d50e2c"
+      "hash": "ba5789e76b40599a"
     },
     {
       "name": "toast",
@@ -18083,7 +18111,7 @@
         "components/ui/toggle/index.ts",
         "components/ui/toggle/toggle.tsx"
       ],
-      "hash": "2c10787e0e5e01d5"
+      "hash": "a1da8b3bee1604fd"
     },
     {
       "name": "toggle-group",
@@ -18111,7 +18139,7 @@
         "components/ui/toggle-group/index.ts",
         "components/ui/toggle-group/toggle-group.tsx"
       ],
-      "hash": "11a6c65acd0c4db6"
+      "hash": "23fb8a1c0c81f32c"
     },
     {
       "name": "toggletip",
@@ -18162,7 +18190,7 @@
         "components/ui/tool/index.ts",
         "components/ui/tool/tool.tsx"
       ],
-      "hash": "4455c9fef7cd12a6"
+      "hash": "028e44dac614c728"
     },
     {
       "name": "toolbar",
@@ -18193,7 +18221,7 @@
         "components/ui/toolbar/toolbar-overflow.tsx",
         "components/ui/toolbar/toolbar.tsx"
       ],
-      "hash": "ce6ad638f56f0d75"
+      "hash": "28dc7297242437af"
     },
     {
       "name": "tooltip",
@@ -18237,7 +18265,7 @@
         "components/ui/tree/index.ts",
         "components/ui/tree/tree.tsx"
       ],
-      "hash": "dc1142abacb2e65a"
+      "hash": "9e8fbc77c459fbc3"
     },
     {
       "name": "tv",
@@ -18382,7 +18410,7 @@
       "files": [
         "lib/utils.ts"
       ],
-      "hash": "c26b74df2789a752"
+      "hash": "856f52e6aa8d2d03"
     },
     {
       "name": "vendor-activity",
@@ -18480,7 +18508,7 @@
         "components/pages/vendor-scorecard/index.ts",
         "components/pages/vendor-scorecard/vendor-scorecard.tsx"
       ],
-      "hash": "eb7dad6051747728"
+      "hash": "411d59c6dc46faaa"
     },
     {
       "name": "vendor-summary",
@@ -18516,7 +18544,7 @@
         "components/pages/vendor-summary/index.ts",
         "components/pages/vendor-summary/vendor-summary.tsx"
       ],
-      "hash": "274d7690c4a3614c"
+      "hash": "f584974dbedc0e7c"
     },
     {
       "name": "video-player",
@@ -18746,7 +18774,7 @@
         "components/ui/widget/index.ts",
         "components/ui/widget/widget.tsx"
       ],
-      "hash": "6be8e261282c6f41"
+      "hash": "a0140e95ae97b3d4"
     },
     {
       "name": "widgets-breakdowns",
@@ -19063,7 +19091,7 @@
         "components/pages/workflow-overview/workflow-overview.tsx",
         "components/pages/workflow-overview/workflows-shell.tsx"
       ],
-      "hash": "1132d07ff24a9694"
+      "hash": "3173ae4a58f365ab"
     },
     {
       "name": "workflow-runs",
@@ -19101,7 +19129,7 @@
         "components/pages/workflow-runs/workflow-runs.tsx",
         "components/pages/workflow-runs/workflows-shell.tsx"
       ],
-      "hash": "af90701d1d23acb3"
+      "hash": "ed526402ef73d623"
     },
     {
       "name": "workflow-templates",
@@ -19176,7 +19204,7 @@
         "components/pages/workflows-list/workflows-list.tsx",
         "components/pages/workflows-list/workflows-shell.tsx"
       ],
-      "hash": "93687b23245d411a"
+      "hash": "30f923031dd3c819"
     }
   ]
 }

@@ -619,5 +619,5 @@ Koala's convention is a leading Koala icon per option: wrap the icon and label i
 - Components and helpers: `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `selectVariants`, `SelectSearch`, `SelectSearchTrigger`, `SelectSearchValue`, `SelectSearchContent`, `SelectSearchInput`, `SelectSearchList`, `SelectSearchItem`, `SelectSearchGroup`, `SelectSearchLabel`, `SelectSearchSeparator`, `SelectSearchEmpty`
 - Types: `SelectProps`, `SelectPanel`, `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `SelectSearchProps`, `SelectSearchTriggerProps`, `SelectSearchValueProps`, `SelectSearchContentProps`, `SelectSearchInputProps`, `SelectSearchListProps`, `SelectSearchItemProps`, `SelectSearchFilter`
 - Koala components it installs with it: `highlight-match`, `input`, `tooltip`
-- Koala lib helpers it uses: `create-context`, `field-context`, `hit-area`, `icons`, `listbox`, `surface`, `tv`, `utils`
+- Koala lib helpers it uses: `create-context`, `early-press`, `field-context`, `hit-area`, `icons`, `listbox`, `surface`, `tv`, `utils`
 - npm packages: `radix-ui`

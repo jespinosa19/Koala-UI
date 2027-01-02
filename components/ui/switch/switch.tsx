@@ -13,13 +13,13 @@ export const switchVariants = tv({
     root: [
       "peer inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5",
       hitX,
-      "transition-colors duration-fast ease-out",
+      "transition-[color,background-color,box-shadow] duration-fast ease-out",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "bg-input data-[state=checked]:bg-primary",
-      "disabled:cursor-not-allowed disabled:opacity-50",
+      "bg-input shadow-key-pressed data-[state=checked]:bg-primary",
+      "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
     ],
     thumb: [
-      "pointer-events-none block rounded-full bg-background shadow-sm",
+      "pointer-events-none block rounded-full bg-background shadow-key-thumb data-[disabled]:shadow-none",
       "transition-transform duration-fast ease-out",
       "data-[state=unchecked]:translate-x-0",
     ],

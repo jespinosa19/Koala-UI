@@ -16,7 +16,7 @@ import {
 
 const numberStepperVariants = tv({
   slots: {
-    rail: "flex shrink-0 self-stretch border-input",
+    rail: "flex shrink-0 self-stretch border-field-edge",
     button: [
       "flex flex-1 cursor-pointer items-center justify-center",
       "text-muted-foreground hover:text-foreground hover:bg-accent",

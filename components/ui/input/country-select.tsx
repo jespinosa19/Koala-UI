@@ -47,10 +47,10 @@ function FlagArt({ code, className }: { code: string; className?: string }) {
 const countrySelectVariants = tv({
   slots: {
     trigger: [
-      "group flex w-full cursor-pointer items-center justify-between gap-2 border border-input",
-      "bg-[var(--surface,var(--background))] text-left text-foreground shadow-xs",
-      "transition-[border-color,box-shadow] duration-fast ease-out",
-      "hover:border-ring/50",
+      "group flex w-full cursor-pointer items-center justify-between gap-2 border border-key-edge border-t-key-edge-top",
+      "bg-key-field [--placeholder:var(--key-placeholder)] text-left text-foreground shadow-key",
+      "transition-[border-color,background-color,box-shadow] duration-fast ease-out",
+      "hover:bg-key-field-hover disabled:shadow-none",
       "outline-none focus-visible:border-field-focus focus-visible:focus-ring",
       "data-[state=open]:border-field-focus data-[state=open]:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",

@@ -156,7 +156,7 @@ Collapsible paints nothing, so it drops inside other components without a second
 
 ## Motion
 
-The region's height tweens on the collapsible keyframes, retimed to `duration-base` and `ease-out`. The content inside stays still: no fade, no slide, no stagger. Content that renders open is never animated on page load.
+The region's height tweens on the collapsible keyframes, retimed to `duration-fold` and `ease-fold`. The content inside travels with it: it lifts, blurs and fades out ahead of the edge, and comes back the same way. Content that renders open is never animated on page load.
 
 ## API reference
 

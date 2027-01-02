@@ -106,6 +106,20 @@
   --shadow-xl: 0 0 transparent;
   --shadow-container: 0 0 transparent;
   --shadow-2xl: 0 0 transparent;
+  /* A key is its rule here: no face, no lift. */
+  --key-ground: initial;
+  --key-fill: 0%;
+  --key-fill-hover: 3%;
+  --key: transparent;
+  --key-hover: var(--accent);
+  --key-edge: var(--input);
+  --field-edge: initial;
+  --key-edge-top: var(--input);
+  --shadow-key: 0 0 transparent;
+  --shadow-key-quiet: 0 0 transparent;
+  --shadow-key-solid: 0 0 transparent;
+  --shadow-key-pressed: 0 0 transparent;
+  --shadow-key-thumb: 0 0 0 1px var(--border-soft);
 
   /* The rules that survive have to do the whole job of structure, so the stroke steps up. Derived
      from --foreground rather than written per theme, so one line works on all four grounds.
@@ -248,8 +262,9 @@
 }
 
 /* ─── Tactile ─────────────────────────────────────────────────────────────────
- * Controls you could pick up. Every field, key and thumb is an object with two things: a soft
- * stroke (a hairline of ink, never a dark rule) and a soft shadow under it. Nothing else - no
+ * Controls you could pick up. The house keys already stand off their ground (the `key` roles in
+ * globals.css); Tactile raises what you type and tick in too, so every field, box and key is the same
+ * object: one even edge and a contact line under it. Nothing else - no
  * gradients, no lit bevels, no engraved wells. Corners are rounded but not pills, so a field reads
  * as a key cap rather than a capsule, and in the dark themes a field fills one shade lighter than
  * what it sits on, so it rises instead of being punched in.
@@ -274,6 +289,7 @@
      shares the job of drawing the edge. Borders read it through `--input`, rings through the token. */
   --tactile-stroke: color-mix(in oklab, var(--foreground) 10%, transparent);
   --input: var(--tactile-stroke);
+  --field-edge: initial;
 
   /* How far a field's fill moves toward the ink to rise off its ground: a faint 3% on light
      grounds, now that no shadow lifts the field. */
@@ -287,11 +303,9 @@
   --tactile-object: 0 0 0 1px var(--tactile-stroke), var(--tactile-lift);
   /* A track, a tray or a pressed control: the stroke stays, the lift goes. */
   --tactile-flat: inset 0 0 0 1px var(--tactile-stroke);
-  /* Fields and keys carry no shadow: the stroke and the fill do the rising. */
-  --tactile-field-lift: none;
 
-  /* Every `shadow-xs` control in the library (Select trigger, Checkbox, filled and outline Buttons)
-     drops its shadow here. The larger steps keep the theme's own values, so a popover or dialog
+  /* What still carries `shadow-xs` (soft destructive Buttons, badges, chips) drops it here; keys and
+     fields take `--shadow-key`. The larger steps keep the theme's own values, so a popover or dialog
      stays a floating sheet rather than a slab. */
   --shadow-xs: 0 0 #0000;
 }
@@ -345,24 +359,31 @@
 /* ─── Tactile · personality (unlayered, see the header) ──────────────────────── */
 
 /*
- * Fields rise: they fill `--tactile-fill` toward the ink from whatever ground they sit on (so it
- * holds inside a card, a muted band or a popover) and take the lift. The shadow steps aside while a
- * field is focused so the brand ring owns the box-shadow (one box-shadow per state).
- * Overrules: `bg-[var(--surface,var(--background))]`, and adds a shadow where the recipe has none.
+ * Fields rise: they take the face, the edge and the lift of a key (the `key` roles in globals.css),
+ * which Select and the other pickers already wear in every concept. The edge and the shadow step
+ * aside while a field is focused, invalid or disabled, so each state owns them (one box-shadow per state).
+ * Overrules: `bg-[var(--surface,var(--background))] border-input`, and adds a shadow where the recipe has none.
  */
-[data-concept="tactile"] :is([data-slot="input-root"], [data-slot="textarea-root"], [data-slot="select-trigger"], [data-slot="native-select-field"]) {
-  background-color: color-mix(in oklab, var(--surface, var(--background)), var(--foreground) var(--tactile-fill));
+[data-concept="tactile"] :is([data-slot="input-root"], [data-slot="textarea-root"], [data-slot="input-group"], [data-slot="otp-input-cell"] > input):not([data-disabled], :disabled, .pointer-events-none),
+[data-concept="tactile"] [data-slot="checkbox"]:not([data-state="checked"], [data-state="indeterminate"]) {
+  --placeholder: var(--key-placeholder);
+  background-color: color-mix(in oklab, var(--key-ground, var(--surface, var(--background))), var(--foreground) var(--key-fill));
 }
-[data-concept="tactile"] :is([data-slot="input-root"], [data-slot="textarea-root"]):not(:focus-within, [data-disabled]) {
-  box-shadow: var(--tactile-field-lift);
+[data-concept="tactile"] :is([data-slot="input-root"], [data-slot="textarea-root"], [data-slot="input-group"], [data-slot="otp-input-cell"] > input):not(:focus-within, :disabled, [data-disabled], [aria-invalid="true"], .border-destructive, .pointer-events-none),
+[data-concept="tactile"] [data-slot="checkbox"]:not(:focus-visible, :disabled, [aria-invalid="true"], [data-state="checked"], [data-state="indeterminate"]) {
+  border-color: var(--key-edge);
+  border-top-color: var(--key-edge-top);
+  box-shadow: var(--shadow-key);
 }
-[data-concept="tactile"] [data-slot="native-select-field"]:not(:focus, :disabled),
-[data-concept="tactile"] [data-slot="select-trigger"]:not(:focus-visible, :disabled, [aria-disabled="true"], [aria-invalid="true"], [data-state="open"], :active),
-[data-concept="tactile"] [data-slot="otp-input-cell"] > input:not(:focus, :disabled, [aria-invalid="true"]) {
-  box-shadow: var(--tactile-field-lift);
+/* Inside an InputGroup the group is the object; its parts are flat. */
+[data-concept="tactile"] [data-slot="input-group"][role="group"] [data-slot="input-root"] {
+  background-color: transparent;
+  border-color: var(--tactile-stroke);
+  box-shadow: none;
 }
 /* A borderless `inline` field is text until it is touched; it keeps no fill and no lift at rest. */
 [data-concept="tactile"] :is([data-slot="input-root"], [data-slot="textarea-root"]).border-transparent:not(:focus-within) {
+  border-color: transparent;
   background-color: transparent;
   box-shadow: none;
 }
@@ -378,25 +399,14 @@
 }
 
 /*
- * Keys. Every filled Button variant carries `shadow-xs` (ghost, subtle, destructiveGhost and link
- * don't, and stay flat). No key casts a shadow; what a borderless key is missing is its stroke, so
- * it takes a 1px ring. Bordered keys (outline, overlay) keep their border as the stroke.
+ * Keys. Primary, secondary, neutral and outline wear the house key (`shadow-key*`). The soft
+ * destructive Button still carries `shadow-xs`, which is off here, so it takes a 1px ring as its stroke.
  * Overrules: `shadow-xs` on borderless filled Buttons.
- * Coupling: reads Tailwind classes of components/ui/button/button-variants.ts (no data-variant on
- * the DOM); renaming `shadow-xs` or `border` there silently drops the stroke.
+ * Coupling: reads Tailwind classes of components/ui/button/button-variants.ts; renaming `shadow-xs`
+ * or `border` there silently drops the stroke.
  */
 [data-concept="tactile"] [data-slot="button"][class~="shadow-xs"]:not([class~="border"], :focus-visible, :disabled, [aria-disabled="true"]) {
   box-shadow: 0 0 0 1px var(--tactile-stroke);
-}
-
-/*
- * An outline key is a key, so it gets a body: transparent, it read as a drawn border. It takes the
- * field fill (the ground, moved `--tactile-fill` toward the ink) and hands the colour back to the
- * recipe on hover and press.
- * Overrules: `bg-transparent` on the outline variant, at rest.
- */
-[data-concept="tactile"] [data-slot="button"][class~="shadow-xs"][class~="bg-transparent"]:not(:hover, :active, [data-state="open"], :disabled, [aria-disabled="true"]) {
-  background-color: color-mix(in oklab, var(--surface, var(--background)), var(--foreground) var(--tactile-fill));
 }
 
 /*
@@ -407,36 +417,26 @@
 [data-concept="tactile"] [data-slot="button"][class~="shadow-xs"]:is(:active, [data-state="open"]):not([class~="border"], :focus-visible, :disabled, [aria-disabled="true"]) {
   box-shadow: var(--tactile-flat);
 }
-[data-concept="tactile"] :is([data-slot="button"][class~="shadow-xs"][class~="border"], [data-slot="select-trigger"]):is(:active, [data-state="open"]):not(:focus-visible, :disabled, [aria-disabled="true"], [aria-invalid="true"]) {
-  box-shadow: none;
-}
 
 /*
  * Tracks and trays are flat: a stroke, no lift, so what rides in them is the only thing that rises.
- * The accent fill still carries on/off (a checked switch keeps `bg-primary`).
- * Overrules: the flat `bg-input` switch track and `bg-muted` tab list (no stroke), and the shadow the
+ * Overrules: the flat `bg-muted` tab list (no stroke), and the shadow the
  * segmented ToggleGroup draws on its tray. A `bg-transparent` or vertical tab list is no tray, so it keeps no stroke.
+ * Coupling: `.bg-thumb` is the tabs recipe's pill/segmented indicator; the variant is not on the DOM.
  */
-[data-concept="tactile"] [data-slot="switch"]:not(:focus-visible),
 [data-concept="tactile"] [data-slot="slider-track"],
-[data-concept="tactile"] [data-slot="tabs-list"]:not(.bg-transparent, [data-orientation="vertical"]):has(> [data-slot="tabs-indicator"].bg-background),
+[data-concept="tactile"] [data-slot="tabs-list"]:not(.bg-transparent, [data-orientation="vertical"]):has(> [data-slot="tabs-indicator"].bg-thumb),
 [data-concept="tactile"] [data-slot="toggle-group"][data-thumb] {
   box-shadow: var(--tactile-flat);
 }
 
 /*
- * Thumbs: the switch knob, the slider handle, the active tab and segment, the active TabStrip tab.
+ * Thumbs: the slider handle and the active TabStrip tab. The segment of a ToggleGroup, the active
+ * tab of pill and segmented Tabs and the Switch knob already wear `shadow-key-thumb`, and the Switch track `shadow-key-pressed`.
  * Each is the object of its control, so each gets the stroke and the lift.
  * Overrules: `shadow-sm` (and `ring-1 ring-border`, also a box-shadow) on each of them.
- * Coupling: `.bg-background` is the tabs recipe's pill/segmented indicator (line, folder and chip
- * keep theirs flat, and the vertical pill's is `bg-muted`); the variant is not on the DOM.
  */
-[data-concept="tactile"] [data-slot="switch-thumb"],
-[data-concept="tactile"] [data-slot="switch-indicator"] > span,
 [data-concept="tactile"] [data-slot="slider-thumb"]:not(:focus-visible),
-[data-concept="tactile"] [data-slot="tabs-list"]:not([data-orientation="vertical"]) > [data-slot="tabs-indicator"].bg-background,
-[data-concept="tactile"] [data-slot="toggle-group-indicator"] > span,
-[data-concept="tactile"] [data-slot="toggle-group"][data-thumb="off"] [data-slot="toggle-group-item"][data-state="on"]:not(:focus-visible),
 [data-concept="tactile"] [data-slot="tab-strip-item"][data-active="true"]:not([data-dragging], :focus-visible) {
   box-shadow: var(--tactile-object);
 }
@@ -582,10 +582,10 @@
 
 /* Forced colors drop shadows, so keys, trays and thumbs fall back to real borders. */
 @media (forced-colors: active) {
-  [data-concept="tactile"] :is([data-slot="button"][class~="shadow-xs"], [data-slot="switch"], [data-slot="slider-track"], [data-slot="tabs-list"]:not([data-orientation="vertical"]), [data-slot="toggle-group"][data-thumb]) {
+  [data-concept="tactile"] :is([data-slot="button"]:is([class~="shadow-xs"], [class~="shadow-key"], [class~="shadow-key-quiet"], [class~="shadow-key-solid"]), [data-slot="switch"], [data-slot="slider-track"], [data-slot="tabs-list"]:not([data-orientation="vertical"]), [data-slot="toggle-group"][data-thumb]) {
     border: 1px solid ButtonText;
   }
-  [data-concept="tactile"] :is([data-slot="switch-thumb"], [data-slot="slider-thumb"], [data-slot="tabs-list"]:not([data-orientation="vertical"]) > [data-slot="tabs-indicator"].bg-background, [data-slot="toggle-group-indicator"] > span, [data-slot="tab-strip-item"][data-active="true"]) {
+  [data-concept="tactile"] :is([data-slot="switch-thumb"], [data-slot="slider-thumb"], [data-slot="tabs-list"]:not([data-orientation="vertical"]) > [data-slot="tabs-indicator"].bg-thumb, [data-slot="toggle-group-indicator"] > span, [data-slot="tab-strip-item"][data-active="true"]) {
     border: 1px solid Highlight;
   }
 }
@@ -1067,12 +1067,27 @@
   --color-empty-tile: var(--empty-tile);
   --color-nav-hover: var(--nav-hover);
   --color-menu-highlight: var(--menu-highlight);
+  --color-accent-active: var(--accent-active);
+  --color-muted-hover: var(--muted-hover);
   --color-control-hover: var(--control-hover);
   --color-control-pressed: var(--control-pressed);
   --color-well: var(--well);
   --color-solid-foreground: var(--solid-foreground);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-input: var(--input);
+  /* The edge of a field you type in. In light it matches the key beside it; elsewhere it is --input. */
+  --color-field-edge: var(--field-edge, var(--input));
+  /* A key: what you press (outline and secondary Button, Select and the other pickers) stands off its
+   * ground. --key-ground is the face it is cut from: white in light, the surface around it in the dark
+   * themes. See FOUNDATIONS.md, "Keys". */
+  --color-key: var(--key);
+  --color-key-hover: var(--key-hover);
+  --color-key-field: color-mix(in oklab, var(--key-ground, var(--surface, var(--background))), var(--foreground) var(--key-fill));
+  --color-key-field-hover: color-mix(in oklab, var(--key-ground, var(--surface, var(--background))), var(--foreground) var(--key-fill-hover));
+  --color-key-quiet: var(--key-quiet);
+  --color-key-quiet-hover: var(--key-quiet-hover);
+  --color-key-edge: var(--key-edge);
+  --color-key-edge-top: var(--key-edge-top);
   --color-ring: var(--ring);
   --color-focus: var(--focus);
   --color-field-focus: var(--field-focus);
@@ -1146,6 +1161,12 @@
   --shadow-xl: var(--shadow-xl);
   /* The lift under an in-flow container (Card, Widget, StatGroup, List...), paired with ring-edge. */
   --shadow-container: var(--shadow-container);
+  /* The lift of a key (bordered), its quiet and solid versions, pressed, and the thumb of a segmented control. */
+  --shadow-key: var(--shadow-key);
+  --shadow-key-quiet: var(--shadow-key-quiet);
+  --shadow-key-solid: var(--shadow-key-solid);
+  --shadow-key-pressed: var(--shadow-key-pressed);
+  --shadow-key-thumb: var(--shadow-key-thumb);
 
   /*
    * Motion tokens: expose easing/durations as Tailwind utilities (ease-out, duration-base, …).
@@ -1159,11 +1180,13 @@
   --ease-lift: var(--ease-lift);
   --ease-sine: var(--ease-sine);
   --ease-settle: var(--ease-settle);
+  --ease-fold: var(--ease-fold);
   --ease-smooth: var(--ease-smooth);
   --transition-duration-fast: var(--duration-fast);
   --transition-duration-base: var(--duration-base);
   --transition-duration-slow: var(--duration-slow);
   --transition-duration-quick: var(--duration-quick);
+  --transition-duration-fold: var(--duration-fold);
   --transition-duration-reduced: var(--duration-reduced);
   /*
    * Check-draw: the Checkbox indicator's stroked glyph draws itself on check. The path is
@@ -1233,12 +1256,12 @@
    * Sidebar's collapsible groups and nested lists, Tree branches, Plan steps, Chat reasoning).
    * Radix measures the panel into --radix-collapsible-content-height (Accordion content carries it
    * too), so one pair serves both. The clip rides IN the keyframes: the panel clips only while its
-   * height tweens, and then with a margin (3px up and down, 8px on the sides), so at rest it paints its children's focus rings, edge rings and
+   * height tweens, and then with a margin (3px up, 8px on the sides, none below: the edge that moves never lets text past it), so at rest it paints its children's focus rings, edge rings and
    * shadows instead of shaving them flush with its box. Never put overflow-hidden on the panel
    * itself; give a block panel `flow-root` so the clip-free rest state still contains margins.
    */
-  --animate-disclosure-open: disclosure-open var(--duration-base) var(--ease-out);
-  --animate-disclosure-close: disclosure-close var(--duration-base) var(--ease-out);
+  --animate-disclosure-open: disclosure-open var(--duration-fold) var(--ease-fold);
+  --animate-disclosure-close: disclosure-close var(--duration-fold) var(--ease-fold);
 
   /*
    * Panel: a surface that slides out from the edge it lives on (the notification panel off the
@@ -1823,8 +1846,8 @@
 }
 
 /* Disclosure: overflow is discrete, so it holds the clip for the whole tween and drops back to the
-   panel's own (visible) value the moment the animation ends. The clip is tight up and down (3px, the
-   width of `focus-ring`, the widest ring in the system) and 8px on the sides, where a List row's pill
+   panel's own (visible) value the moment the animation ends. The clip is tight above (3px, the
+   width of `focus-ring`, the widest ring in the system), flush below, and 8px on the sides, where a List row's pill
    ends: closer than that, and its corners go square while the panel moves. The moving edge carries
    the pill's own radius, so a row it passes through stays a pill. Overflow can't do any of that
    (Chromium honours the margin only when both axes clip), so `clip-path` draws the real edge and
@@ -1837,14 +1860,14 @@
     overflow: hidden;
     overflow: clip;
     overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
-    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
   }
   to {
     height: var(--radix-collapsible-content-height);
     overflow: hidden;
     overflow: clip;
     overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
-    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
   }
 }
 
@@ -1854,14 +1877,14 @@
     overflow: hidden;
     overflow: clip;
     overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
-    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
   }
   to {
     height: 0;
     overflow: hidden;
     overflow: clip;
     overflow-clip-margin: var(--disclosure-bleed, 0.5rem);
-    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+    clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
   }
 }
 
@@ -1870,12 +1893,12 @@
     from {
       height: 0;
       overflow: visible clip;
-      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
     }
     to {
       height: var(--radix-collapsible-content-height);
       overflow: visible clip;
-      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
     }
   }
 
@@ -1883,12 +1906,12 @@
     from {
       height: var(--radix-collapsible-content-height);
       overflow: visible clip;
-      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
     }
     to {
       height: 0;
       overflow: visible clip;
-      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) -3px round 0 0 var(--radius-lg) var(--radius-lg));
+      clip-path: inset(-3px calc(-1 * var(--disclosure-bleed, 0.5rem)) 0 round 0 0 var(--radius-lg) var(--radius-lg));
     }
   }
 }
@@ -1919,6 +1942,11 @@
  * `visibility: visible`, the value the surface already has, because the CSS pipeline drops a
  * keyframe that animates only a custom property, and an animation with no keyframes never ends.
  */
+/* A popper layer on its way out is see-through to the pointer, wrapper included. */
+[data-radix-popper-content-wrapper]:has(> [data-state="closed"]) {
+  pointer-events: none;
+}
+
 @keyframes presence-hold {
   to {
     visibility: visible;
@@ -2858,6 +2886,10 @@
   /* Settle: containers and reflow arriving without overshoot. Smooth: small state changes. Both
    * match Koala Native's easingPoints so the two libraries move alike. */
   --ease-settle: cubic-bezier(0.22, 0.9, 0.16, 1);
+  /* A panel folding open or shut: a spring's soft start, so what is inside has left before the edge
+   * reaches it. Measured against a critically damped spring. */
+  --ease-fold: cubic-bezier(0.2, 0, 0.2, 1);
+  --duration-fold: 220ms;
   --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
   /* Quick: trigger-anchored overlays (menus, selects, popovers, tooltips) stay at 200ms. Reduced:
    * the fade that replaces travel under prefers-reduced-motion (`motion-reduce-fade`). */
@@ -2906,7 +2938,7 @@
   --primary-foreground: oklch(0.985 0 0);
   /* Strokes and quiet fills are ink at low alpha, so they read on any ground (the page, a muted
      band, a card) instead of fading into one close to their own grey. Each alpha lands on the
-     old solid grey over --background (--secondary/--accent 0.97, --input 0.922). --border is the
+     old solid grey over --background (--secondary 0.97, --input 0.922); --accent is the hover, lighter. --border is the
      divider and sits BELOW --edge, the contour (docs/LIGHT-THEME-STUDY.md). --muted stays opaque:
      it is a ground and a color-mix base (FOUNDATIONS.md, "Alpha strokes, opaque grounds"). */
   --secondary: oklch(0.145 0 0 / 4.1%);
@@ -2917,7 +2949,7 @@
   --placeholder: oklch(0.555 0 0);
   /* neutral-600 (#525252), 7.8:1 on white: between the ink and the meta grey. */
   --body: oklch(0.439 0 0);
-  --accent: oklch(0.145 0 0 / 4.1%);
+  --accent: oklch(0.145 0 0 / 3%);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   /* Status hues anchor to Tailwind's named 500/sky scale so the filled status glyphs
@@ -3033,6 +3065,24 @@
   --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
   /* In light a container only touches the ground: one contact layer, no drop under it. */
   --shadow-container: 0 1px 2px -1px oklch(0 0 0 / 0.05);
+  /* Keys: a white face, one even edge at 15% and a contact line. The depth is the shadow's, never a
+     darker bottom edge. */
+  --key-ground: var(--card);
+  --key-placeholder: oklch(0.555 0 0);
+  --key-fill: 0%;
+  --key-fill-hover: 2.9%;
+  --key: var(--card);
+  --key-hover: color-mix(in oklab, var(--card), var(--foreground) 2.9%);
+  --key-quiet: color-mix(in oklab, var(--foreground) 4%, transparent);
+  --key-quiet-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --key-edge: oklch(0 0 0 / 15%);
+  --field-edge: var(--key-edge);
+  --key-edge-top: var(--key-edge);
+  --shadow-key: 0 1px 1px oklch(0 0 0 / 0.05);
+  --shadow-key-quiet: var(--shadow-key);
+  --shadow-key-solid: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 1px 1px oklch(0 0 0 / 0.12);
+  --shadow-key-pressed: inset 0 1px 2px oklch(0 0 0 / 0.1);
+  --shadow-key-thumb: 0 0 0 1px var(--key-edge), var(--shadow-key);
 }
 
 /* ─── Dark ─────────────────────────────────────────────────────────────────── */
@@ -3120,6 +3170,24 @@
   --shadow-xl: 0 24px 40px -8px oklch(0 0 0 / 0.58), 0 8px 12px -6px oklch(0 0 0 / 0.43), 0 0 0 1px oklch(1 0 0 / 0.048);
   /* A softer shadow-lg: black under an in-flow container so it reads on the charcoal ground. */
   --shadow-container: 0 1px 2px oklch(0 0 0 / 0.31), 0 6px 16px -6px oklch(0 0 0 / 0.49);
+  /* Keys: a face 6% toward the ink, lit along the top edge, on a dark contact line. */
+  --key-ground: initial;
+  /* The face is lighter than the ground, so the hint inside it steps up to keep 4.5:1. */
+  --key-placeholder: oklch(0.65 0 0);
+  --key-fill: 6%;
+  --key-fill-hover: 9%;
+  --key: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --key-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --key-quiet: var(--key);
+  --key-quiet-hover: var(--key-hover);
+  --key-edge: oklch(1 0 0 / 4.5%);
+  --field-edge: initial;
+  --key-edge-top: oklch(1 0 0 / 12%);
+  --shadow-key: 0 0 0 1px oklch(0 0 0 / 0.25), 0 1px 1px oklch(0 0 0 / 0.5);
+  --shadow-key-quiet: inset 0 0 0 1px oklch(1 0 0 / 0.045), inset 0 1px 0 oklch(1 0 0 / 0.045), 0 1px 1px oklch(0 0 0 / 0.5);
+  --shadow-key-solid: inset 0 1px 0 oklch(1 0 0 / 0.24), inset 0 0 0 1px oklch(1 0 0 / 0.06), 0 1px 1px oklch(0 0 0 / 0.55);
+  --shadow-key-pressed: inset 0 1px 2px oklch(0 0 0 / 0.55);
+  --shadow-key-thumb: inset 0 0 0 1px oklch(1 0 0 / 0.045), inset 0 1px 0 oklch(1 0 0 / 0.12), 0 1px 1px oklch(0 0 0 / 0.5);
 }
 
 /* The docked chrome (Layout sidebar/topbar/rail, StatusBar) pins `.dark` under the light themes and
@@ -3163,7 +3231,7 @@
   --card-foreground: oklch(0.97 0.006 265);
   --popover: oklch(0.21 0.024 265);
   --popover-foreground: oklch(0.97 0.006 265);
-  --primary: oklch(0.704 0.14 264);
+  --primary: oklch(0.93 0.018 265);
   --primary-foreground: oklch(0.15 0.022 265);
   --secondary: oklch(0.27 0.026 265);
   --secondary-foreground: oklch(0.97 0.006 265);
@@ -3229,6 +3297,24 @@
   --shadow-lg: 0 10px 15px -3px oklch(0.1 0.04 265 / 0.5), 0 4px 6px -4px oklch(0.1 0.04 265 / 0.4);
   --shadow-xl: 0 20px 25px -5px oklch(0.1 0.04 265 / 0.55), 0 8px 10px -6px oklch(0.1 0.04 265 / 0.35);
   --shadow-container: 0 1px 2px oklch(0.1 0.04 265 / 0.35), 0 6px 16px -6px oklch(0.1 0.04 265 / 0.5);
+  /* Keys: a face 6% toward the ink, lit along the top edge, on a dark contact line. */
+  --key-ground: initial;
+  /* The face is lighter than the ground, so the hint inside it steps up to keep 4.5:1. */
+  --key-placeholder: oklch(0.65 0 0);
+  --key-fill: 6%;
+  --key-fill-hover: 9%;
+  --key: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --key-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --key-quiet: var(--key);
+  --key-quiet-hover: var(--key-hover);
+  --key-edge: oklch(1 0 0 / 4.5%);
+  --field-edge: initial;
+  --key-edge-top: oklch(1 0 0 / 12%);
+  --shadow-key: 0 0 0 1px oklch(0 0 0 / 0.16), 0 1px 1px oklch(0 0 0 / 0.35);
+  --shadow-key-quiet: inset 0 0 0 1px oklch(1 0 0 / 0.045), inset 0 1px 0 oklch(1 0 0 / 0.045), 0 1px 1px oklch(0 0 0 / 0.35);
+  --shadow-key-solid: inset 0 1px 0 oklch(1 0 0 / 0.24), inset 0 0 0 1px oklch(1 0 0 / 0.06), 0 1px 1px oklch(0 0 0 / 0.4);
+  --shadow-key-pressed: inset 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-key-thumb: inset 0 0 0 1px oklch(1 0 0 / 0.045), inset 0 1px 0 oklch(1 0 0 / 0.12), 0 1px 1px oklch(0 0 0 / 0.35);
 }
 
 /* A theme of your own (docs/FOUNDATIONS.md, "Custom themes"). Name it with `data-theme="<name>"` on
@@ -3259,6 +3345,11 @@
   --brand-soft: inherit; --brand-soft-foreground: inherit; --ring-ink: inherit;
   --ring-focus: inherit; --ring-destructive: inherit; --shadow-xs: inherit; --shadow-sm: inherit;
   --shadow-md: inherit; --shadow-lg: inherit; --shadow-xl: inherit; --shadow-container: inherit;
+  --key-placeholder: inherit; --field-edge: inherit;
+  --key-ground: inherit; --key-fill: inherit; --key-fill-hover: inherit; --key: inherit;
+  --key-hover: inherit; --key-quiet: inherit; --key-quiet-hover: inherit; --key-edge: inherit;
+  --key-edge-top: inherit; --shadow-key: inherit; --shadow-key-quiet: inherit;
+  --shadow-key-solid: inherit; --shadow-key-pressed: inherit; --shadow-key-thumb: inherit;
 }
 
 /* ─── Theme roles: what used to be a `dark:` override in a component ──────────────
@@ -3279,8 +3370,8 @@
   --catalog-frame-mix: 60%;
   --catalog-edge: oklch(0 0 0 / 7%);
   /* A list or result row under the pointer, and the picked row. */
-  --row-hover: color-mix(in oklab, var(--foreground) 4%, transparent);
-  --row-selected: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --row-hover: color-mix(in oklab, var(--foreground) 3%, transparent);
+  --row-selected: color-mix(in oklab, var(--foreground) 6%, transparent);
   /* A segmented control: the groove (Tabs pill/segmented, ToggleGroup segmented) and the piece that
      slides in it (indicator, thumb, the active TabStrip tab). */
   --track: var(--muted);
@@ -3291,10 +3382,20 @@
   /* A navigation item under the pointer or open (Navbar, NavigationMenu, their icon ghosts). */
   --nav-hover: var(--accent);
   /* The row under the pointer or the keyboard in a floating menu (DropdownMenu, Select, Command). */
-  --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --menu-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
+  /* The quiet fill of what is picked, open or pressed where hover is --accent (Sidebar, Tabs, Tree, an
+     open trigger): on light themes a step over the hover, on dark ones the same grey. */
+  --accent-active: color-mix(in oklab, var(--foreground) 4.1%, transparent);
+  /* The hover of a quiet control that turns --muted on dark themes (Chat actions, a ghost Select). */
+  --muted-hover: color-mix(in oklab, var(--foreground) 3%, transparent);
+  /* The most ink a state fill takes (`bg-hover-*`, `bg-selected-*`, `bg-strong-*`). The number in the
+     class is the dark themes' percentage; light ones stop here. */
+  --hover-cap: 3%;
+  --selected-cap: 6%;
+  --strong-cap: 7.5%;
   /* A Toolbar control under the pointer, and pressed or open. */
-  --control-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
-  --control-pressed: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --control-hover: color-mix(in oklab, var(--foreground) 3%, transparent);
+  --control-pressed: color-mix(in oklab, var(--foreground) 6%, transparent);
   /* The inset frame around a sheet (Tool, Artifact, Changes, CodeSnippet `inset`, EmailDraft):
      --frame-ink mixed in at --frame-mix over the ground (`bg-frame`), or over nothing (`bg-well`)
      for the translucent columns and tiles of boards and Stat `inset`. */
@@ -3338,6 +3439,11 @@
   --menu-highlight: color-mix(in oklab, var(--foreground) 8%, transparent);
   --control-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
   --control-pressed: color-mix(in oklab, var(--foreground) 18%, transparent);
+  --accent-active: var(--accent);
+  --muted-hover: var(--muted);
+  --hover-cap: 100%;
+  --selected-cap: 100%;
+  --strong-cap: 100%;
   --frame-ink: var(--foreground);
   --frame-mix: 3%;
   --well: color-mix(in oklab, var(--foreground) 3%, transparent);
@@ -3664,6 +3770,18 @@
 
 /* The inset frame (see the theme roles): --frame-ink at --frame-mix over the ground the element
    sits on, resolved here so a local --surface counts. */
+@utility bg-hover-* {
+  background-color: color-mix(in oklab, var(--foreground) min(--value(number) * 1%, var(--hover-cap)), transparent);
+}
+
+@utility bg-selected-* {
+  background-color: color-mix(in oklab, var(--foreground) min(--value(number) * 1%, var(--selected-cap)), transparent);
+}
+
+@utility bg-strong-* {
+  background-color: color-mix(in oklab, var(--foreground) min(--value(number) * 1%, var(--strong-cap)), transparent);
+}
+
 @utility bg-frame {
   background-color: color-mix(in oklab, var(--frame-ink) var(--frame-mix), var(--surface, var(--background)));
 }
@@ -3830,7 +3948,7 @@
 }
 
 @utility caret-turn {
-  @apply transition-transform duration-base ease-out motion-reduce:transition-none;
+  @apply transition-transform duration-fold ease-out motion-reduce:transition-none;
 }
 @utility caret-turn-fast {
   @apply transition-transform duration-fast ease-out motion-reduce:transition-none;

@@ -16,9 +16,9 @@ const OPEN_FILL: Partial<Record<NonNullable<ButtonProps["variant"]>, string>> = 
   primary: "data-[state=open]:bg-brand/90",
   secondary: "data-[state=open]:bg-secondary/80",
   neutral: "data-[state=open]:bg-foreground/85",
-  outline: "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-  ghost: "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-  subtle: "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+  outline: "data-[state=open]:bg-accent-active data-[state=open]:text-accent-foreground",
+  ghost: "data-[state=open]:bg-accent-active data-[state=open]:text-accent-foreground",
+  subtle: "data-[state=open]:bg-accent-active data-[state=open]:text-accent-foreground",
 }
 
 export interface SplitButtonProps extends Omit<ButtonProps, "children" | "iconOnly" | "asChild" | "tooltip"> {

@@ -16,8 +16,9 @@ export const toggleItemBase = [
 ]
 
 export const toggleItemOutline = [
-  "border-border-soft data-[state=off]:hover:bg-foreground/5",
-  "data-[state=on]:border-transparent data-[state=on]:bg-foreground/10",
+  "border-key-edge border-t-key-edge-top bg-key shadow-key data-[state=off]:hover:bg-key-hover",
+  "data-[state=on]:border-transparent data-[state=on]:bg-selected-10 data-[state=on]:shadow-key-pressed",
+  "active:shadow-key-pressed disabled:shadow-none!",
 ]
 
 const glyph =
@@ -46,7 +47,7 @@ export const toggleVariants = tv({
       outline: { root: toggleItemOutline },
       ghost: {
         root: [
-          "border-transparent data-[state=off]:hover:bg-accent data-[state=on]:bg-accent",
+          "border-transparent data-[state=off]:hover:bg-accent data-[state=on]:bg-accent-active",
         ],
       },
     },

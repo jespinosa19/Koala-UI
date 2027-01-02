@@ -21,7 +21,7 @@ export const alertVariants = tv({
       "relative -mr-1 grid shrink-0 place-items-center self-start rounded-md",
       "text-muted-foreground/60",
       "transition-[color,background-color,scale] duration-fast ease-out",
-      "hover:bg-foreground/5 hover:text-foreground",
+      "hover:bg-hover-5 hover:text-foreground",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
       "[&_svg]:pointer-events-none",
     ],

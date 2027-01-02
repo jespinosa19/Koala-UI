@@ -34,7 +34,7 @@ export const tabsVariants = tv({
     content: [
       "min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background in-data-[slot=tabs-panels]:focus-visible:ring-0 in-data-[slot=tabs-panels]:focus-visible:ring-offset-0 in-data-[slot=tabs-panels]:focus-visible:outline-2 in-data-[slot=tabs-panels]:focus-visible:outline-solid in-data-[slot=tabs-panels]:focus-visible:-outline-offset-2 in-data-[slot=tabs-panels]:focus-visible:outline-focus",
     ],
-    panels: "[&>[data-slot=tabs-content]]:ring-inset [&>[data-slot=tabs-content]]:ring-offset-0",
+    panels: "[&>*>[data-slot=tabs-content]]:ring-inset [&>*>[data-slot=tabs-content]]:ring-offset-0",
     indicator: "pointer-events-none absolute left-0 top-0 z-0",
     triggerIcon: "inline-grid shrink-0 place-items-center",
     label: "inline-flex",
@@ -55,19 +55,19 @@ export const tabsVariants = tv({
       pill: {
         list: "gap-1 bg-track",
         indicator: [
-          "bg-thumb shadow-xs ring-1 ring-border-soft",
+          "bg-thumb shadow-key-thumb",
           "[[data-orientation=vertical]_&]:bg-muted dark:[[data-orientation=vertical]_&]:bg-foreground/8",
-          "[[data-orientation=vertical]_&]:shadow-none [[data-orientation=vertical]_&]:ring-0",
+          "[[data-orientation=vertical]_&]:shadow-none",
         ],
       },
       segmented: {
         list: "inline-grid grid-flow-col auto-cols-auto gap-0 bg-track data-[orientation=vertical]:grid-flow-row",
         trigger: "px-3",
-        indicator: "bg-thumb shadow-xs ring-1 ring-border-soft",
+        indicator: "bg-thumb shadow-key-thumb",
       },
       folder: {
         list: "gap-1 border-b border-border pb-2.5",
-        trigger: "data-[state=active]:bg-accent",
+        trigger: "data-[state=active]:bg-accent-active",
         indicator: "rounded-full bg-brand",
       },
       line: {
@@ -76,7 +76,7 @@ export const tabsVariants = tv({
       },
       ghost: {
         list: "gap-1",
-        trigger: "rounded-sm hover:bg-nav-hover data-[state=active]:bg-accent",
+        trigger: "rounded-sm hover:bg-nav-hover data-[state=active]:bg-accent-active",
         indicator: "hidden",
       },
       chip: {
@@ -84,7 +84,7 @@ export const tabsVariants = tv({
         trigger: [
           "h-9 rounded-pill border border-border px-3 text-base text-foreground shadow-xs has-[>svg]:pl-2.5 has-[>[data-slot=tabs-trigger-icon]]:pl-2.5",
           "bg-[var(--surface,var(--background))]",
-          "hover:border-foreground/20 hover:text-foreground data-[state=active]:bg-accent",
+          "hover:border-foreground/20 hover:text-foreground data-[state=active]:bg-accent-active",
           "[&_svg]:size-5 [&_svg]:text-muted-foreground data-[state=active]:[&_svg]:text-foreground",
         ],
         indicator: "hidden",
@@ -95,7 +95,7 @@ export const tabsVariants = tv({
         trigger: [
           "gap-0 rounded-sm after:hidden",
           "transition-[background-color,box-shadow,color] duration-base ease-out",
-          "data-[state=active]:bg-thumb data-[state=active]:shadow-xs data-[state=active]:ring-1 data-[state=active]:ring-border-soft",
+          "data-[state=active]:bg-thumb data-[state=active]:shadow-key-thumb",
         ],
         list: "inline-flex",
         indicator: "hidden",

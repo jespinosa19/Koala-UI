@@ -10,3 +10,5 @@ export const hitY = `relative ${pseudo} before:h-10 before:w-full pointer-coarse
 export const hitCoarse = `relative ${pseudo} before:size-full pointer-coarse:before:min-h-11 pointer-coarse:before:min-w-11`
 
 export const hitBoxPositioned = `${pseudo} before:size-10 pointer-coarse:before:size-11`
+
+export const hitRow = "pointer-coarse:before:size-10"

@@ -11,7 +11,7 @@ const textareaVariants = tv({
   slots: {
     root: [
       "group/textarea relative flex flex-col w-full overflow-hidden",
-      "rounded-lg border border-input bg-[var(--surface,var(--background))]",
+      "rounded-lg border border-field-edge bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "focus-within:outline-none focus-within:border-field-focus focus-within:focus-ring",
       "autofill-tint",

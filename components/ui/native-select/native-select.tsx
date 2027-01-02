@@ -11,10 +11,10 @@ export const nativeSelectVariants = tv({
   slots: {
     root: "group/native-select relative flex w-full",
     field: [
-      "w-full min-w-0 cursor-pointer appearance-none truncate border border-input",
-      "bg-[var(--surface,var(--background))] pl-3 text-sm pointer-coarse:text-base font-medium text-foreground shadow-xs",
-      "transition-[border-color,box-shadow] duration-fast ease-out",
-      "hover:border-ring/50",
+      "w-full min-w-0 cursor-pointer appearance-none truncate border border-key-edge border-t-key-edge-top",
+      "bg-key-field [--placeholder:var(--key-placeholder)] pl-3 text-sm pointer-coarse:text-base font-medium text-foreground shadow-key",
+      "transition-[border-color,background-color,box-shadow] duration-fast ease-out",
+      "hover:bg-key-field-hover disabled:shadow-none",
       "outline-none focus:border-field-focus focus:focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "aria-[invalid=true]:border-destructive aria-[invalid=true]:focus:destructive-ring",

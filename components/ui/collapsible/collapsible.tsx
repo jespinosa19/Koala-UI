@@ -4,7 +4,7 @@ import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 import { CaretDown, CaretRight, Plus } from "@/lib/icons"
 
-import "@/lib/disclosure"
+import { foldBody, useFoldLive } from "@/lib/disclosure"
 import { hitX } from "@/lib/hit-area"
 import { cn } from "@/lib/utils"
 import { tv, type VariantProps } from "@/lib/tv"
@@ -25,7 +25,7 @@ export const collapsibleVariants = tv({
       "flow-root",
       "data-[state=open]:animate-disclosure-open data-[state=closed]:animate-disclosure-close",
     ],
-    body: "",
+    body: foldBody,
   },
   variants: {
     marker: {
@@ -83,9 +83,10 @@ export function CollapsibleContent({
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Content>) {
   const slots = collapsibleVariants()
+  const live = useFoldLive()
   return (
     <CollapsiblePrimitive.Content data-slot="collapsible-content" className={slots.content()} {...props}>
-      <div data-slot="collapsible-body" className={slots.body({ className }) || undefined}>
+      <div data-slot="collapsible-body" data-live={live || undefined} className={slots.body({ className })}>
         {children}
       </div>
     </CollapsiblePrimitive.Content>

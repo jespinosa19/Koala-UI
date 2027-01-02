@@ -166,6 +166,22 @@ export const labelsEs: Labels = {
   tagRejected: (tag, reason) =>
     reason === "duplicate" ? `${tag} ya está en la lista` : reason === "max" ? `Límite alcanzado, ${tag} no se ha añadido` : `${tag} no se ha añadido`,
   unsavedChanges: "Cambios sin guardar",
+  saveBar: {
+    changes: (count) => `${count} ${count === 1 ? "cambio" : "cambios"}`,
+    list: "Cambios",
+    save: "Guardar",
+    discard: "Descartar",
+    undo: "Deshacer",
+    saving: "Guardando",
+    saved: "Guardado",
+    discarded: "Cambios descartados",
+    error: "No se ha guardado, inténtalo de nuevo",
+    blocked: "Guarda o descarta antes de salir",
+    to: "a",
+    undoChange: (label) => `Deshacer ${label}`,
+    confirmUndo: (label, from) => (from === undefined ? `Confirmar, deshacer ${label}` : `Confirmar, ${label} vuelve a ${from}`),
+    backTo: (from) => (from === undefined ? "¿Deshacer?" : `¿Volver a ${from}?`),
+  },
   call: {
     stage: "Llamada",
     controls: "Controles de la llamada",

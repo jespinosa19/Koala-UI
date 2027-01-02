@@ -52,7 +52,7 @@ const phoneInputVariants = tv({
   slots: {
     trigger: [
       "group flex shrink-0 cursor-pointer items-center gap-1.5 self-stretch",
-      "border-r border-input text-muted-foreground",
+      "border-r border-field-edge text-muted-foreground",
       "transition-colors duration-fast ease-out",
       "hover:bg-accent hover:text-foreground",
       "focus-visible:outline-none focus-visible:bg-accent focus-visible:text-foreground",

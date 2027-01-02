@@ -11,7 +11,7 @@ const inputVariants = tv({
   slots: {
     root: [
       "flex items-center w-full overflow-hidden",
-      "border border-input bg-[var(--surface,var(--background))]",
+      "border border-field-edge bg-[var(--surface,var(--background))]",
       "transition-[border-color,box-shadow] duration-fast ease-out",
       "focus-within:outline-none focus-within:border-field-focus focus-within:focus-ring",
       "autofill-tint",
@@ -65,7 +65,7 @@ const inputVariants = tv({
         root: [
           "border-transparent bg-transparent",
           "transition-[border-color,box-shadow,background-color] duration-fast ease-out",
-          "[&:not(:focus-within)]:hover:border-input",
+          "[&:not(:focus-within)]:hover:border-field-edge",
           "[&:not(:focus-within)]:hover:bg-[var(--surface,var(--background))]",
         ],
       },

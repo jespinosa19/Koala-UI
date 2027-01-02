@@ -12,12 +12,12 @@ export const radioGroupVariants = tv({
   slots: {
     root: "grid gap-2.5",
     item: [
-      "peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-[var(--surface,var(--background))] shadow-xs",
+      "peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-field-edge border-t-key-edge-top bg-key-field shadow-key",
       hitCoarse,
-      "transition-colors duration-fast ease-out",
+      "transition-[color,background-color,border-color,box-shadow] duration-fast ease-out",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
-      "disabled:cursor-not-allowed disabled:opacity-50",
+      "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:shadow-key-solid",
+      "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none!",
     ],
     indicator: [
       "flex items-center justify-center scale-50 opacity-0",

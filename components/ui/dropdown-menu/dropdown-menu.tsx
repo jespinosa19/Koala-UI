@@ -4,6 +4,7 @@ import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { ArrowLeft, CaretRight, Check } from "@/lib/icons"
 
+import { EarlyPress } from "@/lib/early-press"
 import { tv, type VariantProps } from "@/lib/tv"
 import { cn } from "@/lib/utils"
 import { duration, easing, prefersReducedMotion } from "@/lib/motion"
@@ -220,6 +221,7 @@ export function DropdownMenuContent({
         }}
         {...props}
       >
+        <EarlyPress contentRef={contentRef} />
         {navigation ? (
           <MenuNavigationContext.Provider value={navigation}>
             <MenuNavigationViewport className={slots.navigationViewport()} path={path} input={input}>

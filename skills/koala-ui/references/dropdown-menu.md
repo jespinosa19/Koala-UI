@@ -703,5 +703,5 @@ Fly out (the default, `submenu="nested"`) when the menu is shallow and has room 
 - Components and helpers: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuRadioGroup`, `DropdownMenuSub`, `DropdownMenuPortal`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuItemText`, `DropdownMenuItemDescription`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `withHint`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `dropdownMenuVariants`
 - Types: `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuItemHintProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubProps`, `DropdownMenuSubTriggerProps`, `DropdownMenuSubContentProps`
 - Koala components it installs with it: `kbd`, `switch`, `tooltip`
-- Koala lib helpers it uses: `icons`, `motion`, `tv`, `utils`
+- Koala lib helpers it uses: `early-press`, `icons`, `motion`, `tv`, `utils`
 - npm packages: `radix-ui`

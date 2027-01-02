@@ -4,7 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { CaretDown, CaretRight } from "@/lib/icons"
 
-import "@/lib/disclosure"
+import { foldBody, useFoldLive } from "@/lib/disclosure"
 import { createContext } from "@/lib/create-context"
 import { cn } from "@/lib/utils"
 import { glideIndicator, glideMoving, useGlide } from "@/lib/glide"
@@ -30,7 +30,7 @@ export const accordionVariants = tv({
       "flow-root text-sm text-body",
       "data-[state=open]:animate-disclosure-open data-[state=closed]:animate-disclosure-close",
     ],
-    contentInner: "pb-3",
+    contentInner: [foldBody, "pb-3"],
   },
   variants: {
     variant: {
@@ -59,8 +59,8 @@ export const accordionVariants = tv({
         root: "@container flex flex-col items-start gap-2",
         item: [
           "interpolate-size w-fit max-w-full rounded-2xl bg-foreground/6",
-          "transition-[width,background-color] duration-slow ease-out motion-reduce-fade",
-          "hover:bg-foreground/10",
+          "transition-[width,background-color] duration-base ease-out motion-reduce-fade",
+          "hover:bg-strong-10",
           "data-[state=open]:w-full data-[state=open]:hover:bg-foreground/6",
         ],
         header: "rounded-[inherit]",
@@ -68,7 +68,7 @@ export const accordionVariants = tv({
           "rounded-[inherit] text-foreground hover:text-foreground",
           "transition-[color] duration-fast ease-out",
         ],
-        content: "w-0 min-w-full [--disclosure-bleed:3px] data-[state]:[animation-duration:var(--duration-slow)]!",
+        content: "w-0 min-w-full [--disclosure-bleed:3px] data-[state]:[animation-duration:var(--duration-base)]!",
         contentInner: "w-[100cqw]",
         icon: "size-6 rounded-full bg-foreground/10 p-1",
       },
@@ -253,9 +253,10 @@ export function AccordionContent({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   const { slots } = useAccordionContext("AccordionContent")
+  const live = useFoldLive()
   return (
     <AccordionPrimitive.Content data-slot="accordion-content" className={slots.content()} {...props}>
-      <div className={slots.contentInner({ className })}>{children}</div>
+      <div data-live={live || undefined} className={slots.contentInner({ className })}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

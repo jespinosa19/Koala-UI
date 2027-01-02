@@ -11,14 +11,14 @@ import { usePulse } from "@/lib/pulse"
 export const checkboxVariants = tv({
   slots: {
     root: [
-      "peer inline-flex shrink-0 cursor-pointer items-center justify-center border border-input bg-[var(--surface,var(--background))] shadow-xs",
+      "peer inline-flex shrink-0 cursor-pointer items-center justify-center border border-field-edge border-t-key-edge-top bg-key-field shadow-key",
       hitCoarse,
-      "transition-[color,background-color,border-color,scale] duration-fast ease-out",
+      "transition-[color,background-color,border-color,box-shadow,scale] duration-fast ease-out",
       "active:scale-90 disabled:active:scale-100 motion-reduce:active:scale-100",
       "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-[var(--surface,var(--background))]",
-      "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-[var(--surface,var(--background))]",
-      "disabled:cursor-not-allowed disabled:opacity-50",
+      "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:shadow-key-solid data-[state=checked]:text-[var(--surface,var(--background))]",
+      "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:shadow-key-solid data-[state=indeterminate]:text-[var(--surface,var(--background))]",
+      "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none!",
     ],
     indicator: "flex items-center justify-center text-current",
     icon: "",
